@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SemiconductorLibrary
+  xmlns="http://www.plexim.com/xml/semiconductors/"
+  version="1.0">
+  <Package class="Diode" vendor="Infineon" partnumber="SDP04S60">
+    <SemiconductorData type="Diode">
+      <TurnOnLoss>
+        <CurrentAxis> 0</CurrentAxis>
+        <VoltageAxis> 0</VoltageAxis>
+        <TemperatureAxis> 25</TemperatureAxis>
+        <Energy scale="1">
+          <Temperature>
+            <Voltage> 0</Voltage>
+          </Temperature>
+        </Energy>
+      </TurnOnLoss>
+      <TurnOffLoss>
+        <CurrentAxis> 0</CurrentAxis>
+        <VoltageAxis> 0</VoltageAxis>
+        <TemperatureAxis> 25</TemperatureAxis>
+        <Energy scale="1">
+          <Temperature>
+            <Voltage> 0</Voltage>
+          </Temperature>
+        </Energy>
+      </TurnOffLoss>
+      <ConductionLoss>
+        <CurrentAxis> 0 8</CurrentAxis>
+        <TemperatureAxis> 25 125</TemperatureAxis>
+        <VoltageDrop scale="1">
+          <Temperature> 0.85 2.37</Temperature>
+          <Temperature> 0.96 2.93</Temperature>
+        </VoltageDrop>
+      </ConductionLoss>
+    </SemiconductorData>
+    <ThermalModel>
+      <Branch type="Cauer">
+        <RCElement R="1.756" C="0.0005243" />
+        <RCElement R="1.717" C="0.001076" />
+        <RCElement R="0.545" C="0.044" />
+        <RCElement R="0.094" C="2.025" />
+      </Branch>
+    </ThermalModel>
+  </Package>
+</SemiconductorLibrary>

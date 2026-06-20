@@ -1,0 +1,22 @@
+schema_version: 1
+id: "ngspice_ltspice_buck_pcm"
+title: "ltspice_buck_pcm"
+simulator: "ngspice"
+source:
+  family: "ngspice"
+  path: "library/ngspice/converted/ltspice/ltspice_buck_pcm/ltspice_buck_pcm.cir"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ngspice"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/ltspice_buck_pcm.cir"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one ngspice model directory. Schematic image is copied from the referenced LTspice, PLECS, or SIMPLIS source model when available. The .cir file is self-contained unless noted in the original README."

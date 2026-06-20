@@ -1,0 +1,121 @@
+* Nvidia-ChenKudva.pdf Figure 1 XBFLY-8S power cell
+* Topology-validation NGSpice deck for the left Figure 1 power cell.
+* The PDF does not specify numeric operating conditions; this deck assumes
+* Vin=12 V, 30% duty, nominal Vout=DUTY*Vin/2=1.8 V, Iout=10 A, fsw=500 kHz.
+
+.param VIN=12
+.param FSW=500k
+.param TS={1/FSW}
+.param TDEAD=2n
+.param DUTY=0.30
+.param VOUT_TARGET={DUTY*VIN/2}
+.param IOUT=10
+.param RLOAD={VOUT_TARGET/IOUT}
+.param VDRV=5
+
+.param LOUT=1u
+.param KCOUP=0.70
+.param LDCR=20m
+.param CFLY=100u
+.param ESRFLY=0.5m
+.param COUT=1000u
+.param ESROUT=0.5m
+.param CIN=100u
+.param ESRIN=1m
+.param COFF=20p
+.param RLEAK=1G
+
+.option reltol=1e-4 abstol=1e-8 vntol=1e-6 method=gear maxord=2
+.model SWIDEAL SW(Ron=0.2m Roff=1e9 Vt=2.5 Vh=0.2)
+
+Vvin vin 0 DC {VIN}
+Rcin_esr vin cin_int {ESRIN}
+Ccin cin_int 0 {CIN} IC={VIN}
+Rload vout 0 {RLOAD}
+
+* Left stack: Vin - S1a - S1b - S1c - S1d - ground.
+S_S1a vin l_top g_a 0 SWIDEAL
+S_S1b l_top l_mid g_b 0 SWIDEAL
+S_S1c l_mid l_sw g_b 0 SWIDEAL
+S_S1d l_sw 0 g_bbar 0 SWIDEAL
+
+* Right stack: Vin - S2a - S2b - S2c - S2d - ground.
+S_S2a vin r_top g_b 0 SWIDEAL
+S_S2b r_top r_mid g_a 0 SWIDEAL
+S_S2c r_mid r_sw g_a 0 SWIDEAL
+S_S2d r_sw 0 g_abar 0 SWIDEAL
+
+* Explicit switch off-capacitances.
+Coff_s1a vin l_top {COFF}
+Coff_s1b l_top l_mid {COFF}
+Coff_s1c l_mid l_sw {COFF}
+Coff_s1d l_sw 0 {COFF}
+Coff_s2a vin r_top {COFF}
+Coff_s2b r_top r_mid {COFF}
+Coff_s2c r_mid r_sw {COFF}
+Coff_s2d r_sw 0 {COFF}
+
+* X-linked flying capacitors. Polarity follows fig1_graph.json.
+Rcfly1 r_top cfly1_p {ESRFLY}
+Cfly1 cfly1_p l_sw {CFLY} IC={VIN/2}
+Rcfly2 l_top cfly2_p {ESRFLY}
+Cfly2 cfly2_p r_sw {CFLY} IC={VIN/2}
+
+* Coupled output inductors and output capacitor.
+* Dot convention: SPICE dots the first node of each L element.
+* LX1 dot is at lx1_in/l_sw; LX2 dot is at vout. With K=+0.7,
+* this opposite-dot physical relationship cancels interleaved ripple.
+Rlx1 l_sw lx1_in {LDCR}
+Lx1 lx1_in vout {LOUT} IC={IOUT/2}
+Rlx2 r_sw lx2_in {LDCR}
+Vlx2sense lx2_in lx2_sense 0
+Lx2 vout lx2_sense {LOUT} IC={-IOUT/2}
+Kx Lx1 Lx2 {KCOUP}
+Rco_esr vout co_int {ESROUT}
+Cout co_int 0 {COUT} IC={VOUT_TARGET}
+
+* Leakage references for floating switched-capacitor nodes.
+Rleak_ltop l_top 0 {RLEAK}
+Rleak_lmid l_mid 0 {RLEAK}
+Rleak_lsw l_sw 0 {RLEAK}
+Rleak_rtop r_top 0 {RLEAK}
+Rleak_rmid r_mid 0 {RLEAK}
+Rleak_rsw r_sw 0 {RLEAK}
+Rleak_cfly1 cfly1_p 0 {RLEAK}
+Rleak_cfly2 cfly2_p 0 {RLEAK}
+Rleak_co co_int 0 {RLEAK}
+Rleak_cin cin_int 0 {RLEAK}
+
+* A/B phase timer.
+Bphase tphase 0 v={time-TS*floor(time/TS)}
+Bga g_a 0 v={VDRV*((v(tphase)>=TDEAD)*(v(tphase)<(DUTY*TS-TDEAD)))}
+Bgb g_b 0 v={VDRV*((v(tphase)>=(TS/2+TDEAD))*(v(tphase)<(TS/2+DUTY*TS-TDEAD)))}
+Bgabar g_abar 0 v={VDRV*(v(g_a)<2.5)}
+Bgbbar g_bbar 0 v={VDRV*(v(g_b)<2.5)}
+
+* Initial steady-state assumptions at the start of the A state.
+.ic V(vout)={VOUT_TARGET} V(co_int)={VOUT_TARGET} V(cin_int)={VIN}
+.ic V(l_top)={VIN} V(l_mid)={VIN/2} V(l_sw)=0
+.ic V(r_top)={VIN/2} V(r_mid)={VIN/2} V(r_sw)={VIN/2}
+.ic V(cfly1_p)={VIN/2} V(cfly2_p)={VIN}
+
+.save v(g_a) v(g_b) v(g_abar) v(g_bbar)
+.save v(tphase) v(vin) v(vout) v(l_top) v(l_mid) v(l_sw) v(r_top) v(r_mid) v(r_sw)
+.save v(cfly1_p) v(cfly2_p) i(Lx1) i(Vlx2sense) i(Lx2)
+
+.tran 5n 978u 900u 5n uic
+
+.control
+set filetype=ascii
+run
+write output/nvidia_chenkudva_fig1/nvidia_chenkudva_fig1_xbfly8s.raw
+wrdata output/nvidia_chenkudva_fig1/nvidia_chenkudva_fig1_xbfly8s_timeseries.csv time v(vout) v(l_sw) v(r_sw) v(l_top) v(r_top) i(Lx1) i(Vlx2sense) v(g_a) v(g_b) v(g_abar) v(g_bbar)
+meas tran vout_avg AVG v(vout) FROM=900u TO=978u
+meas tran vout_min MIN v(vout) FROM=900u TO=978u
+meas tran vout_max MAX v(vout) FROM=900u TO=978u
+meas tran ilx1_avg AVG i(Lx1) FROM=900u TO=978u
+meas tran ilx2_avg AVG i(Vlx2sense) FROM=900u TO=978u
+quit
+.endc
+
+.end

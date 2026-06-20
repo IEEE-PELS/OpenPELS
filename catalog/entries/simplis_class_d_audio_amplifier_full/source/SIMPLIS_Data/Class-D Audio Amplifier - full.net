@@ -1,0 +1,128 @@
+* C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\Class-D Audio Amplifier - full.sxsch
+*#SIMETRIX
+.node_map PHT 63
+.node_map VP 65
+.node_map NHT 64
+.node_map VN 66
+.AC DEC 25 1 1Meg
+.OPTIONS
++ PSP_NPT=1001
++ NEW_ANALYSIS
+.POP
++ TRIG_GATE={TRIG_GATE}
++ TRIG_COND=0_TO_1
++ MAX_PERIOD=11u
++ CYCLES_BEFORE_LAUNCH=1
+*.TRAN 20m 0
+
+
+C1 48 49 150p IC=750m
+C10 40 0 820p
+C13 56 55 4.7n
+C14 0 59 1.5n
+C15 58 0 10n
+C16 57 0 1n
+X$C2 35 0 ELEC_CAP_L13 vars: LEVEL=1 CC=1u RSH_CC=1Meg IC=0 RESR=1m LESL=100n USEIC=1
+C3 54 0 1.5n
+C4 38 0 680n
+C5 45 0 780n
+C6 38 45 33n
+C7 44 0 470n
+C8 48 0 1n
+C9 53 0 820p
+X$D1 34 63 DIODE_SPICE_V2 vars: IDmax=200m VDmax=50 TEMP=50 XDm0=-50 YDm0=-737.961n XDm1=122.699m YDm1=1u XDm2=699.798m YDm2=14.5151m XDm3=755.947m YDm3=48.3837m XDm4=787.295m YDm4=100m XDm5=818.643m YDm5=200m NUMSEG=3 IC=0
+X$D2 64 34 DIODE_SPICE_V2 vars: IDmax=200m VDmax=50 TEMP=50 XDm0=-50 YDm0=-76.4712p XDm1=293.484m YDm1=1u XDm2=561.246m YDm2=15m XDm3=594.772m YDm3=50m XDm4=614.073m YDm4=100m XDm5=633.375m YDm5=200m NUMSEG=3 IC=0
+X$D3 32 31 DIODE_SPICE_V2 vars: IDmax=200m VDmax=50 TEMP=50 XDm0=-50 YDm0=-48.1997n XDm1=247.991m YDm1=1u XDm2=723.986m YDm2=7.84423m XDm3=787.541m YDm3=26.1474m XDm4=924.16m YDm4=100m XDm5=1.06078 YDm5=200m NUMSEG=3 IC=0
+X$D4 43 42 DIODE_SPICE_V2 vars: IDmax=200m VDmax=50 TEMP=50 XDm0=-50 YDm0=-48.1997n XDm1=247.991m YDm1=1u XDm2=723.986m YDm2=7.84423m XDm3=787.541m YDm3=26.1474m XDm4=924.16m YDm4=100m XDm5=1.06078 YDm5=200m NUMSEG=3 IC=0
+V$J1_pole_1 61 62 0.0
+X$L1 34 38 L1$TP_LOSSYL
+.SUBCKT L1$TP_LOSSYL 1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+L1 1 3 28u IC=0
+RSHUNT 1 3 1Meg
+RSERIES 2 3 100m
+.ENDS L1$TP_LOSSYL
+L2 38 35 3.3u
+L3 38 45 995n
+.PRINT V(39)
+.GRAPH :39 axisType="grid" persistence=-1 graphName="switching" curveLabel="Triangle Ramp" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="9b0e7235-ffe1-4008-b035-372951361109" disabled=false PROBEREF=Probe1  
+.PRINT V(40)
+.PRINT V(47)
+.GRAPH "db(:40/:47)" GUID="afe3f7ee-e153-41fe-95e9-265a965121b6" Curvelabel="ErrorAmp_Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20 persistence=0 colourname=Probe10_bode_color    axisname=bodemag order=1    
+.GRAPH "ph(:40/:47)" Curvelabel="ErrorAmp_Phase" nowarn=true yunit="degrees" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe10_bode_color   axistype=grid axisname=bodephase order=0    
+.GRAPH "power(Vec('35'),R1#P,0)" axisType="auto" persistence=-1 curveLabel="Power(R1)" analysis="tran|pop" xLog="auto" yLog="lin" nowarn=true disabled=false GUID="2b6b3ab9-d429-41e5-bc90-3ebcfb0dd101" userid=Probe11. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe11. Mean|0|0|0|1
+.PRINT I(R1#P) V(35)
+.PRINT V(46)
+.GRAPH :46 axisType="auto" persistence=-1 graphName="signal" curveLabel="vin" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="7cac31c4-ffc6-4cff-b733-3de554bc1a0c" disabled=false PROBEREF=Probe2  
+.PRINT V(35)
+.PRINT V(46)
+.GRAPH "db(:35/:46)" GUID="9d7c39b4-516c-4d69-a7d8-f7ab81f134df" Curvelabel="In-to-Out Gain" nowarn=true yunit="dB" complete=True analysis="none" ylog=lin xlog=auto  ydelta=20 persistence=0 colourname=Probe3_bode_color  graphname="in-to-out transfer function"  axisname=bodemag order=1    userid=Probe3$GAIN. MeasureSpec="Lowpass\s-3dB\s(db\sPlot,\sauto)|0|0|0|0"
+.post_process probe_measure Probe3$GAIN. Lowpass\s-3dB\s(db\sPlot,\sauto)|0|0|0|0
+.GRAPH "ph(:35/:46)" Curvelabel="In-to-Out Phase" nowarn=true yunit="degrees" complete=True analysis="none" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe3_bode_color  graphname="in-to-out transfer function"  axisname=bodephase order=0    
+.PRINT V(35)
+.GRAPH :35 axisType="auto" persistence=-1 graphName="signal" curveLabel="Vout" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="50d2666a-7526-4d6f-8602-983a4cb8c56f" disabled=false PROBEREF=Probe4 userid=Probe4. MeasureSpec="Distortion|0|0|0|1"
+.post_process probe_measure Probe4. Distortion|0|0|0|1 
+.PRINT V(34)
+.GRAPH :34 axisType="auto" persistence=-1 graphName="switching" curveLabel="Vhalfbridge" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="fc584f38-af71-4907-90a3-f4051070ddcc" disabled=false PROBEREF=Probe5  
+.PRINT V(36)
+.GRAPH :36 axisType="digital" persistence=-1 graphName="switching" curveLabel="X3-OUT" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="ecf36a11-462b-4dd2-9d19-30f2c6720450" disabled=false PROBEREF=Probe6  
+.PRINT V(35)
+.PRINT V(47)
+.GRAPH "db(:35/:47)" GUID="93ef2682-821d-4610-8277-1ceefed38bae" Curvelabel="Overall Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20 persistence=0 colourname=Probe7_bode_color    axisname=bodemag order=1    userid=Probe7$GAIN. MeasureSpec="Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0"
+.post_process probe_measure Probe7$GAIN. Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0
+.GRAPH "ph(:35/:47)" Curvelabel="Overall Phase" nowarn=true yunit="degrees" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe7_bode_color   axistype=grid axisname=bodephase order=0    userid=Probe7$PHASE. MeasureSpec="Phase\sMargin\s(Phase\sPlot)|0|0|0|0"
+.post_process probe_measure Probe7$PHASE. Phase\sMargin\s(Phase\sPlot)|0|0|0|0
+.PRINT V(57)
+.PRINT V(46)
+.GRAPH "db(:57/:46)" GUID="a780697d-eab2-4a48-9a88-efea22f65a67" Curvelabel="InFilter_Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20 persistence=0 colourname=Probe8_bode_color  graphname="in-to-out transfer function"  axisname=bodemag order=1    
+.GRAPH "ph(:57/:46)" Curvelabel="InFilter_Phase" nowarn=true yunit="degrees" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe8_bode_color  graphname="in-to-out transfer function" axistype=grid axisname=bodephase order=0    
+.PRINT V(35)
+.PRINT V(40)
+.GRAPH "db(:35/:40)" GUID="dee7d183-9c07-4cfb-83e0-ed86cc5acda3" Curvelabel="Cntl2Output_Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20 persistence=0 colourname=Probe9_bode_color    axisname=bodemag order=1    
+.GRAPH "ph(:35/:40)" Curvelabel="Cntl2Output_Phase" nowarn=true yunit="degrees" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe9_bode_color   axistype=grid axisname=bodephase order=0    
+X$Q1 63 32 34 PWR_NMOS_SPICE_V2 vars: IDMAX=25.2755 VDMAX=900.67 LEVEL=0 TEMP=25 RDSon=125.302m VT0=4.9218 Gain=7.18896 XDm0=-900.67 YDm0=-1.80252n XDm1=474.795m YDm1=126.378u XDm2=701.203m YDm2=601.697m XDm3=752.773m YDm3=2.00566 XDm4=956.356m YDm4=12.6378 XDm5=1.15994 YDm5=25.2755 BDNSEG=3 CGS=642.258p QCDSX0=0 QCDSY0=0 QCDSX1=12.4736 QCDSY1=1.27438n QCDSX2=122.441 QCDSY2=4.91945n QCDSX3=317.822 QCDSY3=7.91184n QCDSX4=794.556 QCDSY4=12.7438n QCDGX0=0 QCDGY0=0 QCDGX1=15.5052 QCDGY1=3.02379n QCDGX2=182.843 QCDGY2=10.4043n QCDGX3=317.822 QCDGY3=15.0331n QCDGX4=794.556 QCDGY4=30.2379n
+X$Q2 34 43 64 PWR_NMOS_SPICE_V2 vars: IDMAX=25.2755 VDMAX=900.67 LEVEL=0 TEMP=25 RDSon=125.302m VT0=4.9218 Gain=7.18896 XDm0=-900.67 YDm0=-1.80252n XDm1=474.795m YDm1=126.378u XDm2=701.203m YDm2=601.697m XDm3=752.773m YDm3=2.00566 XDm4=956.356m YDm4=12.6378 XDm5=1.15994 YDm5=25.2755 BDNSEG=3 CGS=642.258p QCDSX0=0 QCDSY0=0 QCDSX1=12.4736 QCDSY1=1.27438n QCDSX2=122.441 QCDSY2=4.91945n QCDSX3=317.822 QCDSY3=7.91184n QCDSX4=794.556 QCDSY4=12.7438n QCDGX0=0 QCDGY0=0 QCDGX1=15.5052 QCDGY1=3.02379n QCDGX2=182.843 QCDGY2=10.4043n QCDGX3=317.822 QCDGY3=15.0331n QCDGX4=794.556 QCDGY4=30.2379n
+R1 35 0 4
+R10 52 54 3.3k
+R11 51 0 1.5k
+R12 48 49 68k
+R14 47 48 100
+R15 43 42 10
+R2 48 52 680k
+R21 32 31 10
+R22 58 46 820
+R23 55 58 820
+R24 59 55 820
+R25 57 56 330
+R3 52 57 10k
+R4 51 50 33k
+R5 35 44 10
+R6 49 0 4.7k
+R7 40 49 1k
+R8 53 49 4.7k
+R9 50 49 4.7k
+X$U1 37 42 64 41 0 SIMPLIS_TOTEM_OUT1_BB vars: THRESHOLD=2.5
++ HYSTWD=1 VSAT_TOP=100m RSAT_TOP=10m
++ ROFF_TOP=10Meg VSAT_BOT=100m RSAT_BOT=10m
++ ROFF_BOT=10Meg IC=0 
+X$U2 30 31 34 33 0 SIMPLIS_TOTEM_OUT1_BB vars: THRESHOLD=2.5
++ HYSTWD=1 VSAT_TOP=100m RSAT_TOP=10m
++ ROFF_TOP=10Meg VSAT_BOT=100m RSAT_BOT=10m
++ ROFF_BOT=10Meg IC=0 
+X$U3 33 41 0 39 40 SIMPLIS_DIGI1_COMP_Y vars: IC=0 RIN=10Meg ROUT=10 HYSTWD=2M VOL=0 VOH=5 DELAY=2p
+V1 63 0 70
+V10 30 34 15
+V12 62 60 SIN VOFFSET=0 APEAK=0.5 FREQ=100 TDELAY=0.01 OFF_UNTIL_DELAY=YES DAMP_COEF=0 IDLE_IN_POP=YES
+V13 62 0 SIN VOFFSET=0 APEAK=1 FREQ=100 TDELAY=0 OFF_UNTIL_DELAY=NO DAMP_COEF=0 IDLE_IN_POP=YES
+V2 0 64 70
+V3 46 61 AC 0 0
+V5 39 0 TRI V1=-2.25 V2=2.25 FREQ=192000 DRATIO=0.5 DELAY=0 OFF_UNTIL_DELAY=NO
+V6 35 47 AC 1 0
+V7 65 0 15
+V8 0 66 15
+V9 37 64 15
+X1 59 56 65 66 56 PARAM_OPAMP vars: LEVEL=2 VOS=0 IB=100n IBOS=1n A0=1k GBW=10Meg SR_POS=10Meg SR_NEG=10Meg CMRR=100k PSRR=100k RIN=1Meg IO_SRC_MAX=5m IO_SNK_MAX=5m ROUT=100 RO_AC=50 IQ=1m VDIFF_POS=100m VDIFF_NEG=100m USE_BACK_ANNO=1 DEF_IC_R_FF2=1 DEF_IC_R_FF3=1 BA_IC_R_FF2=2 BA_IC_R_FF3=2
+X2 52 51 65 66 50 PARAM_OPAMP vars: LEVEL=2 VOS=0 IB=100n IBOS=1n A0=1k GBW=10Meg SR_POS=10Meg SR_NEG=10Meg CMRR=100k PSRR=100k RIN=1Meg IO_SRC_MAX=5m IO_SNK_MAX=5m ROUT=100 RO_AC=50 IQ=1m VDIFF_POS=100m VDIFF_NEG=100m USE_BACK_ANNO=1 DEF_IC_R_FF2=1 DEF_IC_R_FF3=1 BA_IC_R_FF2=2 BA_IC_R_FF3=2
+X3 39 36 PERIODIC_OP vars: VREF=0 VOL=0 VOH=5 HYSTWD=2m DIVIDE_BY_2=0 IC=0 DELAY=0 TRIG_COND='0_TO_1'

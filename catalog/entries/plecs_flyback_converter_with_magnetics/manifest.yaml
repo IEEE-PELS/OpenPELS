@@ -1,0 +1,22 @@
+schema_version: 1
+id: "plecs_flyback_converter_with_magnetics"
+title: "flyback converter with magnetics"
+simulator: "plecs"
+source:
+  family: "plecs"
+  path: "library/plecs/flyback_converter_with_magnetics/flyback_converter_with_magnetics.plecs"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "plecs"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/flyback_converter_with_magnetics.plecs"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one PLECS model directory with companion files. Simulation has not been re-run from the catalog entry."

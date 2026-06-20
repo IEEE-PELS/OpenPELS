@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ltspice_step2ph_ustep"
+title: "STEP2PH_uSTEP"
+simulator: "ltspice"
+source:
+  family: "ltspice"
+  path: "library/ltspice/example/05_MotorDriveAndControl/01_StepperMotorDrives/STEP2PH_uSTEP/STEP2PH_uSTEP.asc"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ltspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/STEP2PH_uSTEP.asc"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from library/ltspice/example with model-local files and referenced PowerSim dependencies."

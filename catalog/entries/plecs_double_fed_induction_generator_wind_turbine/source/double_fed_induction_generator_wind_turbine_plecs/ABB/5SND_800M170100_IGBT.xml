@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SemiconductorLibrary xmlns="http://www.plexim.com/xml/semiconductors/" version="1.0">
+    <Package class="IGBT" vendor="ABB" partnumber="5SNA 800N170100">
+        <SemiconductorData type="IGBT">
+            <TurnOnLoss>
+                <CurrentAxis> 0 400 800 1200 1600</CurrentAxis>
+                <VoltageAxis> 0 900 1500</VoltageAxis>
+                <TemperatureAxis> 25 125</TemperatureAxis>
+                <Energy scale="1">
+                    <Temperature>
+                        <Voltage> 0 0 0 0 0</Voltage>
+                        <Voltage> 0 0.0703 0.16 0.308 0.513</Voltage>
+                        <Voltage> 0 0.117 0.266 0.514 0.856</Voltage>
+                    </Temperature>
+                    <Temperature>
+                        <Voltage> 0 0 0 0 0</Voltage>
+                        <Voltage> 0 0.1089 0.2476 0.477 0.7946</Voltage>
+                        <Voltage> 0 0.1815 0.4127 0.795 1.324</Voltage>
+                    </Temperature>
+                </Energy>
+            </TurnOnLoss>
+            <TurnOffLoss>
+                <CurrentAxis> 0 400 800 1200 1600</CurrentAxis>
+                <VoltageAxis> 0 900 1500</VoltageAxis>
+                <TemperatureAxis> 25 125</TemperatureAxis>
+                <Energy scale="1">
+                    <Temperature>
+                        <Voltage> 0 0 0 0 0</Voltage>
+                        <Voltage> 0 0.118 0.22 0.336 0.468</Voltage>
+                        <Voltage> 0 0.197 0.367 0.561 0.78</Voltage>
+                    </Temperature>
+                    <Temperature>
+                        <Voltage> 0 0 0 0 0</Voltage>
+                        <Voltage> 0 0.159 0.2965 0.4538 0.6311</Voltage>
+                        <Voltage> 0 0.2649 0.4941 0.7564 1.052</Voltage>
+                    </Temperature>
+                </Energy>
+            </TurnOffLoss>
+            <ConductionLoss>
+                <CurrentAxis> 0 25 50 75 100 125 150 200 400 700 1000 1300 1600</CurrentAxis>
+                <TemperatureAxis> 25 125</TemperatureAxis>
+                <VoltageDrop scale="1">
+                    <Temperature> 0 0.5878 1.004 1.097 1.181 1.246 1.301 1.393 1.719 2.133 2.501 2.867 3.249</Temperature>
+                    <Temperature> 0 0.5168 0.8952 1.01 1.105 1.186 1.262 1.405 1.853 2.41 2.932 3.454 4.014</Temperature>
+                </VoltageDrop>
+            </ConductionLoss>
+        </SemiconductorData>
+        <ThermalModel>
+            <Branch type="Foster">
+                <RTauElement R="0.0152" Tau="0.202"/>
+                <RTauElement R="0.0036" Tau="0.0203"/>
+                <RTauElement R="0.0015" Tau="0.002"/>
+                <RTauElement R="0.0007" Tau="0.0005"/>
+            </Branch>
+        </ThermalModel>
+        <Comment>
+            <Line></Line>
+        </Comment>
+    </Package>
+</SemiconductorLibrary>

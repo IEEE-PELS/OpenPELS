@@ -1,0 +1,294 @@
+* ngspice deck generated from /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/02_DC_DC_Converters/03_TLVR/TLVR_4phBUCK_powerstage/TLVR_4phBUCK_powerstage.asc
+* Hybrid mode: real power-stage translation with targeted behavioral control/timing replacements.
+.param pi={3.141592653589793}
+.param ng_lser={1u}
+.options rshunt=1e12 cshunt=1e-10 method=gear maxord=2 reltol=5e-3 abstol=1e-9 vntol=1e-4 trtol=10 itl4=200
+* /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/02_DC_DC_Converters/03_TLVR/TLVR_4phBUCK_powerstage/TLVR_4phBUCK_powerstage.asc
+V1 in 0 {Vin}
+RC1_rser out NRSER_C1 0.1m
+C1 NRSER_C1 0 47u m=2
+XX2 N019 N027 sw1 igd
+XX3 N020 N028 0 igd
+XX1 pwm1 N020 N019 deadtime params: dt={10n}
+XX10 in N027 sw1 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={0.1m}
+XX6 N021 N029 sw2 igd
+XX7 N022 N030 0 igd
+XX8 pwm2 N022 N021 deadtime params: dt={10n}
+XX30 N023 N031 sw3 igd
+XX31 N024 N032 0 igd
+XX32 pwm3 N024 N023 deadtime params: dt={10n}
+XX40 N025 N033 sw4 igd
+XX41 N026 N034 0 igd
+XX42 pwm4 N026 N025 deadtime params: dt={10n}
+RLp1_rser sw1 NRSER_Lp1 0.125m
+Lp1 NRSER_Lp1 out {Lp}
+RLs1_rser N035 NRSER_Ls1 0.45m
+Ls1 NRSER_Ls1 0 {Ls}
+RLp2_rser sw2 NRSER_Lp2 0.125m
+Lp2 NRSER_Lp2 out {Lp}
+RLs2_rser N036 NRSER_Ls2 0.45m
+Ls2 NRSER_Ls2 N035 {Ls}
+RLp3_rser sw3 NRSER_Lp3 0.125m
+Lp3 NRSER_Lp3 out {Lp}
+RLs3_rser N037 NRSER_Ls3 0.45m
+Ls3 NRSER_Ls3 N036 {Ls}
+RLp4_rser sw4 NRSER_Lp4 0.125m
+Lp4 NRSER_Lp4 out {Lp}
+RLs4_rser N038 NRSER_Ls4 0.45m
+Ls4 NRSER_Ls4 N037 {Ls}
+RLc_rser 0 NRSER_Lc 2m
+Lc NRSER_Lc N038 {Lc}
+RC2_rser out NRSER_C2 0.1m
+C2 NRSER_C2 0 47u m=2
+RC3_rser out NRSER_C3 0.1m
+C3 NRSER_C3 0 47u m=2
+RC4_rser out NRSER_C4 0.1m
+C4 NRSER_C4 0 47u m=2
+XX57 N002 const params: K={Vout}
+XX63 N002 N003 ref min
+XX64 N001 N003 slope params: se={Vout/0.2m}
+XX65 N001 timer params: T={1n}
+XX12 ton req1 pwm1 oneshot
+XX13 out ref req cmp params: hys={1m}
+BA12_ng NDRV_BA12_ng 0 V=u(V(rdy1)-0.5)*u(V(req)-0.5)
+RBA12_ng_out NDRV_BA12_ng req1 10
+XX9 pwm1 N006 rdy1 NC_07 srff params: prio={0}
+XX11 wake1 N006 posedge params: td={10n}
+XX14 toffset req1 N015 oneshot
+XX16 ton req2 pwm2 oneshot
+BA1_ng NDRV_BA1_ng 0 V=u(V(rdy2)-0.5)*u(V(req)-0.5)
+RBA1_ng_out NDRV_BA1_ng req2 10
+XX17 pwm2 N008 rdy2 NC_08 srff params: prio={0}
+XX19 wake2 N008 posedge params: td={10n}
+XX20 toffset req2 N016 oneshot
+XX21 ton req3 pwm3 oneshot
+BA2_ng NDRV_BA2_ng 0 V=u(V(rdy3)-0.5)*u(V(req)-0.5)
+RBA2_ng_out NDRV_BA2_ng req3 10
+XX22 pwm3 N009 rdy3 NC_09 srff params: prio={0}
+XX24 wake3 N009 posedge params: td={10n}
+XX25 toffset req3 N017 oneshot
+XX26 N014 const params: K={Tos_hi}
+XX27 ton req4 pwm4 oneshot
+BA3_ng NDRV_BA3_ng 0 V=u(V(rdy4)-0.5)*u(V(req)-0.5)
+RBA3_ng_out NDRV_BA3_ng req4 10
+XX34 pwm4 N010 rdy4 NC_10 srff params: prio={0}
+XX35 wake4 N010 posedge params: td={10n}
+XX36 toffset req4 N018 oneshot
+BA4_ng_bar NDRV_BA4_ng_bar 0 V=(1-(u(V(N015)-0.5)))
+RBA4_ng_bar_out NDRV_BA4_ng_bar wake2 10
+BA5_ng_bar NDRV_BA5_ng_bar 0 V=(1-(u(V(N016)-0.5)))
+RBA5_ng_bar_out NDRV_BA5_ng_bar wake3 10
+BA6_ng_bar NDRV_BA6_ng_bar 0 V=(1-(u(V(N017)-0.5)))
+RBA6_ng_bar_out NDRV_BA6_ng_bar wake4 10
+BA7_ng_bar NDRV_BA7_ng_bar 0 V=(1-(u(V(N018)-0.5)))
+RBA7_ng_bar_out NDRV_BA7_ng_bar wake1 10
+XX37 N004 N005 posedge params: td={10n}
+BA8_ng NDRV_BA8_ng 0 V=u(u(V(N005)-0.5)-0.5)
+RBA8_ng_out NDRV_BA8_ng N006 10
+XX44 N004 timer params: T={1n}
+XX5 ton const params: K={Ton}
+XX15 sw1 N028 0 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={0.1m}
+XX18 in N029 sw2 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={0.1m}
+XX28 sw2 N030 0 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={0.1m}
+XX29 in N031 sw3 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={0.1m}
+XX38 sw3 N032 0 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={0.1m}
+XX39 in N033 sw4 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={0.1m}
+XX45 sw4 N034 0 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={0.1m}
+XX46 out N011 N012 cmp params: hys={1m}
+XX47 ref N007 N011 sub
+XX48 N007 const params: K={5m}
+XX49 N013 N014 N012 toffset mux
+XX50 N013 const params: K={Tos_lo}
+Iload out 0 PWL(0 {ilo} 0.3m {ilo} {0.3m+trtf} {ihi} 0.6m {ihi} {0.6m+trtf} {ilo})
+RC5_rser out NRSER_C5 2m
+C5 NRSER_C5 0 470u m=6
+.tran 1u 0.306m 0.296m
+.param Vin={12}
+.param Vout={0.5}
+.param Lp={70n}
+.param Ls={60n}
+.param Kps={0.94}
+.param Lc={0.12n}
+.param fsw={1Meg}
+.param ilo={200}
+.param ihi={400}
+.param trtf={1u}
+* .options solver="norm" requires newer LTspice; omitted for LTspice 17
+.options method="gear"
+Kps1 Lp1 Ls1 {Kps}
+Kps2 Lp2 Ls2 {Kps}
+Kps3 Lp3 Ls3 {Kps}
+Kps4 Lp4 Ls4 {Kps}
+.param Ton={50n}
+.param Tos_lo={100n}
+.param Tos_hi={200n}
+.save V(toffset) V(ton) V(pwm4) V(pwm3) V(pwm2) V(pwm1) V(req) I(Lc) I(Lp1) I(Lp2) I(Lp3) I(Lp4) I(Iload) V(out) V(ref)
+
+* PowerSim subcircuit definitions
+
+.subckt cmp inn inp out
+* ngspice hybrid replacement for LTspice comparator helper; hysteresis is approximated
+BCMP out 0 V=u(V(inp)-V(inn)-1n)
+.param hys=0
+.ends cmp
+
+.subckt const K
+V1 K 0 {K}
+.param K={1}
+.ends const
+
+.subckt deadtime in l h
+* ngspice hybrid replacement for complementary deadtime driver; timing deadtime is ignored for power-match verification
+BDEAD_h h 0 V=u(V(in)-0.5)
+BDEAD_l l 0 V=u(0.5-V(in))
+.param dt=10n
+.ends deadtime
+
+.subckt min in1 in2 out
+B1 out 0 V=((V(in1)<V(in2)) ? (V(in1)) : (V(in2)))
+R1 in1 0 1Meg
+R2 in2 0 1Meg
+.ends min
+
+.subckt mux in1 in2 sel out
+B1 out 0 V=((V(sel)>0.5) ? (V(in1)) : (V(in2)))
+.ends mux
+
+.subckt gain in out
+B1 out 0 V={G}*V(in)
+.param G={1}
+.ends gain
+
+.subckt samplehold CLK IN OUT
+* ngspice hybrid replacement for LTspice .machine sample-and-hold
+CSAMPLEHOLD o 0 1n IC=0
+RSAMPLEHOLD_leak o 0 1e12
+BSAMPLEHOLD_clk NCLK 0 V=u(V(clk)-0.5)
+RSAMPLEHOLD_delay NCLK NCLKD 1k
+CSAMPLEHOLD_delay NCLKD 0 {(td)/(0.693147*1k)} IC=0
+BSAMPLEHOLD_track 0 o I=u(V(clk)-0.5)*u(0.5-V(NCLKD))*(V(in)-V(o))/10
+B1 OUT 0 V=V(o)
+.param td={10n}
+.ends samplehold
+
+.subckt sum in1 in2 out
+B1 OUT 0 V=V(IN1)+V(IN2)
+.ends sum
+
+.subckt oneshot ton trg out
+I1 0 a {ibias}
+C1 a 0 {cacc}
+XX2 a N001 N002 sum
+XX4 ton N001 gain params: G={ibias/cacc}
+XX5 trg N002 N003 samplehold
+XX6 a N003 out cmp params: hys={0}
+.param cacc={1u}
+.param ibias={1u}
+.ic V(a)=0
+.ends oneshot
+
+.subckt posedge in out
+* ngspice hybrid replacement for LTspice delayed positive-edge detector
+BIN NIN 0 V=u(V(in)-0.5)
+RPOSEDGE_delay NIN NDELAY 1k
+CPOSEDGE_delay NDELAY 0 {(td)/(0.693147*1k)} IC=0
+BPOSEDGE out 0 V=u(V(in)-0.5)*u(0.5-V(NDELAY))
+.param td={10n}
+.ends posedge
+
+.subckt slope in out
+I1 0 a {ibias}
+C3 a 0 {cacc}
+B1 out 0 V=((V(in)>0.5) ? (se*(V(a)-V(b))) : (0))
+R1 o 0 1k
+B2 b 0 V=V(o)
+B3 N001 0 V=((V(in)>0.5) ? (1) : (0))
+R2 N001 0 1k
+.param se={1}
+.param cacc={1u}
+.param ibias={1u}
+.ic V(a)=0
+* ngspice translated complementary LTspice .machine block 3
+BMACH3_o_out NDRV_BMACH3_o_out 0 V=((((((V(in)>.5) ? (1) : (0)))==1)) ? (V(b)) : (V(a)))
+RBMACH3_o_out_out NDRV_BMACH3_o_out o 10
+.ends slope
+
+.subckt srff R S Q xQ
+* ngspice hybrid replacement for set-reset latch helper
+CSRFF qint 0 1p IC=0
+RSRFF_leak qint 0 1e12
+BSRFF qint 0 I=((u(V(S)-0.5)*u(0.5-V(R)) + V(qint)*u(0.5-V(S))*u(0.5-V(R))) - V(qint))/1k
+BSRFF_q Q 0 V=u(V(qint)-0.5)
+BSRFF_xq xQ 0 V=1-u(V(qint)-0.5)
+.param prio=0
+.ends srff
+
+.subckt sub in1 in2 out
+B1 OUT 0 V=V(IN1)-V(IN2)
+.ends sub
+
+.subckt timer out
+B1 out 0 V=((time>=T) ? (1) : (0))
+.param T={1m}
+.ends timer
+
+.subckt igd in g s
+B1 g s V=((V(IN)>0.5) ? (1) : (0))
+.ends igd
+
+.subckt inmos D G S
+S1 S N001 G S SW_iNMOS
+R1 D N003 {rsnb}
+C1 N003 S {csnb}
+L1 D N001 {esl}
+* ngspice hybrid profile replacement: softened iNMOS body diode
+RBD D NBD 5
+D1 S NBD myD
+CBD S D 50p
+* ngspice omitted: L2 D N002 {esl}
+.MODEL SW_iNMOS SW (VT=0.5 RON={ron} ROFF=100Meg)
+.model myD D(IS=1e-12 RS=100m N=1 CJO=1p TT=1n BV=100 IBV=1m)
+.param ron={10m}
+.param esl={1p}
+.param rsnb={1k}
+.param csnb={10p}
+.ends inmos
+
+.model D D
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* ngspice omitted: .backanno
+
+* Hybrid diagnostics:
+* Unsupported/commented LTspice constructs:
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* - .backanno
+* Hybrid substitutions:
+* - cmp: behavioral subcircuit replacement
+* - deadtime: behavioral subcircuit replacement
+* - samplehold: behavioral subcircuit replacement
+* - posedge: behavioral subcircuit replacement
+* - srff: behavioral subcircuit replacement
+* Power-stage alterations:
+* - C1: LTspice Rser expanded into an explicit series resistor
+* - Lp1: LTspice Rser expanded into an explicit series resistor
+* - Ls1: LTspice Rser expanded into an explicit series resistor
+* - Lp2: LTspice Rser expanded into an explicit series resistor
+* - Ls2: LTspice Rser expanded into an explicit series resistor
+* - Lp3: LTspice Rser expanded into an explicit series resistor
+* - Ls3: LTspice Rser expanded into an explicit series resistor
+* - Lp4: LTspice Rser expanded into an explicit series resistor
+* - Ls4: LTspice Rser expanded into an explicit series resistor
+* - Lc: LTspice Rser expanded into an explicit series resistor
+* - C2: LTspice Rser expanded into an explicit series resistor
+* - C3: LTspice Rser expanded into an explicit series resistor
+* - ... 5 more
+
+.control
+set filetype=ascii
+run
+write TLVR_4phBUCK_powerstage_ngspice.raw
+quit
+.endc
+.end

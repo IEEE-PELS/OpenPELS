@@ -1,0 +1,258 @@
+* C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\SIMPLIS Buck Converter w Switching Losses.sxsch
+*#SIMETRIX
+.node_map B 30
+.node_map A 31
+*.AC DEC 100 1k 400k
+.PRINT
++ ALL
+.OPTIONS
++ PSP_NPT=10001
++ POP_ITRMAX=20
++ POP_OUTPUT_CYCLES=3
++ SNAPSHOT_INTVL=0
++ SNAPSHOT_NPT=11
++ MIN_AVG_TOPOLOGY_DUR=1a
++ AVG_TOPOLOGY_DUR_MEASUREMENT_WINDOW=128
+.POP
++ TRIG_GATE={TRIG_GATE}
++ TRIG_COND=1_TO_0
++ MAX_PERIOD=2.2u
++ CONVERGENCE=1p
++ CYCLES_BEFORE_LAUNCH=5
++ TD_RUN_AFTER_POP_FAILS=-1
+*.TRAN 70u 0
+
+.VAR ILOAD = 5
+.VAR VO    = 1.2
+.VAR RLOAD = {VO/ILOAD}
+
+
+
+.SUBCKT 3p2zcompensator_ASCII  11 12 13 14
+
+.NODE_MAP VCC 11
+.NODE_MAP VREF 12
+.NODE_MAP COMP 13
+.NODE_MAP FB 14
+
+*
+?@@--START ENCRYPTION: "STI/STL ELEMENTS 3p2z compensator"
+?@@yO6KIxY0y2EBU5/Cey14MA83F1vtHQ+SKfSRdwzQYtDyuImPE85CCzqkPGZPPu3cq2bm?##
+?@@jfMkxX1xarpPIy6XCRZXbd63hZatHJGc66DMkl/suWX/XHCfFRlmffruLazPwcqk0OsF?##
+?@@OintIIrQACYh3iKpXgybo/pUiRPGkduXK8CghO56OP6/34oJFCzwb30QihcA/5RcaIy9?##
+?@@/8e9I6cAdaLyzHMld/8nUeApDqJksIfUNZZvp8Ma/ZZE17gCuyRMQmzOieZ2yOZJd3W+?##
+?@@mFIPlRdEUQbdeG0VLmTssKYddQyPb7fOxhw2VZ7XWpLkW4M4TVYljyrJH+/sartw/5w+?##
+?@@Ecn9+8vYVyEC2zjaykfKAvKl2qJ+B25v17ucLthmwdbnZ8JHnzfaVkLW45HSo/i2RhpJ?##
+?@@asagtCt3Us6koCGKUJwHHjzuz5hwZ6NFUpon4WPp7rlflkOI+T82RrH/xVpOM2xp2hJU?##
+?@@W0WChi4Y8v9sO6c3UKvHy4GLJiz8vDL/5Vgh+2hL+OflGUH/wTb/7owlU8Kbdb//cDjD?##
+?@@JGxoiiCBaoi5zf4KAD1k/upmA/QQLw1C4TB2QmMTr7Y49Eq8IsZbPpVSuFXajKH8asmj?##
+?@@lTjVjF46JoUbM+YCrDwA39yI9ts8LMhn9by75QDsOC3mxtVYhTRdia9raS9tpSfhh9LD?##
+?@@YoEI8QWUY5CT6XS6D5/MqMaC08FIOv4ePxeAVdZEn0/1iEIo0SId3QWaxYbGpzJ2INQd?##
+?@@NxDTGe7LvKMZljW2gnIaHSOG5406yk6s76ZtdKY1zqntCz33u1MeoG8rIzLQDygQ0XhQ?##
+?@@RH/LliZ5/uEysjmYsNwK88YU6sJy+StOZl6wmlypBrzvojVgvYhNu9nHfNuhF6mBFF+o?##
+?@@qeRTc4SWhRfNOItFlVl0519oMJd+1UPMI2zo4DzQLrqylDnS3aL8/oBgFcY72yNpZhbJ?##
+?@@Dq/E8v7b2XbtHleW3SXM+vCgfY4VzqmpLRKW4umvpdEU8dOczRR402sBSzqG9dWJxb7b?##
+?@@OzIfekGIGZkYVR0XtKnTA3TJHQFxQ3jti9IXMcZEPsAt7ua19dxaz0vYCPhNDV08lOLA?##
+?@@IEocKAd0/VjkCnaLRWnCCuZUzOruntiZHzgjIZ4zn5ugnDIFWyQoSfEilUEuHqSngv3o?##
+?@@mVoi7Vbp7Gxgy0Qv3oB3qqBzfS4+UaoOn0+0sPlvYYjahB+dSAuvIHUgT/f6kQ0YJg6S?##
+?@@oqjOCE4pWHKV1IlmZIPrK62Q5celyySoTfpVtCxJWPI4R2nQp7LKUog6rFOsnNq0zPul?##
+?@@J4ahkyiAiKprlsvtn3XgJYIs4sKDjTc3AzCvsPkq6z3Zm6WOqIdcGzwXSjZFrXSm4cft?##
+?@@1FaIS3JzLwj4tKsGSSx0L5WrVUFRMlJsqegvCuc3gpzSvSaEEu0RwCM37xCCNeU88E9i?##
+?@@oZ+6sCQWbX3ZPWINchO3L9q2sDIKkcKoJrIt9b6e4/m5T+3G4Vv4LgRYMGl/vPhhHcS9?##
+?@@5vDggsWqtXKwIw8BDc1ud52tyo/qs5wMzCvrWVHfRxR7TcnLCMzxrG0fsCs+8EqXwPlm?##
+?@@S7tRAIN/KieJvp5tYRGUwTbMd7bNZU3gAYRnm5w5csEHZwEXSyPEK6iDwQasen8qrIL7?##
+?@@mFIPlYbn2Uq7VI689wZ/F3LW+vtOrgbGWqE5UeOOAnj6zZl1PwsVn5bVg5nTC8aqmwEO?##
+?@@ha6kBj+Gk/fytoee/RqgHqRKibt3jSptFn3amMhetVpHTudTLQ+xgvC+mLGCAXExulgE?##
+?@@Jn2OOyim6p3j1YnCJie1MoRWFBBgI3XRokHs8+NAuvWIltAzAlh+Kdozi/rUkJY/L5gG?##
+?@@dzaZMUSqwI0a3jxcJRFIDFLxDqeLvK2I8jgRSKoleKK+IIy3YzeiTbq+KwhfZDJyA8wU?##
+?@@yO6jJmmqza+Onx35i94hzd5+qH3ZHr+2gX29BFPuradZVERATUcOOjVhro1Lw+H9R48L?##
+?@@xdVqHVbck6lCdNr2g3/i5JbVJbeVJYGPzPKK5ZF/jOyUlJWhsY6lC0w9zlbnATJgYg3E?##
+?@@noWBp4N8FY1KHBi8yyXoCMgTpDS8g9ULRfkEM+NfmaTOTNuiwQSqBCNdkEOGbd5MTkoR?##
+?@@12/BVLGBU6jZepzsofJWTYK7Aycjd2Ipm6d/ocZh57gI08+lV8bycZQUH/LQNof+h+aD?##
+?@@tEIlP7yT09OyYZXhi8kfByPln44nEUIJf1yd6pmjtMd+E5NoE4iWObdQIdjURMBYZm0D?##
+?@@mVoi7cJTKtDlKoH9lNjrJaLhKcgKkmKWVGfkoXB0FSiuqky2aT2GRIHzepp59zOWgfn7?##
+?@@2on7XT6TN+bzTcLeUMWZ5AzOvUK7kbe6zzYDbW7dJBDluBRsunO7qb2Ilrh6MVlidVAM?##
+?@@t1xeSN1PSCOV5PsvFMOBd2wNNHrTfo0U2cC9lmsJ+dmcnNtLX5d1NDYmbK0fqSevwBaz?##
+?@@ZJIuooyJegR8gLoyGkRNuErtqum3HF6hAdLOz2QopMYw4Pr8sYqGHkHWebKzfW1ewKCn?##
+?@@lTjVjEJrzQI2GvAfrCCXkze5ecfcXE5IkCu7+pQp9Uzi1dQutupuQWnlECFK23Ml6EeY?##
+?@@kh6cg18Uxt4K5JFzCQLXKj6GhtVNta+JkOd7fY4wWfOG4eGU0AYri/b/zCDWQ9tWcUY0?##
+?@@7z6MndXTaRNSX6ThEwPafuYUGCZw+ADhnUHcjzDHGfT/UqpqdCkN0QwkLPEY0zPvJ21i?##
+?@@zBHviN7giCUVfdoCf3bmjzzlUsRmcLIXBQNapyiYBID32DnPArQMjy6spb9QgfRhlemE?##
+?@@0TxPQgL/NF1iqQab3szyDRuqzOPz1Tu1pYmsAa4Y+5nxSKuQWfEYvkPElz7yUVhummjY?##
+?@@/r+qyr9jSPsZBNUi1pksrZuH30ZvX16LlcRzeFLYuJfQcbFKoDiiCUfMe9bu5A1Qnwbb?##
+?@@C5WL6Ra933YWlgab6RjpFjvkyerHW1JCa9PBPxrNkMESzSoNkOeJZsQ0RLIUTUwno6R3?##
+?@@OBjmcanvSJXooRx0pB3OtlttIku/LubEhPtx3lgq5MNAtd/o6tOoJuKoSkzXBFyYX2Oj?##
+?@@VREQdNgbi9pT435K0oCLADiZv9UmE+yYHsblC11PlFz02XnyOa2L4pb4AlI8inxz3Gzd?##
+?@@FvRdtf4o8m+DoBxsZlFblUiQod44EylZrMpPx0cT4dFp4E9dWm7ZN0cb9lU3w7lXPi6Z?##
+?@@i+IWGETPgdzOvT4BXuSgWHUg0AKkKkRIyjHbLJMtTZn3xh6UIIWdGsTkSrJcJXn4810c?##
+?@@gINETFxdZjqariDRKqkTVf8gWWz5I7Zu2/JX8x/ePCKCjNLrjpJUl8WBHVGDMTeH0mY5?##
+?@@FetKXEToyEnduex8UCaisgUG6CrYhPr3UcVX2oNTWJSnmlmhp9BrM57Do6glfTbd1t2t?##
+?@@8lfFpv6xkhObfGqJ2rnBsv7uNoPbXKlAwYbasXhprfK9uqJBKWxWnjW2AJtcOn+T28SB?##
+?@@37RaFwUYdsuxIDGFthjxFJFanbbOEvrT/aHl8f5XJDC5P5JJug0xMii208QkiViChydu?##
+?@@zBHviCjnBpBZE5uL4Ap/yqlDosch34qFMTacnKXznaby4/g7g7w6qeLDfSSyUP2tR2PZ?##
+?@@lTjVjL6zucA73AUd+CvaRBwu/+e2SWanGhtD20L/iKU3iO3TVJztzPrpRZXPooDjeBbU?##
+?@@mmM1RaXjztRdjrczpK63AmlqO8a0+MXjsZP2mqCqTv2FMCtq9VBz57haz6apBx/p9L4m?##
+?@@/8e9I8WEeeheVofpDgsm8eW/gLodG+Nkr0y7qOIrX3mV7+wekpXj9n0vuNQcLBHzS3yo?##
+?@@OBjmcSsMCpf/n4CHbgr7z5dd386qhUmG0JrOVUCgtETypA0y9fsAqt0rFWYFjZmyP7Pv?##
+?@@2YHoBUXzSdoBKvPSMUFBw8Vp5HUb2WciQe7IZy1dnF2l07WZeT6VqwgTW+lIOvJd8KU6?##
+?@@OikMIp547dLLUTUJeK6CLs8BnZkXl4ZQbfpG0ckSMkCjZ3Dxr0BwLSlM6o8y+la4IPae?##
+?@@Z6xnqzL8vh5TxDLRCcAIM0r/ARlUibXM7UOZBtnG+svAOX2QwT/UGFNEGf85oMbRclgl?##
+?@@YHDiQHcni4BhRQkKJnNy/ofqe+nqlGkrVrrvZGD0mMJtK5Ug7DUEDKDaFjBuKM6aBojA?##
+?@@3aM0ZvUL3tdKGBya6y1++LlihjedgetxrxMy7q3A5uzgd/+Eha74kBrkGP2lssnIGK5t?##
+?@@Hjn1eCEcXUAABQ1nV2dR85T0b8fv1nudKFCj+d3/6kGZTSgZew86Ncz2SKukuOqCuO1w?##
+?@@VyM2JSVe7dczpWX/BbvTcPOBqn+JeloDJKUNvRsevzzanS5WNUh2P0Aw2MYymNqIPRJa?##
+?@@2HjVrGMPyycWcsMulTgYgD1KN3i3XqqDQkS2iucE44IlUtEL4jLTWVtnkFtFzO4OF7DD?##
+?@@Tc13sdupA5qCXb/7q4+KIgr18/GXu2QQNsTMJJkkTdihH/ycCsJYmfLPTlB4GTw50dn9?##
+?@@5vDggpVtO/uvkrDGFGM8oC5UDGWJGn//RTRhNKm+iDb3KVapqO7KQChSkB3uyTbm2JCa?##
+?@@J4ahkyYvegeDXcsb5NwuIOVM28QiFfZWg5RFYJgqjaQ0Oc0ZpwzpkCrXfBaX/8PUvxc7?##
+?@@VAn8HMY7iwa9eXMXOJK5/hGbsZtnHWPbQPuL896aszC2mVPlXLl0OnIWA/BaEoAAl2rY?##
+?@@0TxPQnti2R61ImgbE+S8OGvYA6AcyuyW+QLiLATcN1Ap+XhYa8d/nfCQEzs1T8JmMuHh?##
+?@@VhojzEsmirJglARKhbtqaK+CHeXDBb6SXLq9LIsGw3TKs45Dms/BLqPqvFPfjPn2lfkE?##
+?@@v6H3C3tDKB/r9Y54Wyfe5dygV6VhtQ7EfYn54Tazl+fIRD6XzCansO/YhpqcaxNs1cxD?##
+?@@QF1/NCn4zyXzBBquUiRmw3zE12hYh9uh5/VBdkV7ys3PmKnnquWvsGfWpj7YKkXRCEWZ?##
+?@@jfM9yVCMP6djQODV/M9e8OQjMsP/qBI0PZv1ekAD/boL2pAVnXki+4hNNihP1uAy9N2Q?##
+?@@7jV5RBw3M8ENNS+lpsAcXX6VW0CJBgXveteJbkd3EEJZw1BNMBqY/2NdaiZqYGYGbkFw?##
+?@@W0WChtA7doXXft30+KTCv58CM+ZYxQQPV+v3IkKjirTTqiNvicws4011ZG/KDU3gcTfL?##
+?@@LLEBTRnuizvBOzKbmh1hB1RlCKZzCB1FrJUZE+H45UBwkZC2Jnb/yuQ7p/IFvZgWlqRJ?##
+?@@beDavSvgdBBUuuFGTRhpQfZT23AnJwtYYV8YyRFKnbpUqsxt1wR2vxoNAcOxXWWJRPPa?##
+?@@gpRr/f3fI/LTm4IRSeTbx4xp4S3f49TVWU4hikxXgDnCzvnoRonXwjZ2mNWbFvw3j6m7?##
+?@@v6H3C3xfj/xqwcN6IsqsAj4UKKGXTXyfCmJGURg+DutBXdDUctgbuAXyvq/qln1iGf+V?##
+?@@ZJIuoq+zTbmnUosT4xKVAwsuPsOxly8ZPuJyknpiutQbiJuCcvyNc72MqsskW8AogVWW?##
+?@@QWaSjV+wE3D1ngmiUKMgEUZwa15htfUpY6u3f9ESezkcrJ0HeVOiAlcV33UwsDZrIjzw?##
+?@@bujtFTs7N4p4TMtznFyqW7LC512oSaYBEOkYExOReb95kAOOPc5nnLlFeXME9OCh55tB?##
+?@@zyspkRWCRLDYy5xWmfhuaz6OD+8B6yRhX0+dDRny1HfZj8E/KOvTLL4cxHAM7Hj4q6y7?##
+?@@wKoKZPoLMrj/12M485FLRpjYdNXa9LonC/8kYEQ18decOdc1F7x7YvLVnJDQ8i6wp5pQ?##
+?@@Nf6taDYsd1QtXpHVyxOXdyzUz7vhZsm2gh6rZRnXwzAaZRjHxqzWUE1dwnKzbLHe4t9o?##
+?@@noWBp4OTcmXIT8kbE4f7hyAcXEfcMZz8bfm1oqeb9rGcuLP51odG89SM/+FNn0Zir3rq?##
+?@@X2fO6N8gaPxSk2jCmqLtlsfaN5Rr3Lu5CO5ipYcp+ZF6Whk8545Ke+ZGzd+ge/KEwR2o?##
+?@@aLV6A2ZItH+1tpfbZkSxw9vBu+ShG8+Zcd9+m2bho3xenD7WHfeXzvjq0c0BQ+yDgVpX?##
+?@@lTjVjEqXNvHm5Qo6cOJEglwOFLyjxoSLPMci1n90EMJlxTFeoug3B84PXYQzApktXIkH?##
+?@@RpDxRohGE0op/Ot4l8Nr4odoQfxEyN6zCZjxtX+vXKB/yvZ0k0URS5PZ4kYyfL33FdTW?##
+?@@A1DyJnlODoYBU8NDfULwPYa8PEl65EZWbIuF7yJs5aAfdRUCW3bdD68FXeqFZ6daNPmi?##
+?@@3JohDmIM4GTWAx/CwDKXokXtsQ9pVmidfN3xN11Euqgnuk5G6ie9fBMXiB/WzgHD6BDv?##
+?@@AT/MdYw8/GetXlnNzf2jm9tW56Xz1ArV3SQy8wuJ2WOb6B/9UZk+KWX2Mvz5YJ7mR4uy?##
+?@@kh6cg1iAw55ZxWv+2VMuIjcU5qUZFp6YHIly5FmnYu2KrFJMh4VxjIKH+Fswf05xUzgN?##
+?@@00118weIRE0RZknzhVOEWNaPOeXFQhaoLRImgamu+FE4Akks4OcjmaS+AadkgV4nHZ01?##
+?@@8Eaf9S7Ulw7Jczxs6m2jQ/aj/APYbu4n7JVVEk56MRCYZ6tIUB7VD4nrhwRV2tHqyn7j?##
+?@@2YHoBQSVkxQGZnFkXVIBTEgJCuoAV+6fYHnd0dtmIMMogRCnC4Kn/SXaj2vjIzjaZcmK?##
+?@@asagtP9zWZXlT1KvR1IwUfR4TR+kK25LxYWYHw3p7maYRUojpHBL+UtXqTXPMRg7csJG?##
+?@@OzIfep1p17nHEX2wa/bmk7emgRasklj4qSMjQrtpQyAUJZUOyQhckJRPvA4QRrfNDeJ5?##
+?@@nHRb9pOSwn39i2BSeHr8doSry3DA/8vnefRRTOZseAWQi+9uPjptkLhCVb2kkeBoWfvp?##
+?@@nX1uT9otJB5K5j03oHTUlqYyBnFLPd5jpHZN9UNsLNSKJdp3EgDBMXj7QEBHan2j1R+V?##
+?@@bujtFQur6BLw+rlzwYNlppvhKHaQ8VYBI3GseEPD6qlQwcxqO156PGD1bc5h8p1i0dpk?##
+?@@Z6xnqwFqbXW2ktJC1mCi5KsVw2Z0kkuZVsAAy4K3AYcbueBAfqirhgswFVrMG28lASjO?##
+?@@XE6V3zYTmDOMW3ePWBN7TAfmcN0AmcXFt0qTIUdcavewOq/SZHqYuw/Ff9eSwU32hIA1?##
+?@@ha6kBgDjqOmP5xXenWiCPU9SVrAgDy37pts2a554rcCPAnLVVCz88H6V6aMXIHGUSnC3?##
+?@@/r+qyjQ2EyZ2qvc3AxmNJjzz0lXbk3s2o2+crCI966VnvRHu3GnhIVwRYXh5peRCHClo?##
+?@@o7DhYdmkLO1EVv1BCzfBFaDjq8igzMikxLqrjdafKSFtKYblP0qV00yTfPmkTuQtok0y?##
+?@@cPoTxoShf6dlM/QoOjgpT7LURevhBXYPfdRcqOmkh72Sj/oW9NmkamuA4bSGHdUiO3ww?##
+?@@idHwZ7Y5NcZnPqpZy4Kl4K3tsuVYVMvsS8QleHgvzUqmhUxBp779Oeuwg1I6ClyAfEIl?##
+?@@YoEI8U1EUbf6JnfCGyz+bXZHPC/JOMmlyae536Ts47b2+bKGnQcCzPnoH2e50PqkOKh5?##
+?@@jwRjefqTExoX2+WuNewRiqRLVet0k6XS5dxa1N1PE//aVHfmKv1JHZimMfMQT5MbprHU?##
+?@@zBHviCaOmz5UKFf/i5brmUYYtzCF+6EmxC0B2WbmSUnxWqrYsnOIjowTnvEra6fVC99F?##
+?@@XVaoN0ARc4w2lj7KWgGGmVdqKHkeMh/vFG70w034BAj4eYCVZ051yPv+wA2acTo3SCCa?##
+?@@Co14kGihsUsuWZrlYbjbPOE4gOs0eTpIkJg/LO3xk7oiK0H0bqXeeFcvlbDXXGjCgBje?##
+?@@i+IWGDcbjTkbpvDY1p48jZmTjaa7uV7jsZWa00Q5+3GLu1iRLJqxTx00Ry4DMaTCPo4V?##
+?@@WCtJfa+SHqIzBt5QXUe6dP/+eduP+Sp6JtAtMSowsD3KPA0L8hu6Pa1LDadVHU8JD445?##
+?@@beDavQbxD1kTycF6mVH4uiqPMA5Iyj5sInzz2sZHrEYbSRg+Mu7yXRaGSAKSpVGp5KiN?##
+?@@UvjWayOnoeJ4yFcAKkJni3aYhefzpnexEBwoamg5ZRqt65WOdOkwUyv57/J9QBEnF3Rp?##
+?@@e1jlkqFGkut4Wod1KuRdDqXer1t6UKud2RlRA0ibsP7zQM9bQXVwhR25G7N7As5jXkUK?##
+?@@tEIlP5+uhx7ECUnTC2FMcdwKYwavgkQxT1IyzuKImrSWU9bjaCxkI/jBwGHdGqeogA0o?##
+?@@5ejNKdRgtxo1exGgCFpfihI+mNWdAw+mlUr1euA9zuFamn0FYkwU+tLvc8J5hbVLuqIz?##
+?@@itn+wI8o1lDTv3e277Y/h+C47MbJw6ibVu+SX2T6jVMXrghfnnq6OilSSukz6SfiPi8Y?##
+?@@--END ENCRYPTION: "STI/STL ELEMENTS 3p2z compensator", 125 lines
+*
+
+.ENDS 3p2zcompensator_ASCII
+
+X$C1 26 0 MULTI_LEVEL_CAP_QTY vars: LEVEL=2 C=220u RLK=1Meg ESR=4m ESL=100n ESL_SHUNT=31.4159 USEIC=0 IC=0 USE_QTY=0 QTY=1 C_TOL=0 RLK_TOL=0 ESR_TOL=0 ESL_TOL=0 ESL_SHUNT_TOL=0 C_DIST='None' RLK_DIST='None' ESR_DIST='None' ESL_DIST='None' ESL_SHUNT_DIST='None'
+X$D1 0 30 DIODE_SPICE_V3 vars: USE_EXTRACTED=0 DEVICE='D1n4148' LABEL='ideal_sr' CONFIG=0 ID_PEAK=200m VD_PEAK=62 TEMP=50 LEVEL=0 NUMSEG=2 IC=1 LIMIT_MAX_ROFF=1 MAX_ROFF=100Meg USER_DIODE_FWD_VOLTAGE=0 USER_DIODE_OFF_RESISTANCE=100Meg USER_DIODE_FWD_RES=10m USER_DIODE_CJ=0 IC_A=1 IC_B=1 IC_C=1 IC_D=1 USER_IC=1 USER_IC_A=1 USER_IC_B=1 USER_IC_C=1 USER_IC_D=1 ID0=-1e-008 ID1=0 ID2=100 VD0=-1 VD1=0 VD2=1 CJ_NSEG=0 REF='D1'
+F2 0 23 V$IPROBE1 1
+X$I1 13 0 ONE_PULSE_SOURCE_I vars: _V1=0 _V2=5 _FREQ=10k _DELAY=10.22u _DRATIOx100=50 _T_RISE=100n _T_FALL=100n _DAMP_COEF=0 _PWIDTH=29.68u _OFF_UNTIL_DELAY=0 _IDLE_IN_POP=1 _USEPHASE=0 _PHASE=10.22u
+V$IPROBE1 31 25 0.0
+.PRINT I(V$IPROBE1)
+.GRAPH IPROBE1#P axisType="grid" axisName="currents" persistence=-1 curveLabel="IL" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="4c9b694f-9b4b-478a-bdd6-e06d73338faf" disabled=false userid=IPROBE1. MeasureSpec="Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0"
+.post_process probe_measure IPROBE1. Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0
+V$IPROBE2 26 13 0.0
+.PRINT I(V$IPROBE2)
+.GRAPH IPROBE2#P axisType="grid" axisName="currents" persistence=-1 curveLabel="I LOAD" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="0a1ce2c1-85fa-4321-9d6f-dadd36add806" disabled=false userid=IPROBE2. MeasureSpec="Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0"
+.post_process probe_measure IPROBE2. Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0
+V$IPROBE3 14 16 0.0
+.PRINT I(V$IPROBE3)
+.GRAPH IPROBE3#P axisType="grid" axisName="c" persistence=-1 graphName="Q1" curveLabel="iD" analysis="tran|pop" order="c" xLog="auto" yLog="lin"  nowarn=true GUID="5f52d1f9-4444-48fa-9a6a-54883147941d" disabled=false 
+V$IPROBE4 20 21 0.0
+.PRINT I(V$IPROBE4)
+.GRAPH IPROBE4#P axisType="grid" axisName="d" persistence=-1 graphName="Q1" curveLabel="iG" analysis="tran|pop" order="d" xLog="auto" yLog="lin"  nowarn=true GUID="4f3e3f74-dc14-48bd-8747-69a23b6b3f74" disabled=false 
+X$L1 25 26 MULTI_LEVEL_LOSSY_PWL_IND_QTY vars: NSEG=7 X0=-13 Y0=-6.75u X1=-11 Y1=-6.3u X2=-7.5 Y2=-5.03608u X3=-1 Y3=-0.68136u X4=1 Y4=0.68136u X5=7.5 Y5=5.03608u X6=11 Y6=6.3u X7=13 Y7=6.75u L_TOL=0 L_DIST='None' ESR=500u ESR_TOL=0 ESR_DIST='None' R_SHUNT=42.7257k USEIC=1 IC=0 USE_QTY=0 QTY=1 LEVEL=1
+.PRINT V(13)
+.GRAPH :13 axisType="grid" persistence=-1 curveLabel="VOUT" analysis="tran|pop" order="A" xLog="auto" yLog="auto"  nowarn=true GUID="e4835cc1-e7a3-49f8-82af-88e259e1e6e3" disabled=false PROBEREF=Probe1 userid=Probe1. MeasureSpec="Mean|0|0|0|1!Peak\sTo\sPeak|0|0|0|1"
+.post_process probe_measure Probe1. Mean|0|0|0|1!Peak\sTo\sPeak|0|0|0|1 
+.PRINT V(#B)
+.GRAPH :#B axisType="auto" persistence=-1 curveLabel="SW" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="f100ffb8-bbd6-4f09-844d-26876be355ec" disabled=false PROBEREF=Probe2 userid=Probe2. MeasureSpec="Minimum|0|0|0|0!Maximum|0|0|0|0"
+.post_process probe_measure Probe2. Minimum|0|0|0|0!Maximum|0|0|0|0 
+.PRINT V(13)
+.PRINT V(12)
+.GRAPH "db(:13/:12)" GUID="0d1a55a9-f247-4b48-b61a-5e14e735f1f4" Curvelabel="Gain" nowarn=true yunit="dB" complete=True analysis="none" ylog=lin xlog=auto  ydelta=20 persistence=-1 colourname=Probe3_bode_color    axisname=bodemag order=1    userid=Probe3$GAIN. MeasureSpec="Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0"
+.post_process probe_measure Probe3$GAIN. Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0
+.GRAPH "ph(:13/:12)" Curvelabel="Phase" nowarn=true yunit="degrees" complete=True analysis="none" ylog=lin xlog=auto  ydelta=45 persistence=-1 colourname=Probe3_bode_color    axisname=bodephase order=0    
+E_VERT$Probe4 32 0 23 0 1.0
+V_HORIZ$Probe4 30 31 0.0
+.PRINT I(V_HORIZ$Probe4)
+.PRINT V(32)
+.GRAPH "XY(:32,:V_HORIZ$Probe4#P)" axisType="auto" persistence=-1 graphName="BH" curveLabel="PWL Inductor" analysis="tran" xLog="auto" yLog="lin" xLabel="Magnetizing Current" xUnit="A" yLabel="Flux Linkage" yUnit="Weber"  nowarn=true GUID="89b413dc-8e28-40a9-924a-ecd1927b5f04" disabled=false 
+.PRINT V(13)
+.PRINT V(28)
+.GRAPH "db(:13/:28)" GUID="c29623e5-bb32-4e83-a889-7184d98fc633" Curvelabel="Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20 persistence=-1 colourname=Probe5_bode_color    axisname=bodemag order=1    userid=Probe5$GAIN. MeasureSpec="Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0!Gain\sMargin\s(dB\sPlot)|0|0|0|0"
+.post_process probe_measure Probe5$GAIN. Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0!Gain\sMargin\s(dB\sPlot)|0|0|0|0
+.GRAPH "ph(:13/:28)" Curvelabel="Phase" nowarn=true yunit="degrees" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=-1 colourname=Probe5_bode_color   axistype=grid axisname=bodephase order=0    userid=Probe5$PHASE. MeasureSpec="Phase\sMargin\s(Phase\sPlot)|0|0|0|0"
+.post_process probe_measure Probe5$PHASE. Phase\sMargin\s(Phase\sPlot)|0|0|0|0
+E$Probe6$TP_DIFFPRB 33 0 22 30 1 
+.PRINT V(33)
+.graph :33 axisType="grid" axisName="a" persistence=-1 graphName="Q1" curveLabel="vGS" analysis="tran|pop" order="a" xLog="auto" yLog="auto"  nowarn=true GUID="58dd041f-8f7d-4ce5-9b10-f7778a9b2a24" disabled=false 
+E$Probe7$TP_DIFFPRB 34 0 16 30 1 
+.PRINT V(34)
+.graph :34 axisType="grid" axisName="b" persistence=-1 graphName="Q1" curveLabel="vDS" analysis="tran|pop" order="b" xLog="auto" yLog="auto"  nowarn=true GUID="446d8490-e809-4da2-955f-24adc03477bb" disabled=false 
+.GRAPH "power(Vec('16'),Q1#D,0)+power(Vec('22'),Q1#G,0)+power(Vec('30'),Q1#S,0)" axisType="auto" persistence=-1 graphName="Q1" curveLabel="Power(Q1)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="d14cacbc-9088-4b7e-a732-884c4684a631" userid=Probe8. MeasureSpec= Mean|0|0|0|0 
+.post_process probe_measure Probe8. Mean|0|0|0|0
+.PRINT I(X$Q1#D) V(16) I(X$Q1#G) V(22) I(X$Q1#S) V(30)
+X$Q1 16 22 30 PWR_NMOS_SPICE_V3 vars: CDS_NSEG=4 IBD0=-1 LIMIT_MAX_ROFF=1 IBD1=0 IBD2=0 KP1=333.333m IBD3=2.96041 KP2=1 IBD4=15 ROFF=23.9008Meg USER_VT0=2.77531 USER_HYSTWD=2u TEMP=55 VCGS0=0 VCGS1=1 USER_DIODE_FWD_RES=12.6404m LEVEL=2 QCDS0=0 QCDS1=645.774p QCDS2=2.24046n QCDS3=3.57417n QCDS4=6.45774n RDSon=18.5008m QCDG0=0 QCDG1=1.03382n QCDG2=3.62984n QCDG3=5.76549n QCDG4=10.3382n USER_COSS=839.795p DEVICE='Si4410DY' RG=1.55168 BD_NSEG=4 VD_PEAK=20 LABEL='USER_LABEL' QCGS0=0 QCGS1=1.08325n CGS_NSEG=1 HYSTWD=2u USER_CGS=1.08325n USER_DIODE_FWD_VOLTAGE=434.846m ID_PEAK=15 VGSON=5 USER_ROFF=23.9008Meg USER_RG=1.55168 CDG_NSEG=4 MAX_ROFF=100Meg USER_RDSON=18.5008m VGS2=3.77531 VCDS0=0 VT0=2.77531 VCDS1=821.287m VCDS2=4.07543 VCDS3=8 VCDS4=20 VCDG0=0 VCDG1=746.19m ID2=21.5015 VCDG2=3.97661 VD0=-10.001k VCDG3=8 VD1=-10k VCDG4=20 VD2=367.093m VD3=472.267m USE_EXTRACTED=1 VD4=624.452m REF='Q1'
+R1 13 0 {RLoad}
+R2 21 22 1.5
+!R$R3 23 0 R3$TP_SSPWLR IC=1 
+.MODEL R3$TP_SSPWLR VPWLR NSEG=7 X0=-6.75u Y0=-13 X1=-6.3u Y1=-11 X2=-5.03608u Y2=-7.5 X3=-0.68136u Y3=-1 X4=0.68136u Y4=1 X5=5.03608u Y5=7.5 X6=6.3u Y6=11 X7=6.75u Y7=13 
+X$U1 18 19 0 17 12 SIMPLIS_LOGIC_BB_COMP vars: IC=0 RIN=10Meg ROUT=10 HYSTWD=2M VOL=0 VOH=5 DELAY=0
+X$U2 15 20 30 19 0 SIMPLIS_MULTI_LEVEL_DRIVER vars: 
++ LEVEL=1
++ INVERTING=0
++ USE_DELAY=0
++ THRESHOLD=2.5 HYSTWD=1
++ RISE_DELAY=15n FALL_DELAY=10n
++ HS_RDSON=1
++ HS_RSAT=10Meg
++ HS_ISAT=2
++ LS_RDSON=1
++ LS_RSAT=10Meg
++ LS_ISAT=3
++ IC='Open'
++ HS_ROFF=10Meg
++ LS_ROFF=10Meg
++ HS_VON=0
++ LS_VON=0 
++ HS_RDSON_L2=10
++ HS_R2_L2=500m
++ HS_RSAT_L2=10Meg
++ HS1_V1_L2=500m
++ HS_ISAT_L2=2
++ LS_RDSON_L2=10
++ LS_R2_L2=500m
++ LS_RSAT_L2=10Meg
++ LS_V1_L2=500m
++ LS_ISAT_L2=3
+X$U3 27 29 12 28 3p2zcompensator_ASCII
+V1 14 0 12
+X$V2 17 0 SAW_SOURCE vars: _V1=0 _V2=1 _FREQ=500k _DELAY=0 _DRATIOx100=100 _T_RISE=220n _T_FALL=0 _DAMP_COEF=0 _PWIDTH=0 _OFF_UNTIL_DELAY=0 _IDLE_IN_POP=0 _USEPHASE=0 _PHASE=0
+V4 15 30 5
+V5 13 28 AC 1
+V6 27 0 5
+V7 29 0 0.6
+X1 17 24 PERIODIC_OP vars: VREF=500m VOL=0 VOH=5 HYSTWD=2m DIVIDE_BY_2=0 IC=0 DELAY=0 TRIG_COND='0_TO_1'

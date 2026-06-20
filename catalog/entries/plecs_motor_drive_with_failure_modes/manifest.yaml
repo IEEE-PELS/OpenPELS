@@ -1,0 +1,22 @@
+schema_version: 1
+id: "plecs_motor_drive_with_failure_modes"
+title: "motor drive with failure modes"
+simulator: "plecs"
+source:
+  family: "plecs"
+  path: "library/plecs/motor_drive_with_failure_modes/motor_drive_with_failure_modes.plecs"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "plecs"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/motor_drive_with_failure_modes.plecs"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one PLECS model directory with companion files. Simulation has not been re-run from the catalog entry."

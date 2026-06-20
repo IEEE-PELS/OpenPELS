@@ -1,0 +1,294 @@
+* C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\SIMPLIS Buck Converter.sxsch
+.PRINT  ALL
+.options PSP_NPT=10001 POP_ITRMAX=20 POP_OUTPUT_CYCLES=5 SNAPSHOT_INTVL=0 SNAPSHOT_NPT=11
++ MIN_AVG_TOPOLOGY_DUR=1a AVG_TOPOLOGY_DUR_MEASUREMENT_WINDOW=128
+.POP  TRIG_GATE=X1.!D_CYCLE  TRIG_COND=1_TO_0  MAX_PERIOD=2.2u  CONVERGENCE=1p  CYCLES_BEFORE_LAUNCH=5
++  TD_RUN_AFTER_POP_FAILS=-1
+.TRAN 70u 0
+X$C1 7 0 MULTI_LEVEL_CAP_QTY$1
+X$D1 0 15 DIODE_SPICE_V3$2
+X$I1 18 0 ONE_PULSE_SOURCE_I$3
+V$IPROBE1 15 17 0.0
+.PRINT I(V$IPROBE1)
+.GRAPH IPROBE1#P axisType="grid" axisName="currents" persistence=-1 curveLabel="IL"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="826b939b-4f09-45e7-b2ce-4784f06a0732"
++ disabled=false userid=IPROBE1. MeasureSpec="Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0"
+.post_process probe_measure IPROBE1. Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0
+V$IPROBE2 7 18 0.0
+.PRINT I(V$IPROBE2)
+.GRAPH IPROBE2#P axisType="grid" axisName="currents" persistence=-1 curveLabel="PULSE
++ LOAD" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="19258cd3-b679-4779-9e97-f5722fdad0f0"
++ disabled=false userid=IPROBE2. MeasureSpec="Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0"
+.post_process probe_measure IPROBE2. Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0
+X$L1 17 7 MULTI_LEVEL_LOSSY_IND_QTY$4
+.PRINT V(7)
+.GRAPH :7 axisType="grid" persistence=-1 curveLabel="VOUT" analysis="tran|pop" order="A"
++ xLog="auto" yLog="auto"  nowarn=true GUID="dbb2a54d-cdaf-4485-8e78-6fed7e611b78"
++ disabled=false PROBEREF=Probe1 userid=Probe1. MeasureSpec="Mean|0|0|0|1!Peak\sTo\sPeak|0|0|0|1"
+.post_process probe_measure Probe1. Mean|0|0|0|1!Peak\sTo\sPeak|0|0|0|1 
+.PRINT V(15)
+.GRAPH :15 axisType="auto" persistence=-1 curveLabel="SW" analysis="tran|pop" xLog="auto"
++ yLog="auto"  nowarn=true GUID="72660fda-f75a-4f33-93ed-f17b56b1bc0c" disabled=false
++ PROBEREF=Probe2 userid=Probe2. MeasureSpec="Minimum|0|0|0|0!Maximum|0|0|0|0"
+.post_process probe_measure Probe2. Minimum|0|0|0|0!Maximum|0|0|0|0 
+.PRINT V(7)
+.PRINT V(6)
+.GRAPH "db(:7/:6)" GUID="be024467-7cbf-4ab4-a246-59611544348e" Curvelabel="Gain" nowarn=true
++ yunit="dB" complete=True analysis="none" ylog=lin xlog=auto  ydelta=20 persistence=-1
++ colourname=Probe3_bode_color    axisname=bodemag order=1    userid=Probe3$GAIN. MeasureSpec="Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0"
+.post_process probe_measure Probe3$GAIN. Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0
+.GRAPH "ph(:7/:6)" Curvelabel="Phase" nowarn=true yunit="degrees" complete=True analysis="none"
++ ylog=lin xlog=auto  ydelta=45 persistence=-1 colourname=Probe3_bode_color    axisname=bodephase
++ order=0    
+.PRINT V(7)
+.PRINT V(20)
+.GRAPH "db(:7/:20)" GUID="4cc9da3d-2719-4b72-a50e-94122d119826" Curvelabel="Gain"
++ nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20
++ persistence=-1 colourname=Probe5_bode_color    axisname=bodemag order=1    userid=Probe5$GAIN.
++ MeasureSpec="Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0!Gain\sMargin\s(dB\sPlot)|0|0|0|0"
+.post_process probe_measure Probe5$GAIN. Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0!Gain\sMargin\s(dB\sPlot)|0|0|0|0
+.GRAPH "ph(:7/:20)" Curvelabel="Phase" nowarn=true yunit="degrees" complete=True analysis="ac"
++ ylog=lin xlog=auto  ydelta=45 persistence=-1 colourname=Probe5_bode_color   axistype=grid
++ axisname=bodephase order=0    userid=Probe5$PHASE. MeasureSpec="Phase\sMargin\s(Phase\sPlot)|0|0|0|0"
+.post_process probe_measure Probe5$PHASE. Phase\sMargin\s(Phase\sPlot)|0|0|0|0
+X$Q1 8 14 15 PWR_NMOS_SPICE_V3$5
+R1 7 0 240m
+R2 13 14 1.5
+X$U1 11 12 0 10 6 SIMPLIS_LOGIC_BB_COMP$6
+X$U2 9 13 15 12 0 SIMPLIS_MULTI_LEVEL_DRIVER$7
+X$U4 19 21 6 20 3p2zcompensator
+V1 8 0 12
+X$V2 10 0 SAW_SOURCE$8
+V4 9 15 5
+V5 7 20 AC 1
+V6 19 0 5
+V7 21 0 0.6
+X1 10 16 PERIODIC_OP$9
+.subckt PERIODIC_OP$9  1 3
+.NODE_MAP IN 1
+.NODE_MAP OUT 3
+!D_CYCLE 3 0 1 302 M1M IC=0
+VREF 302 0 DC 0.5
+.MODEL M1M COMP RIN=10MEG ROUT=50 VOL=0 VOH=5  HYSTWD=0.002 DELAY=0
+.ends PERIODIC_OP$9
+
+.subckt SAW_SOURCE$8  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+V1 1 2 SAW   V1=0   V2=1   FREQ=500000   DELAY=0   OFF_UNTIL_DELAY=NO   IDLE_IN_POP=NO
+.ends SAW_SOURCE$8
+
+.subckt 3p2zcompensator  11 12 13 14
+.node_map VCC 11
+.node_map VREF 12
+.node_map COMP 13
+.node_map FB 14
+* FZ2 : 13012.3080131893
+* FZ1 : 9759.23100989196
+* FP2 : 375000
+* FP3 : 250000
+* C4 : 2.2e-09
+* R4 : 192.915082535631
+* R3 : 5366.67940889006
+* R6 : 5366.67940889006
+* R5 : 2848.37733925475
+* C2 : 5.72541552580328e-09
+* C3 : 2.23502610975745e-10
+C2 9 13 5.72541552580328e-09
+C3 8 13 2.23502610975745e-10
+C4 10 8 2.2e-09
+.PRINT V(#COMP)
+.PRINT V(#FB)
+.GRAPH "db(:#COMP/:#FB)" GUID="14f2f98a-d000-47c5-8c6a-8adb11c276b6" Curvelabel="Compensator
++ Gain" nowarn=true yunit="dB" complete=True analysis="none" ylog=lin xlog=auto  ydelta=20
++ persistence=-1 colourname=Probe4_bode_color    axisname=bodemag order=1    userid=Probe4$GAIN.3p2zcompensator
++ MeasureSpec="Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0"
+.post_process probe_measure Probe4$GAIN.3p2zcompensator Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0
+.GRAPH "ph(:#COMP/:#FB)" Curvelabel="Compensator Phase" nowarn=true yunit="degrees"
++ complete=True analysis="none" ylog=lin xlog=auto  ydelta=45 persistence=-1 colourname=Probe4_bode_color
++    axisname=bodephase order=0    
+R3 14 8 5366.67940889006
+R4 14 10 192.915082535631
+R5 8 9 2848.37733925475
+R6 8 0 5366.67940889006
+R7 12 7 2683.33970444503
+X2 7 8 11 0 13 PARAM_OPAMP$10
+.subckt PARAM_OPAMP$10  1 36 20 12 15
+.NODE_MAP inp 1
+.NODE_MAP inn 36
+.NODE_MAP vsp 20
+.NODE_MAP vsn 12
+.NODE_MAP out 15
+VOSBAL  7  29  DC   0
+EU1     7  1 20 12  1e-05
+IB5     1 12 DC     1e-07
+IB6     36 12 DC    1e-07
+RDM    36 29        1000000
+RCM    12 13 5.000000e+11
+G5     12 13 36 31 1e-12
+G6     12 13  1 31 1e-12
+RP1    31 20        15000
+RP2    31 12        15000
+GCM    16 12 13 12  1e-05
+R1     12 16        628.318530717959
+GDM    12 16 29 36 1
+R2     31   6           1.99999996
+G3      6  31  16 12    1.59154946274994e-06
+G4     11  31   6 31    1000000
+ROUT   31  11           50
+RO1    11 15            50
+.MODEL M3M VPWLR NSEG= 2     X0= 0.0         Y0= 0.0     X1= 1.0         Y1= 0.01U
++     X2= 2.0         Y2= 10
+R03    15 20 200.0MEG
+R02    15 12 200.0MEG
+FF1     12  28  RO1  1.0
+!R_FF2  28  12  M3M  IC=2
+!R_FF3  12  28  M3M  IC=2
+FF2     20  31  !R_FF2  1.0
+FF3     31  12  !R_FF3  1.0
+!R_SLEW_RATE  16  12  M1M  IC=2
+.MODEL M1M VPWLR NSEG= 3     X0= -101 Y0= -1MEG     X1= -100 Y1=  0.     X2= 100 Y2=
++  0.0     X3= 101 Y3=  1MEG
+H_IOUT_LIMIT 301 12 RO1 1K
+!R_IOUT_LIMIT 301 12 M2M IC=2
+.MODEL M2M VPWLR NSEG= 3     X0= -6 Y0= -1.0     X1= -5 Y1=  0.0     X2= 5 Y2=  0.0
++     X3= 6 Y3=  1.0
+F_IOUT_LIMIT  11 31 !R_IOUT_LIMIT 10K
+VP1    20  30  DC 1
+!R_VP_LIMIT 15 30 M3M IC=1
+VM1    32  12  DC 1
+!R_VM_LIMIT 32 15 M3M IC=1
+C2  11   6 1.59154943091895e-10 
+.ends PARAM_OPAMP$10
+
+.ends 3p2zcompensator
+
+.subckt SIMPLIS_MULTI_LEVEL_DRIVER$7  9811 9813 9815 9801 9800
+.NODE_MAP TOP 9811
+.NODE_MAP OUT 9813
+.NODE_MAP BOT 9815
+.NODE_MAP IN  9801
+.NODE_MAP RTN 9800
+.KEEP -**V
+.KEEP -**I
+.REQUIRED_VERSION 8.00
+.LICENSE_FEATURE simplis=2015.0301
+X$U_ZERO_DELAY 1000 12 9800 9801 SIMPLIS_LOGIC_BB_BUF$11
+V_ON_TOP 9811 9821 0
+V_ON_BOT 9825 9815 0
+SW_TOP   9821 9813 1000 9800 MSW_TOPM IC=Open
+SW_BOT   9813 9825 1000 9800 MSW_BOTM IC=CLOSE
+.MODEL MSW_TOPM VCSW TH=2.5 HYSTWD=3 	LOGIC=POS RON=1 ROFF=10000000
+.MODEL MSW_BOTM VCSW TH=2.5 HYSTWD=3 	LOGIC=NEG RON=1 ROFF=10000000
+.subckt SIMPLIS_LOGIC_BB_BUF$11  201 202 100 101
+.NODE_MAP OUT 201
+.NODE_MAP OUT_BAR 202
+.NODE_MAP RTN 100
+.NODE_MAP IN1 101
+!DCOMP 2000 100 101 102 MCOMP IC=0
+VV1 102 100 2.5
+.MODEL MCOMP COMP RIN=10000000 ROUT=1024 VOL=0 VOH=1  HYSTWD=1 DELAY=0
+IOUT   100 201 0
+GOUT   100 201 2000 100 0.5
+ROUT   201 100 10
+IOUTB  100 202 0.5
+GOUTB  100 202 2000 100 -0.5
+ROUTB  202 100 10
+.ends SIMPLIS_LOGIC_BB_BUF$11
+
+.ends SIMPLIS_MULTI_LEVEL_DRIVER$7
+
+.subckt SIMPLIS_LOGIC_BB_COMP$6  201 202 100 101 102
+.NODE_MAP OUT 201
+.NODE_MAP OUT_BAR 202
+.NODE_MAP RTN 100
+.NODE_MAP INP 101
+.NODE_MAP INN 102
+!DCOMP 2000 100 101 102 MCOMP IC=0
+.MODEL MCOMP COMP RIN=10000000 ROUT=1024 VOL=0 VOH=1  HYSTWD=0.002 DELAY=0
+IOUT   100 201 0
+GOUT   100 201 2000 100 0.5
+ROUT   201 100 10
+IOUTB  100 202 0.5
+GOUTB  100 202 2000 100 -0.5
+ROUTB  202 100 10
+.ends SIMPLIS_LOGIC_BB_COMP$6
+
+.subckt PWR_NMOS_SPICE_V3$5  1 2 3
+.NODE_MAP D 1
+.NODE_MAP G 2
+.NODE_MAP S 3
+X_DEBUG 1 2 3 PWR_MOS_DEBUG_SPICE_V3$12
+X1_BASE 1 2 3 PWR_MOS_BASE_SPICE_V3$13
+?@@--START ENCRYPTION: "PWR_MOS_BASE_SPICE_V3"
+?@@m2svmwpRucOhVQu9XS0T4CzptWIVoF0J4WLyqryoDfhB2ihWrOWAHMhaxGx8PmqBIlsC?##
+?@@rP5zeIbfmEucVsBHojJNjaP3624YQyDkj/xFR1FXu6ttvBkh5DcOzJ7LDuf0Q6whBofs?##
+?@@/bZ4cAGjxXgOcNbx80NTW/ky7TUvv+v6qHX9UkfSVf0RTC5V0HU3emtR5ao8qsuSYmjs?##
+?@@noWBp6QhKliw0aEBBKk8P938T43N41ZCm3nYSfCIOq1ltggGRSTIEXdPq0JqfD9cCMZb?##
+?@@h7/Ktqy77K0rwCQuGSncUO0vZuLH+mBZlPxJHCVxGOnCt9SJgU0tD3q7o4p9BJU9fozH?##
+?@@rP6MfDn+I/5xPFgDJf2GQQbgELAwuoyeKChbuxftuby0u4VQBiXY+WAiv15pDAmrO/ma?##
+?@@fWkLQ0VEEkguN5kWjN8+x+KrKkwDs0MRnNb/OjsMRs9DbLoOodaMyQRfP8fwKGX6GkW2?##
+?@@lkDo5LP5clg5ArxieLUmTRbvge/FcFMFO+npdWGeVEr1AkgsiQ4EIkVNmIZ5H10i7Az+?##
+?@@E9ojrMqbROV40Z4IcuNM1C/5AV/a0q1ybeH/oZtdo+Ts8jIHOwuTZnnrtaJ42YopjYZm?##
+?@@0DM86VU/iPoSkYCdEi84rGx0PjVa0MCAXVLYSLwVmDsBV1eTtIuYGqnyGNOt2li/S9tp?##
+?@@ZZtB+uq0jhJc40zWT10XIPEg3i6mQgnOU+++bmTOxKMxqnHXR3O+YOr0fzPMa/awW/Rh?##
+?@@vpjks/nb5FxMtrm58Kdai/U1egzADT37oBlU8FRC6ZbcE97TgLqy8sm1VMYfHbcbUZTX?##
+?@@h7/Kto4ggt/E++ytFrDXwzGyd5OjeGn6IiKr6HeyNmwqSqQUAyNU1YFyIPWpGq1S3v1c?##
+?@@uGVyoUJB7QZBaV/XATo9J2wAQ03A0n6Eb56TGX954YnrrG7LL6CEIscsOTiR8vAvgGVj?##
+?@@qeRTc4B1JVJNv7unfwzvP84ZUBbKQJWKpdrYvfB8ckPrDSsqL3md3ajj9IJ92laaKLae?##
+?@@ZqRUUqC0yw4+40mhewRLL5eFvby6zi5X+LcBahVVYFXL6djZAN3P7BRrL6eYdziSuAAv?##
+?@@UwDpw+FE4Ihu/sHsxWM1F/SxD+1AEin1MBJWyuYgaSG5JrvtXxjmRk9wXAMUPCPEJnmW?##
+?@@xMxXxbTAm6ExmhkRs7AVSqEWHonkCDMAWBIm0I3pexRpuxdNAv0A2ynhgMGhzheDO/CI?##
+?@@lTjVjB/dye16kbA1u6Xsi/HCV/+x4jvcbvOJUC9hZ/2G2oZHwW7tTZx4hEAi96oB/F15?##
+?@@--END ENCRYPTION: "PWR_MOS_BASE_SPICE_V3", 21 lines
+.subckt PWR_MOS_DEBUG_SPICE_V3$12  10 20 30
+.ends PWR_MOS_DEBUG_SPICE_V3$12
+
+.ends PWR_NMOS_SPICE_V3$5
+
+.subckt MULTI_LEVEL_LOSSY_IND_QTY$4  1 9
+.NODE_MAP P 1
+.NODE_MAP N 9
+L_IND 1 2 6.8e-07
++ IC=0
+R_SHUNT 1 2 42725.7
+RESR 2 9 0.0005
+.ends MULTI_LEVEL_LOSSY_IND_QTY$4
+
+.subckt ONE_PULSE_SOURCE_I$3  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+I1 1 2 PWL   NSEG=4   X0=0 Y0=0   X1=1.022e-05 Y1=0   X2=1.032e-05 Y2=5   X3=4e-05
++ Y3=5   X4=4.01e-05 Y4=0
+.ends ONE_PULSE_SOURCE_I$3
+
+.subckt DIODE_SPICE_V3$2  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+X_DEBUG 1 2 DIODE_SPICE_DEBUG_V3$15
+X_BASE 1 2 DIODE_SPICE_BASE_V3$16
+?@@--START ENCRYPTION: "DIODE_SPICE_BASE_V3"
+?@@Xl+ijD+qiyjQ94+wvL+47bsxX93u1bNakIG5wpTNfHizkT4DmYFYLtlL6eB2ZTByO2LZ?##
+?@@b/Hnars5arDL+EQ6AsTzmjI/lOnweHU1PRwMXyp8KyrfczDP0dPl3a68M1vta3IRH47D?##
+?@@dBxAJWdgDrudKiww/dsQkpf3Ljmx6YGkmRys591kbV9kxDpHhwmlTWYasug9Tyuqvcj5?##
+?@@AT/Mdf3JHET7GUBBhihzgb/Xs/76+UMzd59QWnxGg6Bpa7leTvvG4VSW+PD06/HLigCP?##
+?@@0kRimrYmwRnHdn6UDBbbEngfHx3chAMWv9VlsFvAJa8kN9cswdniKPF6atd+VAc4Dj9U?##
+?@@jwRjebD8PR8bZToyFr5aqf++jwD2HtGPG933Nhp8gCkVfAvdehaehSX3ecAEyxV5i7gt?##
+?@@ADe5HZIDgonqXSRa9JQfY4LrsScbKiDcT9jgYutaQKV1jlv1509437SSpADu/XbEZcKt?##
+?@@FetKXGqU2QSAREUai1+1Ctw5TxJILeKH1wLnoL12uj/SWmLqBQWUB96nPKktOkjYdlBO?##
+?@@--END ENCRYPTION: "DIODE_SPICE_BASE_V3", 10 lines
+.subckt DIODE_SPICE_DEBUG_V3$15  1 2
+.ends DIODE_SPICE_DEBUG_V3$15
+
+.ends DIODE_SPICE_V3$2
+
+.subckt MULTI_LEVEL_CAP_QTY$1  1 9
+.NODE_MAP P 1
+.NODE_MAP N 9
+CAP 1 2 0.00022
+RLK 1 2 1000000
+RESR 2 9 0.004
+.ends MULTI_LEVEL_CAP_QTY$1
+
+.end
+

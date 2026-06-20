@@ -1,0 +1,44 @@
+{
+  "basis": {
+    "Vin": 12.0,
+    "duty_ratio": 0.3,
+    "nominal_Vout": 1.8,
+    "Iout": 10.0,
+    "fsw": 500000.0,
+    "conversion_assumption": "30% duty topology validation; approximate Vout = Duty*Vin/2 because the PDF does not give a Figure 1 numeric operating point"
+  },
+  "flying_capacitor_initial_voltages": {
+    "CFLY1": {
+      "terminals": "cfly1_p to l_sw",
+      "voltage": 6.0
+    },
+    "CFLY2": {
+      "terminals": "cfly2_p to r_sw",
+      "voltage": 6.0
+    }
+  },
+  "node_initial_conditions_at_start_of_A_state": {
+    "vin": 12.0,
+    "vout": 1.8,
+    "l_top": 12.0,
+    "l_mid": 6.0,
+    "l_sw": 0.0,
+    "r_top": 6.0,
+    "r_mid": 6.0,
+    "r_sw": 6.0,
+    "cfly1_p": 6.0,
+    "cfly2_p": 12.0,
+    "co_int": 1.8,
+    "cin_int": 12.0
+  },
+  "inductor_initial_currents": {
+    "Lx1": {
+      "current_from_l_sw_to_vout": 5.0,
+      "ngspice_application": "Lx1 lx1_in vout {LOUT} IC={IOUT/2}"
+    },
+    "Lx2": {
+      "current_from_r_sw_to_vout": 5.0,
+      "ngspice_application": "Lx2 vout lx2_sense {LOUT} IC={-IOUT/2}; Vlx2sense reports positive current from r_sw to vout"
+    }
+  }
+}

@@ -1,0 +1,1867 @@
+* C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\ZVS Full Bridge w Synchronous Rectified Output.sxsch
+.node_map CS 131
+.node_map VOUT 125
+.node_map VSEC 130
+.node_map VAQ1 126
+.node_map VAQ3 127
+.node_map VBQ1 128
+.node_map VAQ2 132
+.node_map VAQ4 133
+.node_map VBQ3 129
+.node_map VDD 134
+.node_map OUTLRN 135
+.node_map OUTLLN 136
+.node_map VREF 137
+.node_map VERR 138
+.PRINT  ALL
+.options NEW_ANALYSIS
+.POP  TRIG_GATE=X$U1.X$U2.X$U0120.!D_TFF  TRIG_COND=0_TO_1  MAX_PERIOD=20u  CONVERGENCE=10p
++  CYCLES_BEFORE_LAUNCH=20
+.AC DEC 40 100.0 100000.0
+.options PSP_NPT=1001
+.TRAN 9.999999999999999E-5 0
+X$C1 0 102 WEBSIM_CAP$1
+X$C10 111 0 WEBSIM_CAP$2
+X$C11 0 134 WEBSIM_CAP$3
+X$C12 119 118 WEBSIM_CAP$4
+X$C13 130 0 WEBSIM_CAP$5
+X$C15 66 58 WEBSIM_CAP$6
+X$C16 78 0 WEBSIM_CAP$7
+X$C2 131 0 WEBSIM_CAP$8
+X$C21 90 91 WEBSIM_CAP$9
+X$C22 0 89 WEBSIM_CAP$10
+X$C23 97 0 WEBSIM_CAP$11
+X$C24 124 0 WEBSIM_CAP$12
+X$C3 117 0 WEBSIM_CAP$13
+X$C4 99 0 WEBSIM_ECAP1$14
+X$C5 0 137 WEBSIM_CAP$15
+X$C6 126 80 WEBSIM_CAP$16
+X$C7 96 0 WEBSIM_CAP$17
+X$C8 123 0 WEBSIM_CAP$18
+X$C9 127 82 WEBSIM_CAP$19
+X$CF 106 115 WEBSIM_CAP$20
+X$CHF 106 107 WEBSIM_CAP$21
+X$CIN 63 0 WEBSIM_ECAP1$22
+X$COUT 67 0 WEBSIM_ECAP1$23
+X$D1 0 70 DIODE_SPICE$24
+X$D10 0 105 Generic_Zener_Diode_Simple$25
+X$D11 106 105 DIODE_SPICE$26
+X$D12 94 97 DIODE_SPICE$27
+X$D14 123 137 DIODE_SPICE$28
+X$D15 84 129 DIODE_SPICE$29
+X$D2 0 71 DIODE_SPICE$30
+X$D3 71 81 DIODE_SPICE$31
+X$D4 70 81 DIODE_SPICE$32
+X$D5 83 128 DIODE_SPICE$33
+X$D6 0 94 DIODE_SPICE$34
+X$D7 0 88 DIODE_SPICE$35
+X$D8 88 89 DIODE_SPICE$36
+V$IPROBE1 55 56 0.0
+.PRINT I(V$IPROBE1)
+.GRAPH IPROBE1#P axisType="auto" persistence=0 graphName="INPUT" curveLabel="IBAT"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="855f49e4-3008-4fb4-ac86-aa1e2653b10d"
++ disabled=false 
+V$IPROBE10 68 86 0.0
+.PRINT I(V$IPROBE10)
+.GRAPH IPROBE10#P axisType="auto" persistence=0 graphName="PRIMARY" curveLabel="IDQ2"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="b12ec222-77f0-46e7-a2c3-9e5e6763dd37"
++ disabled=false 
+V$IPROBE11 95 96 0.0
+.PRINT I(V$IPROBE11)
+.GRAPH IPROBE11#P axisType="auto" persistence=0 graphName="BIAS" curveLabel="IBPRI"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="d3545eab-5be0-49fe-a0f9-48b3524d4b1c"
++ disabled=false 
+V$IPROBE12 69 61 0.0
+.PRINT I(V$IPROBE12)
+.GRAPH IPROBE12#P axisType="auto" persistence=0 graphName="PRIMARY" curveLabel="IPRI"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="a351a820-5b57-4105-b2c3-9d1f50ce7d96"
++ disabled=false 
+V$IPROBE13 96 134 0.0
+.PRINT I(V$IPROBE13)
+.GRAPH IPROBE13#P axisType="auto" persistence=0 graphName="BIAS" curveLabel="IDRIVE"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="73c5a274-4142-43e3-9942-c1edd696d499"
++ disabled=false 
+V$IPROBE14 106 120 0.0
+.PRINT I(V$IPROBE14)
+.GRAPH IPROBE14#P axisType="auto" persistence=0 graphName="FEEDBACK" curveLabel="IAU5"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="a7a42321-c99e-41ee-85d3-81a0cc258793"
++ disabled=false 
+V$IPROBE15 64 58 0.0
+.PRINT I(V$IPROBE15)
+.GRAPH IPROBE15#P axisType="auto" persistence=0 graphName="OUTPUT" curveLabel="IST1"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="c2b5973b-02e9-4a89-9387-84e270ee69ba"
++ disabled=false 
+V$IPROBE16 58 65 0.0
+.PRINT I(V$IPROBE16)
+.GRAPH IPROBE16#P axisType="auto" persistence=0 graphName="OUTPUT" curveLabel="IDQ6"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="be10bb1e-132f-4521-b5e2-50a3e02d64d8"
++ disabled=false 
+V$IPROBE17 74 77 0.0
+.PRINT I(V$IPROBE17)
+.GRAPH IPROBE17#P axisType="auto" persistence=0 graphName="OUTPUT" curveLabel="IDQ7"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="2efce16a-a677-4d07-a27f-ebd53a9c9659"
++ disabled=false 
+V$IPROBE18 59 60 0.0
+.PRINT I(V$IPROBE18)
+.GRAPH IPROBE18#P axisType="auto" persistence=0 graphName="OUTPUT" curveLabel="IL2"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="b6c8ff77-d77f-400b-a515-693ec38b69f2"
++ disabled=false 
+V$IPROBE19 79 60 0.0
+.PRINT I(V$IPROBE19)
+.GRAPH IPROBE19#P axisType="auto" persistence=0 graphName="OUTPUT" curveLabel="IL3"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="e65a68dd-6de7-4cd5-8079-7612636745c0"
++ disabled=false 
+V$IPROBE2 56 57 0.0
+.PRINT I(V$IPROBE2)
+.GRAPH IPROBE2#P axisType="auto" persistence=0 graphName="INPUT" curveLabel="IVIN"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="a4a24e06-45cb-4e1a-ac9b-31dab67dfaba"
++ disabled=false 
+V$IPROBE20 60 67 0.0
+.PRINT I(V$IPROBE20)
+.GRAPH IPROBE20#P axisType="auto" persistence=0 graphName="OUTPUT" curveLabel="ICOUT"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="519358e6-9730-4cec-b70e-b55d97615229"
++ disabled=false 
+V$IPROBE21 60 125 0.0
+.PRINT I(V$IPROBE21)
+.GRAPH IPROBE21#P axisType="auto" persistence=0 graphName="OUTPUT" curveLabel="ILOAD"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="152ee4a9-b945-45c7-a305-2fdb2a9cdf81"
++ disabled=false 
+V$IPROBE22 96 98 0.0
+.PRINT I(V$IPROBE22)
+.GRAPH IPROBE22#P axisType="auto" persistence=0 graphName="BIAS" curveLabel="IDD"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="5c48f6a6-8867-4d55-aadb-c6ce4c298fc5"
++ disabled=false 
+V$IPROBE24 93 92 0.0
+.PRINT I(V$IPROBE24)
+.GRAPH IPROBE24#P axisType="auto" persistence=0 graphName="SECONDARY" curveLabel="IT4"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="f8223b43-fe02-4f9c-aa9f-89b829797993"
++ disabled=false 
+V$IPROBE25 85 130 0.0
+.PRINT I(V$IPROBE25)
+.GRAPH IPROBE25#P axisType="auto" persistence=0 graphName="BIAS" curveLabel="IBSEC"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="97dd4812-38ff-4858-8b4b-4c97b7d4290e"
++ disabled=false 
+V$IPROBE3 56 63 0.0
+.PRINT I(V$IPROBE3)
+.GRAPH IPROBE3#P axisType="auto" persistence=0 graphName="INPUT" curveLabel="ICIN"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="307fa50f-3b9a-4730-85ab-ec37e5f2d754"
++ disabled=false 
+V$IPROBE4 62 87 0.0
+.PRINT I(V$IPROBE4)
+.GRAPH IPROBE4#P axisType="auto" persistence=0 graphName="PRIMARY" curveLabel="IDQ4"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="e3e5afc6-1e2f-4aff-8af4-a2eee15a5393"
++ disabled=false 
+V$IPROBE5 114 116 0.0
+.PRINT I(V$IPROBE5)
+.GRAPH IPROBE5#P axisType="auto" persistence=0 graphName="FEEDBACK" curveLabel="ICU4"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="c4b1172a-6da9-408d-9e79-d637dec6ba88"
++ disabled=false 
+V$IPROBE6 122 121 0.0
+.PRINT I(V$IPROBE6)
+.GRAPH IPROBE6#P axisType="auto" persistence=0 graphName="SECONDARY" curveLabel="IT3"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="e20a058d-b890-4694-a02b-d53240b1d498"
++ disabled=false 
+V$IPROBE7 96 99 0.0
+.PRINT I(V$IPROBE7)
+.GRAPH IPROBE7#P axisType="auto" persistence=0 graphName="BIAS" curveLabel="IC4" analysis="tran|pop"
++ xLog="auto" yLog="lin"  nowarn=true GUID="a418aed2-6121-488d-9658-86648a541817" disabled=false
++ 
+V$IPROBE8 57 76 0.0
+.PRINT I(V$IPROBE8)
+.GRAPH IPROBE8#P axisType="auto" persistence=0 graphName="PRIMARY" curveLabel="IDQ1"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="f8dd0017-b1fd-46e0-820a-f58188b9b0df"
++ disabled=false 
+V$IPROBE9 57 73 0.0
+.PRINT I(V$IPROBE9)
+.GRAPH IPROBE9#P axisType="auto" persistence=0 graphName="PRIMARY" curveLabel="IDQ3"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="f8d1416c-dd3f-4a7c-9b1d-0be39af09e07"
++ disabled=false 
+X$LIN 54 55 WEBSIM_CIND1$37
+X$LOAD 125 0 WEBSIM_LOAD1$38
+X$LOUT1 58 59 WEBSIM_IND1$39
+X$LOUT2 74 79 WEBSIM_IND1$40
+.PRINT V(54)
+.GRAPH :54 axisType="auto" persistence=0 graphName="INPUT" curveLabel="VBAT" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="c55071ab-7790-49f0-9cd4-1cdc7d7de293"
++ disabled=false PROBEREF=Probe1  
+.PRINT V(#OUTLLN)
+.GRAPH :#OUTLLN axisType="auto" persistence=0 graphName="IC" curveLabel="OUTLLN" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="59a4ea7b-ac91-4279-a338-aacf714a03df"
++ disabled=false PROBEREF=Probe10  
+E$Probe11$TP_DIFFPRB 139 0 126 128 1 
+.PRINT V(139)
+.graph :139 axisType="auto" persistence=0 graphName="PRIMARY" curveLabel="VT4Q1" analysis="tran|pop"
++ xLog="auto" yLog="lin" yUnit="V"  nowarn=true GUID="a93c17fd-38f2-4f72-9269-d1fe2d39b400"
++ disabled=false 
+E$Probe12$TP_DIFFPRB 140 0 127 129 1 
+.PRINT V(140)
+.graph :140 axisType="auto" persistence=0 graphName="PRIMARY" curveLabel="VT4Q3" analysis="tran|pop"
++ xLog="auto" yLog="lin" yUnit="V"  nowarn=true GUID="b530cf84-f35f-427c-96f5-cf78954e03f9"
++ disabled=false 
+E$Probe13$TP_DIFFPRB 141 0 61 62 1 
+.PRINT V(141)
+.graph :141 axisType="auto" persistence=0 graphName="PRIMARY" curveLabel="VPT1" analysis="tran|pop"
++ xLog="auto" yLog="lin" yUnit="V"  nowarn=true GUID="3647db58-9231-43c0-9d8d-b09875a4bd8c"
++ disabled=false 
+.PRINT V(95)
+.GRAPH :95 axisType="auto" persistence=0 graphName="BIAS" curveLabel="VBPRI" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="2866d300-c533-4885-8cef-11e5a71dc4f5"
++ disabled=false PROBEREF=Probe14  
+.PRINT V(81)
+.GRAPH :81 axisType="auto" persistence=0 graphName="SECONDARY" curveLabel="VR6" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="57cdd3d3-7d47-4c0e-8561-70b1281809d0"
++ disabled=false PROBEREF=Probe15  
+.PRINT V(102)
+.GRAPH :102 axisType="auto" persistence=0 graphName="IC" curveLabel="VADJ" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="529ba44b-c17d-41d9-95d0-872dc967bcea"
++ disabled=false PROBEREF=Probe16  
+.PRINT V(#VREF)
+.GRAPH :#VREF axisType="auto" persistence=0 graphName="IC" curveLabel="VREF" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="1a984463-47da-4a49-a3de-f964e2a0382c"
++ disabled=false PROBEREF=Probe17  
+.PRINT V(#VERR)
+.GRAPH :#VERR axisType="auto" persistence=0 graphName="IC" curveLabel="VERR" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="a69d637a-0f1d-4cd8-9cf3-8cc7d54b4f3a"
++ disabled=false PROBEREF=Probe18  
+.PRINT V(109)
+.GRAPH :109 axisType="auto" persistence=0 graphName="IC" curveLabel="CTBUF" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="91804d01-ec73-4ebf-bdaa-b8aee0f7a928"
++ disabled=false PROBEREF=Probe19  
+.PRINT V(56)
+.GRAPH :56 axisType="auto" persistence=0 graphName="INPUT" curveLabel="VIN" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="7780de8e-be07-4d12-accd-b7501801e80a"
++ disabled=false PROBEREF=Probe2  
+.PRINT V(112)
+.GRAPH :112 axisType="auto" persistence=0 graphName="IC" curveLabel="RTD" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="3c0f68b0-29ac-40db-9558-9166989ad847"
++ disabled=false PROBEREF=Probe20  
+.PRINT V(111)
+.GRAPH :111 axisType="auto" persistence=0 graphName="IC" curveLabel="RESDEL" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="4d432743-dc80-43e3-92c2-113e116eb3fb"
++ disabled=false PROBEREF=Probe21  
+.PRINT V(117)
+.GRAPH :117 axisType="auto" persistence=0 graphName="IC" curveLabel="CT" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="aaf386f9-0477-4eca-b1f3-724850505a86"
++ disabled=false PROBEREF=Probe22  
+.PRINT V(#CS)
+.GRAPH :#CS axisType="auto" persistence=0 graphName="SECONDARY" curveLabel="VCS" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="e1ceb2f9-cda0-4ba0-bed4-6b0906fe2f8f"
++ disabled=false PROBEREF=Probe23  
+.PRINT V(103)
+.GRAPH :103 axisType="auto" persistence=0 graphName="IC" curveLabel="OUTLL" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="b72040d6-d9dc-4115-963d-e762679bf06f"
++ disabled=false PROBEREF=Probe24  
+.PRINT V(100)
+.GRAPH :100 axisType="auto" persistence=0 graphName="IC" curveLabel="OUTLR" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="46dfd627-a910-490a-a50a-18a9098667ec"
++ disabled=false PROBEREF=Probe25  
+.PRINT V(110)
+.GRAPH :110 axisType="auto" persistence=0 graphName="IC" curveLabel="OUTUL" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="9d8614d0-4d75-496f-8b1c-daa34622da4d"
++ disabled=false PROBEREF=Probe26  
+.PRINT V(113)
+.GRAPH :113 axisType="auto" persistence=0 graphName="IC" curveLabel="OUTUR" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="5af16161-58d8-403f-97ca-d915b598c86b"
++ disabled=false PROBEREF=Probe27  
+.PRINT V(#OUTLRN)
+.GRAPH :#OUTLRN axisType="auto" persistence=0 graphName="IC" curveLabel="OUTLRN" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="0857b385-dd09-42f8-9e3d-ac843ad0e5b9"
++ disabled=false PROBEREF=Probe28  
+.PRINT V(107)
+.GRAPH :107 axisType="auto" persistence=0 graphName="FEEDBACK" curveLabel="VRU5" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="d99c220a-16fe-4502-8ee2-01632c46eead"
++ disabled=false PROBEREF=Probe29  
+E$Probe3$TP_DIFFPRB 142 0 126 68 1 
+.PRINT V(142)
+.graph :142 axisType="auto" persistence=0 graphName="FET" curveLabel="VGSQ1" analysis="tran|pop"
++ xLog="auto" yLog="lin" yUnit="V"  nowarn=true GUID="e18527f8-298c-40bb-b056-e998a45bbb72"
++ disabled=false 
+.PRINT V(106)
+.GRAPH :106 axisType="auto" persistence=0 graphName="FEEDBACK" curveLabel="VAU5" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="737732c2-143e-432c-a87b-fc0d8040b70b"
++ disabled=false PROBEREF=Probe30  
+.PRINT V(105)
+.GRAPH :105 axisType="auto" persistence=0 graphName="FEEDBACK" curveLabel="VD11" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="0ed8953b-c011-48a2-a943-5e8370f0ecfb"
++ disabled=false PROBEREF=Probe31  
+.PRINT V(58)
+.GRAPH :58 axisType="auto" persistence=0 graphName="FET" curveLabel="VS1T1" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="2f6a7d37-e6fd-4820-a2c5-97c7bf15e7a9"
++ disabled=false PROBEREF=Probe32  
+.PRINT V(74)
+.GRAPH :74 axisType="auto" persistence=0 graphName="FET" curveLabel="VS2T1" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="34c45e1f-97e0-4143-a824-f7fae05cf15c"
++ disabled=false PROBEREF=Probe33  
+.PRINT V(#VOUT)
+.GRAPH :#VOUT axisType="auto" persistence=0 graphName="OUTPUT" curveLabel="VOUT" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="22694fbc-37c6-473a-a4a2-5bb04ae58141"
++ disabled=false PROBEREF=Probe34  
+.PRINT V(85)
+.GRAPH :85 axisType="auto" persistence=0 graphName="SECONDARY" curveLabel="VBSEC"
++ analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="6308fdbe-2701-4708-bd65-02b3622cd3fd"
++ disabled=false PROBEREF=Probe35  
+.PRINT V(88)
+.GRAPH :88 axisType="auto" persistence=0 graphName="SECONDARY" curveLabel="VS1T3"
++ analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="e258d65c-60d1-41b2-b1fa-9d6d0d23795b"
++ disabled=false PROBEREF=Probe37  
+.PRINT V(94)
+.GRAPH :94 axisType="auto" persistence=0 graphName="SECONDARY" curveLabel="VS2T3"
++ analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="4ecc421a-53cf-47bf-aff9-eacbde3bf5db"
++ disabled=false PROBEREF=Probe38  
+.PRINT V(89)
+.GRAPH :89 axisType="auto" persistence=0 graphName="SECONDARY" curveLabel="VC22" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="0787d906-d3d8-4776-897b-79c24926e556"
++ disabled=false PROBEREF=Probe39  
+.PRINT V(#VAQ2)
+.GRAPH :#VAQ2 axisType="auto" persistence=0 graphName="FET" curveLabel="VGSQ2" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="9291b1a7-765c-46d6-bb5b-bbf488050fd3"
++ disabled=false PROBEREF=Probe4  
+.PRINT V(97)
+.GRAPH :97 axisType="auto" persistence=0 graphName="SECONDARY" curveLabel="VC23" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="af016945-93e3-453b-825e-3d138a864a58"
++ disabled=false PROBEREF=Probe40  
+.PRINT V(72)
+.GRAPH :72 axisType="auto" persistence=0 graphName="FET" curveLabel="VGQ6" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="fe7e2ddb-48d0-4509-82fe-0427dbef66e4"
++ disabled=false PROBEREF=Probe41  
+.PRINT V(75)
+.GRAPH :75 axisType="auto" persistence=0 graphName="FET" curveLabel="VGQ7" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="6f2de01d-db5f-4aea-81a4-c69799a8dd3d"
++ disabled=false PROBEREF=Probe42  
+.PRINT V(#VOUT)
+.PRINT V(108)
+.GRAPH "db(:#VOUT/:108)" Curvelabel="Loop_Gain" nowarn=true yunit="dB" complete=True
++ analysis="ac" axisname=bodemag ylog=lin persistence=0
+.GRAPH "ph(:#VOUT/:108)" Curvelabel="Loop_Phase" nowarn=true yunit="degrees" complete=True
++ analysis="ac"  axisname=bodephase ylog=lin persistence=0
+.PRINT V(68)
+.GRAPH :68 axisType="auto" persistence=0 graphName="PRIMARY" curveLabel="VDQ2" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="ddac3373-5b8f-404b-8817-cca737971920"
++ disabled=false PROBEREF=Probe5  
+.PRINT V(62)
+.GRAPH :62 axisType="auto" persistence=0 graphName="PRIMARY" curveLabel="VDQ4" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="ad2244c5-8fbb-49d4-a7e4-6af0df955730"
++ disabled=false PROBEREF=Probe6  
+.PRINT V(#VAQ4)
+.GRAPH :#VAQ4 axisType="auto" persistence=0 graphName="FET" curveLabel="VGSQ4" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="59a12dcd-5cc5-44c7-b151-7620d6523476"
++ disabled=false PROBEREF=Probe7  
+E$Probe8$TP_DIFFPRB 143 0 127 62 1 
+.PRINT V(143)
+.graph :143 axisType="auto" persistence=0 graphName="FET" curveLabel="VGSQ3" analysis="tran|pop"
++ xLog="auto" yLog="lin" yUnit="V"  nowarn=true GUID="db5d77b2-308d-48e6-8eca-6eaa922b5f7c"
++ disabled=false 
+.PRINT V(123)
+.GRAPH :123 axisType="auto" persistence=0 graphName="FEEDBACK" curveLabel="VBQ8" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="59f7c049-6d8b-44bc-8f83-308799831313"
++ disabled=false PROBEREF=Probe9  
+X$Q1 76 126 68 PWRNMOS_wCOSS$41
+X$Q2 86 132 0 PWRNMOS_wCOSS$42
+X$Q3 73 127 62 PWRNMOS_wCOSS$43
+X$Q4 87 133 0 PWRNMOS_wCOSS$44
+X$Q5 126 128 68 WEBSIM_PWRNMOS1$45
+X$Q6 65 72 0 WEBSIM_PWRNMOS1$46
+X$Q7 77 75 0 WEBSIM_PWRNMOS1$47
+X$Q8 0 123 138 PNP_SPICE$48
+X$Q9 127 129 62 WEBSIM_PWRNMOS1$49
+R1 68 83 4.99
+R10 81 131 511.00
+R11 109 131 49.90K
+R12 111 0 806.00
+R13 137 111 10.00K
+R14 130 106 9.09K
+R15 130 105 1.00K
+R16 114 105 1.24K
+R17 123 137 10.00K
+R18 104 103 100.00
+R19 128 80 20.00
+R2 0 132 10.00K
+R20 66 0 18.20
+R21 78 74 18.20
+R25 129 82 20.00
+R26 68 126 10.00K
+R27 62 127 10.00K
+R28 137 138 4.99K
+R29 0 94 10.00K
+R3 62 84 4.99
+R30 88 0 10.00K
+R31 89 88 2.00K
+R32 97 94 2.00K
+R34 138 124 20.00
+R4 0 133 10.00K
+R5 101 100 100.00
+R6 81 0 26.70
+R7 137 102 20.00K
+R8 102 0 2.00K
+R9 112 0 45.30K
+RF 115 107 3.83K
+RIN 108 107 8.20K
+ROFFSET 107 0 2.15K
+X$T1 61 62 64 74 Generic_Pwr_Xfmr_1P1S_wLeakage$50
+X$T2 68 69 70 71 GENERIC_IXFMR_1P1S$51
+X$T3 119 122 127 129 128 126 Generic_GateDrv_Xfmr_1P2S$52
+X$T4 91 93 88 94 Generic_GateDrv_Xfmr_1P1S$53
+X$U1 113 136 135 0 98 103 100 110 112 111 117 131 102 137 138 109 ISL6752
+X$U2 134 101 0 133 104 132 GEN_DRIVER_U2_ISL6752$54
+X$U3 134 113 0 118 110 121 GEN_DRIVER_U3_ISL6752$55
+X$U4 116 106 138 0 GENERIC_OPTO$56
+X$U5 0 120 107 TL431$57
+X$U6 134 135 0 90 136 92 EL7212
+X$U7 0 89 130 72 Generic_PROGDRIVE_NEG$58
+X$U8 0 97 130 75 Generic_PROGDRIVE_NEG$59
+VAC 125 108 AC 1
+X$VBAT 54 0 WEBSIM_BAT1$60
+X$VBPRI 95 0 WEBSIM_BAT1$61
+X$VBSEC 85 0 WEBSIM_BAT1$62
+.subckt WEBSIM_BAT1$62  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+VC   101 102 12
+RESR 102 109 0.001
+.ends WEBSIM_BAT1$62
+
+.subckt WEBSIM_BAT1$61  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+VC   101 102 12
+RESR 102 109 0.001
+.ends WEBSIM_BAT1$61
+
+.subckt WEBSIM_BAT1$60  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+VC   101 102 400
+RESR 102 109 0.001
+.ends WEBSIM_BAT1$60
+
+?@@--START ENCRYPTION: "Generic_PROGDRIVE_NEG"
+?@@l0njORogssFIZLP3PTubTlt9bG5vXQNlXlsMo8a8Ps4K/4aPgYbnXWmpLMhviDzUCmBx?##
+?@@uGVZnVZxrlCoKsiaAQmzQxY9xUkKDzDRFw/4XDQdJykUTQB1ZlPbDLzf2dUbZjYoTXmg?##
+?@@ab1uWVOauVgnk99PZkFAQKNmJ7so78fAsIqzVbmYdesLq7ylkMX/vp+yzuRaWi6O/BXp?##
+?@@Dq/E8nfMslyduiAETS0NUHZqENL+k7aODoglbi4kPAJOHZ0vv2d0m5JiO0z1Cjs1bk1n?##
+?@@X2fO6IWu+yw8DS5DbrdEw30edTaw/dZKt1XBeXqYBsfcdMGa/bVMmkWbFQ3TEfmQ/kgn?##
+?@@OBjmced9x5fa9UhfbqT1Z03cSd7XlbHqVs9w+TgN6SSQy6YYfD4FDBmppUUFmOYCpd5Q?##
+?@@MdxgB0GVoka80viGbFsIeoRSR8OWNZsl0jtKAJevrrVyv93zPMUTgSMNbEpYTaPxZQjx?##
+?@@NgfAwZkPIpSm/CA4oQxrYzhRs/yc81W4enHQj+3cDANJy66+3JnoQJVJGhZAKyLdbBWI?##
+?@@VyM2Jc8FPrGJ23b3MVy1Xr8mc4ZsearB0qJBp1GHe6eJChDcSQc9Irsy1zG6d59b6CxW?##
+?@@xMxXxTKgt+RXIhkexso68QWxKSggjAGJfwSx4jbDt38gMXZsvhDonMMVDXVyvYtr+oap?##
+?@@nX1uT1wQyWnnyQgZYCwa3TAI+7MI4kHi47eNlkSS8U101lceE8lmbNBjxrIoRTodBD/I?##
+?@@itkDwNm9l9ew2xCnyTrrXYCzeVXrLs6WtZlIwKTH5heeAUWsJ23c/O3kfvQ4eMbqcJE0?##
+?@@7z6MnSqdOTTLATc2Og2zJz14xRkUUhpORhfc0W7itd37mkqPFdnpwtCB+PP+Xa3FB4bu?##
+?@@vIe+Arg6w5mWpYbYc6r1OQDBFsAPGrC7tPP68LNRSIDGFLaYhh+jfLjgu5NkuFbIzx20?##
+?@@+ZRLEa+YytY4Gzu+TWNE+K7MPLMGoZSsmQ4D46oHxtMfSEy3dbKjswZL5ocxEIs9gc4G?##
+?@@EtEQU+uyVsSmKqcmPtz546XuNBzPf9ZTVGEgt37Trh9HzYR3fJBH13THy0ygbQaQQm36?##
+?@@H0EJ0PfhfDRoQskgAtfr6OMnndjqBxZSuDdgde/DC7tAWutvoHz8ymXzFtKI67ZyjDQx?##
+?@@aLV6AyQvlrzU3X4gseMVcbkpIfvL5FOIAoFPjei8oZ7xotIa2x0pO8RXjNQ0y0M8jQBc?##
+?@@HTDiHwsmpnD+uSTe+rMhexAcE+hd0T8lNbnMerKEahdCvX8Yy6UQTC3q2Bys54IPd1GX?##
+?@@wrswFLVNcae2de4mKubb7sBLdJBw/n/+6ibTbTzrtnEQJo0XH0VLLC2ch2pF+7PUhbHs?##
+?@@m2tInhMcPkywmDyxboqj7XkTXs0ePUTMNsy15duSDKFy6M13h1+1hZjwjskzN8n4znnK?##
+?@@cPoTxvGCoXE00S2T0Z+e8dY3+23VkhQsnKdU3nZP6EiZA7ARYqTtKlsuLo4T1wmVysXF?##
+?@@MdxgB9O2DZDtEW9xvTiXSayCQP9U+cjU/b4TxYr2YTrLn6LB/Ld1ZNbDFyBw5ABDBAPT?##
+?@@gpRr/bieSsvgKMKRNRdrQVaCWyTd+TMyKmpz0or/JEDmai9cGKw4hpgxtkJnMm5ik2Q3?##
+?@@M+2GtxXG1tGesHM5nK/LUTRPT1mXhNVkpUAa5qgtzYjRDa3PBuGJ+LkLuQeoFgBcPT3K?##
+?@@lC/CM5LMHpDDirqjwIApwCDy5z8n0rT7jBglkQDg0xYJ71bPkXbJB9kAg1dUVyBgAy/9?##
+?@@GQ6Wviowb6x8v/sktq9aOo3Zft0kfbBHHk74TPEgnT6984qvVkV3AEu1tVTQ+3IvMrm1?##
+?@@jvxQIS8xlaKc6oy/YKtr30TMrMqAFDDzx4jsPJR/Yt6vONqxU+hqBYho3veJzDdGHQFt?##
+?@@rxfGhR7yCD7gzy0eu+LqZ0pba+vfg0QQP52BXhYfxVwgI8KtXA15UNH9Kdml0mIC0jiC?##
+?@@7CRSlMZSFmIETnFEH6IaWrf7rqc6j9zYnFPGy8PhWNWps9RPj4a3vvn2eUK2CKjXs8ZI?##
+?@@RYje7o3mpElVD8VxQAvhYm+JAf/UdhRto6YBHexGoBzhRj3n4EeyVEidJFeOwi9QRTax?##
+?@@quxmy20ZHa+cxVkaam5IBKyQ0zjAbQaZPs2+j3GQlSpr+urA79pt+pVkQAURLhXe/SnT?##
+?@@v6H3C9AJMkC6Ti7yNB7g5DZGy0icBQn9BVKufBaYhvA1Zn8AH1xWjM37zfS6m2bpzpYf?##
+?@@HCfPx9RVoXL2Mcp9J8rfBrYWtkclRRTFDyctlts0jHpYIHJ/NeFZ1BbaOUBuRjU0JtQr?##
+?@@SaoqUN9fH1d5DoexO0axtHwpFKdiwPcyux4cKDkrubiXBf/S0cKJTU+VDDg3VeRNMPtj?##
+?@@Hjn1eN3H+TWIDTFbbxYhRESJkDbGC6rfcGRKsHhubhYsuwBcLAA/Pp3ihYBjvoIo5Xp4?##
+?@@n46U/1H8zqw9L6F1irNt+FyV8ZUpCSnFNzrgHIzw9Zi+lbtJcJlsNHRCPyUyeQ8ri66U?##
+?@@GAWDZXKB4MlHqDUMbTU9Uz4cK29jl1Mdioz6ypRJnBLge9tl6CY+33JvpWoreEDprEQw?##
+?@@BWIY1qhSJEMqLrof7Ybdkql8Q1cqIAgisVue39Kp3u1P2sChPyCPLoi8lx/w0oitshN+?##
+?@@kh6cg5FGyvHDg8p1lTvAynSW6How6yYUV4EcR4MiFnCfCmg6sTgauGLgWz3+B+pEqQs8?##
+?@@E9ojrEbMbHC6zS9tmS65McjxzF4o4MbOqdpG9HKPRLHVPHxLfqtlDzsHB/efn08ptBRe?##
+?@@ZJIuogjE5dO/AoN7dNj2V9QaYSU9JyiUCiu72LKDrwqnDGaIANm9F7WPy48iFN5A9I7W?##
+?@@HTDiH7bfLuMrkDJYbLzZsyJ44nrWMIKqr5cSgZG9rdNtkeZKxZyhENKmfy5vAREhghrJ?##
+?@@KqDbnJxNzTxSmsHmKdtJ92vlMLbqmT+eqGkO90YUAwRFl5Kion18hY6fD9aHrtVs92eN?##
+?@@/8e9I9wmVc3Nx5ANfw1Bi0GgbTeMs/4vhfACrUaJqjYVkc6X9R+QK9THySwZAv+aqBVc?##
+?@@--END ENCRYPTION: "Generic_PROGDRIVE_NEG", 47 lines
+?@@--START ENCRYPTION: "Generic_PROGDRIVE_NEG"
+?@@BFnseyjjaQD3w1bHeHW+mF8m+HHRXTa0B/N6KPV90sdS1X2RzK7VUPW3+uvRZSq8KksS?##
+?@@IVIWfXQEXY3+mBOjHFFe+0p5CFjGzAn7PaCA2mzy7PgkSFWwhRwvP+k8DlNvjfZiVWmw?##
+?@@Ngehv9/tHcE1j/GxlTGQOrm3hWMgTYBzp7q6fviNadSIBOhC6M5Xrx5e8XPzSWavUJEr?##
+?@@b/EAbsZlGJSjNT7CjkXG5NIoTi5zICqK4quKfgbjg0v7ba2FEllR5J5O5io2I2NWuUCf?##
+?@@vIe+AsqIa4c0Rh9tXYLv1RqOCvkFUgb4YtyjoQ2ih77eqG88Lsq2yg/Uegczm8Ii5VBc?##
+?@@+ZRLEb9dvpYlcfp15sGY1mydZwqGoQO/3tg4rUrdSzuot7GrAflZEPPtlyyZYxNnIhVK?##
+?@@IltC2QS6W4MhMCaM3gcW9t3VLu5wT4/6EEMDw7h2s7YkZMEVNG7pYsiQnCHV2r3a0iak?##
+?@@I2RVMeFlbkCw4wQbiu0pvPzgW32c9UoU05tc99Rpc+4qNMrKCqe2bJdVUhlDtHAl1/c0?##
+?@@qNtAG5Udfg7ML67/SSajyE5U656KC9R0jCZZ849rYPMZzzZlcsXo3w8uvhfJ7c0dIc67?##
+?@@RYje7iJCDrXGEC4BET0bg1UrDB9hzT5auxl8Su5Y5DEno16qirZlxHeNpanj63m7Xqq2?##
+?@@GhapFqn96YAhpR56uXxBAdm9ssxEh1FBznJ+smsRkfUU6Do73Hq+KQNP4pkJCfLZoaAJ?##
+?@@a8+0DAFZVv4TzQUXoj89OHXVPRTnGwg8vJxTUbQX+Yus9RiUNwGBryy6l8Fp8UdWXalX?##
+?@@ADe5HdptOT4oJ8TalqqIRDzs/4J0umvBeXRbpZtrDWIk3QwtV2voujFRZbJvH4HG86Hh?##
+?@@LboUpcmEZc6qbkVkUPaswmRoJD7kv/aFhoFUwV3Dd6mhCeYwojHpnsCIDficLlwLl8sK?##
+?@@asagtPBuoUMMHfiHhXZTmWnuDB29UDdsF3B/OGLD6ZXA2RMn6NLsGEpbQLUrhYUsfN9M?##
+?@@F/xwDeKrIGlu6xBut293w0Q8Ho/hxxwqmnwHbVxzh7/hvm4isOKbOaousR8YPrUSFSfY?##
+?@@vIe+AlPKQvC5X1svUENRdCXE51gAEcADTyrtWQ3M9Iwx9qiVFPWDLBhbNBgBnbnfzr+r?##
+?@@ab2NW6AeztzaSlj7yVWuEEqJEMJytrAc6ECFvWqEMh88nu+rT4gsTdmbvkciKp/CleIz?##
+?@@sjH/jgu2qVH0tIMJcNHroCxr0UCdxRXJC3SCjULMyq6YvCu8l86CXDxcm60kbijHA5Gx?##
+?@@UwDpw0T9h1wRPqdpuGu7LJOF6pLWfCwrG5ze0CsQAMPQByv0GCDQ9nDox/F3+I+C4lBC?##
+?@@kA120rG8EwUhtFKk+/6X0w0dTVVmB9DFf8w6T4G/7JTCR8syY/HIXar34XtX+1OU7GwL?##
+?@@lTjVjAghDeRxMxEUyhEHrurVzvPS1unGxpTOl5bMFSaHt62liB9eUihFpo5rZTUeVcuh?##
+?@@UvjWa3qqW3f/IJOir7CqH47Z56DKddtL2GEszEe0MUnNIDfHgg7B6OOn6zqHq/1AY1ph?##
+?@@B3M+h51SPc6U9XOKJq57VLUsD77KJRVBvNUA/Vdx5WRNquNpiJ/hmFwck+jKAsjlmUgO?##
+?@@6AEGMn7Txw/l9ViB8cb1LDMG0zjY2qfdQADD4LhTJ6sWFhfnWEAWNnKyAhXKcEUxsI4e?##
+?@@RYje7jXYPz4XEHU9o4rcDTN3lxgSR8sBHL7bQqrT65/2E4kcK7wOIVJYgtF2/iMiScOY?##
+?@@kh6cg5sMecN6u5DfmL6uVAGirhPENrVT5fg9JE6LWRT/99przGejDou4ZDVJE2Kpl7MJ?##
+?@@001180DUj8ur8AfkjKKDbZvsID8vKqBxCEiCF7ak9d2+k7IWNO/B0c/Vgi88BIvhkfRf?##
+?@@VAn8HCs0OfUEhKM0zPi0kvZZBVXrdTgT8Rx0PcDTg2rbAMQRdMladkGAnMr5dcepyYty?##
+?@@9XH+rzJciLruu/qBKRjuh7BnTDWbp/Qc+cK5OokeaFbrLRjy3VjK6FAGbuGA72Mty2D+?##
+?@@GhapFpaOupwf+k6CbpU4JfI09Yjw8faJMgNI3FiDjHC5VPrDqFTnqKjaVp45HjIbiojd?##
+?@@37RaF+QRnkYIFmJVi1CGSk540OM/+qWktnl7ZO5N/1wcfRX83e8p3MQ9i5Td/e41cc+6?##
+?@@vIe+Ag9Bcsh1exws9lJwJCQUs3N2T36T06gmdRA7+pQwgGtxSaj+4MDNTEFhcVi32t7+?##
+?@@5ejNKQMzAW1qOuWOb0YIC5cXlwK1d+BNrHEROfJ/AjEQuSq317IrQ49QbeV6r7331+D+?##
+?@@Dq/E8iyJZaJN98FcQUKVV67UTRawPGHIa5S6NIZ4V9vYfEm4WPXHacDzpyvDBuZYGECg?##
+?@@R5kEnzceBdsHDTtEW9SFa8wbXTZjgPJdOK9wYKl3nA6AKdwRt12bOjwps/sEpse6zLcB?##
+?@@XE6V32SUQaqLG+tjgkUEYY+7/elyT6wRZj2Xj5+81TU1b/n0/CKyGvsyVrZyVaYo5rzm?##
+?@@beDavbbSo8qfOhXa773oQlxBxlTBemFR0NM2EmhqbWxvgwwYaHmHsSxe6Vr/we5O6wTT?##
+?@@IltC2eIH+L6jEKytIocTBZ1DK8UwMuQm9xcXASDU2ZM2mXp0sXmrv3vCBFuKciGo0Olp?##
+?@@37RaF6nlcOOXaE2zQJtwuDRbawP3wyJPCJzyj8NK/c0N2tqj7l15of1CkctlH97faj6O?##
+?@@XE6V35+O5EG2Cc0aeCS/1yAXJBpn7Hw3oIoLDvmY64kc/V6t//Db6j5NbfBp1e+jajTh?##
+?@@Ecn9+ykJ4FV8mYpUpJV9z6CxV8OqWPIiCkOZeBqQamPpTG4p7ucXrCs2v1LRYVKQ2/Ys?##
+?@@+pxeabfnNKJI7aJxQAk+LF/FBe63xn8bS2hnG5/ckXsjQJd9ElRk0l5J2hK5VaZuQHJn?##
+?@@A1DyJqacymeIq7/r+cDP++bN2oDCf24iSwCNX0OJNK9skmy/PiHk/ah+vnbhp6TzIz5U?##
+?@@PDsy02vQqNGhWi/vEL+fopSxY5/LgJVtKv/g43opv64CJCobUKHjaz89+kEufXh/+29G?##
+?@@--END ENCRYPTION: "Generic_PROGDRIVE_NEG", 47 lines
+?@@--START ENCRYPTION: "EL7212"
+?@@cQINGzPR7rH4cPAdkj2vY5v1uGPDWCPSfh9/YqVyEj96YAEy5oIyPV4V/y10xonoKwwM?##
+?@@itnqvI7C2zylVFUzFyfYNLTcgFYSgpv1MsefDSb6XkYV+DeKdJLzbfPpe/EFOCfiPi8Y?##
+?@@Z6xIqdsCNlf6Gvts1siFd37yAmFVTRqub4c/UT6ijdZwvetCehayXu9aARLT/xe38Jig?##
+?@@bNfHZM34ttf/D+U5aNVN4AgJ+OgusBw7HNg/CubaLEYeFo2XdDwih3LvF+IjBHJD0X3M?##
+?@@tUs4l39Rxg2NlA3yyjWo5tPIsg/8HNVh/5bVPZdBzHkLA/7YJH6AppfBtBOvXQK77R/a?##
+?@@unaYUfLl1y6ejDrn6F7ua+AXmog02xWOCyuSDwjfRisiVlxmvldbRbOITzZW5r4W/RPj?##
+?@@E9ojrE5b41oJgHbX3Hak3K8tv9tpstk40/vRhieP6fFppa5aWAxiVX04RWXk1YfYCZrQ?##
+?@@rP6MfDsMz9TlAKcr70kq6ze3bR6IsK6ATQxb9pmM6TQrsj3+Dff5+ecxHSMJKJaSYpC+?##
+?@@+ZRLEWnTC3o9fV6aEXpNpWYYJXE4X/42OLqzeSnXAVMJ10DAdmnnMrXuaVOKKGYtBrgn?##
+?@@xt19dvGcYqKaPOy9Ktp7xl0pFvp+zBP9GDcX5yeoSg2q1CsNh4Kj6Qi/I2NcpC0cyydP?##
+?@@l0n8PEd5O2Yp3wl3PJAzBG1JQlIu7fQ/6UBout3Zc2aKnyo3DC+cKExKbcOTawi+F++v?##
+?@@sCDZ3ut+2+lyQdSCshf4LarzODuFQ26FpO4wo33j4ASXIG7PJ5kiG+kWMGKabs7HLuGZ?##
+?@@Ecn9+2U948GIbkeDvUOpI/dxqkRwSPIFUOlJl/MWEx555ieJ/5qy2nRa1nvcs8N0JrwK?##
+?@@OikMIqBk/nhmGIN/rQGkZhjlm0caaO8vCBwSJumNcRRnJctRkeyIyxV4FM+dq4bOlhcX?##
+?@@P1Rs3N66e/XcdkUmRkXi1jiyoEM6K+AzR/8bQqdDnd6L00x2EfJizllaf7rkwfNR0dl1?##
+?@@HCfPx7kEcz517UGfiebEtez7u6G/OQbbr1VsS4Xh1yy073rrkN70ipRGpr66tHExy/Ju?##
+?@@WTRc1W9aml9RHIh/AnahI+GCcNTFFQR/AQMEj16YvglO76OQa/VvV0EqxSM8zZI3qV6x?##
+?@@ziIWOcJz+pQOVitpPnOuS+5ic+0MS1qerct/ORZNIDuPb8QYoMdAXsU4hw5H37rStx1R?##
+?@@R5kEn3fShkrE/VWwPJWULSl2OMUOsUzqNfw+oFDpnQbnJ2ZB5aqAG0DSe7Lrjcf09qgq?##
+?@@gINETF/4uTh37+ufDBUIJSNnNlYldwFFbAmWfqwV759RgjMD2XVTuscWaTVlASbo8jFs?##
+?@@ha6kBnYMB7phwkLJV76ghkbcEhZO0Qyp/bc1oxX38ctoes5rJPk9pT+p1Q7pEfxbu1UU?##
+?@@unaYUQoWRNrLLWK0zXF+74wIpLwrrdYEo1+safT1tkcMSVzwxGR2bB+xIjWDK85j5iHO?##
+?@@cxNMz5E2mCoeZF55qiTZr7noaMVv5jqCX/nF+TkW9xjYddauhYJ5kdnUzH78ZlkO6CA0?##
+?@@jOoqcI0LrFVL5EBJrRl6M51eiJMnhH80nV96LgWhQ20itlr/jWTY8SSoISIWoy7r+Xiz?##
+?@@AT/MdRwUOyTv6Gj4H0osyneQ6eMgw7b7lSrVXdNwUhWaNxBIS8lTgOa4XPB806Wukjtl?##
+?@@WjxvLhLDSedOdDPgUmRfJUXemMx3uINee3/Tcnp0YMxS6evZF7r0bI4NJ7TzBaEss1B1?##
+?@@p9MtwsnAky/Cn8BiEsinINJ2Kn2EdggGbMNheasKiFnlVVxEWiEyuoLvpnXlBLdipD8s?##
+?@@fGH46nrp1bMpfJOYSJ0Xnj/3yqtrktf1B8SYjf4/oIDF4SY0D8iGNKucsWoICaFA5Zy9?##
+?@@lTjVjNTdcZ3sfjoy+6jAUby1e2N7jV4EqGKIM5Q99kJfrQUvpT4HyZKzRuW1PoE4cDnG?##
+?@@/r+qyrQyLN1hqWS0FsEbtqZydz+j0h+ORwEeiO97F0P2SDyQQRM2Pv63nbhM5vsf+p/U?##
+?@@UwDpw6Eo8iK5SJEh2LEKhPU9x76cf7znrEZeMT6JG+Wr85b5a3XkhH0fr7xw5BsPACj/?##
+?@@FOM3BIYbK+PJdO/3E3QRxxjY1uqcOslB+mFLc5EtQ9T369tdQhpW+quVjhMyihMD1mTq?##
+?@@VREQdHFcxSkQa8PcovLsiDvw78QwAWjP2edfTFzrBwdsuHYNdsDJS5JEBYu73tzobT59?##
+?@@EtEQU0LpWD5NmKa+kXov89B+SWVykkjE6Linf1Hr5ITBzWWNrtJC35cgOYK2LWC6wJNh?##
+?@@001185LteQvO/b3GhGFh3MeC6+qGpk33dp68AwoKoWAWqPdJ+pa8zRFkRfTJ/Hj8MiR7?##
+?@@cPoTxqGGNZQdAYgsTL/2wfmLydXKdYLMRtBAM+H7DRqRxN8/bYGZKwkWJj9TtB6Sf8DX?##
+?@@tUs4l71Uygs0QLAty6ZCC2XhmsrKw3jddeGlcKKMBjGx4NYQ4KiAGz0X/hLHVjipu0F/?##
+?@@wrswFEFeKIcc903TVVLj+mV6qIzkPvAGyss0mFV8O6ZlkKWr5+e0l9HJAMYwEuWpVhTu?##
+?@@P1Rs3JBQHkixORQWgy2locXswFt0awOrqJp5fiXf00R1TwGMWP6jDB4faK+qEErEG8jt?##
+?@@LLEBTdlLm53tW7fXhOhXCCMuK/ajnPfQpLy8s2JObFAHTaADG+KQE/eB84mI7bjWs9ox?##
+?@@QWaSjb4JFLRXWZwy9XROuVcUUqBD+qZHVjXf74Djs0zXjGWwlN3dYu8iapCtFwI0fRVY?##
+?@@vpjks00yaLnzg9ZFnTjmZg9nD902qbXdkp2L8AfrXUMpRFDNOzCGjTs2uEOEdzTtltPS?##
+?@@12/BVAWoz7bluEPWSVo678A3+OGPIDYuSVrjlxSTcgdVh1+zLDk3eNJgXF6vXEKH4EXv?##
+?@@3JohDmRLw+8zHREs8E6FviU42w3qORIydntrpSnJ7iKX/p2i+5X3k9adBoBtbKXLvdvY?##
+?@@eUe/4QojwmOSy3iWKbQt06qaRGatzOYqTUBnSlD4PpQeNHk81HUiSjWyASSfBuc3wMde?##
+?@@Qm6l5e0fVHcY3X6AUkor3ssT7W6ecWjkKne6kHhnhlrh6q2Mts5SGhIfq/hLBI66PoSF?##
+?@@82DY/kwVWM7abnEdNqIJ+LUDHd0k4bwUGSAhGaKq0A/r7QF6Zdsle4HAjIO+YIRv4sbM?##
+?@@NPaZEIbG6JPhizl348xzDYZRzUcL5deD0XCIHFys7xJQync5iexNqWncA9kh7+2hyNay?##
+?@@zRkC4DbeA2HivqrN+L4pdG6b16G6yRK0C3FPvjUlvfA27R6QDcqfQ4h1iWxMkbSoL+zf?##
+?@@rg+zLSyY+FgMYTufkNzH+x11yEW8qlT8FpxNfshCzwE6JndwVQpOMmbM2DUz3E1UHnAb?##
+?@@F/xwDXIyAhYyzvBXFtZIHfk/pOiTiK/qWIbonu0UzkN/o0AbBJFkqAoycRP99EWBYfHO?##
+?@@BFkFfjAfb6Bo8U0TwN/o3aPO5zfAqXV1apIoobCcvrf+57LH4nKi+Nnx7fR8wsIJLDN5?##
+?@@mVoi7db4g2htl1OdyyPPd7QGQ7obQt3w3IEOfOcFAV4Ek5kvH2axDvJEFAaiVFzkWIQU?##
+?@@SrM+qEWV/YSIrCzOHsTLDsMaO9xlrOmqRfEllgW6rvpcCV5r6hYgrTr35NMwy2s1PbyU?##
+?@@R5kEnzC5Q5NypgqHUzPHuJf2wsrkGsq9N8H8xd7iTu+xGGFihf+vXqXf3/rZFKLBHJA3?##
+?@@FOM3BEGivpOfJaImj/27AGraJepgK8vyjK03yuK97p7+zp98vW0Wvl4/8jkPEuDGNehj?##
+?@@kRWJKhHYxgVpmn1HokOFyUznUZ74wSxAp7Q6+VkushHz435z+t1Vplz5rEfkbtQuH5Ur?##
+?@@hre3XuIouNAOEcRkJRHVBScCoWAE+pmum1fZZh3QDZ2SXebDAeYkBYmjvBoJJOL07YxX?##
+?@@R5kEnwR7FAqalWL2K5bjtHHrFooCpCAMSldbRG4P7pRXEnFWWbF530/wV9ybSZY7K1AL?##
+?@@sCDZ3pVF57H+NGwQ2StJsKMVCCfdTz9t9SOBOsCt9oUGKlZtRI2VDGDs5JlsuBKwT1P/?##
+?@@vZDRWnj7972cmHDKJ6CN1AwBqas87eEB+QihEnRHdsgQleHVrn5CeP0j9Y5Cv+cGxDhs?##
+?@@WjxvLn1yjgW9KZo8KgL93sY7MdGKrQVa6CS/TI5p9YbA6Yn0bXiRaMsxikl7LMyeeZm1?##
+?@@M+2Gt+d9aCpcnUHYB59pnguh4u3gdmceGIWhFTMrAgCSkonIArZmsUTTx67o1ymXIHCq?##
+?@@3JohDnPb6bvic0fH/ZNdXjf9xLNGpw0v9yXuHw4KU/A1Ssn4bLhFtzXvebSfFQBbZfpT?##
+?@@Ecn1+7HGBYL8nIkOpjecERWAmGn5xFPXeo/aoUf8sEZ/qv0kCSkpe850HcE7tT+u9nxq?##
+?@@--END ENCRYPTION: "EL7212", 67 lines
+?@@--START ENCRYPTION: "TL431"
+?@@3qsuvD3AcmH4HYt0rAagLtbEeVW2UhAn9kyEnVVnU7ej7IXTAVePK8dzBW8XJ+gULM0G?##
+?@@Q3efOWsiG5z1mn63qFzUVDmUc3DMjY7vmdYmFJdPSV18DDdH9cFKnpQfoklemXuiHcKE?##
+?@@lC+jMeblR+tntIRh+G0CIk+ZNcvjCVjFs07fHo3K468gm0x74f9zTWGkeQym/5oSeaOE?##
+?@@dSVygNNERgvXJC3yF1OMUgsSXsCEjxe2Y/0lXsZxsUx7LM0REuX6QKUXIOuEMeOPSCNE?##
+?@@tlRL8NW0A0egYkNDG3GQumA9oRX1NHH/tNelu4zqVwSvBuRvnAOBZgjOskvR6kQLytRZ?##
+?@@C5WL6RSJQuyNqfddLC8fiwGW7RudAdk2tqCvOeY4emGTpYav+erSqGqgIaku/kU4cSns?##
+?@@IEocKFP71aofN1SzduvYhYuGYvdJ8wdrfVKX/gnmHPDpru3GIDhrzfBxVShnM4kBTTRH?##
+?@@JXV74rCaN5QXZ9r6/qHUPq5cG3ZlyFYb4LkExD0+NYZlAzuQYCIVVD40Ap1OuRJyro21?##
+?@@OikMImGpOf6BhFZVY/287UWjlExgYE70Eg348vBy8pIlNXR2/2Nk+vGVbM+lcoePkAqE?##
+?@@B3M+h9gD0/JSO0lSLJD67HQIGowRhB4BqSLkUAykvo/dECYdbFlMgW/mc6M3WgGaZzxJ?##
+?@@jOoqcFeH7c8E0PVApMaEkndPeJASSZhmDX8pJL6C4IAk8UjBvBmHEdAkjLfPDRGSjLMo?##
+?@@5ejNKbkp8c05VVxSOqMQC5NsVDJB+lRLOuhKkftit43LW6pgbjkuMXhzI86FXDEQR7k9?##
+?@@7jV5RCM1MFQl7N9LQELbJ17d+IWGKCE2eCFI+j/QyXMzdxo45Nrh8g70xptNiP0CKJoq?##
+?@@25IOtdoJa0O9f/saZ8Hc4465+o0otN0A2droRm/DXDAcryOwTBIocC2cN9cEKnpIgRtJ?##
+?@@mFIPlYtpuERn97kM5sv85C9tmSjeTnnObgQuw3oMsp9q1svRUG2ojez2xWEpcGeNFRb7?##
+?@@/baXchS7jETHHgZqXdgQmTfOf8dLbZRZAAwzzCYsQRlRG3qhz+x4yAdVFM/CpWOF7leN?##
+?@@cgs5dwb7H92zxS1weQletjlkTFO0sSNudc9F42Al7RjOMewmf7pVPyejnet+et6SkkEA?##
+?@@F/xwDSlkr2Xz8/9vuxsjZX7rPfajAAIQjS7gEwNWWlehtG92wj+/fyF//GZK/y6N+hpF?##
+?@@+Is3uA+LOr3li5t+DdYVSy8wQ611n388cm7VW1LcY2NNNx0uy5ziBxlUhztqna0pVezL?##
+?@@eUe/4X3W+uA+01rrYLYgv0VURjVZbQJ017IAFx5iXBn00hv1/QHWn6UusBuhWWliGDtA?##
+?@@itntwDlxV8sP8/uIAm6hzYGS+IhTA5jdYhaGrgj6XkYV+DeKdJLzbfPpe/EFOCfiPi8Y?##
+?@@--END ENCRYPTION: "TL431", 23 lines
+?@@--START ENCRYPTION: "GENERIC_OPTO"
+?@@a8+bCcsIY65yBux049J8CGHSS/VKchuzuRYmWDSPXACnmI0IpXRMHU8LmrbgtURkCJMy?##
+?@@tEIMO2ZBpk5POXDT4Rc8sUXQfFVky9aIlAkSVT4wWf/ccl6uO/VBTF0uQDAOsAh7NX4P?##
+?@@Ue+kELN2jk0P7DKqqZR11HiScZFCV6bnnWRNLPUMnfC+iu/+jI1kPmKLOQkLFht/bzGB?##
+?@@tlRL8LwRRlTofKBB4tO6csQXVqYlIhp7rcYRxZM+aVQc0E6gVwvdEV4OJgXAEk82n+rf?##
+?@@rxfGhYKJpeTEtNbJ3FO5bonx6ReQ4IaKVC7oubR4vcu+pg7smVBUIItYrt+zkw3A7YgT?##
+?@@XE6V3xmMaFVf7NWuApgJX2S4RvOa98rs6O/eOoY0CJ75iWa38etkpVoBxpSti4ehdV6E?##
+?@@ZZtB+ozH0guDFdTbGYJVbgLmzfkwJdKgrOQiB63TqchbZBJEytH7pSbOnEyOM6waTscu?##
+?@@LsIn/ml6qP1QVYBtcFXClhsXJ1p3i4uT9EwzBm/wngO5wTTpoFyHGrqsTBys1EqkqEiz?##
+?@@C5WL6QIVlK+2gzvGuhoDh/iNFushmvxxMYoA7GeQb9R2YJtDv1hjBphVZxaaXy3GBKpY?##
+?@@2HjVrEP6aXIFJphJ5RX8lq3V+shDw5a0nYWf3cdFXRrksMeg0cel4xJo1OZverLmc5Jz?##
+?@@9XH+r22egt33geRSij4TO+np3Kms23AgLnFArlYqyvEpRoAHh6NHBdYnj/dfubFfmIsd?##
+?@@IltC2Sgy+d+EGI04ODWXWQ8pd4KPTE3IA15p8znyjP3O/mbgpnyMGDmo7UD8+pUwiqeq?##
+?@@m2tInlHY/6H9P7Hx8r2JLFvOlPR0+vOkRzexU79zi2b61b9etcbyVp0sECqy/5672+Xe?##
+?@@LLEBTczokgkbXNSUCLR9S3sdnGzhr7RYeOCKV99Lp4nuXyKIaY0NPPcLFg9WIqQr84JL?##
+?@@kRWJKhjJN8/uAAfQiBEdD4m0ZCyWXGkQZseN/j2+h0839BhpHdzSmgXRVUHuHudCzN5t?##
+?@@cgsTd81ok1G25Ut4wCDrNfGEGvreR9SSWBk55GJthkrI12njcVpZ7bbB5ha39BXTsUuw?##
+?@@--END ENCRYPTION: "GENERIC_OPTO", 18 lines
+?@@--START ENCRYPTION: "GEN_DRIVER_U3_ISL6752"
+?@@l0njORogssFIZLP3PTubTlt9bG5vXQNlXlsMo8a8Ps4K/4aPgYbnXWmpLMhviDzUCmBx?##
+?@@VAnjGOew+STwmzNB7mEOALGiqHzObVBIR3F5sS39+A+o7ikTLRTYTmqQ68XVnr1BAO5u?##
+?@@ha6FBOPv7GSYK0W6QuGDPikuJGG0ykO9R7f/hXMSHBGQpywSvlwz/TuL/GO1VG5JofXj?##
+?@@wrswFDIcJSePbThjejq5jqdL45iW4f2EBT7Gjns/FqkIthMUUcQOcBn9fwRnHbA+tJeS?##
+?@@94IkYNy91xogZbCTAs3xFIUmrVFwINkh2TGjbyo1oGWbQQ3PlElV9a47RY2cSAcU8dA/?##
+?@@mFIPlcSDc/5qHYm+IlRK4PJ7h8ZpD+dtRUE2kjZTxt/xPQU4+O81eJyMEuecNzzJAfPB?##
+?@@cQImHoYpe/WvKH7LvscgvPA2RlhvqUV1RHVC15zuDh8oCHZxSH2XSsK4CyopYtZJKx4B?##
+?@@oqjOCAjaMpLEJ+t510LCWPBaArpW7rLGfgXgAyZa3E9tlpzUXbgECfposGvWNNnqf0Fw?##
+?@@00118w5f8zK8fos3xkgmNAN2FtOvCoAyfet7krhs5g5WKu/rcfzoDeMHkx3RDIZ+v3wE?##
+?@@aLV6A1ixMJBhf1vQ99iSy2axgBQ/vXu++9aangQlgm4N1OCS7KUGucL84BbR1mdGROSU?##
+?@@tUs4lyehdZas8nWms1ymGMoYYAzX2SfbKo7fU0NjsVTxY0g3XA9TE0zuVQ9pDm7Bt1dF?##
+?@@+pxeaTRwNFp7s2hIoRsgQi1nUxuXLFU9fXs6crmUoO9h80vuNBDmTBO25YQVOe/r+WQN?##
+?@@zyspka6Z59W2T9wqwTDib9XoZCIY+aDwgFYQ444+oTFAtualeAsegLJAEVdN8JG3l8bt?##
+?@@vIe+Agk5RlZATpdglrMl1PBbwLdan4F3wj2/NruyB2qnTHgNkTwS4trV60X2kWIzClXU?##
+?@@Nf6taIFC5dkMbFQgMAmgSGlFmb6A/Maz2g7lz0uiOh+tC+YTgWyYIGFJgxSgIevVzuNq?##
+?@@asagtMTu74+qnR6mKNkg5vmvMUDxHFa46tZi6318Y4msaefmRKDGqXXGp0mzInZAWleg?##
+?@@e1jlknWlw/HgwFT3azTklEm325Cxeb7viKHQdr1PnFwrpZjwFM09lrqld+f7vv+FiuiP?##
+?@@EMDqovW/XPSo5sSiX9oyOwHd5kB3F5EC9x4FEwiaCW7PF/9ZI29mfNpppfjiM94ZZ8gL?##
+?@@xdVqHWCaOA0w+YwCWTxSvKbNhLDlusQQ+h/bxIag6aKfH3NR/j52QHM3QIprIGGd3O81?##
+?@@GhapFumQsl6NOlZpu96reOwEJRv+DRZcfpcmQGLMLTvZjuK7GI7EHSVxCAgt34TVxtnd?##
+?@@h7/Ktl9w53Qw1CnSWkhHQd+733PPhxsYWfQbHY+PJEHaYHYu0f7dI+dN0nAFIEVblVzF?##
+?@@pLn0uRzIQCcE4w2tPpObXRw/LFh18YS8DS5cmZSVXtQbUIODZtJEL1+YnFp6y5z/jWqx?##
+?@@XVaoN4flL7Szju9DRZ6A4rLTCZlw86VQew94g+iaDo9poyZEk7t9xKJlUPBjzc9XyL+9?##
+?@@Jn2OO+iSKOfDjiLrQESctMJ7Otm/FFSKuv4lGPnaIZ/GKLYk8NKLWq0pe59T0TVCSnU5?##
+?@@ywjcMCZs7Bw8UrRgtKeJg9sX05XUOR4C8Tniee9JXGfMmrZYAc9U/pHmCca/7NP9OCXT?##
+?@@0DM86SCzOReqHnMq02wDNfPTX9Q0HQyfmpPr5LshPMYloETtd2WJnlCdSdvguicwuAIx?##
+?@@FetKXOp+Ig632ZgxtBeq49UAcRpf9qCIKSlwdplo2pwYzv2KcuVpZQz9DPJuim/TdIoB?##
+?@@YoEI8a1FpdySlwThs+JHPP9lksWOwpB54zQNXmRWaYv4JSIem6kGZRs0BNZ/zs8WrRkL?##
+?@@b/EAbj6ifWthIOZaj8Hf8lYRuvJTnTERoNnfAYHqogJwvBa4wob2dvPpEY5e76L39/Hg?##
+?@@GAWDZeByCwhqxPQkt51X7EdTJor22pvx8MUc9+wHicMC/G+SKxOOn6yviicIJ5ZUoyw8?##
+?@@kRWJKm+jlKx16jC6O68xX3BIQOv7/loLE9TikhIpuw9u5vBqmsWTDPTxn78pmKu46f7l?##
+?@@KqDbnIp8/yZPheGt0EC1It5ifc2Jbbo+Tv+bA0PkmQEH7e+gP85t8j7H4Z6jmV+bXezt?##
+?@@82DY/rq5qVsYE17hr8gmTlgL9qD4Bbm1B+a9bOAgEHnTXzHpQl59o4QUEvVzdLHgytt/?##
+?@@HCfPx8mTBpJxOj9k8T4DQKzc47+Bm5gXIHWMgS7iUqGaDkW4xzoftlqTRFV10x2aZ9Bf?##
+?@@xdVqHcyz/Irr/4UASi7EN5AhjvXGwsJiApxmBbNyoH4o/9ox5tkesT5iIEQYwyCNEeUx?##
+?@@MuVzX+U0tCvhCrzdP2hU6qlwF2ckIATsG75pgBcURq8g3i2sdMixUMgANmBqE9jI7FHk?##
+?@@K6ju9LNWJkJmqK+3UynAPtGsbAUKzBrZRE1+iAzOg5I6gurbymTjraQE/PH5KbRAH7AK?##
+?@@BFkFfjwA+v82wZp/q6sWXPChPvOUWZGTmfgLMwOw0c2nrmD15CgJAQYs5S50UQ4Hk5wA?##
+?@@mVoi7Ue6uExkZdlp5KU8i2Q5paYTMLwvARIKri6GwcKPL/N8F5cCG0FQPqOw3F/fevs2?##
+?@@gpRr/UF6IZ3xYmj3HHpdZ576bHoveR4ZHSS++QgNl0B5QYHPQMdAEwm3tlcdOioh7pse?##
+?@@D7jXSuZEjZuJcC0zpigmu5lX5wymFg9HG73KIYuohvleR1Xn2MHfhYP0xGv5QaeQXehy?##
+?@@7CRSlGFurWjyKkjSEsmEuz/2MoFVInR+4lfIjrAA6w2DIYDZVo25t8veus9eDuuNdvTB?##
+?@@rQag1JdD4qaJ2Ttlg93bY0UAtYG3VnOlseIHuTOJm+5rmcw6UVI08IphaFj1eBnE9rgQ?##
+?@@quxmy77kd/f/RKnepNi7MyJwfjO5BXVRf5JwlztNijuYpNKV/aj2bgXHfb53bbTeFeEP?##
+?@@UwDpw9kJpCrQBM6jEx6eZ6ODSn+x8TgUwCFgIQozPUWBZp3EtEiGgUjACn9ykHuXn+/g?##
+?@@DJ6eQUfppWbFvKm8hxa2GgdkrDECWH+2HTV9f+ZscY112F/v1oG/QuII5FsaYgRLygc2?##
+?@@YXn1mMR7MMRUrxkmVOz1OSFmC7bMpPmvIo4Njf7e03jJ5WCkx56snI+EgKe5Wcj6OwYe?##
+?@@9noRB3Fa/fhsF4F/fU5nWqdEhXF7xPl8xl9RuC6UW4tWPiBP88KLOwNOt5drbvcxXP0k?##
+?@@x+aQzmNGIoS15jUbwIJyJGG9VEXh4FAkAMuDKmrhbD8thLtfdgL1wM4Oc8Os3NsazFTx?##
+?@@+Is3uIMotg0My9xypKO52Pa1BU1wES2j8w88XAVBCVwp7cXQyloAzpMqQyitm2sP1DMQ?##
+?@@/baXcujcGvK5GstOin21Xvf5fxg2FdJJBFd3SvxnOKB7BzA3Dkl7In/7OCy9jco8KlTG?##
+?@@BmorL4KotvY2kQ4o7NSDbqV5ypWk+nZ7MF6cMroKmU6kqp3Bif7imZj8N7LEttSknbtM?##
+?@@zyspkZiI09YY0OoT8jTGALw9QTOhQRJluNIBKVcuPn2FurBIUc4iqwP9xbFIlJ6YJB2H?##
+?@@yO6jJoX1Cwm85sOiG6F0DK+jGs1SF7KTvdpwTn1cKj1XjnxAOXiC8QE5UAL6kKKu3foS?##
+?@@jfM9yZsiKhdS6vHlPrTGvJaOAbXz0Ie88viCW8huNZdLQYJiFe+6uCwbR6dyYra55QET?##
+?@@1meu/DdhXZQplmD4H6Xrv7ZuMp/O8q6zPhX6PFD7EvDPdJW5be7ZeHStiRNhsgFmY38M?##
+?@@f3sx8/yxRsi/oTYFteKJ+ay6uTC7bKeXQBcohheeM68agR21HO+mOpL7XB1P1xXbQxYJ?##
+?@@hKaRreztp2cyrihh499bw3LmBMR+TsDx7DYRgfUKLa0Cc5PoehCCvUD+25mBW1qS7XgC?##
+?@@beDaveFwcYZkPbrRcopCqSTYLNiu5zwbdMPRQ9OCJFMwuNcA6n+JvEYyquXhi1jFBcR4?##
+?@@rg+zLaYPfoiAawjkMMiNhSGaDstRYy6OxjIxp5xjhpipr5NzvrW6uDtVlpiAdwePj4RS?##
+?@@E9ojrMCr5iJytX/sKyir4bYdA8ppwhZzhba+JXun6yVhQ79+tkA2ACk0uyEcoXAqptMX?##
+?@@IEocKCDcv4zlDc+vDNnuZaXLWlmFQtYAZh0ACPlOO4VAzLFZFg/no5v8i5OK6W0alCRO?##
+?@@tUs4l2W3ycyuQgTjc85Av0xyGhzm6Xj2S9SO+aGoMU/luyXLeFK8TcM7s3gHujFul7rR?##
+?@@/r+qyu/lRHmV3xzx8BScZrgPb5XFS6DQHf0jk52OVcJlPxd0pJ6WY3Ol4juJi8BNTnYF?##
+?@@T96dYn1sNt03WScxoXa2KGM1VFYlWm7P2Bu43XotlKtQUIlEod4SYepiev4VAmmX/eiN?##
+?@@IEocKPyoaowYMoc/hETCBdIrwW5b5RQcWfIl9taZiD7RRFAI/B99djRKzMHE70E96HwD?##
+?@@beDavYGtdCulJhGCBr0BeOu6yMDD9c/UM8nUlk9cKsGgOTqH1Mz+ZQJ7DrtCTwN7w7cF?##
+?@@Ilsw2azpvv1oVOiXcTCfmp46R2A8Evc6OVhFAt96XZSJvr1iEPRW70Ho9T2yu4FO2qhU?##
+?@@--END ENCRYPTION: "GEN_DRIVER_U3_ISL6752", 70 lines
+?@@--START ENCRYPTION: "GEN_DRIVER_U2_ISL6752"
+?@@szr55Kp15c64/BpiGdreTBF1ahn7OH9i9IhY04A15fSO+/X9sB0bnAWBWkfLgnyQrz9r?##
+?@@iMjECxcpVzt526pQh64ca0wlW9w/4O4f8cMsCqsEdzF5C2UnX+OmDUOQrh9/3RALMrHQ?##
+?@@JXVc4GRePzo6jkInTytWjqUMUHAebL5a+h9n4GLfuyJcIvd3sXvJ/0jtp/h8QyMQbGVB?##
+?@@MuVzXxBURhU5trw4K2UccTnVAQ7HnhJPbPkmTpmwrdBmuMPPweZBOCKx21Qels8B7YnU?##
+?@@rxfGhQXa/BRjgR8R92HDyruC9dyWuNFZi6iOOmYwvTJvchB9p5KOMFcPemhxHlnkc5W0?##
+?@@uGVyoaZFGm94kp+kPscuISk166ODClWhIw5cKpJcWwUfjj8SCLO+tuFsY9XM2uC7XhRt?##
+?@@xdVqHYF9ZACMsNgSRP3xdVeD7zWGDEWpropf5Y+f8NQqbMCmCCGzUakBXarg+QOmTcof?##
+?@@bujtFTeXgl9J3jR38w0+DuqxGyh+1j8mD0PdT3LWDHG6Okf5OgmJCi7QFQv/IzJF5dE/?##
+?@@A1DyJumPdZO6PUh7nvmUGpSp9JAl0fo8dVYLpT440LQEEeo00xv/7raAZfSvpaV2E6R4?##
+?@@lC/CMzGhD2Ae5e1VhhrxYKnJstq5hTshhgha6QjEjCZ5mTrGKOoNVtzpwKmmxVHVqmE8?##
+?@@7Sxl7EKo46D4ejPKmoPGd5UMQ557EsfWa3tb9Bal0Fj1F1ZDtXGLN+dftC/mV0TtYk1e?##
+?@@LsIn/qqYpg2TLJh1/2LgAQC8Jhu0w8OY+PJTxBnUb7oQQyxO0iu4K1zZULf13zpfpnn9?##
+?@@Y4obScSWuZP48JxSZAo8WWa+lNfD805/J2I2BokVn2mrXJ19UknVP/VVK7T3IuXkiyJL?##
+?@@jOoqcFaWTRdV9frDXWmv1HClmdU8HY//lLXUcSKVA/X7wahboOn67uADc6ONr3WxP02m?##
+?@@/baXcg9rdc5qgFOAiWsP423+9ImQUyf9EtLYmss8s4tR24gbfKIIpYPxv46epENwCas5?##
+?@@WjxvLpb9tXcE3d+4qXuO97z2e6/5J9mUUK6vojvlbS2a8B5mBejgiY6VIMBKo/rac79w?##
+?@@cxNMz95eEkWplJNdIcasDaJ0NbszmannKsj1BGSZh6/5OTLK2uieJ/joa4IeD5ECMFp1?##
+?@@/K2EGmCSYHs7YOZ+OCI3Nf34hO1R7xO36bA83FIkHxD+dmncYbCqcMh88hsQw0uun1Vj?##
+?@@PUNFK+PLiLFzQoz30e1ZqZnef96oq2Oan890bP9echj/d3/ahE6ilH0oPGGzv+YCiMDm?##
+?@@LsIn/q6DYFLSg4AT4RkphvkQkVtv49gptikR5iIwGeFilEdRJFMidXFDuH7UACSG9FTm?##
+?@@J4ahk1X4j7vTmHJRWmNI/VCBdE1bSePXimTpyobHID0s94Vj0gUp5D8BK7S/P630OuO+?##
+?@@mFIPlfEtyY4hh3pxasihv12g1R4hVbYonosHvmOv4aA4sDxuHSeij3H0gfq78oG3GUiO?##
+?@@HTDiH5jjo8VLm7Y+tSJlQqCMzub6704pQlgYI+/MTN5PkgPMJf0VHTWrRTIemewQKrHm?##
+?@@bujtFaVtw11EgSD9/b8lgZ2TlqQeTvBNkpgd/pFNQ0Mif38BjNRgZL9Y19rW64xttGYZ?##
+?@@ywjcMK/OAB9Ql575+Rbj8V+TIjnc0hLTVwmZVAGIPOHeUu9cPPO5/Q6q6W3MXkTwg+ZP?##
+?@@aLV6AwWxkDPtQXCrczmDEREpEwa/KM0ly4u+fXoIBJv47NSuqIA/VbB4p1stqugUE66A?##
+?@@lTjVjIyt/gd5Ex3Sv3u3zuM3ky+okvzPAF6gAcXFjBU4DJptrRf8Ih+kucXpt8EV96z2?##
+?@@/r+qymYDW9YGQXNlyugZ8MpfsJcAe04JUpBQOFgty60YJyAiqK5qM2F/gbcaAKM6qUZL?##
+?@@NxDTGYBUhXbcN+pt/Z4Qe6Y2eDresCqKRwT5COFC2yYeYTrlJraNQ04UDMyXSs82eO9+?##
+?@@YHDiQPab29mIacZa6l513LUpsKpy2UhHKRdmbT8TlmZQiiAyjgbGUnA5fXF3HIGSI7b8?##
+?@@vZDRWve+gTIUb1BRx8gSAfdmgvVBXMq5yH6SFqA46qUTfI4T+cXvisoWxhTpRKNvfle6?##
+?@@sjH/jvwhxt+L2ggZPV8XQJFKnpJ2w8hAdp04fGU8ktHoy6CrxinblClvuLqruDY7Gkrx?##
+?@@94IkYHRpAX9b7dOz9x10HqKPkCImsZY7rKflb/Qv558bncBI432QOBsy0nVTnuFFFxtS?##
+?@@aLV6AyPikhn7UxO6pMQP0Fz5Z+bHiKlBkbCy8yh4kJEyF0HyPsGHufwXnv4NgXIKVP0z?##
+?@@nX1uT6GI5NJArQXgUryWJGZBKOLhyH7wM8IcoyH4iFpEzL8XzePeWQ1+mhsp6E7gqnCT?##
+?@@Hjn1eDEjJJX+4X/SHvfSj++ffzAFlQsPW/0xxMLCb8J6FhC6GH18sp/nzmGJSuPIlj6t?##
+?@@J4ahk3uRdGORjwo+QNmuFPlcrDsTYNMOJGv9U1gWOYu+6rGPQHeddhcm0arLRWbopUXK?##
+?@@vIe+ArQ6zDRXHu5eGgs9t56HnwR6TFtb5TxIvjm3/ZIwYQZTWdGI3VvvitYizseV1280?##
+?@@YXn1mDzOgCsVIQELrHQRNNlhtqBxws6GLvsmq2Td84EJE3VPeLBePiAduXHEDc+BQOs/?##
+?@@vpjks/xyJGqMRImBAlo1sRNdokswbor5B31LNPrt2f8hgMgqgCryh3U5Z3hwMsHIWexy?##
+?@@NxDTGW7Zs+SL68RvYVMxz5mvLW6Rj+m41eHH0w998/abpWO4VTNg2M3wUy/vra0bVs7c?##
+?@@hKaRrVnQTppRHgC45tpPJgr5s2uOBZ4cyO43vs1lDqX5seiFn39CE8+sFB3e7X+5GzQ+?##
+?@@uW2F+WLRsB1WFr86Scm42uZlPRadUFNM5R3VAUn01AJsu1huNVMbuw2MOeKpRjmuChxW?##
+?@@mmM1RTL2e1wtle116dP2KJvJ10MEup71PkDZQsvJoudEKaXZQRH7eE3Og41XJDB0YeE3?##
+?@@5/nz2sBWSFpf5PPBvTfCI9nubsDzr/hqCNjjhAImpDjPwhet2/iNemsmwcEH85i8qQQL?##
+?@@3JohDoz6lbrcb8wKqGW4lnMwT0SDhdROvm5mMOhCrwG5mXJtAV1MpAE93P7DHkk7Knny?##
+?@@4cWAyHqMv7s/q1NSYal7K6XJrsQ4hbQxo8ZFc/HZlz6O4OSkCoVjDruby3w+Fy3DPP1B?##
+?@@elDSOtwqqPaYld3PKu9zZFU4v8SM9/whEmSe0yWzyN8Lc+K8XVG9peghULiAuYbcNunm?##
+?@@6xs/O5v/p6ZXCWiWCE6rq4jvbaMYhTnOLc8mC2U3rMnajlY5f/ZcdOvK4hlKN9TpapuX?##
+?@@/K2EGq0JEqHYkqgD/vm65RPenmXgm+bLIuqzG7bG3xGgl2GPh7j4NneXUz572v/wv4xM?##
+?@@nX1uT727KkxqHB0gt0bJ6W/kbEXvpWZtYowdlnk4Dja0Yvgz0g5Yi+NmVW0fzdgpAUS3?##
+?@@cgs5dzufnz6Ehj/DeYWLoS8tf8DzRMCZZmPB0nhti2memzx553uWU2vxmMG/31YYXwWD?##
+?@@S7tRAEeggKQFRJABnMg7x2CuFDwzUwengbeAm66kwcH0MJCN1Tk0SK8Q3zzV0GkuxGr4?##
+?@@3JohDn3b8DYlpXRZV50A9tXkFpWUGwJeGjVB1tpLyOvgT/KMyJTfwZFuGUhVQ3/j6rbn?##
+?@@0TxPQti3HAMJM0jEXFIAMrG4sYH2btPeWSratTR1mGr0xNwwrnf24HY12HoRxuVXeQa2?##
+?@@WjxvLhhr6NTDsslHHEMs3eLwiiOok7aZJSDbg1L+byikO1kr3p+8lZzVKrrOn/uA5BYu?##
+?@@l0n8PNBNGUcLlMSOKR1zhkBlKGp7OVqDXePC9uYg/Ss17CkZqfL1Tp+RIn8fh4sBLil6?##
+?@@MNNNrrDvwzzurFV/i0BKUIthv+Qmq1T+GKp3IfXhCuQeJmisxQZW+/wt0tFBTxsBhbKr?##
+?@@idHwZ/1q21ET06OwvWE3/ZOZOcaLhjLaDFgImH0XdTu4CWdDXDc8OiinwY44gpJDfLmd?##
+?@@WjxvLp87vLYij388MKKg+ck1EntBt9k/UWwvirTDmQ92WwXaVG/cI88IcS8ffPwv+4lT?##
+?@@t1xeSIVvMXdOssO8ObazJHduBLBA3FpY/JM82h6wNAtDSC9lhTZFrwXVXkJcauX/UH1G?##
+?@@ZJIuoqKszuh9w9HuV1vzJAqf1Yk+QK3YfPb6XAqj8D8bUBNSRTnTXN09Vvdi3NZYJFtU?##
+?@@ha6kBgYMvTEy75U1BfahOqMkSTrOXg/u/20oLv2X9kiS4gG91GFwYIUNOc8WY9KUFSJj?##
+?@@jvxQISXm4HPJdco/7rKbAmI5GEB0PdPLhGPUimQF4aX7AnpezJ4/MOgWffFAT1dVfK8q?##
+?@@rxfGhcxVwSYxgoFmhDvlFVsSqGrPa1zLbbZxCQbHG+BIhjjNK1MErpssiDLTvaGqer8/?##
+?@@pLn0uXaIBoE6R+BU3hXkNdkR+Wdm2PYfOc0Vny4B47BdwbTy883eModk1MJJuiS5epLE?##
+?@@eUe/4f2WJ8/LvXRdCSYp8ME7peY7BtYTM8kCCPQangucDghuBnHfVmrPbHOBWBSSjqi5?##
+?@@LsIV/higEfhRk1fk9HNd9S60uU5DAOFNULihHn4TKRYzT6S1khAjL1/8vyrZ3QpVIZoI?##
+?@@--END ENCRYPTION: "GEN_DRIVER_U2_ISL6752", 70 lines
+?@@--START ENCRYPTION: "ISL6752"
+?@@e1jMj4vLgLXXy0yMYZtZUKWEb8TjgYYwxi+/cwxCl6iFAxYiUu+yHc3Q/kgUjfwZZoB3?##
+?@@PDsZz0eMzhnZ9CScMbRDlMsW88Xp1i43M0sTiGlwHxNbzVxsKdw9zy1oVuqHWqszcwoF?##
+?@@beC7u0PLwFqAhLAVhTOP0nTGcFfOMyLkNJGZW6+FRBVDhl9ruySYff9kZ4lnEFs7FBF6?##
+?@@MuVzX+Jk2R7mrtlUBff9qZXNlwJIcHGYZ9bsV+MqqspfdHP5b3m4hbmMrA7n8c425L2N?##
+?@@Y4obSWbPXchKfANf60eNQWYhWRADwVqY0IhtXdwdlzJPMgfcUmMoYp83sH894b/tgQXJ?##
+?@@zBHviPZzKkuSSRvTNDU0cZR6BVXasVMNz0ZVKuOxPdRFi2sIiFdMs/gqP6MxoR8HXwsd?##
+?@@8U+yTh5H4U+vcrWtWgS7YYJL1+lby1nCPcvhpNrIJeGnML1tgmgH0iNaR5IqAnpebjrR?##
+?@@sjH/jvh1//XYkuj/xznntX+sRKQ1H78WRSw6KD3kk9m986aXR3reroaENLFsbvB8h6CE?##
+?@@12/BVLo0HmeajG4YxyJys9JY9LyM07B+bKVzDb/A4FGeA3y3ibszt+9wrh/MHseqYzk1?##
+?@@GAWDZRyx0Ah/0DYvi3Ihw7MlOTYrtUrUs6trgMihVIfRq2Z9kpVagSaOOx5LXr1VIYr+?##
+?@@7Sxl7ORnNquHvvD5f+FLDF08pNL3AvbAXIKT7YjFOk2b8zjyd5D8XpeBK7Ji3M/yiuFe?##
+?@@UvjWa+V68fm7rOwmvrITCZYiTLfpP8UV7E0hJ1t1azS7s1U9hutkL6jCN1F4Z6UF/lI5?##
+?@@M+2Gt93bIzJk8697V9IVZUdt21WsTYZU7OUqrxzY+ue4wArifhrqpd5DqbL+CbS3EDrY?##
+?@@PDsy0xbg/5gJBr6/MEKSq6pv3bM8O4FkR3fYb74W2QpMe3ibOoqEnYHtaMSWwodtqosY?##
+?@@ZZtB+uaHYMeVLXLPw5vf4OJ5PYmaGZGFvIYT5B9SfKQM73FpE7brvMLoPfVRfoYbVYG3?##
+?@@BmorL5PcmtluClHE7HricWyPBHyAVaZ+lDitNo2mAKrarhK20Cf2lmtR7DTMBPGuA07s?##
+?@@x+aQznvvdZbMUUYoCauYeEHjpTr04lKczMrajelZ93YASw8iabrHxD0ysgUMppqcmg0b?##
+?@@cPoTxmhsjQEej15nz4Jo0gyg0VSt2xQttJ78y3lbb14QVMDcEs+PvYZdlVEGu9AKW+OI?##
+?@@VREQdInQdyyQZux1RBTdORrnLtMVeiwBT+LIsRMFaUQ1ZPeeRFLphSn89z6hxLszdMtn?##
+?@@UvjWazcFx617bW2oczMRDFbQi/C+FWxk2eWzXGe2lFYGzpe7gm6xV7hdZBpBSJjyqK6s?##
+?@@Y4obSZl6gQ98n2xcbrlwj7XgroKDOD0btzJJtRhFS1tUCm5NboC54fpBE8zlKJWV9A3W?##
+?@@rP6MfNpEgazyuZRpp8sumGX8+HsNwMb8wa1Y6GgorvNMW1cZw7ApBrua4MqdRaOpp6/u?##
+?@@ab2NW580I40mMeBAr6nDLUwxshxjwAUWxpsltfNvJLMOfKC518VR/86YQ6cPP1D+AH/a?##
+?@@noWBpzmRU5vaA/H8yvuvQDLQ+ZPhm0tiClBco7oSDG0vAVlGvk+rrVcAO3FnNDqgtYvr?##
+?@@zyspkdGjFxGTxbkzbIBhWxv/L/T7ePuo1QNiDgzlFQzJML7IeF47wA2dRoTcq9gvgDrq?##
+?@@CHtR4Otz29WnGOysfgmX3G2AXJcGC8cWyFDy+z5947QCjGLLNc/9JiUt8QC+jg1JMAij?##
+?@@SaoqUKfxPq5Bfn8tRfmm2/yERS/ftdNFrshlXnzIU/lCWLVEsafGGEJq2nFHERUYFERs?##
+?@@5vDggp7lVWNDjr707h5udq7HbuwYHu4gOJwR50gSMJ/r00fGbYVW0+PRndSz+Sa6Mx02?##
+?@@H0EJ0Ld78Sh5woO3hqk3qGsLltMVq46I7Hb/N82igavrvWIlg9nLTHdVza2a0SoAgdxK?##
+?@@KI+061/XlOefM8m0ODmAjitr9pyDvLfbrJekCo7snoF5KG9wBrN+Bpd75/ik5BZE/iE9?##
+?@@tUs4l4zHl4vftHs6zg1vNLUSI2rCZ82UlflcMJszgaOLfsG8Rj/nmWMyM5xeOsRmNYE3?##
+?@@Dq/E8mDrfXDg4CHV8Hh4F8e7I8xUFfadhzJQWDy46sgcTrWxLbcesW0d3OOEqS7oPujF?##
+?@@x+aQzlh4OgwzUlTU1FOPgvFeYA8B0tlE1tGGXpoS+354DNFZZJxV9UYuZM1kufLNN4tc?##
+?@@ADe5HWyMNZzaF/dzaJocszLC2pDXmmJAg2fZUm7ZTb/hh8gCV5QxlNMfzIYfpILPeOAl?##
+?@@YXn1mIXYUcKiXoNHOYQbA9ShSIgba90G/OsvRq23oT+/eGO0mMf/rvZdsTdLws5im7PM?##
+?@@6hMs4xp6M4oIQ3+qNZ0AyQzBODpTRrptPBX5+n54MpTQKh54RCtm3X/TVhi3jiHLQaKg?##
+?@@UwDpw4/kRZTzKD2TvGjoHCMAjD2t9Ar0bTv/kL8kYn7tBuL930LIqK0+DZcvZyGd6GqL?##
+?@@eD6sibcbQaGxnFeVxuA2erE8SGG+u6vIe2PjyXSNw0BFO45NgS/R0iu0J8UBZqjLfPpp?##
+?@@VREQdHBfYW6S/tAekbd/8achXHcsRvsM7hUxKdfaMyEpqPNwVfmyP9x92QRROrDAvwwy?##
+?@@cgs5d1HmnGC+kY6WNBKhzB1U4Nnj5FctQ68vqyHfw0kw7QaPG8R2G9flPTIlPYHl7vDQ?##
+?@@37RaF8izrAyx85vXwJkjkn0f6sjPXvvm+5TgXDUlyS4GARV2idA1l4uGML45afQ3rmrG?##
+?@@MNNNrsU4rkeCMCiNbQ2CXM/f81rP6BWd9tz7rFNiWt2PekaYjHJ6ijGxlRjx7huGW71Y?##
+?@@IVIvgU/UwJyVivSF5v5otYUnHdOrlkMudM88FmVpADl6DDACKeGsaKXab1qYGbabvyeP?##
+?@@WjxvLrgoVb7Q59TLG69Op8Pav7CQJzBPvovgYL1V5PvCTPdxWec/fZO7gCyPXiUa8kDB?##
+?@@o7DhYaCZFO8ch+tqIOYHT9TA47yan8k2joRfmRIqIuTdbxH5FKFG/Pe+sGDRi05aGGVi?##
+?@@iMjdD1YrvcBpvDvdrv/xa96oXRm+CwUi0McGFFoHz8Wl726YnDtu7+rDwjZpO2cEHJWu?##
+?@@Ecn9+yAeKPio+4fCfUjJ1RvQZCdTlgej5PlrIIR8oQsgU5lWD73Y5DNYHGLuh709lOKp?##
+?@@cgs5d7u7im+3xWTCbQZ16FClDJ0pZKE0Mc2/re6WndMILVFS5XcF7DnFSGmtA8WNo15w?##
+?@@M+2Gt5BHmv9IfJlrbqhSSpFO//8d8AZPsBeOneIO7wc/DZGE2AJYznfWIy+GmJku5gdN?##
+?@@yO6jJm1iuHQLdQHJ4gFrIF9mbkKWC08pRKeLHCicbO2+ULAyGkm0OZf2c15b1gLeFvfr?##
+?@@YXn1mAHvPKf1yhv/lf3Vxjrzfp5ZOlazImJ32l/901ovACpq/IJuEqI/mt9kUQyHH0rU?##
+?@@Hjn1eAENatNdHCbEHzm5/tUFT2chbhvzFWvvHByoiSF0dirT8swV8MZxF9Fc85mhLH9e?##
+?@@p9MtwoII0iMaQ1e9mIXKmTxzzLP0cc/0gZKviVfbhI9eXtJpFMV202mxyxYtS+aK9tGq?##
+?@@/K2EGggGA9pwnc0VY6E0Xsic0N4pP3NyAE90Wki/N8nKzKBsg+XBbNXJWRe+VsN6EbMn?##
+?@@OSH5ynI1OgGHv19ALHRTVutgF/OF60/0oClvaOLbAABSVAVOJ53BlX8XrUooSrt07Otn?##
+?@@cgs5d+49cXH0mKASUAaIMAUAA7W5ifCmwfX0mof5DAL02ZF/Cw7C7IEDyKv8kM6L7Mvf?##
+?@@a8+0DPIJBhzUizuT9mu0kHVapKbSAae6+9IY2GCWc5rJebYesPUgjY4h6T0lfsjmK81F?##
+?@@5N+60ZknoDpfVI5rN2bYI/JnuVKZRRqsX/R6ZGe3TLbf5HX8CEj0I9UbvYHpTetKisZo?##
+?@@tUs4l8BU04vm3SUYGLN6Xd2WrpZVWyWo1uGktu3Z8orh5cwqML4aaQkgBW4Jn9QwT4pg?##
+?@@quxmywHBv0Vj3bGSTY43bJ558Su2R3O9nEzPWfpuGG1yVAztE40Td4fRKg3IDfwR3Rtp?##
+?@@R5kEnxpdtfHRB5hccujEvzbJ+nBVKrcc4hZYAk4ktugokt5S0WEQc5kE8+m9HjBBzrtP?##
+?@@0DM86Tb+6TuCVsylGrcn9RWdLdSAbTBD6nJZM2Y1ElX4uM/GLmQXyNVmAL9vNEqwBMYF?##
+?@@qeRTcxDzI1pThP6nrp8V5QymYnmnlCaqpe0dZMLylMwwadbUiai9+fQIzxFKIoYRYiIX?##
+?@@itkDwLzbSKODzpBZv/WjIt8GlT4AHnIga2KLk3nPZqPPEltL4zYg2odMIvLQCC2Sltkm?##
+?@@T96dYji35l/aZwJ9h3kNXgCjBrzsjCYO8wVKMSijCPbU7LtKJCEQsdRQTZuKEVd42/T3?##
+?@@LLEBTUBTaFNihEnwt6AR/AypxN6YR4rBhFissHFNieLtQ+YWfpjDPyS/UrEyrmQqi5vE?##
+?@@cQImHpyaV9Yop3ajIH9Cqi+3tRMhWMR602UzqabGL1nUcPCeqrqiVkHHLUNCh2VG/i/I?##
+?@@kh6cg7A4dKbyO2TcraYsQ2zsPXlC5Hbw84Lb9g9R4WamdLwUu88VBHDOYcbEGYi0NMl3?##
+?@@94IkYF94nJQd53GLUkYfK1jv1LvCB+A2HVIrE7hMBc62DR2qXjPtBMk1bQz7uwzE80SZ?##
+?@@iMjdDw+L//+V56S5lo2cjAH28zsEVuVPTH/a4kmQ9LU9Z9EgTsw9E5Lb8MXuinC+2YSL?##
+?@@JXV74uowuQ2a5+kWmJbv+4Wz/xVLKUq8wVPfM6P9WFH7y9slgxd29OzpZPzW8rdghhl6?##
+?@@lkDo5JjZriZ26hIsOZk+K10ch3UQyikEcLAZi6TiHJLy0OfeoxS9LlgolIAQXuQ0W4Zh?##
+?@@ywjcMEoUNu8inzzhLTDfCH0gjqTF3E9mNrtlmoEe3g0SqBzvHjWO4o8vV6+je30OLJV6?##
+?@@zBHviJidyiHkGOcMvrE8y9mUnKPPRTon/xurrk31cFtBqeBOvkKZVrk3AgRcp0V4wYaE?##
+?@@BWIY1ouEBQz3OEESdNWdhY27+Mp8nZRhLV4lkDb0jX/bLW4umsXplfJfjxWFWqKI3nsh?##
+?@@KqDbnMYATd/jn9t8P4yVuA9FceUtd+iBA6xGloavr5W+QMpjTrcPplE6YiF/9Uw58tVZ?##
+?@@S7tRAK3mJSkT0eBwJex0zJpxdzO5e/eHeNFUvu4kSVQqNcIQkK6FnwsRm4b9KlWjDP43?##
+?@@mFIPlbR46Iey8qaJ9dcHdcp/gnhyI9w25eIyAklhL5v4nYWlzxuLpuh+k0i8dL2RTgg2?##
+?@@ab2NWx7YMypuZz84yi3NKmo5W450z+xVJ6j4m1JNuFs5V3PG7HtGWSBp9r7pHhZq9ZlS?##
+?@@LsIn/t712rnHko3c39Q+YrS+2LlVG7mXSNIId3N//MGNvKksZcsemDt/vJyYRrH6bnfC?##
+?@@5/nz2u16LapI+PBQu8M9B/h6DeANxOPFaxT2oMFHEPQItU8wyBjdDrX/93CwncXJ5RWq?##
+?@@TMRkWYhwSRvt4taef76S6qpEpZy4d4NJmLGR+ye9gHjYNDmIiwgfn/4eSGN/ULZh5GJc?##
+?@@OSH5yhrRoAOPPjfaot7TrsMdJo1dzVXGrx0yOmGzcsQy7si6rgML7GPHoZp/gJh0KEQR?##
+?@@RpDxRk6nFo2Sx8+dJrg8aSsIAudLOZ/LQl6zWBjo+UQfTSAClcoOUSNcHofOjbNB9vEG?##
+?@@+6VxwV7RSjGI/ssApP7xvVhGrAj7tBL3FUQptJ1K+8Rv85zBKYjj4h3YQEq7c9e2WJBA?##
+?@@MNNNriKqu9HrlPFTD3364r9tRwHyzUx+/RhLmOcR4vzzCMFT4sPmv7mLvgDOHvi9+wtr?##
+?@@sSnsNq/1HFKi546tH5YsE3h5EFBGhDbzg2VJ8YDxWYyMBZ8AZSLJjje4EWxp8C9P0f75?##
+?@@noWBp+obOSKvAgpHl+N2Mi+I9F4YXFV9DRM/Nc1TQqAfCkffoDOwxWU6Cg6i/mcAfDby?##
+?@@n46U/9GNoHV0mGHMEQJ2g+pplxbGSSJLZQ9NssnUTiCvj9+kFZIIARAfqdG4rIEJTgIe?##
+?@@tEIlP/sgK75pbG7ZdMy9vfp4yqq/Es/jIDNvK3dvizphc6Gfau8m3YnAWj0PdrWJIoXA?##
+?@@+ZRLERiJbubOtFGVLn2uJoR5dN/Oap5k2zjI47PMOcWQiq2BrbKZ1vbUEULxyUBY+vdZ?##
+?@@5vDggrl3cbaJgTchyYDyczm8ZN5Bb/IDNfvMnyqsRk3kqMFPdV2QMEioBqTpElmqBp0M?##
+?@@E9ojrFIRO7c2urRBwsmAgSWR0btYEXRqBHnn3DoKf+JESVYT9wDOMaimmEprvYT1yqnj?##
+?@@0DM86XzK9w5pMdlm/oHMSOUCdu95HD52wCxgnatfXj7tJ/36xL7OGht+UOnIlTOiZPIK?##
+?@@LboUpUs1ph3iJL9pPo7ClbfujG5WNWClyBVirdkrkrwiwMBswdMBCKTCJWlvVyOmOHdV?##
+?@@9noRB6L3tpAJ4dJkWwFj4JGEW0U3xzHjtJJVdrj/tt+MmZwB6QxR2KYmzUXLauQPmpvY?##
+?@@rxfGha/g2RIyTXwvVwIGd4oDLaDpHnTmfi3UBN3gf2l6eJPRhsmvifB7a7x4glpkb4S1?##
+?@@nHRb9nh6gfB8NSDeVn3LnoEmvYJ68tJhKKjwDZopqGTjCfTM8Nhc4RoT/25umb91rHOF?##
+?@@ha6kBgT6KOgrK07L5BqiqZuS8rwmRjS76Cyh+gROP0Vf7tsZZClq6NrESThvBNGmz12s?##
+?@@WjxvLr+ygAluakn+iOKFlu7bcmkI7kO/ec0nKLV0oMEboWMVnvaFtbXXoSRnPNi3hrMK?##
+?@@W0WChtlehd6d+m26e43IzyccgsItE8IPf7TC+Lfh1ZWpjk7Ac9/WoemL/whB4AzDMMHI?##
+?@@IEocKOXzc2HEqnMkbVG69U4E9EtME4xQHV7q8i5dC3qycqqfZnqu4MvbKZTaLbKLz14M?##
+?@@lTjVjKelSJRAYZCvGPRWbaRkr5wdNlQdeLYPekiDyDVTzIqihLMJfMVVQMgpuDp3elzP?##
+?@@LsIn/i+pYZ2VjFUg/5Pgo3D9XRwilkTunrFVzymNhYpAipfl+KwT5oi8HS0Iz2WrlAf0?##
+?@@UwDpw+M+H9KHnX+gmkIiqdA707D4WhV0kpKimTdAmCrXRSRMPzV1G8+//YUlXIZhZf93?##
+?@@7CRSlFs1izuC9IakYMfVE/dzb21vFDylmRCiULDAJTvl7huiKDPLLN9R8/6Uccgzy5qC?##
+?@@2YHoBUpxB9kzEnedVSl+YWSJLg6IRK8qHqPjdJ3pzkXiLo/riS3zpLOwd9jkDcSqen57?##
+?@@4s6TIOf4W9e8CdatI0sKOXLAwJDkUrsRY+LAm3BYdV/9wM4kPgkDrJwT4lJwGxg9s+Uj?##
+?@@v6H3C4Wt5dQQGHlLMm7pHNFbB+vCX70XAYNUjwlAUm/61XEobObujcc91Y4OUHTmywCF?##
+?@@6AEGMkcEGPYAHpmm41ZwsaT5NfCqp2w8p3hZK+s7yMivntbzx9yIsSmW/Y4bLu1/MMwJ?##
+?@@9XH+r5o9CesaLqCvY/iLKnnjBjWuXJcjKKLcEeQJ/4t42SWfmKYs9anPVvaLmpZsg68W?##
+?@@NgfAwe/Jc0L9Jyrn7Cqt4Jp/VQBCLa0FfZhZW11fpXsWUYSoZd90TzZ3CBjeBODxyURc?##
+?@@u3+rqv1EQta8XWrS8h+VcSSi//HQuqwII90gjpBqpHaokA2RFNfKIfw/z4OdI8gME3hn?##
+?@@tEIlPwP9IZgheni2BXjLCedOtc62lvrm8PoVpkx3HrTrsd2hJcNxrus8HNaaqCFKq9oj?##
+?@@3aM0ZsZyZvpReI0TNnEyhmYtnYK1sTzRfVEKU8koAee/tnAjf7XfZ1oi2lC87hN1KHpz?##
+?@@3qtHv/XV9A4gBORGSlyTxdOk2VgIba0J5zIDDesOQcX22UGbA8Uu5d29stEEXmZMDDo0?##
+?@@f3sx80RK278Iu0Gff5g8rrWhzPOGaEjCiBJ822bak5scYmUznfXAW12LbQDztiRAJHs2?##
+?@@FOM3BEZFXY5kZ/DUnTj0CcAZFOBp7VbC5ZnMIDK6PZxd9z11JZlDfecs6hzhGlCq15d2?##
+?@@eUe/4cUL/jxUorZVNJDgqwg6JO15UdOaWj62CwCiS31eGtbCljkw6IrJB57Cgcgki7xC?##
+?@@4s6TIH4wtL3UcfUSG1vghlv77PQ7EDaXQrQF3jPAyUQwfMH0CpGTEVd/av0Pjj1GQLi7?##
+?@@A1DyJltmGZJm397oxmeXg2XugN6QzSnANK/RIpr0JxfIAw26mc/UJAZ0GB3lVH8gWeBD?##
+?@@7CRSlNnP9PxhWBB/Up3yxE8rXkUMDPB+m7kzXw/w8xCus73I4TBpXPmis2I+CVK5eN7V?##
+?@@BWIY1m+WGokKjpx9YGqJ4d4DxmW79HFq+4asc9hM4TxQEzU9xiiBCL0Wk1P8NgODAp96?##
+?@@0kRimrj+vp/Jr5ba7K2k0b980CUakiacFG4r+LAlfKVnrxTHj+CjG21CvOeKbNCSMyv3?##
+?@@X2fO6LapAnFlKykPhVe2JRGYPgh9bO8ApNm/Jq4IeMLeJxTrflipG2W6d2A91XHzw859?##
+?@@SKIX9//m7CkOK8WG86bfl3T3ciVuSV7IiQGSEZTEPc4KIQ9EionMRVx8ttD2pMPYmYEt?##
+?@@qeRTcycFmb35GA0xPnnu+OZ25dqvQhGnaYEqqWOFLXgr7KSTjFg7cGyzwqN+totPYxCG?##
+?@@+pxeadF0dZBF8rJsM8KhtiR1Ybf8qAMcm0jHxzAIqb65X5exdjdoZuqJUS6wzwJiawZY?##
+?@@NxDTGdJAqAbSI3QKlUBcl5qupfZOo0sUeyVjiH6bDDODhBgJ2YFwGKHX+YD7UvFJc/Cp?##
+?@@6AEGMiU6LXbM5gj/knBhiEOWh2meUpd0SHxcuFzyrXS+hGSbnwq96vIsS2NUaGiT4nuY?##
+?@@gYxYpKdLWqLJqcQExFB6A4ZtdMVRpFyJS790ELKYHENUPEzfPlBAx3rp2RLSUXw7TQmm?##
+?@@MuVzX9qRsJqNnDW4jHJ2iPPRdPZJ6yIgC+nHxH1pI+OgWw32lMaG1KuOQOvcYSUeduuk?##
+?@@Gx+8b4P4vWXos1/BtHG5IwGkd+9vH5J1+F1xFOzkP2wzYeBlXdp1YJRxHdvMP5kmw+++?##
+?@@gINETH8DawoEdFYGY2/lef5COh1XHUso2NjFwAoKGdWHd/84DbMjC3a42G7fWwxhs+Ig?##
+?@@xdVqHfvtFf9FajYG+QZW6VOp/kJmCxXDKkCaLOoVX3rzEttbAE0oWOslvgLEDhsrxzvU?##
+?@@BmorL8llTEeuLzBRTYtDydigynPVUL7jBRpxXMSqALfHxuYdRe66lkZ/hObBn7fQMZgM?##
+?@@VyM2JYSRjp4k8SWmFdUg+63BjzHhKU+y9iPWur6iS+0s+LXng4qr66t9CYvC8LA1ocgV?##
+?@@GAWDZXBa5fuD86MEr536JB7j9Ierpo2PFl/UaUhnvVLKKZPujbGmQx8xXmDmylS+UE1d?##
+?@@0TxPQswlrh782E47FTwxX8SPoJAHsyBWpPTYyigIvUp8CkS09ERBY/4jxek14qWgJDxD?##
+?@@kh6cg/1XeKjsNuoKHLjKJGnIVdg+aYQSfv2C8RoHMr4Gu6ITYBu34uBx1brgwCdSF5dx?##
+?@@i+IWGCncNhyXZuRLp4bAHQJwAmMXR7vlGGScUWnDPCmJuYu766lWPO4ntzry70g1NW0L?##
+?@@QF1/NBgaYuO+49zhf8JpIp1pBJ47LCucwf2BQTb9CWc3sS/Y3eHWYsYW/hLjsL9oQ2+F?##
+?@@kRWJKtibktSrzVCJpToJai6oQ5EGmC4HoxpgiUGGHVWvOc7xOVfUXE5VShDApeSfhZ5Y?##
+?@@quxmy0pbwOz1u+RnsVhgxNUUdI+wZqmg2wjE7DG5XDp8hbdNNH/hITx6DWH5DR1hmHUX?##
+?@@e1jlkipdmkILr8wjozD/QHVutVreJtzlD/YO/pzI3PsxSMb8P6QbMMbYtTvzMH1/rOLy?##
+?@@4L1tb+J8aYYOzcN4+3pg8Pc0dczhlED9b5LJqQB60Afj7xW9Zm/4Mtn92Wx4nfOJKOFv?##
+?@@1V6bo109ah+DgPrCuHE5JXsklUAIXqx60KeWapXr+KK45wE5nLdgtXAAp2VtBM8fWZmR?##
+?@@RpDxRuBqc/5Xob0MNFrhCXecUmSky0zg6PdU2XhuYyn2Ns11jRUfNSnDrXkfK1FNAOji?##
+?@@Q3e4PZI+80u6NFKKgUU+sB99i1xunGj+aMPuCWn2oZ8oz4lFpA/erPMvdB126QwUzI8u?##
+?@@/K2EGqIGI0Ldhe/As5XQPHlLthLYjux9mulFuoCL2MlOTySIaDOttTF/khbS7UPxSrpW?##
+?@@LboUpQkLpjC9j7dsft6MwvYzz8Yr9qNwtgGnz7OD35fDSYWw9JqEWVXkEP8nh0Ag7E/7?##
+?@@4s6TINXF/Ap+xoJtvIt15XGSONl4yfurYX5lummzgz9Bt+nnBGgZUDUB19pUMbtD8vNM?##
+?@@Gx+8b3s5PAD9Xtjx6LtJgdoNVPw2KOPuDkFQTU8mLTjctBMeYPv/Q0/ypArMgvHlet/i?##
+?@@9GnrV1FOpCcj/dxHtBGiW4yuTpE6C3akv8141Wr7szYzQsZlybhWGdeGUJBW46JhgDxa?##
+?@@gYxYpLUFCafv6zeLeiff6SHugAKkl27cg+rRp/S7HQ4ubJFNl7F5+0XG7BBl73f9I2dx?##
+?@@IltC2YuKClNe3MD+SrJ0hWx56I994PDrPyWF//Vq3f7NZxWRhH2U5EO2oE0dMGTJW2kU?##
+?@@+6VxwaN0vVvOFhfh0L8BBSULQJN4oY+z68UQSYxZ6ANkgnKD1fTqNXYUS6RCmZLrOBL3?##
+?@@SKIX93tuqfupb44AXJgiIYZKSbi4HgAWAhRss0fxjcilwul64wbA4J43On3aH8MBrFaT?##
+?@@DaaxmWANQ/1agx4h0mkxx79iXPaH4qCE6dJlfCYGaEtqUGzTZpQZRn3ENZoJc8x1UNmo?##
+?@@MuVzXxelf8yTwX4/OP+gVwMCIeAoJm56cOrWH0g6+SDWZRIgE5bH7ScsGFiDeHPpYpeg?##
+?@@+6VxwQo2eBrKvLN9VPh3yZTNJqmAAjYIXtOrgXUhX8Wc1Brr4OcoTLYJfQmfIsf8YhN8?##
+?@@zBHviLMiRalDBE53ypeewRPLD3Igr0ntQbS9aoJXPnOoDRxGuxt1UmN0hf8hgHcm5Y+p?##
+?@@XVaoN3J9g6nHE77kkSQ3tizXqYo8+zd/hJdNKp3PQLSXmzjDm9sh1BhcpFHeY5MGk+h2?##
+?@@Jn2OO7IBt/zcNoIqrkk6gEiXJ9l9zcHa6WkjDCAmsK7qmCEYZeolxhUbVprhFnJ/Tjr3?##
+?@@I2RVMScrL72ZaiENcgIuTRwLX7ZVIpelOBEyej28Ry34V4zroLEB5gqGMmhIgh7AgKCO?##
+?@@3JohDviON61M4x+SuLYGX8tn3L85E0qDusY//Xp8qHEuXlRjK8ekU3JGa/Fu8X+L4wrb?##
+?@@KZfHRC4M1XG3sD6IQO+lQyYYeKi59a/BW2dx0dj8MAEMjUOL1NDeg2qiJH/2AXQ+LcMV?##
+?@@cgs5d4l7tKoR34mFB+JzmB1CEExI9Q2szLtkrJG/prd4loO3TYNU2PsL4TQfk/D40VE8?##
+?@@OzIfejzSCpN1SFfbjA0p0vli76HQIFxCfNI4izN85Kdk8h6sz3U9lwq2YE/0PXrr34US?##
+?@@LLEBTY3fEK9T0j/yEIcSdXiQ/5Ue3lhCOkPe1s7OkoIfTroCAgv9Sg3mvu+jZNHoiyVo?##
+?@@qeRTczWPpmpF4bpRUapYojzAdBd38WRW53ImNJhkn/zNkUEztj5Yu0UBYBIcvcUkqd/l?##
+?@@oqjOCFZKI89/K3xoFbRMcsSs4NHCo2R96MQ4hevt9yhBVxbENb8hwyIew0cPP/Qqzelh?##
+?@@VyM2JbaUJEsIxLRtO70h7seUoPpht18vHc6wRu7r4GebkS+GDE7KNtn4F0XMB6ZwqHi9?##
+?@@xMxXxXI68nGOw3EsFC/YU6XGTiIPigdkvuRaehOs0gM3O6vbMHJonNCeikql4D+Z1eWx?##
+?@@1V6bo2QKyiLjPOvndQ46qUaYEuuqsXE/zOXHbNggxxnWrD68CMMbgyDjegeD01Toi2cP?##
+?@@0kRimiaiGSUew11ExWsgNVHggDcfGZB2OevgVSt6wt9NTJsf5vV2SXe3h9kV9EQxH+Kf?##
+?@@szoS59JHbHr322EXb3DDaREAMcJ02Ryb8sUKFAMtF3Eh2iB8hS6amx1YowJEMiHJ8uze?##
+?@@mFIPlW5neiVdH6aIBF0c+zeLXlv8hsUy67Uf0nRz4Jdp1tvw8Yc1s7Q6Tde93tFiV3vz?##
+?@@YXn1mH5fKNx9b3I1rftOlcb8pwuohzYDPKd0hjJmnJ4lYPzSRFCrLTG4ZNYTCdz8n8wR?##
+?@@OikMIoKIpfYxYyJirp6oBduTFp/3CpVRXqkQUquXA+rF3YOt5KHBiEiE8tD5iu2KepDH?##
+?@@E9ojrFgtCxNPv0UZs6RHPL/Ep8Td1ALKppwhajlpJ77fqKfQpMPulfhGU50Q2Ruo3qAc?##
+?@@LLEBTcAds9JvIKkCj98e2ahjEWezAKLkDm8bQA1SOwfyuZSyKgHt3jcRKdAZpI3JAd2/?##
+?@@uW2F+YteCr6AeCuc21rv+0yUHl3/qPGfZqp833jAEMdimhDpkX4RLytVXfVFTwwgHaSl?##
+?@@bujtFceKC2uC3C4/v/8wH/7sRtFF/VJDao4F3RDGYgA+ReX6pjjVeKUx2YP/K10iIiQW?##
+?@@94IkYDJ7bd/90gOKXOYZxEykWDwbHPJUmVrc8RBuwQzr2mGPy69QVIL5nUKQryRHpdgw?##
+?@@IEocKG2tuO7j0ix8G/U6eRDvAvg1HHinkWfDuwZ+L8aqa6NI9ZsDdw7Mlkp6sH9fuiUy?##
+?@@beDavVVrtMnwuJPkDf5hhyGAnDBvb1NP1shTs1cpg0TGP6MCrQIWhdnlfQ2zvP/vR/Ff?##
+?@@hre3Xk3gOeZNT3jW46lXXejMIRRHWgtWyr7NJ0J+g96MJe+8Pj9lb14UksUQ3tldBmd8?##
+?@@zyspkU8ZIZkkvP91WTfYoLWQmBiyjJ3xfwn0smKkrikJ2PzDVRrrezTSM0T+ZoEOni7I?##
+?@@nHRb9j1kOBMS3PP9Y2LZm37oLgD7hD9Rezi745b9oC+rs/mGos+t5BFMGfoHYglrYs9y?##
+?@@ZZtB+vXImLOfinfFxY7Jm3Ayy1fMzL1sbbPN3KM/YaavQ9z9KRSsE/JlH5wMSNPZFxc5?##
+?@@7jV5RL95KaORa6ScGeDsUsLy17J9GT0keg33GjMmIOzKtNYz7clOwiD9ovPnwlT2PMfn?##
+?@@94IkYMwKgwhFs2RZEQhPr5Tw0vkAY42IqIPAn4IT2RMBkObpRk+YrQHNPAfr+O1Taz3x?##
+?@@vIe+At2sJqm3tbbos0OUS/FLYRLAjrTfht8Q+plDPcmyVhuavfVJdqHKcTLTJDXVFcUN?##
+?@@QWaSjRehmCZuvL7Fc/GW9ioc+Hs1+/X8/xQ7rfzd9ESVHpiySZ6OT3BseP4e04JwIxOJ?##
+?@@bujtFY71Ho33I5gqSvuJriuAh9I9DBeOtpF2o5AYOogvFA65sOt4dfi3Hvm6/Urn8Z9b?##
+?@@6xs/O8Jr6eC8OEfEv6jB1O7j4D8W8FAuqoivzChjqjb8PDFntpogFUA2c3cLiDSVKRVk?##
+?@@VAn8HL6liVdT2pWe3YBnhr+YgLiIdKBj4aADb6MpyuaWlEVIRzgRY+GaTCPVsBDttdso?##
+?@@xdVqHRHOrjEQ45NmGIYaJI4S851OhX2UuE1kcyX/2zpiGnHx9xN0Bmn7W3sfZDRmL7Ck?##
+?@@GhapFv9UBOT5qgeO8OBc967zPOe4Foz0tdT1iKBW4ZX5TgxCcqd9bogEQ+9vt7QH/902?##
+?@@6xs/O/C4J5An7EG3fq7UuT2dC3nGSJMix/MsABRxX4gfbE4qGvefdjdh2CIZufwTlO/b?##
+?@@wKoKZDC/m2nxkRJ0TMEwr25yQCQ4MmDpRwCffiVNG3THJ9e4xl5AXfpynO9nQN8CyqBH?##
+?@@cQImHvvP/XoHOyxYctl/cN4GQ6xAbQq6nsq/P+hnXX8+wxkHvcgPg22NTx1iQJ5T89et?##
+?@@ygDJ12akKeDCt8bPrUGAtbQeDrGJvNT6x/zDfYC3itn7SXb+qLIF+vtwHxss2YhwzLiT?##
+?@@h7/Ktgv3WkIiFCU+tGggEIaVlIUmF0mHJ4Eh20O+wUKjPE2/tSanpQv7rVGJgVCCldkn?##
+?@@GAWDZTuY/5m/56zsPpRlc4LOtBv3KDWox3oCmyTHad2T766D5sKqyBLAeuIpbRC7VdYu?##
+?@@GQ6Wvtaa/mDshsV2uViR04yKGlkfv+zi4zCX7XnTL9cxI/i304iL/220w5aCSGm6MOZY?##
+?@@Qm6l5Y8gEUYWXL766gS6AXAtY8z8qlpsm9mXyvlxO9Y4h964KxmHzNN5w9vUQPZE92Az?##
+?@@0011817EBXEJ4KUBKu7bLS17u69HIaR0YZtwbFe4FNv0y5rfFXpOAfj0R6KpFAyb8ddh?##
+?@@ADe5Hfxygx6nck4b1fNXuA9TnqxvWOlj58WuUlw3YwqiPZXIOR4nfNvgEBL9ifGpPH5I?##
+?@@tUs4l5O3lWhXni3jpWIcz47BTceASzvuFJdWGDWdsGgxjmdeMmIKX6NONDAMsq76Gzb2?##
+?@@ZqRUUieWTYROa5Q2CNx8F+rnfV1xO4m1Y1KCO/ADVZyabvhuspCYUe3iNet2hjFn3fRC?##
+?@@37RaF0Rq5xBUTuBSz1ewfCpMQ+VKYGREBQW3hyflbUJPTNPSEiuledLxqq2rfvlzbjcU?##
+?@@pLn0ucr3nQd5I+mRVwOfltKcwwwJX2/39t6AzMu7NOVyaoKmT1SeZppsQHEmCErlcom9?##
+?@@XVaoNwD8NBwMoHx3YV6VrGtqlW2GGXspW+Y+I7D6qkqirSqniDm6kMVKYEHbW1dLFUsn?##
+?@@psoaapwKbdiCt/zS2ZyV07wCMu1jQsm68dJtJCEAWdtZ4pXM2QY2jQKOZSUOGaaqFiTp?##
+?@@m2tInvfYQYGnU3VZhvCrBGt5ejxi5+6V0OLS/1OrV9NX3RMbO5SjQIPvh/fpzxml7bYX?##
+?@@GAWDZZsfyA6z3ICYF+Zx70cC0U7usFV0ZswKjbAcatMlG+7EEdNCCh3/BvMbTdI+lHar?##
+?@@tUs4l1HUFWmLIPUzMBtA+bAd2dIsh7jrrYBFd109zbNVa9L1eAzaDeDOZT8Qp+6bf9QX?##
+?@@Xl+7j+8apBYzU/SMKj5YTf4jd5rn9yzRi0QcSzAbL9ADOMEbUT6BhXP6nwIRnMMeWq6h?##
+?@@I2RVMSo4pL+cJlOjhdB5AjotR+F9DCu9KHrSiIBzLYCeCoOU/l4LpC/H37bCfify/UWf?##
+?@@NPaZEPF5cNXTOn3whw2YBtoxlFrJjbkmTnoiXcYtGVDn2Sqb1sNUE349raKJ2hAO9NNe?##
+?@@sSnsNkImZWSwd1k0qcdsw0KuQmmdljX8IH3SAorTJcEOjbb+QfOMtgM33O1aASf2ue2K?##
+?@@Qm6l5flhT8uJAAQRJJYnb8YPmDc5fr0CuRJtQ53r3t9W9uzvxbtGMtWi5ZmCZ9awbEUj?##
+?@@S7tRALGDDTySVbzpIQ2WqeaUtjHpy/A1Q56imNHBVeOlDEtSpE8X+4/f+0o1yN1mCV2R?##
+?@@IEocKBHXE1/kT6/d2SkVEGAyLVctlh+O/L0CUlvEz5RlUUHrusXz2zc6vNmYdtANVigj?##
+?@@nX1uT9b5WW9R73wZpmknp0EcOeQjrk+D/lOz/qmiOyn0C4vtNh403U6UwdSufhe54k7H?##
+?@@vpjks5+SRB2oC6jV/AblBDHF6yNbcCsDQ9G6FFxeT67abRVKJTThNn52LvT81INLNA1y?##
+?@@C5WL6fHOo2NwOALGMOqPKjDqdqxLUmD67DIHmlJOHHLD25dM+RkIjG+Y4gOyS74G8jQp?##
+?@@+Is3uNfs3datsASAIoWz9zjRbgpSdF429w2UOG1lQiVozf8ZFRinnr0wqvq0b/dHT3Iw?##
+?@@tUs4l88eI3yNvsC9pamuVdqG3w1h17S9YH5TUxvcrqW7/4B0Sx14MV7IGHjr4GYkugJU?##
+?@@/r+qytncCmVO3danrN3Ihjq5N9QJGS9MfoGC1DWjWcgeMpT95GknAIxZenGP0Zc01gdS?##
+?@@e1jlkoWkbo3NKSloJQgU4Pil5rO9ap97Qczhp4MY/Wf1tcYxHH+Jfv7rT0ZpdAjzKQrD?##
+?@@9GnrV/wK82eOisN1KY114ylLdJ5pLjGpK6kVceE9oDFzTwB4F/NBU9hczH6MPfE01P0L?##
+?@@vZDRWlBtPomJkh6TqKIG+Ixxjhdsfln1duI/Msa1eHGJpmX4jQjN0HpuwN6imAo0VNvW?##
+?@@TtWKCZ0uRVh2L+I9oo8upqdxO3V5bqxeqRox+gQMrsOb+fsNZ2xE9ESbU0GPhbpztYcT?##
+?@@o7DhYcqzrIuWkx4ivCwlJY2ddYk4bZed9uR3w1jkrLcoS+VMrwsVAMUuHGoyW6zNbdA2?##
+?@@DJ6eQR9OnFs4JjhRe4FoiWi4elPJOUUtQQzTNosp3UA155yhOpHjTkvx/Vl1EHVXBtFX?##
+?@@0TxPQklbFxuO8v16pMN+oQvaqT6eJnz2D5HpCSaq8BZAq0zUXYsfI/ggVlM/syt0EIoV?##
+?@@6hMs4+rIZeWnvh8MPZQPpTtL99IphC0rNwmkrSB8V+sHIQKhwHI+KQW4wtW4PEyVkY7r?##
+?@@E9ojrDvqygGLqogdZjgRAR19XdnvmfICTUFaH6vgxi8Mk987KOzcj7ryJLxlrCikAsyy?##
+?@@9GnrV4TmlG2PSLigbIpHXSmVOEIae10EmeR4Pdalb7PfaPJZx03TXNX1ZJYngxtVjARe?##
+?@@jfM9yVUVAJ9lxhYlRVUJzowhiYNE98xLhiTynijN2iRBpZzn0Ic4QBdYTwMaFLfK4zQp?##
+?@@+pxeaVvxomtoHtecl9iv3tjNqOZvw3TjHIvWe4QBFuZ0Dc5dtFLD31tlGzj58EcCRqf+?##
+?@@szoS53am8XOp0it48N0SxYbz1vqRvH+37AGPjsqNlulAx0ceBTipPo1EAIeUAxueMucB?##
+?@@tEIlP+DgyZpnpzC2NbF3G+Y9F8ZyYOsU8w7PFNXunWZEwR5jP9HbCAAKjpT1kJjxvmwM?##
+?@@ha6kBsJK5UW+nO+0fs+oDVxetxpa95eSXGF5GUni5LqjNXYhOM6vBiT7Rf4X3ce2vPgZ?##
+?@@/r+qypnfrFRiop/hlbdlbS9kcOPxDNo+0qotInk/r4OEBJjfGsxQ1FdYo4v9xhlqMVIE?##
+?@@I2RVMRP85U9wIIOzX68nofppoTyHWDdwM01ZCjrSDl0xVfEAoaz3twmUb2eiLDX3hyZB?##
+?@@QF1/NKq+0LSprlE7O99vHeyLt6+E80QKlYQS7XCiSUHBRAnEveohd9WyLHApbSwnNg/G?##
+?@@Nf6taLDTXwBTYJP16dusJ6ws9UNKfqIdnal2+P5m5sc1rwnwfYH2xzWUdbkp4h1DUMAz?##
+?@@ZqRUUl8y0B453CGT7qO16s51QUB3BTHCnKKJJ21YqgHsh554AjGbjDkHl/t/vCdoRbRd?##
+?@@i+IWGHuBVn10ANYBcSHPnstKsegqNcBukR5ic7wbGnEFtbaxH587waT44ekNljumjLuT?##
+?@@gINETEviBOEjdhp2f4WgOxTEogS1AWqpnWnh6F/d9o+Oho8wML5TrWVO8+07H60ORnFs?##
+?@@3aM0ZuhYRBHuMXEkvbSzYZIA/iiSIu3vzEYOIhpBgwbhTqyRZJaUBSb14DvDxmUoDRw4?##
+?@@jvxQIWsiYN3II9Pl3OZbTrtRwoky6qblb21aQ0eGyc40nH52N7MGEPuQoDAHFpIanSGc?##
+?@@o7DhYYSHONAu/MdYAsTZ2/O+Hzv5HeTcflF+3kfe9oHlLqWGMkg9tVZDD7eSD0Yia7Iw?##
+?@@sCDZ3mIAy/U58fDuU/odFuT2+yq33BetUPkDjMn/qiEa8YbSYarMq5rdggyV5wxgITPt?##
+?@@DaaxmSQLX2eZnT+tRttSrGsiXrej9woKIVFofgwF/ee305wxdUmASqqsPyhcb+p97IEW?##
+?@@KqDbnBv9RKUt0poHKYjuL6NQYVNmzpB4v2wLA5B0y2DC2uO8Lbvvgz0hQPoK1+hM5uQv?##
+?@@B3M+hzg07CbQdN+J3BcgZc5AAxZEeBphI3SReHCtNiTH0SP2kHvR6Rem3W4tUxsuLmyT?##
+?@@+Is3uLveLbp83Q1gsbot9vnSaOEVYUueNtkRtUSgd6ONwYH/ri59NhWQ1nKjAUPSUQy0?##
+?@@2YHoBchPDk5YWzZExUOVpbEog4FBfcjyF91Gqn5Pb8ieIa9ivrzWRqMvo+IrXIYWS7C1?##
+?@@psoaagI84jFSH7ndWvZYnsktMLPXVIuEOnkQ/J7AC8IEuhcnbttj/vafV1FsFZroyZaJ?##
+?@@S7tRAMOcWGefpvwvqGm5VW8hzvA2s67KtwgOU/qwvALuWo2fGLONbS0reQCP+4d3yQos?##
+?@@dBxfJ69C7xZMa77hlUemtYb9Nklow6aWAMOvXbW09wIJ1qtEAaOYhozxXp4SdGW179KE?##
+?@@tUs4l9T61HFbeBW0yT4fr/5QkLi/EN1IATQ44Cpl9cllwMC2hXjRi/lkLEbWOZ8LhP3w?##
+?@@LsIn/h2qES0tE3SDFubihvghxfYsakwxG/3Yc4rCPgFTUvgcIETgnm5H1TQbqsfC0+pz?##
+?@@h7/KtrSL60TR/OLq6S4hhL/MhUAzXXgod8W4ItwLhti3WxJhW8NGJj3fHKvS1dfvyg5d?##
+?@@wKoKZD+4MwGEzfYc2jzDO/sS604+CydjMtkRCQ56ojXqvZMPeJCnDxiJPZudXCdH+Zj3?##
+?@@LboUpQ6nClY0kwOxjrVGXvxiljIHFFpYj22KUiYwS2f9C7C4ebC1YkBm+sN1KJo+OWVw?##
+?@@cgs5d9KPoxsNxzWZmI9DED8IrAX3i/CHmq56J5lUtmQublgrg8G9JLSE9wRQC7zlOKdg?##
+?@@w8NEbcIYPweX7CurUzhMbSl+LygR5NJDkSdbk3miHYp0lDaiXVLv0MZh/y26ll14Wh8D?##
+?@@DJ6eQboGYDa41ud2hSzoaFoq8s7qm39g/9raOweGoh/8WB1Hf22qSWGWTwM5QGgRX7pl?##
+?@@XVaoNyi/4J2ZYAhyCiG7BgEKpHKTK6xQKdrrqa/7kTAbEAgy2C8BSJAW+OnGbcBFZNYa?##
+?@@SrM+qD4J1Psga5KxF7xd8Fu/WvmyFOnpGYuvxansJys7xia6yQuPb4JqgSftJ6WL/iwM?##
+?@@jwRjefmoTxJH35Rp3zstAujRPMxrY1TtziJKKRSSOm09AetHfSzCVuC5FnL672i+g00J?##
+?@@cPoTxjnuZBlFni9E0jHBCEn4/ySFYdgnlt/IhC3EQfUdYva/HnHsybLPa+Hj1ClvGYA6?##
+?@@GQ6Wvma+KLxZDVNqEaAl5vWyocfHzzfYFcizEbyFbTtX4f47xDhft3o8WhjvMGlOo4lL?##
+?@@elDSOp5qEW2YHaBuTl0JRWvvESIwsjEInFOcMj+G7vf5jZnDkBpLXZbcDiMdyoVO9wfD?##
+?@@00118w21/NrT9GBhtbE4iBlqyec3S/et1Dz3nlFw3jZNwkGZcMguqnGfiVTMdxepfFub?##
+?@@vIe+AoSH7kcTbBiZsipKHwU4BI6lL7kfuPbXuchTzKM5zYJXVpU3QhjjhpR2ahu6CAi3?##
+?@@vZDRWoPDwW4MvGSCnQi1oSg6rn9IwJiFA2g8CQfCxAmAurbwah8KREMDljndzLodLxjI?##
+?@@SrM+qJqBy3SQO4lUCLsxAoFHA5UOi8fz85I2NcnF1RnzFzab+b76N1uAGuVrUHHBdeDW?##
+?@@kyev2wLHbl49Y1wPYkvrX9+JQBvv/hfb0SCzMmXzdqPNhrnjjtj/f2nkxwIE6YktGn20?##
+?@@VAn8HKglTAl6gbSStGHPFGDfaK2jg1MHdMiHI213OLfb5YRNTtjVEO2+jzVy2NW5vZKo?##
+?@@/baXculc27hH/jlK2f7upHXeQKxAuSY+3JA9+cBmfVmthsZ+bgtVtXTMcimdDdYgFOEu?##
+?@@xt19dmtji4yHOvlJ3Zjt0Wtx62wUN54Akj/bL6EVOpZaQQ0fi3NnZMemg0HAFfLPtlGb?##
+?@@L8s6VqPqhLhNUlanCz7XPVaOcsLrT6D1Gkg2JfZKVVca2Rj99A5YYB5XJLbX6DlSwa8N?##
+?@@TMRkWS4ZMcTbOlwJGMwhZCWRxExSWYke67WXxM5El6Qb0vaW+kS5G0J4uLFQc26OnAwK?##
+?@@fWkLQ80hGE8Im+SsBmxQteGdhsyv2aNPqQuuyyOoEgFssQ2q9+cBRLFnvpJh7mS3ZQXT?##
+?@@SrM+qF77W5uQY4/b87WDQcZyYUuhzQLtddajXP68yd9x8N9p45bfoH5F6YtJ8znSDNHc?##
+?@@J4ahk59I885uBmVlr+oVXYQdqjx9oXBNchKmAIMXKe9pbHzmbs7+o8oUkSnchyRREuh1?##
+?@@4L1tbxv1Cobx5aEIiUu+/IGHPV8CxrbSovhlWc/IzPD2XJSZk/fIiTqrA9z0SgS5rjkU?##
+?@@lTjVjM3weBjl7qkbVtl6hbF7SEgjj58STuD55DDrm4/rfX0+inNEu2VOtFA4c1OJeJL8?##
+?@@7jV5RFitQe73mGTDABq0FKd5ciO/b1FmYuZy507nOGs7ZHbO8jKkrUwwC3MgLPTh3hcz?##
+?@@T96dYjoqAS5fOYyEgj42/moPH/6jpmP0h0opzKLOdfBRL5cF/nm8Akw4y0K9baCw9Cdn?##
+?@@cPoTxqo0312BzsvLehdIMXFgDojDYJgKwFElDV5eXoE5ICc3xjmXAfTP5RLK/kyY+kJw?##
+?@@yfe2f2IAx545oXxWMwK1sHG6HWt16gs2i+SI7eHtkFu3YmmNT1KL3+hBLR1tWfGiQ5cb?##
+?@@unaYUaT4jf/A6Wyz+jStdv5MQICDCCPRC+c0VRNCl20e6a43K75d28eEtvdnAkO7XjRh?##
+?@@A1DyJjczZ5xguNwSX66h60+CPRHh8hRljDmZCyNzKq3cNOUkGn9tm5DRxJjTSwRoRAAn?##
+?@@4L1tbzIqwQ9saxRn0nbczA6ILMyMCmdOsf0mfhRS3G11JokcS5m/0fr1nVo/J5I6B7FB?##
+?@@HTDiH8D/cjH3mFuLIvvHryWV+QKrHPklG5fz8FAId4WYj8vsvjD+ZWR0eV/F/wtD2e92?##
+?@@2on7Xc82xCrN5+fztFxCZMaj7SE8vROg8j0o/NY7B6vR/F0wNdT2mcm6L+MzQp+BSYQv?##
+?@@W0WChvabaMocpqPRdmydBPgoBSk+JPloVp+l7xbtCzz1oyJAm7QVDfEFawg9LxYosjut?##
+?@@BFkFfszZ9gCwp7RfQcpyeeZg1P2e4wTx1WyE7ntv0X6Vx1YzzUQOx1EN8YdYwxTBJyKY?##
+?@@8U+yTsbJfcyL+qiVvK0rsN27ZvVHffs3yg8ixHwGoLYIeAw1o/RuR4OVIGjj8NgkwaC9?##
+?@@mmM1RTI89hVkVeawZzrSKzC1XB52NAxZdnEIkc6V0ds5Z1jBjGApNqSU0SOyk7OTqCvI?##
+?@@l0n8PBDxtUQRUxUGjIadpyCddxGefvA4Gm6KrNM9at5vpyRKh1yt8VY5qagaYis2YcaF?##
+?@@1FaIS2DH7miIRSd1mNqYHY5T8NFPdTOxXP93FJ6CSTrZU0d8WRV5Zx3Bmt161HyKKYoU?##
+?@@xdVqHaxm+TrqwhMNj8sU0DDS7A2rgTaxUYr6vO+ZQU1upy5/tJkFPd+hM69jsaaQIjV4?##
+?@@mmM1RXuGgsUtR32lkqVT/S94p7KwsTPYNfCjjWtKOT3jaP6nNfZq0H7iTedJAAX78Vva?##
+?@@q/V5JCvuEhWjSVcFIr1Xfq9iCuiZ6oo7AONfSeCYXwEWALIPyIEnLixtVT9A5UkmwpD/?##
+?@@aLV6Ax9m3ICqAb8JigetfiOhYkm9CcNzbnhbGXrn33sSrbUv5AuOglPo4tfbe21ggU7p?##
+?@@0TxPQl//j8Hfjee1rkEbHiHTNuhocxInRRjVBFvDxnFr8UNKasQmJedZRpx9gClzPnD2?##
+?@@OikMIoQEksqINmYE32G8SRSAZM9wf57y7PoqWTybncOpXn9BATHQIJPGCNSmf0ziWPjr?##
+?@@49aneKyYhA/8sosfcqPh5q9nsBE/zmUbtxqXXfYXYvA+sJFhouwYs1r/5iCrfOIHWOVQ?##
+?@@ZJIuolwOha22o+jxDLVm243N+7fNLwhm8dE3bkbj9SMVCVOzFkUQQscfFJt7Pkj8KEWW?##
+?@@qeRTcxrhlT2LfeOajmnjtby1CERJ7TbFERYM4JsdY/oUR2k5Kzoi+dL1toTQY61XruWy?##
+?@@wrswFHlhOa7h27AYDZ1OO8WMIiLnUYu4HWxHxRLIpdygLI0W8Cg/aBmYg321Ax/J4Tge?##
+?@@37RaF5dK/7n5vMIRtZxitgnT7lg7NAbaJOcoTDui+reL+A4rbXS5RHvCo9j8N5xZOU/O?##
+?@@vIe+AiFly6wRe/2loINQMgavClCCc9IhjC2Pnzb0Rhy/qM49aeIIOejYOQgxahuyYSeI?##
+?@@yfe2f52aBX+jMj9dOc0/sQUjnNWXzU7iKalebSnK6vAA31nWgHxp+JgaqoYaMdWle1K1?##
+?@@PkxYg1uRgx/SEET1UyBFgDpy4IrdlZOK+bzSu9gLrap56DpPT3gxCa+hCtU8stJCOCnH?##
+?@@m2tInvJYvhdMED64WKuyNHAWXkg5gtpk0cOEKwKe5cy1FEKg5YhHwqDh1x1qg7eHiPgi?##
+?@@vIe+Ap6viUHg3K23o0ccyRPC8aUCHSPV5O88fZHTw8YdpDVGerJ1ilPu4DA3zjt3+HeW?##
+?@@cQImHmmHiOGi5N1SAVx9cUJFPlvAr0kM/77PFM9rPXXBgPFHrVQq+vawl/6UpjoOu5p1?##
+?@@bujtFU7nsQp2hE3hvnoygxK2ivuYzXBj+HM+fIRzZ12HPJAq/rRwX2p3R4vqzemg66eM?##
+?@@w8NEbf2suawLVS08hL0cD4FbIfco2kAYUBbZHtz+79PAPrQAPCurWCtuAvgzd8GSzL4i?##
+?@@PDsy0xY0xfA7wz1ZVLWE/fGVjNOYmjSqTnzyL3wQ7xHt+vaDVHxeW5Ky6KR8K15SFnwH?##
+?@@+ZRLEbQfu9BXkeg9FmYDgFdR0RRdZeQlu2ooHFiMlI+s6a8i3y6Yx7cVm2v20Vkns44c?##
+?@@oqjOCGn0Zm6FqSXL1oTo12i58kAyBVKAMyc2f7BLzBItAH2Ka9flOZODworG+EpoewzS?##
+?@@/8e9Iz5wZSZvJM942O88qXRgalfT4oyRF1gyAnbm+jIcvhbsQoHnKAkBo4joYnnTDw8s?##
+?@@ADe5HWVOkXowyPGxDV6dP4jutcEQuGtbdJJudEx/NAyjKylG68FQna3K49NjT4vqFiT/?##
+?@@5ejNKYr4Owp7FARymdiW1qgxsPAk6MzqfDbSVsuWOfhA07ACIdbPoXuQ/aUCBcK0J893?##
+?@@quxmy+BHvw5sanbTQf7bWKC1fg33FIshNSZGjJIg8zPzxFQPdOAeCGTJqhRNC8iGLnP8?##
+?@@D7jXSkmqL1KNWBWXUJ0bKsneAe1RrdqaT9UTyfHlinz4sM6IFUsy27YkHt6p9iImdwgu?##
+?@@UOawuiKa2qVLlbEozw9x+PlQWuvr2KyRe/CHBJ8Y3/p4coo5AkbZXWyoea0pQztckxCo?##
+?@@OSH5yjw68ECOz9PoU/0lELOZciqrCoOdqQ2QX90DjAO1VjSAAy7vA3a67cgPPkLcqIT+?##
+?@@6hMs483p1Fkm6Ix7WbBlg+0EdmkEmgYvGqiwft8VTCMPYRrVkLYmj1TqZ8znFI3v9xyZ?##
+?@@C5WL6fH3Vf6QcjESX0ZNf79/7qP6o0AR5wNn2voup4nglBeCY7Avu2CfMcOZs9gvKE+2?##
+?@@nHRb9gzWjJt63M8mDKnSWc443T2hAL8Gwc8Wxs/fS9ywgNXrQ+9ZA7RqzlypTier9sZJ?##
+?@@uW2F+WDZMRebsUSi4v0Llr1cyc1BI/Y0ahqsbwINwX2/+WqpAcgFXst1BnznbzksDC5n?##
+?@@di2G2NhFPtlVtdHc4lXTaJ/16EzRdIs3ATP8FV56o1MZWJonFLtYgE1jUh5LDyFfGjbi?##
+?@@l0n8PBUklsLTqKK8tBsDmEjI39ogto2ZouPLQ+7uc06d5fJDwaYysMD5mD2h4HLMf+H6?##
+?@@3JohDhJAaBRSTR8VHF0UNVerDu7tqr8zeIBFXlOXXxw1SYshRG2GqRLGRMgjhyo8hqKJ?##
+?@@gYxYpAm+pj1xL/1+04JTwSYo1ctoon6kS9w909g0Oeb0IN4rU//+4PskHzYgHztXxt3K?##
+?@@itkDwApdVwZ05GbKZkPpLcoAOC880FHi7K/lIc8CtqsgazSi1qL9A1AfTb74LgMluOPL?##
+?@@Q3e4PXds5mvMTTk/T6vxCzxdfSIg889JjaIHoXWmdvJTks4/drFinTXG2Zc0jjbyirIa?##
+?@@KI+06894IseuoveWMV9AE3I6/vMNuYQsKWKoO4aFQbnCv37sZ3lutrp/HoTyDha4CmDd?##
+?@@ZZtB+t3I+z2P8AgGMEMdb9bCLA9X6JAtI2JwGE2JbOgsh0Djh4EmJ11lrnuaWV437mZT?##
+?@@6hMs48RVQaL2wEOi3BCsls+tkW2tiRemeltUJjITWtZyY986BVgkaAEvTB5QOOKVMB4R?##
+?@@94IkYJShKTG6HSX7bgbKpY05vW405McUtZVSKwcxnfE65WY9dZNtomAZ4afnU5dH+3wu?##
+?@@iMjdDw1P4OmrPQHUCWp1zcKKiOwUPQ8GIJGroUntALmux+h6hWghg0TU/Ze6PUXUGsTC?##
+?@@wbIdvGA1EIkzF0SS7NXtmNcTTOtI4H8eHY6S/pGVw0lqrxbEX61DNbOO4EDO+4gX2qKn?##
+?@@FvRdtWi02PtrmAUl+a8scSbbgh++fdCxTsaSOEk4fgm5uFCXDQZ7jh/Mv8YD1M2CoEKd?##
+?@@Gx+8b/C4+UNQ3dW5II3UOvp1Ua7Z9byv3/GMOiR7zxyibWZUCl8xwKCSsXDZeI9mq2tl?##
+?@@KI+065YslDdpVfboIpG7c/Hks3gkFHqU7C2SE2na4RpiBWcSzYi78K3bB2JGS9iDTY1s?##
+?@@SaoqUNU56dQeTSckp9KXyq7ebWD4SlA2AJ/usOtLWjWGvUOPGlWfxNHl21lbldXOwQfy?##
+?@@4s6TIIi9Ipf5ThFWHMyqKqzRELJgOI+YSFQ87vXOJccpX/4sg9/m+XfdugN9Fq32seBh?##
+?@@R5kEn38ze8aK0VIuGd4VN2elhuUiQxscmNIRPWCLyEmRxB6cAKVakwIyZ8IfmUn4z80F?##
+?@@uGVyoYPFWB9GPguRPJPTWQRQngpk/EAGSwtNjQpPawmwkyvSM6osjG+fTYDkN6LQ7r2t?##
+?@@ab2NW9Ay7OeL12A9z3UHBfhHTlOSU1T9SekdZWmwTrDhqoNIhpCTcbaeAm4srNKuref6?##
+?@@RpDxRhWT0J3tsNIWuOp+yb+B4xG4kcIQRaYB4N4J5W+3FAZvdUbilGNE4Nt65De0B3tc?##
+?@@J4ahk0kKXSkIFMwfLKHK6FJJMOWnOH/ZZuc2UcYd9/c2pTxtIhX+gq2nLm2tND/Klqlx?##
+?@@dBxfJ9HXmlVHpC424yFduDnhfqnbTSg9yNwhXu9bUG58Ee6CBDdQ52lDrYhxlMT1r9CV?##
+?@@Tc13sevCTimYGFD2NbLy7BbfFExAUHBlW3T1ZUgk8mJ1Spd91+e2bZ6h2hAXnk8XC8h4?##
+?@@vpjks/zCYCnHxEaojuKQd+ue2HXTe1VCyI8dsaN7ZfwO34I8KarZXCtaRkTOodCpVkLu?##
+?@@x+aQzqP1400Cg5yysiZvxvB4ygCZIUfGGz0UeqeaPAERIMg/vIxX9ArwHADK6GPC9Aej?##
+?@@vIe+AiIW4QbVACtSlCg1aIWxS3kbQCFipH6nI7Lon/uVEN/HLoe9vmCiuWRIhtQNCIna?##
+?@@QWaSjbWfMMPvnpwmMb+DfqNbLOPvGqrg78KB1j0v/C5skUm3N86YpNZdKgfPJaLxfdg/?##
+?@@itkDwAWYKA/RBY/6Pzgw1spPMY70z53HPogz/zPW6pmCbMW492sT9gJKhsz2n3sWGZAz?##
+?@@H0EJ0FkJNNBhnyV6MD/bOY2vfboxMwarlIPWIETx3H5RmdSfLeMEwFbRphc6iDv+2K1f?##
+?@@2HjVrHtpD3SIawQwZ/70ZqO0DcYzCWfAn9xni3tw+vspmhQ0FNbXJgNNSjUVFnY+V6Xd?##
+?@@gYxYpKNr0byF4McTqMxM5uAOqI6jS6xrOoTaAyQeAXsZ7W1B0EN++Xze6xRQ8jZ2q5kk?##
+?@@OikMIieVBROvpbwmeJDDd1YDWSZmr0vDk79Xa3vMJan5I0ywrJ6OAPDmKOcIWi0grTzH?##
+?@@q/V5JALctS6gHn9k/5e9DoVhoiUdzgUTPWGMQ1Pn5N65RMAe5SPpAaAD+HotvLqufBz8?##
+?@@OBjmcd/Vi2U03Q+No8luN9FlMlL+p2UwDei1EldEX1ks9McI7WHnWbG81OV7WJh8wTd/?##
+?@@Nf6taK3YhOCLchklyoEoHTxiDfnojVRQ2Uk0uM18mXIguyCZku2aG5U6/32Xj7KaxKbT?##
+?@@4s6TIKWFEGDw6GXafZdAWB4EoVdJ0oEswt2yx5OMHr+NSvYuJDdw+m0TwkM+fD/lnm5C?##
+?@@cxNMz6TVAgDDYCHCc4xTYxg788ek29fadRlzqrpSFPwTUbxHHeHcVVICp7JrWQOOTwhW?##
+?@@1FaIS1lVzMLZw6tgYmzjOkd8fwonDLiX6PcJkhdOmPBjgvZWJzioT+o7bNgnz1DnsQJY?##
+?@@3aM0ZodkDbMJTpi1gC6vKAPIhVsDoiyYPydR/ood8yLjkiXdlto0fm2N/1ISkrxWqNS9?##
+?@@9noRB16jljat1fUo/e6IVDs3mAuF+8xTI2pskq3eWZFgig+VD8X4tg5cagl9AZy7QUPk?##
+?@@o7DhYS62OHchFjP9Hq+c0rn1FJ1hWoIlregmZ4Kcghzi3SomjFjtvhFnuQwlx+7QXtS4?##
+?@@KI+06+Ji4NtzPMuhkz9B1GtfQbZkqMYmKfgqmtZYbw//OA4O/qKXbBFnKFPr3lmBXTMR?##
+?@@6QoZi64taLyYgiDbQ/VJcUyIp3roiEER8VpLCsM9J3v0gzjUiCA7H3Mgzn+e/VfXLQzZ?##
+?@@noWBpyklcpjuazL8827MJONh+nDDMgF5PRpGXnzUiIAcG6dHz1ZM/KHUDxfVFpAgf4HB?##
+?@@I2RVMZ2jpIcecBAhyw+bTBvqgpQtAda1UTyoqRrKzjxUoOKzUw9uJmAa//YrfztHn41P?##
+?@@dBxfJ0L7jSVBDwtCyBqmoiXyiHUgAwtqc2trkOcxf27BLPNzrCaf/qufMQvf+mtTUloe?##
+?@@tUs4lz9vz5ci7qSwI9sAxfMprun50/t+EoKc5URypp+K4F6hNXPviLZeYN5Yr9ST6e4w?##
+?@@vpjks8KaI8aA4TUAQbxYsvUPpZDAdsv9uUxgYd5FwfLHLpu4wazj4m9Tw+SjFy7OA0dV?##
+?@@W0WChoab9IeeIL3OUT38k5Yziv4FB9AIkWeEmu4hgObLoP77jB8r/Fdxu/OUTxhzhN+/?##
+?@@rP6MfDx4pGOR3W2h+F+U8MOyMFEZtFI+0yBTDRJK7Hvs3LgUEmY5UENHxqP+E67wDWtt?##
+?@@WTRc1V3W0rDD7IwNNnyjY7KiXfgUyXI7Yeumw4CQtnAkrcOHNlIR6RTLYS4oZytNguYv?##
+?@@YoEI8RgIjzZAW057XU7epyRxIGtrTDEwxoIp1c7QXxcKqorQFfCKcDeA1v9IetDgamYJ?##
+?@@R5kEnwTyIk4pJqHqPyTooyz7CVS84+zNBeJHoFvpG3Rr/q/EFApOabF+uRx+8XAqqw3g?##
+?@@uGVyobVHFi6GfIWexbA+22Bw+/fTukbq8O1/3CvDNvnjdm3f3nP2srdI2iQR7cT2xLhZ?##
+?@@eUe/4SGJZB0COmWr6PiCk7GLYolhF+JMVKdJGVVl6haJ9DgAu6eRvuZxHppKfIKvqWQH?##
+?@@SrM+qGTknmD2Otoe0EFZ/dYC3zvmbhD2UWfW1rJWDTljcQiCU2IN0zr+g9+MUUH64TNw?##
+?@@Z6xnq46QR0QKfBnJ40q9JiujFeeJcwBqrnaB+hXZiS4meiGpyRham02ENqU9eTExfS86?##
+?@@nHRb9kWpFiRxQCabOg6JryAuBubaOJxzKDibPKNAwaYaLxQRmncDVEobc8AUKkU3NnOS?##
+?@@pcEHEhZVTe7HvXgnOFyHqdq5LvnTlh+E8/FDfbB7juXHXpGEvKiQ8UfZUj3c5qL+pPyD?##
+?@@jvxQIRuRfcFIgsMut9u+GW9uOt8FGVKEsQT1ejZ4sGvvEfG05Y+/nHoTWMwALm6YWuHL?##
+?@@VyM2JbEw2jwIrtRGu2rABgBr/74HdEHvzFF338YFHNhH2zYtPgVWHJpZypDXc4xwEayw?##
+?@@uGVyoRYrnAeHXRD041zPzUGVDybSbeTxxCvjsr72RYyEFyfEHLRaK7RUiXdnyKNYZFdj?##
+?@@KZfHROdxveDLplwf17HrLd/xO7yOpEEmTMcBxo3BVjdS+4BB/85LncKHfXs5cec8TRnT?##
+?@@bujtFbbllkdQP7HzIgsaOokMpFXOtFQRAI2vLO3XHBnetuTnziKlxW6Hro7zrUsIsP2m?##
+?@@R5kEnxHcraWvgqCkTHeZOnyJrpJ1ltjT5Q6B10AKhMcbg0n0eK68B1jdrLznCDuhAm2P?##
+?@@jOoqcA4Mw+VAilnPQMzRhtkW8bqNk30B4rr45MeDjWkuPywYZmg+t/nCUUMtjtyo3ood?##
+?@@CYRlOKz+dZAyKJ0/0TOuh79vGAwlWVMro8wc371TvExi/Jj0TTdgR5kUr5xQr+aTadXk?##
+?@@3qtHv/0PezBrD0chl1Cp6ry71HioIAekVm/L3MIgxPqNOO3mTCVbgo8B4u1w4fzvGqTD?##
+?@@szoS5w6Zg+c7fATSVr9J8zcpn97OKigtURobvS/vnvaEwAeKsnjP6hAPIpbKVX3ikxDv?##
+?@@7CRSlPulSDlK+wZfqihxTNmMH18cneYPvaSuKNcvcoT6S5rgm9HBpLyx4uWvLL4nx+Fl?##
+?@@3aM0ZumkSPjUTkJ0cDIV6cYBR0vYt3vpvKOChc0kDYwd89mb8FHO6Ii0wAM5FKevLFiw?##
+?@@xt19ditye5w2trbs70vWsxE8860mvqNjp5pWRM/TMDCmkRT92xISH4vdKzh549JvpjQU?##
+?@@P1Rs3HgEH1QKQZ6GmWCzm5IMHSdCGLZ5/xJ4Opb50LjhJEk7SpHJS+mXt8FA1AZfq1/g?##
+?@@0DM86UVqVcsyf1/3UnIWtXPVNTQZ6FA5pj3wj7sBNySQduGKPy4bH2sTNRrztVERKQw5?##
+?@@Ue/DEgzAv34FZfDpVQTjh0964eh3ku06SGc+g9QqXSfO15zJSXUcHjJHqFZUvT3kcWXZ?##
+?@@KqDbnD42+81XMFuGlZ47cKzfh+jws3/fYyVhvgVV/mQUPNp/EeLWYNc3oF1fyHs+dlNn?##
+?@@37RaF/+BHpNhgDkLt1n3yQ+T/VmWKz9TkLR7RHsCTFze6V1IpEI8Vc1an/7WUSSiWwQL?##
+?@@tEIlPyw30YwkGik2BtB7NJQIMIy8vAXtjgE+6/Ia6/5CaglcXcmXZ5axInenueai0n4u?##
+?@@cQImHqZr99vw6BbL8tFJvTwra961ZZ1MVhhBe73RvA+hKH9Y5vY9ZmV1Pje0H2rKZN7Q?##
+?@@asagtPM9WT1pWsV3/e+Oj4ffzla2GL0dQEcj051zlsfZ4VcF8xZqheWYA19GtOV8Zhpl?##
+?@@e1jlkuAGswRwEpDFj18lkEdkoN36Gj1mGYGHzN9+I9rWrjqCbmYLdcn/mQ0w/Q+1hKTj?##
+?@@PDsy09kUOYW2o43uroq0AqQxQUX3K2lGofY/sJtKGPp+lxu1H/9amndX6MkEdw+8/f/K?##
+?@@mVoi7VZIShYgSqFNp6jLTEVeRlh5yhJcUeJRzeQxkYzVhCjpDL6EF+1CvPgzy0NBgS8+?##
+?@@BmorL3T1S7vGuK8UQVIdbjfeKi/upekDjyzyAyBidfP+tEBbPj552hxorg/WWXOY2+1q?##
+?@@T96dYto+A7IF3jFLAfudkOgmoPpg0n3t280B9Xa9Q5Ou2JiQKPJmyOAZjggig8+g4vQO?##
+?@@+Is3uAxd2gD4q/tbNN2Ol3fuYpJ1ITsCAe3vsVt13dsDN1yoXK7E2p7XfHiZYDKJEAwM?##
+?@@4cWAyKS4ujZU5MqX8nSkVxNxUgivhR5fxgC+Ab+WoLSsmv0U6iIZwzfHJO9jPoWwNXAW?##
+?@@NgfAwW80ZXc6sNDKCdYWyRD2UGjxk+FxXJKa8UCKWUuFzcA+UdTGPGxXjG5YUP+ImbcC?##
+?@@5/nz2q7hR5EElmB8Tyfxl9J2qVQeas2p2oUjS/csipwnPuIV3bU2rRip0PwKnZ/qJSv+?##
+?@@0DM86RBGTuBQqZ5Ep5bXWrH9bl8AHgoLZgB+9z5hFiVh90vm24E/TMYtZTZDa3BGIMlG?##
+?@@Ue/DEt2vUJhz26whL61f8KLqfJV4hH5q6OINN6O8Oke320GOiWhs1Qt5POjg9bbYLhNW?##
+?@@jvxQIbLZv36Qoc4atdzHnkcEyumjl9jeCEBRVsOGyFpLNwZFxdWWhEQquUF30BEpEYDR?##
+?@@+6VxwRgKVmLkN64XIkwrChoVuLaEYApOIcrpWsY2V0NOCcvrpbJzu7xvt7ds93WNpcFM?##
+?@@yO6jJgK1aABEok0VgETRkmTbPMYkERb8QMcggTSRE4oGlfAGZuSesubLDFRFBwWXME7g?##
+?@@FetKXFxE4gGLPyTjSsoaXH4SAmpkseVtXht87Ls2U1/Miix3IHiwobLlse1q0KUDGGsp?##
+?@@Jn2OOwTwktcZX0dmAjoMYQfMIe2W/nJ4rnn+JWHV5gzJPR+iI1WHTy8FKmJFM7MTy2Nz?##
+?@@w8NEbQDCyC+r5yH/FoFebhtwNI8Q6pFamWPl/C1fxmJNPiVbcHMWwN5WQDRQnUK89dGq?##
+?@@QF1/NIyWRDxIipSbYKl1WVNSKW6LtNGa5ZWsi3MCVzzLBUzQO+gjIau86DY/cZx6YQSO?##
+?@@eUe/4dkKTuEBp7/yRAMDxiRTcLknRMMG3OVrfS7UU5/m/+rJCu+aqw/jU+r34EkQlTBu?##
+?@@BmorL3pdWxaDG1a/myItcc6LWErhLW7u8E6qFyCKB0JmSo/eyqMMIiPdUrcrQ2zJopP3?##
+?@@NxDTGRuT9TILStmFhKx3+RCMDEeOvfns7HiwaX5pCrDzDUQD0BO1b0jeWwSswaIJPPJQ?##
+?@@uGVyoW9E0Gx00uQn2n4Cxx79NuoD6CCuGAXpne7/73NEwM3Vh/jLTtZRto9RWwM6062z?##
+?@@HTDiH0kn4eQCVhZT6eKHqCLK0VI+d7/AlSu58KrP0QHGDN2ESr24/zWgGhIRpwkvNF4r?##
+?@@IltC2Q6g+5Xp7l9/aOuLluvZZ7COMlSRIo10y4aUjU7YJcEgWIRi5Gq+Ph1utptyKWDT?##
+?@@b/EAbjQ+Pa8bfJoz0uNrZl3CkRjfnMH/MlhCBbdSpQ5hdxpnRtSN+oF0JqbEHl5OuHkq?##
+?@@aLV6Aza3Hhli35RTG5ZJ65kAhouVdirW1sIRVslrOgm7rdsedN+vdSqQWmLR+xgjLkrt?##
+?@@xdVqHVYHaVd3qsuy5mf9Zh1+KVok1xtFAi4NdoxDUqysYXvxFtBPIXrmqO095XRjF1ur?##
+?@@/r+qyvpM2IXxMkAKeFgxcO8qXqoa97tgxlYw9krnIXvNQU8TQ9T+N5z4nSBAXeGO9CSs?##
+?@@D7jXSqQ+HooX705/IXSitib+EjTzTiA7YSNVHsuZ2y0N2UnI52NlhBwk+ScIf9ogB+3G?##
+?@@5N+60Sl8h8on9kmqYtnfTYFL+FsaXUjMSDBSxNSR9oyxob19bM94U0YcIxaR2UzTpnvC?##
+?@@jfM9yUtjs8xSOx+z4X5V9RAL2VCRIL5vPAhNHzFlIp+xEXrsEkzRkdgpw0LQEW8DngTZ?##
+?@@OikMIhQ8e+FMGo5zOpTmK8EpzYPQPcmnoKrp1LbQGgPvOqIxNmYnbRDLLtBbpJ01aXPH?##
+?@@C5WL6Ta0kpEB7zv7EjMx8xPcAwx3CbPHWgSzhyEsDffBifdH1wjTntu9lcyk0zLUZuDB?##
+?@@qNtAGx4duuwynT2MT0fqvvryMj5J8X2IZxMOE18f437Ntp1+nqmze4x2eT17ofrtKMPI?##
+?@@Ecn9+8k96iVYM2Exco5DQ5qCrEcO5i4SH8xLIyLbG8GmTEKp/ksEfrpQWgOYpJC/6FH9?##
+?@@/r+qyiyjETrJeBaqFw6S0D2nkz3zSoq8yHgjIV+I6oF5QQWX1lxDg9+fMDE5B8BxXKvy?##
+?@@rxfGhRDAU4BKbKrfkR1PZ5ukW9fWRnoeqYRkC+t0wmX25vppubBZSKgw+fEN0s6xo0Nx?##
+?@@WCtJfajrdEYp7W4mQkg3TpA/MStOxYLK3uN+xzkz+I4+TKdAYTUH4+RdCssUkgjRGhJU?##
+?@@5ejNKY8WM0CiDxRNodMTYjPNPTzhL+B/VpHoY91j3MBPJ5D72UqvJmbBvUr0oUllakDA?##
+?@@ygDJ1+dYxJBqvm39t5aILlKJ0Jn39nEwA1+a2aXCSvETaI4MjDR+0fUECWA6zY/Qekmc?##
+?@@001184nub7XqOzxDPJAdIirIXeuKa0rOsyi3Co2OeSHSu+eqWI4hcXEcbl6n91w30Ma6?##
+?@@IEocKHbRGQh0yEj/d3pzoF4J5YsUt8qdy89OdD0GLNHQkTX5opfiwEaOHHbXIn14KVFV?##
+?@@vZDRWrtr5mOQWY14UUrVIplu4O+5pjItFG6zsMWDmtP6wOau/wCNayKXql/rMBZiVQW0?##
+?@@quxmy4Hw7BtzE4e5fysrjTxdQ6PxyGOBxY+vJBQNFuH+3hIwqii+MMuVWqBMkNdedQJ8?##
+?@@n46U//O/YlMrzek8C8Zl6p2ETj+fsIX1VqX5KMD1p9/BszpeGGNX5uGEGLt2LsSqhlkB?##
+?@@FOM3BIGTNqc0lJ3jQ6eyQ98o8A90e8fy7KFzKVlbaT3uW3hWDB9mjvTRRKmLQaRNAQL3?##
+?@@BWIY1uhABaJshsn3KEq4DpJXt1S6+tWQ8M6Og6pBttosRXRsE14fe7CqSTt3Nx3ciP3d?##
+?@@Xl+7j4wBVVVKhn0xBrlwERtqQvMn+gFbqHP0Yb1gDcgWTPtWGcOzEL4fnUjqwYXjH6Yf?##
+?@@kyev24xPDFfPBoGusZ+PUHcXxBY6Jfcz6eeW0vs5te1PfXLbCb60nuoIJ8SadFchhTEY?##
+?@@DJ6eQStxkwtJKCVcsvB+CoZMz5WqCA1Iu+/r211flJ9ar1IroDLK15d9zbuRkviwDLDJ?##
+?@@Tc13sSWUqbj5mAmztqvJaFHw/xES5qhYByTJ7I1a6FV6kXEQT/5qpInObnpdHaIkybL/?##
+?@@/r+qyt+iTlQxc2oFTRkvBoLw2xQtb2VrJPkyUYlV6HLR1pv7+7modnLV3NZn7utvaaU3?##
+?@@g51+VVHja4/c8DsB0hvBiDpNIO5zho8glASOT4HzGxEbr0d23ZDUSLT/SgQRUDsxrMnw?##
+?@@zBHviOCLsDtZ6gGOxsGK6NPmF7EPHSD2jr/7Z4h8IhZ0NIGi0NZdgFVjSzheRL2H2yHW?##
+?@@fWkLQ2YTDcnyWYLw1LRwZk9HUZ9NttqqUxHX+xAsdgJuDbnKj1ojmSDtFPvWOsN9kxAL?##
+?@@LsIn/i6+APw6WlyuJFOo+PqRTmXmYi7ZylAbwQoleq3o7eh6TpPapIym7qLvyaMdWUep?##
+?@@Z6xnq2ibCbRvrsseUBsigFPOwa/CHr1+p34Em856AOkddZ0bVCv9jyw9+gnxGUycHF9v?##
+?@@OBjmcYEXYgTKMtlwvR+9jQg4yF0J98jj3wndLfe4OBzP+BeQUTcaBmjA6+i703E9bOLG?##
+?@@Nf6taLkCwAg+2ENvMcyky5zj093XyREy3xJYwg8tL3Lvq9RK+huLbGEzOEKuMOsifxgD?##
+?@@fnIem/8SDxfiq4eHRrnB/zejjF2syt5n3ZSpfSMMFPvgNPQWU+IK6fKIv3Pyk2imSvka?##
+?@@VyM2Ja8Q8ziPY0vlxN9W+q6qoH1SSbQBxdpx+/WdSmYquHtAmscfxzo+HnnJqCQ1SLpB?##
+?@@JGxoijH4/TfcGtcKO0isY8hmqFgteNEkupYdQA9ipDlyZnAVPrY+lzLMNcJpYif+0MR1?##
+?@@OSH5yvTVT+QIp3UsQbuVk6uCqo+izBSfnIPkR7PgjyrFPW94H9Bu0UrNu4Cl4l2NTaZT?##
+?@@OikMImakXVDqcIaKFt4+YdUkqCj7UeWWhrHmmRVNQR0qije95FtK6flRQb5PvXLVhQ4n?##
+?@@94IkYFFo6r7AKb2AS7FV7ux/VRPYpTy4dVeLkRHoXg/MKhAOdI/36+Uqa9qFfT+ne6Fj?##
+?@@JGxoioKcCZGFVkGYg/eLmML6qCQm1jcEhLBBUfNt5iAZA+b+pjQ+xIRVlZ/iXN7H8lFL?##
+?@@CYRlOBumzZLcsky7YvIk2N+98OXMxhgKDf03IPNHa32ysbSmGbqqZk1Kio2P03UwHPMk?##
+?@@noWBpwmAT4Gq9lKvr2QMt1XnHaYZ99slOv+rytMDVFlGcsLXkyEMUsJQWILRjNUgyWYs?##
+?@@n46U/0AlfX8yoxBMa/yhhp3HcGDwdy7ewzNPYxRQIivcOTAzUWA/Xz95jmLgBMbpKo+Y?##
+?@@UOawuuRm70ZQKHYFRWu2Ui0/D/u3d5wiLkVp5fJ7zQ3WTlS/vavdKTL+loNYZQOJfz0i?##
+?@@eUe/4bFLB2uluE/Mu45FQ1IJsp7gWZg9wAvOD6ZHSFl4PLB2VuT0DRpfirhytcqTGlLG?##
+?@@0kRimuIDxA7j0TML79aGaoVNtv8gvFtCsA50HoH8YjNIAiTwnXu50zIDX7Pp7SQf1gfS?##
+?@@0011865xv6HV6pB6+e0CfTw6g1CQ8XtR16OeiuM/5EXXn8cN1nRNU0INPfTzCWvxtqEC?##
+?@@FOM3BCJ/lHzX/dDySYYzlEdoemyrq+p4jo0Yj4AtNBuF1xD0buPAjxB/T3aMu3pidlKt?##
+?@@5ejNKfNhL5Gm4iYBnKgHet45pyB6Ud5iXL61JlYLRv3/RIVZo7HsGGiXx6h5WgYdNsOt?##
+?@@8lfFpvlONua9d0t9GZ8s2gcWUpq0ll75UV+jBUXWlggmXOfasGXsBYQGqOvOApTboQ1x?##
+?@@zyspkQmWEU8o4vGGEfRLu3VJq4bg3lzUVTHVudghTj0gOEuH15CGIDgQouoFn3iXngVv?##
+?@@nHRb9tr/3VdQSmPX3ueFQ5vG6N8kCCwBrIgam2zuDhSNhZh2nAuxEF9InlM5ZpvASOfK?##
+?@@nX1uT6nIpCm+nC1u1BGIDD0S0fMTpecfpCiOQT+AA86lkT4G32HmFB4dLhTSQ3nApzjd?##
+?@@NgfAwRX2g9Kquo+ZLmmHDdW0Zc/4bjA8eeKlQ9yJWi1FoMw+QnjaUSBi/evlPKvL0BnU?##
+?@@H0EJ0HIBwbt8pIWyCAIhXK2gJVcTMLkNsbGslcziPwiGc5LZ0DHEPf7VKARCjlQ/tXzB?##
+?@@NPaZEAYg/KFpdsg6G8g/ergnMmiIZ4c9BN0hWBGWsxaWKZVXTBGFuU/eomp9/5eAKw6p?##
+?@@DaaxmapsOqvJ+piEoBvkRe4ocL9Xw7jkD+4DNNpktw2rg2yHxZZJd92tXFSoixm5Cn32?##
+?@@lkDo5IguwWmG4Ibxe5LOsMN+UvvCW9XaG5yeQYz0IOBJYg0QSbv7YRca2B9POZJQ8V1u?##
+?@@37RaF380qJ1XBdQRxAbk5DL3lnBW9QZ2lv4plg2/oyFkx9tn5yk/qSyV7I0pSAbb/MrR?##
+?@@GAWDZYmbtaGQAPvyB0ZiVc05GmTvFsn/JKquHTycPPI/Ax+K1M0KOO+IH46wg/KswOK7?##
+?@@xdVqHRrCvNeh+/rKrQ3HCcL3UzkYaJOkEe2J17+NQwN6I6man33jGwy9NiHCbt4Ito8O?##
+?@@xt19dvsFSMScImEqBxQYmQbCatR4zivKcKWOtcnX6aWr5lV8WiSxWLsLjymk5zFPe5Da?##
+?@@49aneHojYJv5eWADk7y5cIpXH9ECSJ7z2CEQ/nnGtj6Uk9YXyvxn8qUI55cJlrRYO71t?##
+?@@cPoTxoUOn0a4l63m55YrkQ5xHVA2u4Srk5ozlla2Wo6Ae4KVERP5IDNU8A7OnbVmmCm6?##
+?@@rQag1BBVgxaserLoA05Or8zO1nAcCizQgY/wBjGGlm2uRqQXBpAZlim+1iFXS+/+p12s?##
+?@@MuVzX/KRWfb5ojcHPYY5c/O4tVl7BXvBLzpIydmGcN8zYaN5pgieV9SuO+Gqjt6Alb23?##
+?@@I2RVMS4fKDYDtFy5NZvL/LfYBJwMFBHybRdjychbutM6w2Dn9WAnRq4AUvetN9U+v5rF?##
+?@@vIe+AiClHp8+F3BMuogAN/6gR7l1pqf+++nyPY7U2BrgS5atXvS6viZ2yybRb252deBI?##
+?@@ZZtB+tqAhuMUjNH9W//IbXw+HB1LXg3oYvTLqrcq0/PinWQNJxjhkjlQ/y8XfRdue0BI?##
+?@@oqjOCIm3bOVdkN9cJEhu5bnDc0QBnt2yeUuXlC4vHySrs0rBkojjqBVMkWwGXOv6TZHd?##
+?@@Gx+8b/TqYVENCXMe5FVo/UM4LETXDgKuUj9wg2Z6tIv2A5Kqmgd7xwPt8YY5qSy+Wk4e?##
+?@@bNfHZB8IwnynZxjGlyyG+esfXRBWIwE3cCHkoo8fAxCNyBYZmCZWaXahEn/cWA0Hlj0y?##
+?@@FetKXIZHIlCKC/gYN0G8aJQ6ZplDUvUGL94YTean+GqD2Rxy2c1kIq0hNwNaRKFLCZxY?##
+?@@KqDbnN7k+W/KlO7ItncvyUUCjLN1iDrSs9Ula9nsqArHczV+oDF8IMeCBXiqVTdhtT85?##
+?@@C5WL6VpukCvHn7LwXD9CCXW60KSrJ9XOOIidcC1367xI1dsjxF518NMFsO3RFH+C08aW?##
+?@@3JohDsIOWHtBlwrfdnAf4L3QjrPd1bpfyATslkfXkxjQPiF2Dg3yaVNCVmUAl9MTgr/z?##
+?@@dSVygLY4mTvBm0TkVEr/q3LjdeYJmdWFxGJk9jpdT6HcWHgA9V2DWQ4+OkRbbOKz/mSo?##
+?@@BmorL4IXkkmTzT1TRhny115SONtLWCg0qnA1IpIzkkIZ8XZzBFOu40INlqk798SrBnRg?##
+?@@5/nz2jL+f8/fQgzXED20JsIQskYD2DQmtZhenZK6pxeFzFFEfbC7qsduWVP0w/dEbtlk?##
+?@@JGxoioZYsQKvZ/psfDFGKSNTJ//VrHz6txpgpjJm57nH1Xz1h3Liyj4t0NA9b7qBJ4K1?##
+?@@IVIvgUKfZe4m2iIJL6OT0k2v8OQ8HT50x7kkLxqDYnGQubl/BpOJGMjlljxvJQf9LStW?##
+?@@lkDo5OsGZq37o/zXa72HMly04zw1EqQPnstL0AXKPv95Zf8GpdmOartO7mE32yj4tFql?##
+?@@l0n8PO66+snzQsGwcDyPYZf8g9qf8hY1N2sd1ns/LV9HUPedi3oo/azn8ldRSs0IS3Dk?##
+?@@6AEGMkyZRzCQJbFtNCdL9Frf+XN4ubFd1v1mP1EAR3pToDnEper1Qc4CLGVuFxngpXp0?##
+?@@rQag1B2l17cApIJNBtNYSwz7cOcwUjoMOpQFMyfoJ7A5iN4PwECJpwHwS/MjSfjlXkvX?##
+?@@WjxvLhtncQ2HP7gEO3FVSQsSXe2IqzYaYsJxNtVvhq+LkUCqAw/jcil9XBaBirFBagV8?##
+?@@H0EJ0NQlVs/He85pzEHTAF3RVeM/Jql9Q/eEolkCgHD5FQX7haZ8TTxa+wgQamuUmiEo?##
+?@@HCfPxwbj+oCNhgUqiI1ceqn/puYvUYeoEVjYhCyPMKH58dFzTDaqvRYwyGxbVbB2rh/A?##
+?@@MdxgByZ4vAbP3TBd2DUyN67yngDJKmypsfJJ5VbpFAPEPLEEKs/7jZa4zzM82irBo4th?##
+?@@7jV5RO4qi25rsCdMFMy33C9K0Bqt2zwfUvFZIf/HloBtpbZ2r3mcGMuf0Mrj4/D7TnrF?##
+?@@37RaFyLuklXfwG2NDWgVyH80ycD2HbGX9+THDJH5x4q/AgJ8vELKhREU48N/QJUpD4Qd?##
+?@@RH/Lli0CEDWkcI4jwmMKTjA2ns3JwfoEXkVMsIl8zSucHRfCd02tbRWmS58POSFX9hNE?##
+?@@GQ6Wvua6IRz4oBMtZn1Zc3hR+5qb/bci/4e7dcGkQCTYF/pucOjS2RDuBZu7gJIX6q+v?##
+?@@gpRr/S/MOnO3R5f+FpzAj0miSLU7ZUBbUdKMowGU3WDubFymsZRFWKTKh34rjqA2RTEA?##
+?@@VyM2JdxtlG5L/RSx9gYogO3sfm0WqqFWXy7r7B4PvnoUFWwKrsv4OzGyH6xMuQLesiJW?##
+?@@ZJIsosTLylBhWi9zQgaJ85E29pNqrArL8y8t7nsSODM4nHhoBVb2mhCiQQsJV5zaNNuz?##
+?@@--END ENCRYPTION: "ISL6752", 548 lines
+?@@--START ENCRYPTION: "Generic_GateDrv_Xfmr_1P1S"
+?@@Lbr7okSWc5IKbBv1eyjEsby/4jO51Rq3yLMz7k64WHbL2DsEBzn9fwdQ2UGWr39qm1tk?##
+?@@kh6Df24j6T9YNgXAVgzGWFa1ET5fClGJOdNsGxLU/JqErnsXy1Am7bFLrTofpIM8bSU7?##
+?@@W0VjhAtwIFLvR3UaePH2wUXaJ05igQlC5XSMPVzcIVjJLQXu+PrlHtFGNySs3Y2wqqbs?##
+?@@QF1/NAafGJYAkGpw/+edpe3PGiA/eS2sDPsn1IF0Fl1Cuy9+bj9YJalBL+6LSfsfpmqb?##
+?@@uW2F+e6yPxuNzDEjiH415LVoDfQ7XNZYmTBwY42lb6O9YQpY1S+by+6TEMyXdFkYnUgD?##
+?@@wrswFMo7G38NWwTw250/TjF4O3DPISQuq16uX+oPy5MKP7ZtR9iJ4zXUC3TqA9xTbG3j?##
+?@@R5kEn15pxb1/UNgc8fw3p0MCPXToASYhE0QO0TAEXMiTnwX6I6JisW1F6kr4kHi5Dl58?##
+?@@WCtJfcvGmcsnXv3fzzjD5YgZNgj5OITbbI1xMXcoQ9H/Kt+oBwqHqFOlbQP4sIxswXdE?##
+?@@wbIdvCI8Eu6fiwf4CjndCCkIFmBdI9W9+fyd411HyBpfp/QVzR6cB0EA9LnQSqQJtfWo?##
+?@@BmorL2hPyeUXzoASIUR9Xz9lqJwv3C1hcmdLtPTPcOv9z9/F4SZ0Vi+jSLjM6dMUd3xw?##
+?@@zyspkVrRFKWes5Uun52hd551bwWKqUS6sg8mJn0RkyfkxZ2HYyXYRWg6LsgJq9NzMmyo?##
+?@@HCfPxy9oh9aQhMXnZc05f9KVjOvsWD7+7pkBsBOHxQEQnkDuUZ86KIw9MrKewriLlBnJ?##
+?@@pcH9Ei1CKmeIlRoTkzgcCcr0q+yhyhGRcGn2bnER/OBcnNCtFrNqFsMVw4cdBdyyXc9u?##
+?@@--END ENCRYPTION: "Generic_GateDrv_Xfmr_1P1S", 15 lines
+?@@--START ENCRYPTION: "Generic_GateDrv_Xfmr_1P2S"
+?@@RpDYQ5+GYB24T4AL/xLtgdalqiYIPpIZfFtTmdBApHxmcHFclUi9rpwjVAUoIR1jrn5x?##
+?@@+6VYvYnhZ+7/8khQUOJAkcAYiTyrwOO+LfmKTszbbuh1Xl3yusXqGrv4Gdi1T7S7V+uk?##
+?@@6AHnMJXk3hC5frOhjkyhHM3UL3KGms29d9PErrw32CCuj5rDbcQQCzYuA4q37ltFZ0Fx?##
+?@@SaoqUOxzENGcxwUGKxzPJO50hKCQYXEY/fsULptdwi7HP9N/+RSg6oZRZzUZbYU+CEhA?##
+?@@IltC2dyS9mA5wRfuCiNprqAqTHV1ImE7EMjAk1yGrQy4kWUvUHOUCTPFWolwp4bP+v/1?##
+?@@W0WChuTWOLvMKknXyshhMcCFR67u0SSRqiurvg4SwkoiS1TrGBT3NhHUVJ+gCTXdH2zD?##
+?@@1FaIS+pExkvoaRF3lQJWWBPYrbwBK9/AelJ/MrW+wWYy7lcV8dmjxAr7MTBLy25UEhfK?##
+?@@uW2F+Zi4rtdKygDEa9WpJh0uK9QIqmF8cSNDbHwwom7i9rWgEU5URlzjpKv7xV8oNcbk?##
+?@@+pxeabGg50joAbP30BdiAw1xXo9RikNMYE1/QBwJ8yhAD5jGtGIY6duu/3oXJ5s0NcFj?##
+?@@12/BVBKBBZJNBStDXmt+rWW3x+UE8XRCqJHFGZ92wuaPKBIcx3TYjwBtTt6I75rJRBBK?##
+?@@6AEGMlM5WWYk/SH9v23OPf00Ud5eHi0vmaw+8bWgkvHWFAT9LFPYohbVBW3DgTyFKPJr?##
+?@@tUs4l3AkMNrR9DtuTdBCsvQyBLeFySani5tCpXgq0uX9waL9q6xg/7DTf7VFaQ9E5UUd?##
+?@@FvRdtXmD70T4jkws2PwYrE+fh87wX+mIi+qyseGYKkutaZQhLvnTQs9VZES1LVoc6K53?##
+?@@cxNMzwfG36l0WTJHum2zaf0hbMxjXvO+kGt+byDTyWUfy/XLjgohfjV84oEJq5qy970r?##
+?@@UOawuk14p0wTw8ghfUUvI5+djTOWrYQDhgtGTvdMY74e5MuBSC/EAPjDAZY8+e2b1Gd3?##
+?@@VREQdFeilg+HLATDuNBy8Djl8Ozo0DU8kaxaI19kCFS0px3YOB5fUR9WskNVfYgdP7Ac?##
+?@@gpRS/QgOlNu70mM02IMAAud1jPS0fMl2f8DS/zogwfKmQvL9HtW/7TSGSajrzMyIDzj2?##
+?@@--END ENCRYPTION: "Generic_GateDrv_Xfmr_1P2S", 19 lines
+?@@--START ENCRYPTION: "GENERIC_IXFMR_1P1S"
+?@@jwRKdjq/pL6VgQNr/latKrmj24ci1U0RVk8/ltrioXqbSkECK8mz3apG+n9VHOB622lO?##
+?@@WCswedfhASVKjYsHDVSGkoEO8W90sathynhguCPqxjnfycvZWHNxDslBhGniVOvuGOn/?##
+?@@2YHJA5Ltg4rq9W762L8iOWIkHfBXXLi1CzzkFKF/EYMdmnpaSyHPuxAVhuHGRC98j5PQ?##
+?@@mmM1RaG4nChpt7Y9WiVmP+KonsEvvcoE1ymhPznBUbtML81tb146nZ9ZU6s3FxZIfr0W?##
+?@@q/V5JIxWJgRoU7hAb6G7lbOzrVx0H7yKHt+vObEn4/jhSmJc0PHB1AteC5ZCyerSxdkK?##
+?@@oJanWO2vdfgEcFmeLeb5yc61jXlqCYPB6RLSpAUsFYbYcJV3FRBnxuRBkU9U1BP8XStS?##
+?@@Nf6taL85Xy2LraUYwpk2kjR3Ai+b8P/5wKRkFUa4R8o1dkgSxBWqcMxtM5UBHsNGwkJJ?##
+?@@di2G2M2MZeMVwzo7kcs8Oy0OF7f6EQKYgteIlx8goLg51IVxImSCaJfqxjLNW5YSeYkJ?##
+?@@/8e6I8bHTXrbJD03e0P7VLLHV+2y4WneltFEi836Bg6L6dKKnz+GLcjQV4uTef0ibuY1?##
+?@@--END ENCRYPTION: "GENERIC_IXFMR_1P1S", 11 lines
+?@@--START ENCRYPTION: "Generic_Pwr_Xfmr_1P1S_wLeakage"
+?@@7CQ5kYXqC2cwaj6pmlbBrbHAeKp8v84KwmKqtbIjpkrlaj2JmCKpy5XfnC/EpInyfjwC?##
+?@@GQ59upSiT4lMtmMX3Wxw16igdnB6RFPXN5S0zIAZT6S1khAjL1/8vyrZ3QpVIZoIJnON?##
+?@@unZ5T840C/y3qOs7pGrGDeLt6SeODjgdkotrX68TDz6vOtHYewMobGw4paehwUz/WPfp?##
+?@@H0EJ0N7174QBfRV+VmZEKJek2eCeYtDwep1zJhcZySGkaHdojoI98+VBBun+K+UAQwdY?##
+?@@vIe+AojxBjwMAFljTp1r6h3zfKz2t0eEdFIgpgfpLUZo/zhcD03WWS1a9xZQFOppk883?##
+?@@+ZRLEXg7Ky3up+BvRkLA/IyBsi/UXfYkBodoOYEGEPFkxw/zESjgMtAo5ECcNU/TH0YQ?##
+?@@WjxvLi0INhYfUW7IxSNvAVKF64zKC+2rshHQRunaLZtjxnVLHHPcwmH3hIz+LNtdEb7f?##
+?@@h7/KtmKWvxPaPKOx/sMQ3j5mv4cHVKlt+4RG1e1DbYDQXNj7utG3Q6acL4/JOeDzTl0q?##
+?@@gINETHbaHkTfmz6j2aXyx2vDmEwBoHgvG3XVVXG/QSQZ9vOti4ZNOrHl9GBMVeoJR/Mi?##
+?@@YXn1mPnW0hy4ymsTADzexU0FdNmQr7fLK8gmkI0E2ehlRfsoII2Cv9uRP3o7HKF3bZ9p?##
+?@@oqjOCMbHSEKOZ9J1oxoTqhSB4GwXeYLh4LHVdoaYBHZ9niqy8RYU7AdrpYK+K3DwZhPZ?##
+?@@25IOtdl2SMae9M4mBWm97nJBI1cp163+N2+G/q1R/4lvCuyTsyGI9xmmLfwTOjaPaRxV?##
+?@@+Is3uHY2lnShURZWKVwmrfRhZtg6wPQHesDtOtqap/Dcl8P+J8WeKi/gpzjiCNNjfG6q?##
+?@@beDUvfhySQXO1EsU1il+wzNL8g+X519NyAK8yuolLfiGTmcf4rAc95myEz3JEFs7FBF6?##
+?@@--END ENCRYPTION: "Generic_Pwr_Xfmr_1P1S_wLeakage", 16 lines
+.subckt WEBSIM_PWRNMOS1$49  101 102 103
+.NODE_MAP D 101
+.NODE_MAP G 102
+.NODE_MAP S 103
+V_IGATE 102 123
+RGS 123 103 10000000
+CGS 123 103 3e-11
+V_IDRAIN 101 113
+!R_DBODY 103 113 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=2  X0=-100 Y0=-1e-08  X1=0.65 Y1=6.5e-11  X2=8.775 Y2=1
+QQ1  113 103 102 103 MQQ1M IC=OPEN
+.MODEL MQQ1M VCQPOS TH=2 HYSTWD=0.2  GAIN=1 ROFF=10MEG RSAT=6.5 VSAT=0 LOGIC=POS 
++ LEVEL=1 IFLOW=BIDIR
+.ends WEBSIM_PWRNMOS1$49
+
+.subckt PNP_SPICE$48  1 2 3
+.NODE_MAP C 1
+.NODE_MAP B 2
+.NODE_MAP E 3
+X_PNP 1 2 3 BJT_SPICE$83
+.subckt BJT_SPICE$83  1 2 3
+RE 3 6 0.5
+RC 1 4 1.9
+!RBE 6 2 MRBEM IC=1
+.MODEL MRBEM VPWLR NSEG=2   X0=0.0   Y0=0.0   X1=0.610187068451976	Y1=1.166959299681e-12
++   X2=0.676637868451976 Y2=0.05
+!RBC 4 2 MRBCM IC=1
+.MODEL MRBCM VPWLR NSEG=2   X0=0.0   Y0=0.0   X1=0.610187068451976 Y1=1.28045409441307e-12
++   X2=0.676637868451976 Y2=0.0548628428927681
+FCB 4 2 !RBE -0.997506234413965
+FEB 6 2 !RBC -0.909090909090909
+.ends BJT_SPICE$83
+
+.ends PNP_SPICE$48
+
+.subckt WEBSIM_PWRNMOS1$47  101 102 103
+.NODE_MAP D 101
+.NODE_MAP G 102
+.NODE_MAP S 103
+V_IGATE 102 123
+RGS 123 103 10000000
+CGS 123 103 3e-09
+V_IDRAIN 101 113
+!R_DBODY 103 113 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=2  X0=-100 Y0=-1e-06  X1=0.65 Y1=6.5e-09  X2=1.9 Y2=100
+QQ1  113 103 102 103 MQQ1M IC=OPEN
+.MODEL MQQ1M VCQPOS TH=3 HYSTWD=0.3  GAIN=1 ROFF=10MEG RSAT=0.01 VSAT=0 LOGIC=POS
++  LEVEL=1 IFLOW=BIDIR
+FG_QUANTITY  102 103 V_IGATE 4
+FG_MINUS_ONE 103 102 V_IGATE 1.0
+FD_QUANTITY  101 103 V_IDRAIN 4
+FD_MINUS_ONE 103 101 V_IDRAIN 1.0
+.ends WEBSIM_PWRNMOS1$47
+
+.subckt WEBSIM_PWRNMOS1$46  101 102 103
+.NODE_MAP D 101
+.NODE_MAP G 102
+.NODE_MAP S 103
+V_IGATE 102 123
+RGS 123 103 10000000
+CGS 123 103 3e-09
+V_IDRAIN 101 113
+!R_DBODY 103 113 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=2  X0=-100 Y0=-1e-06  X1=0.65 Y1=6.5e-09  X2=1.9 Y2=100
+QQ1  113 103 102 103 MQQ1M IC=OPEN
+.MODEL MQQ1M VCQPOS TH=3 HYSTWD=0.3  GAIN=1 ROFF=10MEG RSAT=0.01 VSAT=0 LOGIC=POS
++  LEVEL=1 IFLOW=BIDIR
+FG_QUANTITY  102 103 V_IGATE 4
+FG_MINUS_ONE 103 102 V_IGATE 1.0
+FD_QUANTITY  101 103 V_IDRAIN 4
+FD_MINUS_ONE 103 101 V_IDRAIN 1.0
+.ends WEBSIM_PWRNMOS1$46
+
+.subckt WEBSIM_PWRNMOS1$45  101 102 103
+.NODE_MAP D 101
+.NODE_MAP G 102
+.NODE_MAP S 103
+V_IGATE 102 123
+RGS 123 103 10000000
+CGS 123 103 3e-11
+V_IDRAIN 101 113
+!R_DBODY 103 113 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=2  X0=-100 Y0=-1e-08  X1=0.65 Y1=6.5e-11  X2=8.775 Y2=1
+QQ1  113 103 102 103 MQQ1M IC=OPEN
+.MODEL MQQ1M VCQPOS TH=2 HYSTWD=0.2  GAIN=1 ROFF=10MEG RSAT=6.5 VSAT=0 LOGIC=POS 
++ LEVEL=1 IFLOW=BIDIR
+.ends WEBSIM_PWRNMOS1$45
+
+?@@--START ENCRYPTION: "PWRNMOS_wCOSS"
+?@@asaHsQ88oS3bypcCG5YepC13ObjgocQuGJRs1naU6fZZISVWGp0lbvdftM2diLl5glSN?##
+?@@q/VgIMoT1soGGmrW2vbvKG+c2DGucsm77XuLxZRbR6AfRrFwWWDnHEYfKP6xFiE2gEhI?##
+?@@2Hi2qtYhwQlUuXqIEIPE1BeuCzvti2IsarorkuSDnXjQIxKpwEmpC7hpn/iDFqSRCVQr?##
+?@@VREQdDUEdO0XoNYHxc+0SbNZqcLxMM7AZRF1q3tl1CYEOD6+cIMnXrlaYMDof9wvTPKu?##
+?@@2on7XS9PEOpn4RDskgKuVkqrnY2TxL2CaiBljC2elyIOakoUYX6fbEXm5fDWrk0NA7ni?##
+?@@37RaF5P+cYf9RqGv6EeXHrzi/du+Rzdffj+T+jWZLLo9CN151+eP4JwHrrBcfIOasAZA?##
+?@@xMxXxVOodQOqfmwRmS1qERmaVxo+nULLdn0dByIBq9y0m37nYJV+B7PCjeiuGlyrvdRZ?##
+?@@rQag1B1cO0yhE2ghxDm5udCanPUFNfzEdq4kRmn6q+42fqVt+aoLz676GKhGIgaItEbM?##
+?@@cgs5d9JMUxL+KaHaRn9ruyfjwtvfIMyYCZs+jQzVvE50nes08xWKGv4dDkVPI3zhvNE/?##
+?@@e1jlkpX4f3EJhdklVcctjB92lvT7a1bN++F0WlG6axF3bWr3ioPrGuVStxcto/0UqkDT?##
+?@@sCDZ3tDDn5n9cb81Zhc6X21ABqRz31dvVaKEAwy3wKTbda7Gy0wVluD7EYedEuSdFgfp?##
+?@@8U+yTshvVFZ9ie+tSWtiDP5AA6vXQh55MGtxwRje3687OpNP2U8eXU/WxsWWIUIqFdY/?##
+?@@BmorL0jyBxAzSc1uBpvtbvzqkavd/2vLBrhU3qPumiSF9kCcbkQrQZo59LAnfOINnWZg?##
+?@@Q3e4PbZ6RJVdyZcV2i8mWTFMIg5eQElUlfnyB3BCUvyCVhdEgzLt2mqa9fZvUQsw9MOU?##
+?@@hKaRrSMaF8iAKeahqqxZNYb5rpmnOTaSiXpnTXnOlkuN3LAI63EKaMoZghJzhq96TMos?##
+?@@xdVqHQpYpQZQYVvgM84YvTSW0WuJOZpDsNHWkxk81N0B5YExJnTPw+EovNiEiFbBE1CM?##
+?@@jvxQIcDQ1mj0s0GMVa0LdlL4GLRbQRQO2nYNIirWZQqxSc3pIQbCGDV1+RnYAjjguEO0?##
+?@@UwDpw/6FIYGN7EdXs6AI3yGeqzlbyto1lLpsFV4Zz2ie6OUNpFNOb2BsqFhyCcgttYw+?##
+?@@4L1Qb/t1oFZQNq/0YtBq/bJhgMp8qxh0ccf3oNBdOsw/2VY2Fgbci3fM0UGdgv/rOEpO?##
+?@@--END ENCRYPTION: "PWRNMOS_wCOSS", 21 lines
+?@@--START ENCRYPTION: "PWRNMOS_wCOSS"
+?@@uW1s9hI+b9E+Zh4LyUYRqEqY14Z0Hod5uJGy3fEYmzNhw2gn8SsBvBSLv75ek8ET0rhF?##
+?@@Ilsp1TDQHw2V1GkV5I28X37UGpUwnWBk3iI6WyrtYAJyvr1iEPRW70Ho9T2yu4FO2qhU?##
+?@@f3sS8XsmYWISwgcRk3Un4wAQtsw65DuHgq2legIvZtK93rjofk5M3SyBlu0hQynGfXwJ?##
+?@@iMjdD4vJTeX6XzHS1QAL1Mo7zOX18E8HY32ALhgzgzt+RbZmkBKLgmuOC1CDD0iUU7aJ?##
+?@@GQ6WvrLM1WxZos/Ck3TRfmX8RfnN2fIDwBAgKjXb99yhCaF7ITxhC+gdQACo3YFJQWGF?##
+?@@ygDJ1+yy7njr3VQBeFvdAVH9IzCSkXGbYn1w8p3fjpu/WWzCbY4YqbuMyTs2IewKI1N3?##
+?@@I2RVMedljA59OG/Ytk999uHZa+o9zDBl0fmDMy/m99x+9MGMDF3oLGjFypEoTdnUJ+pR?##
+?@@/K2EGtJVBAjXEwmDWvXi7Hj3ruaASmc5RRwG/VKNq3CN2yFpfD7LgopTL6O+I3xdZQAw?##
+?@@IVIvgbjE1c84mL/uZskCBxFVtDKFuZJtjHE5nQn6TQVaMKuxcsQ59CvXMia9W/cjp70h?##
+?@@sjH/jjqqZZBX2LrFlnBXzPsm7e07RKvCxcdKAX1FHuoVmTP3uc2qYX/K/PfK9N+PP62N?##
+?@@VyM2JdMvzIRPPUxqHT6McvxrcDJHvQ+htq6KWkX3cB0C40C0VAmlQf1pMILE0HAcroNy?##
+?@@dBxfJ7rdzKy+LrCK6GyJMcMbEXY8Ch0QqRW7ddhTN9dWlMQc2xPHOlrYX+VLn9lpE22S?##
+?@@+ZRLEaEmAEJ+Rcjv7fJO6whHfyTAjq6Oc5TK09nn+rVqkizQwR/b/MoymSvG5JRuJuWk?##
+?@@itkDwC0NdhKMySzXG95iqexzaK7pG897RWlq0T2MQNyqNUIY96MtHAJQDMpKT85/0RNV?##
+?@@v6H3Cyj3LGGadsUFyVZzZjNKOmzc0+uZmI3R1dvp4TdLrX3weRrcRmFJ94Q5mSMu5OR3?##
+?@@IEocKAtKWMO//0p4tTB5ecmfFLZgW1F7ucOej0msg/BXsbIu+DXdg2Ww8xfG0Ulo0k6L?##
+?@@IVIvgUZu/hEScbM0OHqQE4PH6d+J4wrkvXFh7853SsUjft01cL7wkyeZoPD1tR6phk8b?##
+?@@jvxQIW8m0JT8Bja7JzrMPKMnOtOObtQP0Q2TDCjcFkIX/orwK4+xG5XtrcHc2j0oPuIW?##
+?@@6xsiO5/stKr4MPZjIovaDY4ovvLtVdJYWljxM/QoM0CX89TYDUuDGz0ztUaBd/0H+P5e?##
+?@@--END ENCRYPTION: "PWRNMOS_wCOSS", 21 lines
+?@@--START ENCRYPTION: "PWRNMOS_wCOSS"
+?@@fGHf50eXQTVtCKL+Kdi3tdnggQFNUt3RZ7B59ck9C7PTen/U3cfZzSR85DFXu4cE7L8b?##
+?@@CYRMNNTgMoLn8QT+X6STj2XtU6HhNOcCKnsasahlFPzXJocJguSVwKwUeXkhSeNUx4VH?##
+?@@gpRM+6+KpuPVdsll6ytAEcRJ7oN3Vz8iZTLS/zogwfKmQvL9HtW/7TSGSajrzMyIDzj2?##
+?@@J4ahk4O+CsbTHU9fN1eFUd9bHXbvxvYBaHYWJlqRrACkZoFjQ+xAVCMsQCs91LrnUbcX?##
+?@@kA120rXQj5PzUoQL7gkMMgQF5EWV6ZWCF9sJyEQ/tyeCB4uH6siqo0fPTIJ+FQHXG8Mt?##
+?@@qeRTc9jt0RHaYZjEUi4RzeD8UTcsDsBZEiA5WudVMLWmT8q6NjRC3fwzDoxCXl6WWXxR?##
+?@@5vDggtLt/kGjO5GScAmRPn7sSC3NRdPuwCqlEYKgC9zRmUPRBj9s3ralXQpKuqhnhuyo?##
+?@@E9ojrLoxQr0MkD6/kg3j5vF1VNRsZ8Agtp1sx0yHd8tLvMuUoaSyFnQwGK5l6eHY0w/j?##
+?@@7CRSlKPsmLugeuqT5pSLXGlRuVd1Id8q96QVbI3TjDzSgaJWL29jWTznQ93/yf9AVo7l?##
+?@@4cWAyDpA4AWQUxxfu/lwifVQmTI3b7yqWghBGgiUhlu++vL9Ke6Pr0JzSENkuf1YG06F?##
+?@@jvxQIbyfFQ5iYI7n19AtwDC+VfXe5R8mNVI2z1RSt6vIgWV+VEuWuG2jPJVyFxUVORqd?##
+?@@D7jXSjwe979/mDl8RK74KloX/LASICJDsXpaOfBSMRTpJVGNEAJpXAN1GUI/8LueIvhT?##
+?@@3JohDiEpER0LAETkJ3j9LFpO66mQzZ/gsieZMTdxZOY7rP/4euaftIYUv6gDhRFJ95iy?##
+?@@jfM9ydD8Hq18Jb9vFDpXe65QqM0E0fQYvdpM3ep2wJrlt1YioSA8Et+24u+bQr4tyK5Q?##
+?@@cgs5d+7LCCMJdwMC6w/iXcEMGrpk8ipKr2OwE3H919AdPv1HxNSPfha9zLUYCK0L3pTN?##
+?@@m2tInu0DqwwRnxJxS8DDxis4LmK/pkL6EHRK/TIOoyEY8OXinrq2l360DMkesXvfIsPP?##
+?@@OBjmcQB4MW6RuK+sxcowhh/trklqVm5OnlkS1aFpa79hnwDmx0uAOIEw0ANJ2Gx02HZx?##
+?@@BWIY1saROrXTyUBHhx19+f4YYfQtZgrHiNlodGt7R2Sg1vs08/7vqKqmICrk+ty9YOib?##
+?@@Dq+n8q2BDUUItyB9c1ad764yYm74qvMKh3q6OVxNVjBceJKBOBtVL2Ny+AZxLJzsZb99?##
+?@@--END ENCRYPTION: "PWRNMOS_wCOSS", 21 lines
+?@@--START ENCRYPTION: "PWRNMOS_wCOSS"
+?@@UwDQwCvkOKNaX93PJiWxnHxGlj9l2vnepvDAL3AChAVad8BhojyxnhLkBduScTJWe6/J?##
+?@@KI+b55iZqhAbPm2+k/nvurf3hwKpgmiboyyTZpvRFkFFhjGLUQI8D1DyWrNGzMbR/iEu?##
+?@@MdxBBTTxVD9FYst5rQKDRDdmK1MQOM7GgzIa9USlJ6ACs93KMpeWP2cBcuWjZa0Xs1f1?##
+?@@oqjOCMbz+bHBp9j0muJYdhKhAj7y/oYtYqHSj5yV/5Cz+TVxIwlboMnMH+89LeB318nc?##
+?@@Z6xnqx6/8o9Dh9DIDAB+hFrISonUzb2zqkIS4sFTeYu/l6N/uflK71vtgd/UuBazcXbd?##
+?@@kA120lSqsRDk9ID2J/qM0kjhogxcfE4/DDq+P+A40WmEleShsDZS3ufBPoATHSqZtbhf?##
+?@@sSnsNlwmOlCZZnOhzSPTcsvvavuOGGnIHLX/HW3tdE7qCIpJVUbSliXNkIikPFkP29zj?##
+?@@IltC2c847Q5/M8663/vmDiAETVuZeOnbr81ctfUI0VENxX4DqqzwSCwvYkEaSufcUcYx?##
+?@@UwDpw/QQLOV7b+Sm7L8chpxsy+5KqiYI+7+G+Hlq1LhmvTRkvicNkKgaeZpExHnbyEng?##
+?@@4L1tb+8blY5EsMv9pG15wfRJ5wuzTWcrMQx2VjFIpB4fIg3BJtFhaj7US8J6zqhBlhXL?##
+?@@5ejNKXjYa3PX/cGNEhh65Ma0do2zifCKtOxuwe0HvpA9wo4B1kYZFinKCS3oYlcoD5Xc?##
+?@@2on7XSvyo/dHYuBUWM5nrq151lOm/eNx1V6n9c9IhiBnt3YowZNzC/DRmKl2o1vUfsfT?##
+?@@u3+rqitC++etKjf3jpUWZzebzajZI44bmBy9wOvHQkBCROchqDa6xVOnn2ibzgoJ8gZT?##
+?@@EMDqopuMoyX9V69KrzFjzRj3Yj+UD6FDNDMKWo8yDeFE8fpwxnex86zvZ4H1TFmOQqYH?##
+?@@Tc13sQ+NKpQO3sQLwlWeznz8x0rivY+M0kv3Ka5w8fR34zKUus1pjFwtTTjXwZYZYbAU?##
+?@@oqjOCHVIXgTfF89Bml+weI/nYY7GzItuMq3Anq227aGnAmNCuVsON+6of5X5wgu2cHwK?##
+?@@L8s6VvYjnaGPd7NEsn3R6WDWVsEj74vo1cnkj2WX0MeBFOgHK3/HMubW7i6paGVwwFzk?##
+?@@OBjmcXBdqCxGml2HBU+mCoILsptwqfGNINZmYNY+i8Y2oEB75A1rZ+dKZ5L4J/YRxxl7?##
+?@@ha6HBixdKwu7HwTCzo7esKOo1eOKNUO9R7f/hXMSHBGQpywSvlwz/TuL/GO1VG5JofXj?##
+?@@--END ENCRYPTION: "PWRNMOS_wCOSS", 21 lines
+.subckt WEBSIM_IND1$40  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+LI   101 102 2.7e-06 IC=12.5
+RDCR 102 109 0.0096
+.ends WEBSIM_IND1$40
+
+.subckt WEBSIM_IND1$39  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+LI   101 102 2.7e-06 IC=12.5
+RDCR 102 109 0.0096
+.ends WEBSIM_IND1$39
+
+.subckt WEBSIM_LOAD1$38  101 102
+.NODE_MAP P 101
+.NODE_MAP N 102
+IS   101 102 PWL 0 0 1e-05 0 2e-05 12.5
+RSRC 101 102 0.4814
+!R$R1 102 101 R1$TP_SSPWLR IC=1
+.MODEL R1$TP_SSPWLR VPWLR NSEG=3 X0=-1.0 Y0=-1.0e-9 X1=1.0m Y1=1.0e-12 X2=0.01 Y2=10
++ X3=0.02 Y3=100
+.INIT !R$R1=1
+.ends WEBSIM_LOAD1$38
+
+.subckt WEBSIM_CIND1$37  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+LI   101 102 1e-07 IC=0.752180232558139
+RDCR 102 109 0.1
+RSH  101 102 1000000
+.ends WEBSIM_CIND1$37
+
+.subckt DIODE_SPICE$36  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-100 Y0=-1e-08  X1=0.05 Y1=5e-12  X2=0.746845526290132
++ Y2=7.46845526215447e-11  X3=1.25746159700632 Y3=0.4
+.ends DIODE_SPICE$36
+
+.subckt DIODE_SPICE$35  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-100 Y0=-1e-08  X1=0.05 Y1=5e-12  X2=0.746845526290132
++ Y2=7.46845526215447e-11  X3=1.25746159700632 Y3=0.4
+.ends DIODE_SPICE$35
+
+.subckt DIODE_SPICE$34  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-100 Y0=-1e-08  X1=0.05 Y1=5e-12  X2=0.746845526290132
++ Y2=7.46845526215447e-11  X3=1.25746159700632 Y3=0.4
+.ends DIODE_SPICE$34
+
+.subckt DIODE_SPICE$33  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-100 Y0=-1e-08  X1=0.05 Y1=5e-12  X2=0.746845526290132
++ Y2=7.46845526215447e-11  X3=1.25746159700632 Y3=0.4
+.ends DIODE_SPICE$33
+
+.subckt DIODE_SPICE$32  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-100 Y0=-1e-08  X1=0.05 Y1=5e-12  X2=0.746845526290132
++ Y2=7.46845526215447e-11  X3=1.25746159700632 Y3=0.4
+.ends DIODE_SPICE$32
+
+.subckt DIODE_SPICE$31  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-100 Y0=-1e-08  X1=0.05 Y1=5e-12  X2=0.746845526290132
++ Y2=7.46845526215447e-11  X3=1.25746159700632 Y3=0.4
+.ends DIODE_SPICE$31
+
+.subckt DIODE_SPICE$30  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-100 Y0=-1e-08  X1=0.05 Y1=5e-12  X2=0.746845526290132
++ Y2=7.46845526215447e-11  X3=1.25746159700632 Y3=0.4
+.ends DIODE_SPICE$30
+
+.subckt DIODE_SPICE$29  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-100 Y0=-1e-08  X1=0.05 Y1=5e-12  X2=0.746845526290132
++ Y2=7.46845526215447e-11  X3=1.25746159700632 Y3=0.4
+.ends DIODE_SPICE$29
+
+.subckt DIODE_SPICE$28  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-100 Y0=-1e-08  X1=0.05 Y1=5e-12  X2=0.196893858789487
++ Y2=1.96893858748336e-11  X3=1.19460167552353 Y3=0.4
+.ends DIODE_SPICE$28
+
+.subckt DIODE_SPICE$27  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-100 Y0=-1e-08  X1=0.05 Y1=5e-12  X2=0.746845526290132
++ Y2=7.46845526215447e-11  X3=1.25746159700632 Y3=0.4
+.ends DIODE_SPICE$27
+
+.subckt DIODE_SPICE$26  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-100 Y0=-1e-08  X1=0.05 Y1=5e-12  X2=0.196893858789487
++ Y2=1.96893858748336e-11  X3=1.19460167552353 Y3=0.4
+.ends DIODE_SPICE$26
+
+?@@--START ENCRYPTION: "Generic_Zener_Diode_Simple"
+?@@BmoSLKB77QEkPAKqCO56YcjcHOuk/+PaSPbuK3B0udztwk704V0isKUPx71XwEGSNsla?##
+?@@X2e15Pt2TalmM+UihPsWUu+McRpXaApALwNzRFLI8IIACKe1JFh+3jD30Mm5k7tdwaF9?##
+?@@xMw4wyYunQCWA0Oqcshh+q87n7iuN5t32pqrcBbjk6a63efI52+oTNvzo8JCiL8vk2tV?##
+?@@vZDRWk1Uf9M+O/EwTyqwsshp1sgJmBOV8sQDDDrBZD2aDdoD/cLJj1G7Xwa8BHo7F1t/?##
+?@@hre3Xjg1T80ylak5IjhkmQJHDP/jCCOatpCM7R0xf8zrYb6xM9Ggl78TMul6R8qx4EMz?##
+?@@I2RVMWK/8gdGMQqBQ/x4ZuH6X/kBfQTyZCNMwQd8OB9PhG/WJoQuDOHdsu+QhS34x1YP?##
+?@@fGH46mKvLKo01XH6Qf0bQ5HQGKYctfqD7UI+zk10rwbM7yeiCsQFt0t/60nrBxRsShFu?##
+?@@cQImHkRbBiBUPWGBn/vtbkPj61XyP5oqlgBUlZPuvkAEIdjGuXRyaJqCBDc/ouKL0xde?##
+?@@LsIn/kbMLlFGdQQWqK+WoeSzY7jGx5FDSyNnIPKm33a3B0yVxndGqsBAZOnnlvUAE/VL?##
+?@@o7DPYRMuRxwfcSEd+ccXHqCf0louQgsHJugGDqyLt9PtkGzjA6K0nIe89rWXqsXbUVIl?##
+?@@--END ENCRYPTION: "Generic_Zener_Diode_Simple", 12 lines
+.subckt DIODE_SPICE$24  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-100 Y0=-1e-08  X1=0.05 Y1=5e-12  X2=0.746845526290132
++ Y2=7.46845526215447e-11  X3=1.25746159700632 Y3=0.4
+.ends DIODE_SPICE$24
+
+.subckt WEBSIM_ECAP1$23  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+CC   101 102 0.0022 IC=12.0348837209302
+RESR 102 109 0.02
+F_QUANTITY  101 109 RESR 3
+F_MINUS_ONE 109 101 RESR 1.0
+.ends WEBSIM_ECAP1$23
+
+.subckt WEBSIM_ECAP1$22  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+CC   101 102 3.3e-05 IC=400
+RESR 102 109 1.5
+F_QUANTITY  101 109 RESR 4
+F_MINUS_ONE 109 101 RESR 1.0
+.ends WEBSIM_ECAP1$22
+
+.subckt WEBSIM_CAP$21  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-09 IC=0.575248648449727
+.ends WEBSIM_CAP$21
+
+.subckt WEBSIM_CAP$20  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 2.2e-08 IC=0.575248648449727
+.ends WEBSIM_CAP$20
+
+.subckt WEBSIM_CAP$19  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-09
+.ends WEBSIM_CAP$19
+
+.subckt WEBSIM_CAP$18  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-07
+.ends WEBSIM_CAP$18
+
+.subckt WEBSIM_CAP$17  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-07
+.ends WEBSIM_CAP$17
+
+.subckt WEBSIM_CAP$16  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-09
+.ends WEBSIM_CAP$16
+
+.subckt WEBSIM_CAP$15  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-09
+.ends WEBSIM_CAP$15
+
+.subckt WEBSIM_ECAP1$14  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+CC   101 102 1e-05 IC=12
+RESR 102 109 0.001
+.ends WEBSIM_ECAP1$14
+
+.subckt WEBSIM_CAP$13  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1.8e-10 IC=0
+.ends WEBSIM_CAP$13
+
+.subckt WEBSIM_CAP$12  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 3.3e-10 IC=2.64684738368076
+.ends WEBSIM_CAP$12
+
+.subckt WEBSIM_CAP$11  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-10
+.ends WEBSIM_CAP$11
+
+.subckt WEBSIM_CAP$10  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-10
+.ends WEBSIM_CAP$10
+
+.subckt WEBSIM_CAP$9  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-06 IC=0
+.ends WEBSIM_CAP$9
+
+.subckt WEBSIM_CAP$8  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 4.7e-11
+.ends WEBSIM_CAP$8
+
+.subckt WEBSIM_CAP$7  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-08
+.ends WEBSIM_CAP$7
+
+.subckt WEBSIM_CAP$6  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-08
+.ends WEBSIM_CAP$6
+
+.subckt WEBSIM_CAP$5  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-07 IC=12
+.ends WEBSIM_CAP$5
+
+.subckt WEBSIM_CAP$4  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-06 IC=0
+.ends WEBSIM_CAP$4
+
+.subckt WEBSIM_CAP$3  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-07
+.ends WEBSIM_CAP$3
+
+.subckt WEBSIM_CAP$2  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-09
+.ends WEBSIM_CAP$2
+
+.subckt WEBSIM_CAP$1  101 109
+.NODE_MAP P 101
+.NODE_MAP N 109
+V_ICAP_SINGLE 101 102 0
+CC 102 109 1e-08
+.ends WEBSIM_CAP$1
+
+.end
+

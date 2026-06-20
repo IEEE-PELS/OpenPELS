@@ -1,0 +1,22 @@
+schema_version: 1
+id: "ngspice_plecs_two_stage_led_driver"
+title: "plecs_two_stage_led_driver"
+simulator: "ngspice"
+source:
+  family: "ngspice"
+  path: "library/ngspice/converted/plecs/plecs_two_stage_led_driver/plecs_two_stage_led_driver.cir"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ngspice"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/plecs_two_stage_led_driver.cir"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one ngspice model directory. Schematic image is copied from the referenced LTspice, PLECS, or SIMPLIS source model when available. The .cir file is self-contained unless noted in the original README."

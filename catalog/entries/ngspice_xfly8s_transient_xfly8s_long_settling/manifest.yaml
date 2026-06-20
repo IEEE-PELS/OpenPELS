@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ngspice_xfly8s_transient_xfly8s_long_settling"
+title: "xfly8s_transient: xfly8s_long_settling"
+simulator: "ngspice"
+source:
+  family: "ngspice"
+  path: "library/ngspice/studies/xfly8s_transient/xfly8s_long_settling.cir"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ngspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/xfly8s_long_settling.cir"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one ngspice model directory. Schematic image is copied from the referenced LTspice, PLECS, or SIMPLIS source model when available. The .cir file is self-contained unless noted in the original README."

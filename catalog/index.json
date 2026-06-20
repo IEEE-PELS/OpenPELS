@@ -1,0 +1,2098 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "ltspice_1ph_4lvttp_pfc",
+      "title": "1Ph-4LvTTP-PFC",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_1ph_4lvttp_pfc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_1ph_ttp_pfc",
+      "title": "1Ph-TTP-PFC",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_1ph_ttp_pfc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_1ph_ttp_pfc_2itlv",
+      "title": "1Ph-TTP-PFC_2ITLV",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_1ph_ttp_pfc_2itlv/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_3ph_ttp_pfc_tb_dpc",
+      "title": "3Ph-TTP-PFC_TB-DPC",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_3ph_ttp_pfc_tb_dpc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_3ph_ttp_pfc_voc",
+      "title": "3Ph-TTP-PFC_VOC",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_3ph_ttp_pfc_voc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_3ph_ttp_pfc_voc_svpwm",
+      "title": "3Ph-TTP-PFC_VOC_SVPWM",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_3ph_ttp_pfc_voc_svpwm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_boost_pcm",
+      "title": "BOOST_PCM",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_boost_pcm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_boost_vm",
+      "title": "BOOST_VM",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_boost_vm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_buck_3lv",
+      "title": "BUCK_3LV",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_buck_3lv/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_buck_boost_vm",
+      "title": "BUCK-BOOST_VM",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_buck_boost_vm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_buck_cccv",
+      "title": "BUCK_CCCV",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_buck_cccv/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_buck_cot_adp",
+      "title": "BUCK_COT_ADP",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_buck_cot_adp/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_buck_pcm",
+      "title": "BUCK_PCM",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_buck_pcm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_buck_pcm_4ph",
+      "title": "BUCK_PCM_4ph",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_buck_pcm_4ph/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_buck_pcm_discrete",
+      "title": "BUCK_PCM_discrete",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_buck_pcm_discrete/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_buck_vm",
+      "title": "BUCK_VM",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_buck_vm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_buck_vm_async",
+      "title": "BUCK_VM_ASYNC",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_buck_vm_async/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_buck_vm_ccm_plant",
+      "title": "BUCK_VM_CCM_plant",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_buck_vm_ccm_plant/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_buck_vm_dcm_plant",
+      "title": "BUCK_VM_DCM_plant",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_buck_vm_dcm_plant/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_buck_vm_discrete",
+      "title": "BUCK_VM_discrete",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_buck_vm_discrete/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_cllc_openloop",
+      "title": "CLLC_Openloop",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_cllc_openloop/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_cp_pll",
+      "title": "CP_PLL",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_cp_pll/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_dab_openloop",
+      "title": "DAB_Openloop",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_dab_openloop/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_flyback",
+      "title": "FLYBACK",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_flyback/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_forward_activeclamp",
+      "title": "FORWARD_ACTIVECLAMP",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_forward_activeclamp/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_llc",
+      "title": "LLC",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_llc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_pmsm_foc",
+      "title": "PMSM_FOC",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_pmsm_foc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_psfb",
+      "title": "PSFB",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_psfb/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_psfb2",
+      "title": "PSFB2",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_psfb2/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_scc_ladder_2to1_openloop",
+      "title": "SCC_Ladder_2to1_openloop",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_scc_ladder_2to1_openloop/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_scc_ladder_2to1_phaseshiftresonant",
+      "title": "SCC_Ladder_2to1_PhaseShiftResonant",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_scc_ladder_2to1_phaseshiftresonant/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_sepic_pcm",
+      "title": "SEPIC_PCM",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_sepic_pcm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_sogi_pll",
+      "title": "SOGI_PLL",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_sogi_pll/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_srf_pll",
+      "title": "SRF_PLL",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_srf_pll/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_step2ph_foc",
+      "title": "STEP2PH_FOC",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_step2ph_foc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_step2ph_fstep",
+      "title": "STEP2PH_FSTEP",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_step2ph_fstep/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_step2ph_ustep",
+      "title": "STEP2PH_uSTEP",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_step2ph_ustep/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_symbols",
+      "title": "Symbols",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_symbols/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_tlvr_4phbuck_powerstage",
+      "title": "TLVR_4phBUCK_powerstage",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_tlvr_4phbuck_powerstage/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_type2_fra",
+      "title": "TYPE2_FRA",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_type2_fra/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_type3_fra",
+      "title": "TYPE3_FRA",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_type3_fra/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_zpi_fra",
+      "title": "zPI_FRA",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_zpi_fra/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ltspice_zpid_fra",
+      "title": "zPID_FRA",
+      "simulator": "ltspice",
+      "manifest": "entries/ltspice_zpid_fra/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_c3l_transient_c3l_long_settling",
+      "title": "c3l_transient: c3l_long_settling",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_c3l_transient_c3l_long_settling/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_c3l_transient_c3l_transient",
+      "title": "c3l_transient: c3l_transient",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_c3l_transient_c3l_transient/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_c3l_xfly6s_compare",
+      "title": "c3l_xfly6s_compare",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_c3l_xfly6s_compare/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_c3l_xfly6s_dcr_imbalance_compare_c3l_dcr_imbalance",
+      "title": "c3l_xfly6s_dcr_imbalance_compare: c3l_dcr_imbalance",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_c3l_xfly6s_dcr_imbalance_compare_c3l_dcr_imbalance/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_c3l_xfly6s_dcr_imbalance_compare_c3l_scaled_mismatch_long",
+      "title": "c3l_xfly6s_dcr_imbalance_compare: c3l_scaled_mismatch_long",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_c3l_xfly6s_dcr_imbalance_compare_c3l_scaled_mismatch_long/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_c3l_xfly6s_dcr_imbalance_compare_xfly6s_dcr_imbalance",
+      "title": "c3l_xfly6s_dcr_imbalance_compare: xfly6s_dcr_imbalance",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_c3l_xfly6s_dcr_imbalance_compare_xfly6s_dcr_imbalance/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_c3l_xfly6s_dcr_imbalance_compare_xfly6s_scaled_mismatch_long",
+      "title": "c3l_xfly6s_dcr_imbalance_compare: xfly6s_scaled_mismatch_long",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_c3l_xfly6s_dcr_imbalance_compare_xfly6s_scaled_mismatch_long/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_c3l_xfly6s_dcr_imbalance_compare_xfly8s_dcr_imbalance",
+      "title": "c3l_xfly6s_dcr_imbalance_compare: xfly8s_dcr_imbalance",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_c3l_xfly6s_dcr_imbalance_compare_xfly8s_dcr_imbalance/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_c3l_xfly6s_dcr_imbalance_compare_xfly8s_scaled_mismatch_long",
+      "title": "c3l_xfly6s_dcr_imbalance_compare: xfly8s_scaled_mismatch_long",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_c3l_xfly6s_dcr_imbalance_compare_xfly8s_scaled_mismatch_long/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_c3l_xfly6s_transistor_compare",
+      "title": "c3l_xfly6s_transistor_compare",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_c3l_xfly6s_transistor_compare/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_c3l_xfly6s_zero_start_compare_c3l_zero_start",
+      "title": "c3l_xfly6s_zero_start_compare: c3l_zero_start",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_c3l_xfly6s_zero_start_compare_c3l_zero_start/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_c3l_xfly6s_zero_start_compare_xfly6s_zero_start",
+      "title": "c3l_xfly6s_zero_start_compare: xfly6s_zero_start",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_c3l_xfly6s_zero_start_compare_xfly6s_zero_start/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_1ph_4lvttp_pfc",
+      "title": "ltspice_1ph_4lvttp_pfc",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_1ph_4lvttp_pfc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_1ph_ttp_pfc",
+      "title": "ltspice_1ph_ttp_pfc",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_1ph_ttp_pfc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_1ph_ttp_pfc_2itlv",
+      "title": "ltspice_1ph_ttp_pfc_2itlv",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_1ph_ttp_pfc_2itlv/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_3ph_ttp_pfc_tb_dpc",
+      "title": "ltspice_3ph_ttp_pfc_tb_dpc",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_3ph_ttp_pfc_tb_dpc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_3ph_ttp_pfc_voc",
+      "title": "ltspice_3ph_ttp_pfc_voc",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_3ph_ttp_pfc_voc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_3ph_ttp_pfc_voc_svpwm",
+      "title": "ltspice_3ph_ttp_pfc_voc_svpwm",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_3ph_ttp_pfc_voc_svpwm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_boost_pcm",
+      "title": "ltspice_boost_pcm",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_boost_pcm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_boost_vm",
+      "title": "ltspice_boost_vm",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_boost_vm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_buck_3lv",
+      "title": "ltspice_buck_3lv",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_buck_3lv/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_buck_boost_vm",
+      "title": "ltspice_buck_boost_vm",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_buck_boost_vm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_buck_cccv",
+      "title": "ltspice_buck_cccv",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_buck_cccv/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_buck_cot_adp",
+      "title": "ltspice_buck_cot_adp",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_buck_cot_adp/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_buck_pcm",
+      "title": "ltspice_buck_pcm",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_buck_pcm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_buck_pcm_4ph",
+      "title": "ltspice_buck_pcm_4ph",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_buck_pcm_4ph/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_buck_pcm_discrete",
+      "title": "ltspice_buck_pcm_discrete",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_buck_pcm_discrete/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_buck_vm",
+      "title": "ltspice_buck_vm",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_buck_vm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_buck_vm_async",
+      "title": "ltspice_buck_vm_async",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_buck_vm_async/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_buck_vm_ccm_plant",
+      "title": "ltspice_buck_vm_ccm_plant",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_buck_vm_ccm_plant/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_buck_vm_dcm_plant",
+      "title": "ltspice_buck_vm_dcm_plant",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_buck_vm_dcm_plant/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_buck_vm_discrete",
+      "title": "ltspice_buck_vm_discrete",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_buck_vm_discrete/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_cllc_openloop",
+      "title": "ltspice_cllc_openloop",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_cllc_openloop/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_dab_openloop",
+      "title": "ltspice_dab_openloop",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_dab_openloop/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_flyback",
+      "title": "ltspice_flyback",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_flyback/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_llc",
+      "title": "ltspice_llc",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_llc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_psfb",
+      "title": "ltspice_psfb",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_psfb/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_psfb2",
+      "title": "ltspice_psfb2",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_psfb2/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_scc_ladder_2to1_openloop",
+      "title": "ltspice_scc_ladder_2to1_openloop",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_scc_ladder_2to1_openloop/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_scc_ladder_2to1_phaseshift_resonant",
+      "title": "ltspice_scc_ladder_2to1_phaseshift_resonant",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_scc_ladder_2to1_phaseshift_resonant/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_sepic_pcm",
+      "title": "ltspice_sepic_pcm",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_sepic_pcm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_ltspice_tlvr_4phbuck_powerstage",
+      "title": "ltspice_tlvr_4phbuck_powerstage",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_ltspice_tlvr_4phbuck_powerstage/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_nvidia_chenkudva_fig1",
+      "title": "nvidia_chenkudva_fig1",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_nvidia_chenkudva_fig1/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_active_clamp_forward_converter",
+      "title": "openmagnetics_active_clamp_forward_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_active_clamp_forward_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_asymmetric_half_bridge_converter",
+      "title": "openmagnetics_asymmetric_half_bridge_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_asymmetric_half_bridge_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_boost_converter",
+      "title": "openmagnetics_boost_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_boost_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_buck_converter",
+      "title": "openmagnetics_buck_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_buck_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_cllc_resonant_converter",
+      "title": "openmagnetics_cllc_resonant_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_cllc_resonant_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_clllc_resonant_converter",
+      "title": "openmagnetics_clllc_resonant_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_clllc_resonant_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_common_mode_choke",
+      "title": "openmagnetics_common_mode_choke",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_common_mode_choke/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_cuk_converter",
+      "title": "openmagnetics_cuk_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_cuk_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_differential_mode_choke",
+      "title": "openmagnetics_differential_mode_choke",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_differential_mode_choke/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_dual_active_bridge_converter",
+      "title": "openmagnetics_dual_active_bridge_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_dual_active_bridge_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_flyback_converter",
+      "title": "openmagnetics_flyback_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_flyback_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_four_switch_buck_boost_converter",
+      "title": "openmagnetics_four_switch_buck_boost_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_four_switch_buck_boost_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_isolated_buck_boost_converter",
+      "title": "openmagnetics_isolated_buck_boost_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_isolated_buck_boost_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_isolated_buck_converter",
+      "title": "openmagnetics_isolated_buck_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_isolated_buck_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_llc_resonant_converter",
+      "title": "openmagnetics_llc_resonant_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_llc_resonant_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_phase_shifted_full_bridge_converter",
+      "title": "openmagnetics_phase_shifted_full_bridge_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_phase_shifted_full_bridge_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_phase_shifted_half_bridge_converter",
+      "title": "openmagnetics_phase_shifted_half_bridge_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_phase_shifted_half_bridge_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_power_factor_correction",
+      "title": "openmagnetics_power_factor_correction",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_power_factor_correction/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_push_pull_converter",
+      "title": "openmagnetics_push_pull_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_push_pull_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_sepic_converter",
+      "title": "openmagnetics_sepic_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_sepic_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_series_resonant_converter",
+      "title": "openmagnetics_series_resonant_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_series_resonant_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_single_switch_forward_converter",
+      "title": "openmagnetics_single_switch_forward_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_single_switch_forward_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_two_switch_forward_converter",
+      "title": "openmagnetics_two_switch_forward_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_two_switch_forward_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_weinberg_converter",
+      "title": "openmagnetics_weinberg_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_weinberg_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_openmagnetics_zeta_converter",
+      "title": "openmagnetics_zeta_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_openmagnetics_zeta_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_boost_converter",
+      "title": "plecs_boost_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_boost_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_boost_converter_with_pfc_and_thermal_model",
+      "title": "plecs_boost_converter_with_pfc_and_thermal_model",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_boost_converter_with_pfc_and_thermal_model/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_bridgeless_boost_pfc_converter",
+      "title": "plecs_bridgeless_boost_pfc_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_bridgeless_boost_pfc_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_buck_boost_converters",
+      "title": "plecs_buck_boost_converters",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_buck_boost_converters/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_buck_converter_bcm",
+      "title": "plecs_buck_converter_bcm",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_buck_converter_bcm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_buck_converter_with_analysis_tools",
+      "title": "plecs_buck_converter_with_analysis_tools",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_buck_converter_with_analysis_tools/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_buck_converter_with_cascaded_controls",
+      "title": "plecs_buck_converter_with_cascaded_controls",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_buck_converter_with_cascaded_controls/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_buck_converter_with_digital_controls",
+      "title": "plecs_buck_converter_with_digital_controls",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_buck_converter_with_digital_controls/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_buck_converter_with_loop_gain_analysis",
+      "title": "plecs_buck_converter_with_loop_gain_analysis",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_buck_converter_with_loop_gain_analysis/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_buck_converter_with_parameter_sweep",
+      "title": "plecs_buck_converter_with_parameter_sweep",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_buck_converter_with_parameter_sweep/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_buck_converter_with_peak_current_control",
+      "title": "plecs_buck_converter_with_peak_current_control",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_buck_converter_with_peak_current_control/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_buck_converter_with_stray_igbt_tail_current",
+      "title": "plecs_buck_converter_with_stray_igbt_tail_current",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_buck_converter_with_stray_igbt_tail_current/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_buck_converter_with_thermal_model",
+      "title": "plecs_buck_converter_with_thermal_model",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_buck_converter_with_thermal_model/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_buck_converter_with_voltage_controls",
+      "title": "plecs_buck_converter_with_voltage_controls",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_buck_converter_with_voltage_controls/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_cascaded_multilevel_inverter",
+      "title": "plecs_cascaded_multilevel_inverter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_cascaded_multilevel_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_cuk_converter",
+      "title": "plecs_cuk_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_cuk_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_cycloconverter",
+      "title": "plecs_cycloconverter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_cycloconverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_demo_plecs_spice",
+      "title": "plecs_demo_plecs_spice",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_demo_plecs_spice/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_diode_rectifier",
+      "title": "plecs_diode_rectifier",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_diode_rectifier/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_diode_rectifier_with_pfc",
+      "title": "plecs_diode_rectifier_with_pfc",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_diode_rectifier_with_pfc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_dual_active_bridge_converter",
+      "title": "plecs_dual_active_bridge_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_dual_active_bridge_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_flyback_converter",
+      "title": "plecs_flyback_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_flyback_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_flyback_converter_with_analog_controls",
+      "title": "plecs_flyback_converter_with_analog_controls",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_flyback_converter_with_analog_controls/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_flying_capacitor_dcdc_converter",
+      "title": "plecs_flying_capacitor_dcdc_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_flying_capacitor_dcdc_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_flying_capacitor_single_phase_inverter",
+      "title": "plecs_flying_capacitor_single_phase_inverter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_flying_capacitor_single_phase_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_forward_converter",
+      "title": "plecs_forward_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_forward_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_frequency_response_of_passive_circuit",
+      "title": "plecs_frequency_response_of_passive_circuit",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_frequency_response_of_passive_circuit/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_h_bridge_inverter_circuit",
+      "title": "plecs_h_bridge_inverter_circuit",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_h_bridge_inverter_circuit/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_half_bridge_llc_converter_with_analysis_tools",
+      "title": "plecs_half_bridge_llc_converter_with_analysis_tools",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_half_bridge_llc_converter_with_analysis_tools/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_inverter_with_cscript_based_modulator",
+      "title": "plecs_inverter_with_cscript_based_modulator",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_inverter_with_cscript_based_modulator/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_llc_variable_frequency_resonant_converter",
+      "title": "plecs_llc_variable_frequency_resonant_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_llc_variable_frequency_resonant_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_low_pass_filter_circuits",
+      "title": "plecs_low_pass_filter_circuits",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_low_pass_filter_circuits/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_multi_phase_current_source_inverter",
+      "title": "plecs_multi_phase_current_source_inverter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_multi_phase_current_source_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_multiphase_synchronous_buck_converter",
+      "title": "plecs_multiphase_synchronous_buck_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_multiphase_synchronous_buck_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_npc_converter",
+      "title": "plecs_npc_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_npc_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_operational_amplifier_circuits",
+      "title": "plecs_operational_amplifier_circuits",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_operational_amplifier_circuits/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_resonant_full_bridge_slr_converter",
+      "title": "plecs_resonant_full_bridge_slr_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_resonant_full_bridge_slr_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_resonant_half_bridge_slr_converter",
+      "title": "plecs_resonant_half_bridge_slr_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_resonant_half_bridge_slr_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_series_capacitor_buck_converter",
+      "title": "plecs_series_capacitor_buck_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_series_capacitor_buck_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_single_ended_primary_inductance_converter",
+      "title": "plecs_single_ended_primary_inductance_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_single_ended_primary_inductance_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_single_phase_active_filter",
+      "title": "plecs_single_phase_active_filter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_single_phase_active_filter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_single_phase_battery_charger",
+      "title": "plecs_single_phase_battery_charger",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_single_phase_battery_charger/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_single_phase_pv_inverter",
+      "title": "plecs_single_phase_pv_inverter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_single_phase_pv_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_single_phase_pv_inverter_with_partial_shading",
+      "title": "plecs_single_phase_pv_inverter_with_partial_shading",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_single_phase_pv_inverter_with_partial_shading/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_space_vector_control_of_a_boost_system",
+      "title": "plecs_space_vector_control_of_a_boost_system",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_space_vector_control_of_a_boost_system/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_spice_dab",
+      "title": "plecs_spice_dab",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_spice_dab/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_statcom_cascaded_h_bridge_converter",
+      "title": "plecs_statcom_cascaded_h_bridge_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_statcom_cascaded_h_bridge_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_swiss_rectifier_with_digital_controller",
+      "title": "plecs_swiss_rectifier_with_digital_controller",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_swiss_rectifier_with_digital_controller/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_synchronous_buck_converter",
+      "title": "plecs_synchronous_buck_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_synchronous_buck_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_three_level_boost_pfc_converter",
+      "title": "plecs_three_level_boost_pfc_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_three_level_boost_pfc_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_three_phase_diode_bridge_rectifier",
+      "title": "plecs_three_phase_diode_bridge_rectifier",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_three_phase_diode_bridge_rectifier/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_three_phase_grid_connected_pv_inverter",
+      "title": "plecs_three_phase_grid_connected_pv_inverter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_three_phase_grid_connected_pv_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_three_phase_t_type_inverter",
+      "title": "plecs_three_phase_t_type_inverter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_three_phase_t_type_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_three_phase_voltage_source_inverter",
+      "title": "plecs_three_phase_voltage_source_inverter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_three_phase_voltage_source_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_thyristor_chopper_circuit",
+      "title": "plecs_thyristor_chopper_circuit",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_thyristor_chopper_circuit/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_thyristor_converter_2_pulse",
+      "title": "plecs_thyristor_converter_2_pulse",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_thyristor_converter_2_pulse/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_thyristor_converter_6_pulse",
+      "title": "plecs_thyristor_converter_6_pulse",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_thyristor_converter_6_pulse/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_totem_pole_bridgeless_boost_pfc_converter",
+      "title": "plecs_totem_pole_bridgeless_boost_pfc_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_totem_pole_bridgeless_boost_pfc_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_two_stage_led_driver",
+      "title": "plecs_two_stage_led_driver",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_two_stage_led_driver/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_type2_and_type3_compensator_analysis_for_power_supplies",
+      "title": "plecs_type2_and_type3_compensator_analysis_for_power_supplies",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_type2_and_type3_compensator_analysis_for_power_supplies/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_vienna_rectifier_with_hysteresis_controller",
+      "title": "plecs_vienna_rectifier_with_hysteresis_controller",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_vienna_rectifier_with_hysteresis_controller/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_voltage_source_inverter",
+      "title": "plecs_voltage_source_inverter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_voltage_source_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_voltage_source_inverter_with_pre_charge",
+      "title": "plecs_voltage_source_inverter_with_pre_charge",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_voltage_source_inverter_with_pre_charge/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_watkins_johnson_converter",
+      "title": "plecs_watkins_johnson_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_watkins_johnson_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_plecs_z_source_inverter",
+      "title": "plecs_z_source_inverter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_plecs_z_source_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_4_phase_synchronous_buck",
+      "title": "simplis_4_phase_synchronous_buck",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_4_phase_synchronous_buck/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_6_phase_synchronous_buck",
+      "title": "simplis_6_phase_synchronous_buck",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_6_phase_synchronous_buck/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_buck_converter",
+      "title": "simplis_buck_converter",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_buck_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_buck_converter_w_soft_saturation_full",
+      "title": "simplis_buck_converter_w_soft_saturation_full",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_buck_converter_w_soft_saturation_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_buck_converter_w_switching_losses",
+      "title": "simplis_buck_converter_w_switching_losses",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_buck_converter_w_switching_losses/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_class_d_audio_amplifier_full",
+      "title": "simplis_class_d_audio_amplifier_full",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_class_d_audio_amplifier_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_dual_output_forward_converter_with_coupled_output_inductors",
+      "title": "simplis_dual_output_forward_converter_with_coupled_output_inductors",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_dual_output_forward_converter_with_coupled_output_inductors/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_llc_half_bridge_converter_full",
+      "title": "simplis_llc_half_bridge_converter_full",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_llc_half_bridge_converter_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_pfc_converter_full",
+      "title": "simplis_pfc_converter_full",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_pfc_converter_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_self_oscillating_converter_full",
+      "title": "simplis_self_oscillating_converter_full",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_self_oscillating_converter_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_synchronous_buck_with_digital_pwm_full",
+      "title": "simplis_synchronous_buck_with_digital_pwm_full",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_synchronous_buck_with_digital_pwm_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_systemdesigner_synchronous_buck_with_d_pwm_full",
+      "title": "simplis_systemdesigner_synchronous_buck_with_d_pwm_full",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_systemdesigner_synchronous_buck_with_d_pwm_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_simplis_zvs_full_bridge_w_synchronous_rectified_output",
+      "title": "simplis_zvs_full_bridge_w_synchronous_rectified_output",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_simplis_zvs_full_bridge_w_synchronous_rectified_output/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_us12334806b2_fig14_3d",
+      "title": "us12334806b2_fig14_3d",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_us12334806b2_fig14_3d/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_xfly6s_transient_xfly6s_long_settling",
+      "title": "xfly6s_transient: xfly6s_long_settling",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_xfly6s_transient_xfly6s_long_settling/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_xfly6s_transient_xfly6s_transient",
+      "title": "xfly6s_transient: xfly6s_transient",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_xfly6s_transient_xfly6s_transient/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_xfly8s_transient_xfly8s_long_settling",
+      "title": "xfly8s_transient: xfly8s_long_settling",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_xfly8s_transient_xfly8s_long_settling/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "ngspice_xfly8s_transient_xfly8s_transient",
+      "title": "xfly8s_transient: xfly8s_transient",
+      "simulator": "ngspice",
+      "manifest": "entries/ngspice_xfly8s_transient_xfly8s_transient/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_boost_converter",
+      "title": "boost converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_boost_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_boost_converter_with_pfc_and_thermal_model",
+      "title": "boost converter with pfc and thermal model",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_boost_converter_with_pfc_and_thermal_model/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_boosted_motor_drive",
+      "title": "boosted motor drive",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_boosted_motor_drive/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_bridgeless_boost_pfc_converter",
+      "title": "bridgeless boost pfc converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_bridgeless_boost_pfc_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_brushless_dc_machine",
+      "title": "brushless dc machine",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_brushless_dc_machine/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_buck_boost_converters",
+      "title": "buck boost converters",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_buck_boost_converters/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_buck_converter_bcm",
+      "title": "buck converter bcm",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_buck_converter_bcm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_buck_converter_with_analysis_tools",
+      "title": "buck converter with analysis tools",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_buck_converter_with_analysis_tools/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_buck_converter_with_cascaded_controls",
+      "title": "buck converter with cascaded controls",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_buck_converter_with_cascaded_controls/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_buck_converter_with_digital_controls",
+      "title": "buck converter with digital controls",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_buck_converter_with_digital_controls/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_buck_converter_with_loop_gain_analysis",
+      "title": "buck converter with loop gain analysis",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_buck_converter_with_loop_gain_analysis/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_buck_converter_with_parameter_sweep",
+      "title": "buck converter with parameter sweep",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_buck_converter_with_parameter_sweep/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_buck_converter_with_peak_current_control",
+      "title": "buck converter with peak current control",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_buck_converter_with_peak_current_control/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_buck_converter_with_stray_igbt_tail_current",
+      "title": "buck converter with stray igbt tail current",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_buck_converter_with_stray_igbt_tail_current/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_buck_converter_with_thermal_model",
+      "title": "buck converter with thermal model",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_buck_converter_with_thermal_model/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_buck_converter_with_voltage_controls",
+      "title": "buck converter with voltage controls",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_buck_converter_with_voltage_controls/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_cascaded_multilevel_inverter",
+      "title": "cascaded multilevel inverter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_cascaded_multilevel_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_cuk_converter",
+      "title": "cuk converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_cuk_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_cuk_converter_with_integrated_magnetics",
+      "title": "cuk converter with integrated magnetics",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_cuk_converter_with_integrated_magnetics/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_cycloconverter",
+      "title": "cycloconverter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_cycloconverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_dc_motor_drive_with_armature_chopper",
+      "title": "dc motor drive with armature chopper",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_dc_motor_drive_with_armature_chopper/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_demo_plecs_spice",
+      "title": "demo plecs spice",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_demo_plecs_spice/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_diode_rectifier",
+      "title": "diode rectifier",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_diode_rectifier/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_diode_rectifier_with_pfc",
+      "title": "diode rectifier with pfc",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_diode_rectifier_with_pfc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_direct_flux_vector_control",
+      "title": "direct flux vector control",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_direct_flux_vector_control/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_double_fed_induction_generator_wind_turbine",
+      "title": "double fed induction generator wind turbine",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_double_fed_induction_generator_wind_turbine/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_dual_active_bridge_converter",
+      "title": "dual active bridge converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_dual_active_bridge_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_electric_vehicle_with_active_damping",
+      "title": "electric vehicle with active damping",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_electric_vehicle_with_active_damping/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_flyback_converter",
+      "title": "flyback converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_flyback_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_flyback_converter_with_analog_controls",
+      "title": "flyback converter with analog controls",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_flyback_converter_with_analog_controls/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_flyback_converter_with_magnetics",
+      "title": "flyback converter with magnetics",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_flyback_converter_with_magnetics/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_flying_capacitor_dcdc_converter",
+      "title": "flying capacitor dcdc converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_flying_capacitor_dcdc_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_flying_capacitor_single_phase_inverter",
+      "title": "flying capacitor single phase inverter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_flying_capacitor_single_phase_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_forward_converter",
+      "title": "forward converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_forward_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_frequency_response_of_passive_circuit",
+      "title": "frequency response of passive circuit",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_frequency_response_of_passive_circuit/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_h_bridge_inverter_circuit",
+      "title": "h bridge inverter circuit",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_h_bridge_inverter_circuit/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_half_bridge_llc_converter_with_analysis_tools",
+      "title": "half bridge llc converter with analysis tools",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_half_bridge_llc_converter_with_analysis_tools/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_hvdc_transmission_system_with_mmcs",
+      "title": "hvdc transmission system with mmcs",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_hvdc_transmission_system_with_mmcs/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_induction_machine_drive_controlled_with_dtc",
+      "title": "induction machine drive controlled with dtc",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_induction_machine_drive_controlled_with_dtc/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_inverter_with_cscript_based_modulator",
+      "title": "inverter with cscript based modulator",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_inverter_with_cscript_based_modulator/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_llc_variable_frequency_resonant_converter",
+      "title": "llc variable frequency resonant converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_llc_variable_frequency_resonant_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_look_up_table_based_pmsm",
+      "title": "look up table based pmsm",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_look_up_table_based_pmsm/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_low_pass_filter_circuits",
+      "title": "low pass filter circuits",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_low_pass_filter_circuits/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_microgrid_in_island_operation",
+      "title": "microgrid in island operation",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_microgrid_in_island_operation/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_motor_drive_with_failure_modes",
+      "title": "motor drive with failure modes",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_motor_drive_with_failure_modes/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_multi_phase_current_source_inverter",
+      "title": "multi phase current source inverter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_multi_phase_current_source_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_multiphase_synchronous_buck_converter",
+      "title": "multiphase synchronous buck converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_multiphase_synchronous_buck_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_npc_converter",
+      "title": "npc converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_npc_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_operational_amplifier_circuits",
+      "title": "operational amplifier circuits",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_operational_amplifier_circuits/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_permanent_magnet_synchronous_machine",
+      "title": "permanent magnet synchronous machine",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_permanent_magnet_synchronous_machine/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_phase_shift_dcdc_converter_with_integrated_magnetics",
+      "title": "phase shift dcdc converter with integrated magnetics",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_phase_shift_dcdc_converter_with_integrated_magnetics/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_plant_code_generation",
+      "title": "plant code generation",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_plant_code_generation/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_plecs_spice_dab",
+      "title": "plecs spice dab",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_plecs_spice_dab/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_power_split_hybrid_vehicle_system",
+      "title": "power split hybrid vehicle system",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_power_split_hybrid_vehicle_system/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_rainflow_counting",
+      "title": "rainflow counting",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_rainflow_counting/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_resonant_full_bridge_slr_converter",
+      "title": "resonant full bridge slr converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_resonant_full_bridge_slr_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_resonant_half_bridge_slr_converter",
+      "title": "resonant half bridge slr converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_resonant_half_bridge_slr_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_series_capacitor_buck_converter",
+      "title": "series capacitor buck converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_series_capacitor_buck_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_servo_drive_with_optimum_braking",
+      "title": "servo drive with optimum braking",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_servo_drive_with_optimum_braking/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_single_ended_primary_inductance_converter",
+      "title": "single ended primary inductance converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_single_ended_primary_inductance_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_single_phase_active_filter",
+      "title": "single phase active filter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_single_phase_active_filter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_single_phase_battery_charger",
+      "title": "single phase battery charger",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_single_phase_battery_charger/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_single_phase_pv_inverter",
+      "title": "single phase pv inverter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_single_phase_pv_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_single_phase_pv_inverter_with_partial_shading",
+      "title": "single phase pv inverter with partial shading",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_single_phase_pv_inverter_with_partial_shading/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_space_vector_control_of_a_boost_system",
+      "title": "space vector control of a boost system",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_space_vector_control_of_a_boost_system/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_statcom_cascaded_h_bridge_converter",
+      "title": "statcom cascaded h bridge converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_statcom_cascaded_h_bridge_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_swiss_rectifier_with_digital_controller",
+      "title": "swiss rectifier with digital controller",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_swiss_rectifier_with_digital_controller/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_switched_reluctance_machine_10_8",
+      "title": "switched reluctance machine 10 8",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_switched_reluctance_machine_10_8/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_switched_reluctance_machine_6_4",
+      "title": "switched reluctance machine 6 4",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_switched_reluctance_machine_6_4/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_switched_reluctance_machine_8_6",
+      "title": "switched reluctance machine 8 6",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_switched_reluctance_machine_8_6/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_switched_reluctance_machine_configurable",
+      "title": "switched reluctance machine configurable",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_switched_reluctance_machine_configurable/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_synchronous_buck_converter",
+      "title": "synchronous buck converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_synchronous_buck_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_synchronous_generator_feeding_a_rectifier",
+      "title": "synchronous generator feeding a rectifier",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_synchronous_generator_feeding_a_rectifier/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_three_level_boost_pfc_converter",
+      "title": "three level boost pfc converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_three_level_boost_pfc_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_three_phase_diode_bridge_rectifier",
+      "title": "three phase diode bridge rectifier",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_three_phase_diode_bridge_rectifier/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_three_phase_grid_connected_pv_inverter",
+      "title": "three phase grid connected pv inverter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_three_phase_grid_connected_pv_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_three_phase_motor_drive_with_analysis_tools",
+      "title": "three phase motor drive with analysis tools",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_three_phase_motor_drive_with_analysis_tools/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_three_phase_t_type_inverter",
+      "title": "three phase t type inverter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_three_phase_t_type_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_three_phase_voltage_source_inverter",
+      "title": "three phase voltage source inverter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_three_phase_voltage_source_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_thyristor_chopper_circuit",
+      "title": "thyristor chopper circuit",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_thyristor_chopper_circuit/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_thyristor_converter_2_pulse",
+      "title": "thyristor converter 2 pulse",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_thyristor_converter_2_pulse/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_thyristor_converter_6_pulse",
+      "title": "thyristor converter 6 pulse",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_thyristor_converter_6_pulse/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_totem_pole_bridgeless_boost_pfc_converter",
+      "title": "totem pole bridgeless boost pfc converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_totem_pole_bridgeless_boost_pfc_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_two_axle_vehicle_with_driving_profile",
+      "title": "two axle vehicle with driving profile",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_two_axle_vehicle_with_driving_profile/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_two_stage_led_driver",
+      "title": "two stage led driver",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_two_stage_led_driver/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_type2_and_type3_compensator_analysis_for_power_supplies",
+      "title": "type2 and type3 compensator analysis for power supplies",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_type2_and_type3_compensator_analysis_for_power_supplies/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_vienna_rectifier_with_hysteresis_controller",
+      "title": "vienna rectifier with hysteresis controller",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_vienna_rectifier_with_hysteresis_controller/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_voltage_source_inverter",
+      "title": "voltage source inverter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_voltage_source_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_voltage_source_inverter_with_pre_charge",
+      "title": "voltage source inverter with pre charge",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_voltage_source_inverter_with_pre_charge/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_watkins_johnson_converter",
+      "title": "watkins johnson converter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_watkins_johnson_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_wind_power_system_pmsg",
+      "title": "wind power system pmsg",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_wind_power_system_pmsg/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "plecs_z_source_inverter",
+      "title": "z source inverter",
+      "simulator": "plecs",
+      "manifest": "entries/plecs_z_source_inverter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_4_phase_synchronous_buck",
+      "title": "4-phase Synchronous Buck",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_4_phase_synchronous_buck/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_6_phase_synchronous_buck",
+      "title": "6-phase Synchronous Buck",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_6_phase_synchronous_buck/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_class_d_audio_amplifier_full",
+      "title": "Class-D Audio Amplifier - full",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_class_d_audio_amplifier_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_dual_output_forward_converter_with_coupled_output_inductors",
+      "title": "Dual-Output Forward Converter with Coupled Output Inductors",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_dual_output_forward_converter_with_coupled_output_inductors/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_llc_half_bridge_converter_full",
+      "title": "LLC Half Bridge Converter - full",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_llc_half_bridge_converter_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_pfc_converter_full",
+      "title": "PFC Converter - full",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_pfc_converter_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_self_oscillating_converter_full",
+      "title": "Self Oscillating Converter - full",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_self_oscillating_converter_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_simplis_buck_converter",
+      "title": "SIMPLIS Buck Converter",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_simplis_buck_converter/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_simplis_buck_converter_w_soft_saturation_full",
+      "title": "SIMPLIS Buck Converter w Soft Saturation - full",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_simplis_buck_converter_w_soft_saturation_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_simplis_buck_converter_w_switching_losses",
+      "title": "SIMPLIS Buck Converter w Switching Losses",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_simplis_buck_converter_w_switching_losses/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_synchronous_buck_with_digital_pwm_full",
+      "title": "Synchronous Buck with Digital PWM - full",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_synchronous_buck_with_digital_pwm_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_systemdesigner_synchronous_buck_with_dpwm_full",
+      "title": "SystemDesigner Synchronous Buck with DPWM - full",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_systemdesigner_synchronous_buck_with_dpwm_full/manifest.yaml",
+      "status": "needs_verification"
+    },
+    {
+      "id": "simplis_zvs_full_bridge_w_synchronous_rectified_output",
+      "title": "ZVS Full Bridge w Synchronous Rectified Output",
+      "simulator": "simplis",
+      "manifest": "entries/simplis_zvs_full_bridge_w_synchronous_rectified_output/manifest.yaml",
+      "status": "needs_verification"
+    }
+  ]
+}

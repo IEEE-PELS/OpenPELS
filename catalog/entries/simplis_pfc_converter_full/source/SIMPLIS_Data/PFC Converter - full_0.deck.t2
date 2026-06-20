@@ -1,0 +1,24 @@
+$$$ 1 571828 17    simplis  DATA FOR PLOTTING,  Sun May 10 00:32:22 2026   
+INPUT FILE: C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\SIMPLIS_Data/PFC Converter - full_0.deck
+Transient Analysis
+571828 DATA PTS               
+17 VARIABLES                                      
+0   TIME
+1   V(X$U1.#Q)
+2   V(X$U1.41)
+3   V(X$U1.55)
+4   V(X$U1.#CONTROL)
+5   I(V$IPROBE1#P)
+6   I(V$IPROBE2#P)
+7   V(34)
+8   V(18)
+9   V(39)
+10  V(40)
+11  V(44)
+12  V(37)
+13  I(R7#P)
+14  I(V2#P)
+15  V(29)
+16  I(V2#N)
+17  V(20)
+

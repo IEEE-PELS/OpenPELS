@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ltspice_scc_ladder_2to1_phaseshiftresonant"
+title: "SCC_Ladder_2to1_PhaseShiftResonant"
+simulator: "ltspice"
+source:
+  family: "ltspice"
+  path: "library/ltspice/example/02_DC_DC_Converters/04_SwitchedCap/SCC_Ladder_2to1_PhaseShiftResonant/SCC_Ladder_2to1_PhaseShiftResonant.asc"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ltspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/SCC_Ladder_2to1_PhaseShiftResonant.asc"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from library/ltspice/example with model-local files and referenced PowerSim dependencies."

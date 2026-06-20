@@ -1,0 +1,22 @@
+schema_version: 1
+id: "plecs_operational_amplifier_circuits"
+title: "operational amplifier circuits"
+simulator: "plecs"
+source:
+  family: "plecs"
+  path: "library/plecs/operational_amplifier_circuits/operational_amplifier_circuits.plecs"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "plecs"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/operational_amplifier_circuits.plecs"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one PLECS model directory with companion files. Simulation has not been re-run from the catalog entry."

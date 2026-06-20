@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ltspice_boost_pcm"
+title: "BOOST_PCM"
+simulator: "ltspice"
+source:
+  family: "ltspice"
+  path: "library/ltspice/example/02_DC_DC_Converters/02_Boost_BuckBoost/BOOST_PCM/BOOST_PCM.asc"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ltspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/BOOST_PCM.asc"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from library/ltspice/example with model-local files and referenced PowerSim dependencies."

@@ -1,0 +1,385 @@
+* C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\Class-D Audio Amplifier - full.sxsch
+.node_map PHT 63
+.node_map VP 65
+.node_map NHT 64
+.node_map VN 66
+.AC DEC 25 1 1Meg
+.options PSP_NPT=1001 NEW_ANALYSIS
+.POP  TRIG_GATE=X3.!D_CYCLE  TRIG_COND=0_TO_1  MAX_PERIOD=11u  CYCLES_BEFORE_LAUNCH=1
+C1 48 49 150p IC=750m
+C10 40 0 820p
+C13 56 55 4.7n
+C14 0 59 1.5n
+C15 58 0 10n
+C16 57 0 1n
+X$C2 35 0 ELEC_CAP_L13$1
+C3 54 0 1.5n
+C4 38 0 680n
+C5 45 0 780n
+C6 38 45 33n
+C7 44 0 470n
+C8 48 0 1n
+C9 53 0 820p
+X$D1 34 63 DIODE_SPICE_V2$2
+X$D2 64 34 DIODE_SPICE_V2$3
+X$D3 32 31 DIODE_SPICE_V2$4
+X$D4 43 42 DIODE_SPICE_V2$5
+V$J1_pole_1 61 62 0.0
+X$L1 34 38 L1$TP_LOSSYL
+L2 38 35 3.3u
+L3 38 45 995n
+.PRINT V(39)
+.GRAPH :39 axisType="grid" persistence=-1 graphName="switching" curveLabel="Triangle
++ Ramp" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="9b0e7235-ffe1-4008-b035-372951361109"
++ disabled=false PROBEREF=Probe1  
+.PRINT V(40)
+.PRINT V(47)
+.GRAPH "db(:40/:47)" GUID="afe3f7ee-e153-41fe-95e9-265a965121b6" Curvelabel="ErrorAmp_Gain"
++ nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20
++ persistence=0 colourname=Probe10_bode_color    axisname=bodemag order=1    
+.GRAPH "ph(:40/:47)" Curvelabel="ErrorAmp_Phase" nowarn=true yunit="degrees" complete=True
++ analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe10_bode_color
++   axistype=grid axisname=bodephase order=0    
+.GRAPH "power(Vec('35'),R1#P,0)" axisType="auto" persistence=-1 curveLabel="Power(R1)"
++ analysis="tran|pop" xLog="auto" yLog="lin" nowarn=true disabled=false GUID="2b6b3ab9-d429-41e5-bc90-3ebcfb0dd101"
++ userid=Probe11. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe11. Mean|0|0|0|1
+.PRINT I(R1#P) V(35)
+.PRINT V(46)
+.GRAPH :46 axisType="auto" persistence=-1 graphName="signal" curveLabel="vin" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="7cac31c4-ffc6-4cff-b733-3de554bc1a0c"
++ disabled=false PROBEREF=Probe2  
+.PRINT V(35)
+.PRINT V(46)
+.GRAPH "db(:35/:46)" GUID="9d7c39b4-516c-4d69-a7d8-f7ab81f134df" Curvelabel="In-to-Out
++ Gain" nowarn=true yunit="dB" complete=True analysis="none" ylog=lin xlog=auto  ydelta=20
++ persistence=0 colourname=Probe3_bode_color  graphname="in-to-out transfer function"
++  axisname=bodemag order=1    userid=Probe3$GAIN. MeasureSpec="Lowpass\s-3dB\s(db\sPlot,\sauto)|0|0|0|0"
+.post_process probe_measure Probe3$GAIN. Lowpass\s-3dB\s(db\sPlot,\sauto)|0|0|0|0
+.GRAPH "ph(:35/:46)" Curvelabel="In-to-Out Phase" nowarn=true yunit="degrees" complete=True
++ analysis="none" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe3_bode_color
++  graphname="in-to-out transfer function"  axisname=bodephase order=0    
+.PRINT V(35)
+.GRAPH :35 axisType="auto" persistence=-1 graphName="signal" curveLabel="Vout" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="50d2666a-7526-4d6f-8602-983a4cb8c56f"
++ disabled=false PROBEREF=Probe4 userid=Probe4. MeasureSpec="Distortion|0|0|0|1"
+.post_process probe_measure Probe4. Distortion|0|0|0|1 
+.PRINT V(34)
+.GRAPH :34 axisType="auto" persistence=-1 graphName="switching" curveLabel="Vhalfbridge"
++ analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="fc584f38-af71-4907-90a3-f4051070ddcc"
++ disabled=false PROBEREF=Probe5  
+.PRINT V(36)
+.GRAPH :36 axisType="digital" persistence=-1 graphName="switching" curveLabel="X3-OUT"
++ analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="ecf36a11-462b-4dd2-9d19-30f2c6720450"
++ disabled=false PROBEREF=Probe6  
+.PRINT V(35)
+.PRINT V(47)
+.GRAPH "db(:35/:47)" GUID="93ef2682-821d-4610-8277-1ceefed38bae" Curvelabel="Overall
++ Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20
++ persistence=0 colourname=Probe7_bode_color    axisname=bodemag order=1    userid=Probe7$GAIN.
++ MeasureSpec="Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0"
+.post_process probe_measure Probe7$GAIN. Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0
+.GRAPH "ph(:35/:47)" Curvelabel="Overall Phase" nowarn=true yunit="degrees" complete=True
++ analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe7_bode_color
++   axistype=grid axisname=bodephase order=0    userid=Probe7$PHASE. MeasureSpec="Phase\sMargin\s(Phase\sPlot)|0|0|0|0"
+.post_process probe_measure Probe7$PHASE. Phase\sMargin\s(Phase\sPlot)|0|0|0|0
+.PRINT V(57)
+.PRINT V(46)
+.GRAPH "db(:57/:46)" GUID="a780697d-eab2-4a48-9a88-efea22f65a67" Curvelabel="InFilter_Gain"
++ nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20
++ persistence=0 colourname=Probe8_bode_color  graphname="in-to-out transfer function"
++  axisname=bodemag order=1    
+.GRAPH "ph(:57/:46)" Curvelabel="InFilter_Phase" nowarn=true yunit="degrees" complete=True
++ analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe8_bode_color
++  graphname="in-to-out transfer function" axistype=grid axisname=bodephase order=0
++    
+.PRINT V(35)
+.PRINT V(40)
+.GRAPH "db(:35/:40)" GUID="dee7d183-9c07-4cfb-83e0-ed86cc5acda3" Curvelabel="Cntl2Output_Gain"
++ nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20
++ persistence=0 colourname=Probe9_bode_color    axisname=bodemag order=1    
+.GRAPH "ph(:35/:40)" Curvelabel="Cntl2Output_Phase" nowarn=true yunit="degrees" complete=True
++ analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe9_bode_color
++   axistype=grid axisname=bodephase order=0    
+X$Q1 63 32 34 PWR_NMOS_SPICE_V2$6
+X$Q2 34 43 64 PWR_NMOS_SPICE_V2$7
+R1 35 0 4
+R10 52 54 3.3k
+R11 51 0 1.5k
+R12 48 49 68k
+R14 47 48 100
+R15 43 42 10
+R2 48 52 680k
+R21 32 31 10
+R22 58 46 820
+R23 55 58 820
+R24 59 55 820
+R25 57 56 330
+R3 52 57 10k
+R4 51 50 33k
+R5 35 44 10
+R6 49 0 4.7k
+R7 40 49 1k
+R8 53 49 4.7k
+R9 50 49 4.7k
+X$U1 37 42 64 41 0 SIMPLIS_TOTEM_OUT1_BB$8
+X$U2 30 31 34 33 0 SIMPLIS_TOTEM_OUT1_BB$9
+X$U3 33 41 0 39 40 SIMPLIS_DIGI1_COMP_Y$10
+V1 63 0 70
+V10 30 34 15
+V12 62 60 SIN VOFFSET=0 APEAK=0.5 FREQ=100 TDELAY=0.01 OFF_UNTIL_DELAY=YES DAMP_COEF=0
++ IDLE_IN_POP=YES
+V13 62 0 SIN VOFFSET=0 APEAK=1 FREQ=100 TDELAY=0 OFF_UNTIL_DELAY=NO DAMP_COEF=0 IDLE_IN_POP=YES
+V2 0 64 70
+V3 46 61 AC 0 0
+V5 39 0 TRI V1=-2.25 V2=2.25 FREQ=192000 DRATIO=0.5 DELAY=0 OFF_UNTIL_DELAY=NO
+V6 35 47 AC 1 0
+V7 65 0 15
+V8 0 66 15
+V9 37 64 15
+X1 59 56 65 66 56 PARAM_OPAMP$11
+X2 52 51 65 66 50 PARAM_OPAMP$12
+X3 39 36 PERIODIC_OP$13
+.subckt PERIODIC_OP$13  1 3
+.NODE_MAP IN 1
+.NODE_MAP OUT 3
+!D_CYCLE 3 0 1 302 M1M IC=0
+VREF 302 0 DC 0
+.MODEL M1M COMP RIN=10MEG ROUT=50 VOL=0 VOH=5  HYSTWD=0.002 DELAY=0
+.ends PERIODIC_OP$13
+
+.subckt PARAM_OPAMP$12  1 36 20 12 15
+.NODE_MAP inp 1
+.NODE_MAP inn 36
+.NODE_MAP vsp 20
+.NODE_MAP vsn 12
+.NODE_MAP out 15
+VOSBAL  7  29  DC   0
+EU1     7  1 20 12  1e-05
+IB5     1 12 DC     1.005e-07
+IB6     36 12 DC    9.95e-08
+RDM    36 29        1000000
+RCM    12 13 5.000000e+11
+G5     12 13 36 31 1e-12
+G6     12 13  1 31 1e-12
+RP1    31 20        15000
+RP2    31 12        15000
+GCM    16 12 13 12  1e-05
+R1     12 16        628.318530717959
+GDM    12 16 29 36 1
+R2     31   6           0.0199999996
+G3      6  31  16 12    1.59154946274994e-06
+G4     11  31   6 31    1000000
+ROUT   31  11           50
+RO1    11 15            50
+.MODEL M3M VPWLR NSEG= 2     X0= 0.0         Y0= 0.0     X1= 1.0         Y1= 0.01U
++     X2= 2.0         Y2= 10
+R03    15 20 200.0MEG
+R02    15 12 200.0MEG
+FF1     12  28  RO1  1.0
+!R_FF2  28  12  M3M  IC=2
+!R_FF3  12  28  M3M  IC=2
+FF2     20  31  !R_FF2  1.0
+FF3     31  12  !R_FF3  1.0
+!R_SLEW_RATE  16  12  M1M  IC=2
+.MODEL M1M VPWLR NSEG= 3     X0= -101 Y0= -1MEG     X1= -100 Y1=  0.     X2= 100 Y2=
++  0.0     X3= 101 Y3=  1MEG
+H_IOUT_LIMIT 301 12 RO1 1K
+!R_IOUT_LIMIT 301 12 M2M IC=2
+.MODEL M2M VPWLR NSEG= 3     X0= -6 Y0= -1.0     X1= -5 Y1=  0.0     X2= 5 Y2=  0.0
++     X3= 6 Y3=  1.0
+F_IOUT_LIMIT  11 31 !R_IOUT_LIMIT 10K
+VP1    20  30  DC 1.1
+!R_VP_LIMIT 15 30 M3M IC=1
+VM1    32  12  DC 1.1
+!R_VM_LIMIT 32 15 M3M IC=1
+C2  11   6 1.59154943091895e-11 
+.ends PARAM_OPAMP$12
+
+.subckt PARAM_OPAMP$11  1 36 20 12 15
+.NODE_MAP inp 1
+.NODE_MAP inn 36
+.NODE_MAP vsp 20
+.NODE_MAP vsn 12
+.NODE_MAP out 15
+VOSBAL  7  29  DC   0
+EU1     7  1 20 12  1e-05
+IB5     1 12 DC     1.005e-07
+IB6     36 12 DC    9.95e-08
+RDM    36 29        1000000
+RCM    12 13 5.000000e+11
+G5     12 13 36 31 1e-12
+G6     12 13  1 31 1e-12
+RP1    31 20        15000
+RP2    31 12        15000
+GCM    16 12 13 12  1e-05
+R1     12 16        628.318530717959
+GDM    12 16 29 36 1
+R2     31   6           0.0199999996
+G3      6  31  16 12    1.59154946274994e-06
+G4     11  31   6 31    1000000
+ROUT   31  11           50
+RO1    11 15            50
+.MODEL M3M VPWLR NSEG= 2     X0= 0.0         Y0= 0.0     X1= 1.0         Y1= 0.01U
++     X2= 2.0         Y2= 10
+R03    15 20 200.0MEG
+R02    15 12 200.0MEG
+FF1     12  28  RO1  1.0
+!R_FF2  28  12  M3M  IC=2
+!R_FF3  12  28  M3M  IC=2
+FF2     20  31  !R_FF2  1.0
+FF3     31  12  !R_FF3  1.0
+!R_SLEW_RATE  16  12  M1M  IC=2
+.MODEL M1M VPWLR NSEG= 3     X0= -101 Y0= -1MEG     X1= -100 Y1=  0.     X2= 100 Y2=
++  0.0     X3= 101 Y3=  1MEG
+H_IOUT_LIMIT 301 12 RO1 1K
+!R_IOUT_LIMIT 301 12 M2M IC=2
+.MODEL M2M VPWLR NSEG= 3     X0= -6 Y0= -1.0     X1= -5 Y1=  0.0     X2= 5 Y2=  0.0
++     X3= 6 Y3=  1.0
+F_IOUT_LIMIT  11 31 !R_IOUT_LIMIT 10K
+VP1    20  30  DC 1.1
+!R_VP_LIMIT 15 30 M3M IC=1
+VM1    32  12  DC 1.1
+!R_VM_LIMIT 32 15 M3M IC=1
+C2  11   6 1.59154943091895e-11 
+.ends PARAM_OPAMP$11
+
+.subckt SIMPLIS_DIGI1_COMP_Y$10  201 202 100 101 102
+.NODE_MAP OUT 201
+.NODE_MAP OUT_BAR 202
+.NODE_MAP RTN 100
+.NODE_MAP INP 101
+.NODE_MAP INN 102
+R_INP  101 100 10000000
+R_INN  102 100 10000000
+E_DIFF 103 100 101 102 1.0
+A_COMP %gnd_ref 100 [ 201 202 ] [ 103 ] MODEL=MD_A_COMPM IC=0
+.MODEL MD_A_COMPM DIGITAL1 D_BUFFER ROUT=10 VOL=0 VOH=5  RIN=10000000 TH=0.0 HYSTWD=0.002
++  OUT_DELAY=2e-12
+.ends SIMPLIS_DIGI1_COMP_Y$10
+
+.subckt SIMPLIS_TOTEM_OUT1_BB$9  9811 9813 9815 9801 9800
+.NODE_MAP TOP 9811
+.NODE_MAP OUT 9813
+.NODE_MAP BOT 9815
+.NODE_MAP IN  9801
+.NODE_MAP RTN 9800
+VSAT_TOP 9811 9812 0.1
+SW_TOP   9812 9813 9801 9800 MSW_TOPM IC=OPEN
+SW_BOT   9813 9814 9801 9800 MSW_BOTM IC=CLOSE
+VSAT_BOT 9814 9815 0.1
+.MODEL MSW_TOPM VCSW TH=2.5 HYSTWD=1  LOGIC=POS RON=0.01 ROFF=10000000
+.MODEL MSW_BOTM VCSW TH=2.5 HYSTWD=1  LOGIC=NEG RON=0.01 ROFF=10000000
+.ends SIMPLIS_TOTEM_OUT1_BB$9
+
+.subckt SIMPLIS_TOTEM_OUT1_BB$8  9811 9813 9815 9801 9800
+.NODE_MAP TOP 9811
+.NODE_MAP OUT 9813
+.NODE_MAP BOT 9815
+.NODE_MAP IN  9801
+.NODE_MAP RTN 9800
+VSAT_TOP 9811 9812 0.1
+SW_TOP   9812 9813 9801 9800 MSW_TOPM IC=OPEN
+SW_BOT   9813 9814 9801 9800 MSW_BOTM IC=CLOSE
+VSAT_BOT 9814 9815 0.1
+.MODEL MSW_TOPM VCSW TH=2.5 HYSTWD=1  LOGIC=POS RON=0.01 ROFF=10000000
+.MODEL MSW_BOTM VCSW TH=2.5 HYSTWD=1  LOGIC=NEG RON=0.01 ROFF=10000000
+.ends SIMPLIS_TOTEM_OUT1_BB$8
+
+.subckt PWR_NMOS_SPICE_V2$7  1 2 3
+.NODE_MAP D 1
+.NODE_MAP G 2
+.NODE_MAP S 3
+X1 1 2 3 PWR_MOS_BASE_SPICE_V2$14
+.subckt PWR_MOS_BASE_SPICE_V2$14  10 20 30
+QQ1  10 30 20 30 MQQ1M IC=OPEN
+.MODEL MQQ1M VCQPOS TH=4.9218 HYSTWD=0.49218 GAIN=7.18896 ROFF=100MEG RSAT=0.125302
++ VSAT=0 LOGIC=POS LEVEL=1 IFLOW=BIDIR
+CGS 20 30 6.42258e-10
+RGS 20 30 10000000
+!R_DBODY 30 10 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-900.67 Y0=-1.80252e-09  X1=0.679101623902532  Y1=1.35909296314609e-12
+*+ X2=1.15994 Y2=25.2755
++ X2=0.81031678999894  Y2=3.57225592860735
++ X3=1.15994 Y3=25.2755
+.ends PWR_MOS_BASE_SPICE_V2$14
+
+.ends PWR_NMOS_SPICE_V2$7
+
+.subckt PWR_NMOS_SPICE_V2$6  1 2 3
+.NODE_MAP D 1
+.NODE_MAP G 2
+.NODE_MAP S 3
+X1 1 2 3 PWR_MOS_BASE_SPICE_V2$15
+.subckt PWR_MOS_BASE_SPICE_V2$15  10 20 30
+QQ1  10 30 20 30 MQQ1M IC=OPEN
+.MODEL MQQ1M VCQPOS TH=4.9218 HYSTWD=0.49218 GAIN=7.18896 ROFF=100MEG RSAT=0.125302
++ VSAT=0 LOGIC=POS LEVEL=1 IFLOW=BIDIR
+CGS 20 30 6.42258e-10
+RGS 20 30 10000000
+!R_DBODY 30 10 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-900.67 Y0=-1.80252e-09  X1=0.679101623902532  Y1=1.35909296314609e-12
+*+ X2=1.15994 Y2=25.2755
++ X2=0.81031678999894  Y2=3.57225592860735
++ X3=1.15994 Y3=25.2755
+.ends PWR_MOS_BASE_SPICE_V2$15
+
+.ends PWR_NMOS_SPICE_V2$6
+
+.subckt L1$TP_LOSSYL  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+L1 1 3 28u IC=0
+RSHUNT 1 3 1Meg
+RSERIES 2 3 100m
+.ends L1$TP_LOSSYL
+
+.subckt DIODE_SPICE_V2$5  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-50 Y0=-4.81997e-08  X1=0.696748095584394  Y1=6.71660983654782e-10
+*+ X2=1.06078 Y2=0.2
++ X2=0.846434163633137  Y2=0.0431080102716564
++ X3=1.06078 Y3=0.2
+.ends DIODE_SPICE_V2$5
+
+.subckt DIODE_SPICE_V2$4  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-50 Y0=-4.81997e-08  X1=0.696748095584394  Y1=6.71660983654782e-10
+*+ X2=1.06078 Y2=0.2
++ X2=0.846434163633137  Y2=0.0431080102716564
++ X3=1.06078 Y3=0.2
+.ends DIODE_SPICE_V2$4
+
+.subckt DIODE_SPICE_V2$3  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-50 Y0=-7.64712e-11  X1=0.546877714286515  Y1=8.3640790129494e-13
+*+ X2=0.633375 Y2=0.2
++ X2=0.606857254928036  Y2=0.0626165937624906
++ X3=0.633375 Y3=0.2
+.ends DIODE_SPICE_V2$3
+
+.subckt DIODE_SPICE_V2$2  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+!R_DBODY 1 2 MRDM IC=1
+.MODEL MRDM VPWLR  NSEG=3  X0=-50 Y0=-7.37961e-07  X1=0.675734183074923  Y1=9.97330946952307e-09
+*+ X2=0.818643 Y2=0.2
++ X2=0.774651040811053  Y2=0.0596658185882784
++ X3=0.818643 Y3=0.2
+.ends DIODE_SPICE_V2$2
+
+.subckt ELEC_CAP_L13$1  1 9
+.NODE_MAP P 1
+.NODE_MAP N 9
+C1 1 9 1e-06 IC=0
+RSH 1 9 1000000
+.ends ELEC_CAP_L13$1
+
+.end
+

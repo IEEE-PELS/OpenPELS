@@ -1,0 +1,22 @@
+schema_version: 1
+id: "simplis_simplis_buck_converter"
+title: "SIMPLIS Buck Converter"
+simulator: "simplis"
+source:
+  family: "simplis"
+  path: "library/simplis/SIMPLIS Buck Converter.sxsch"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "simplis"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/SIMPLIS Buck Converter.sxsch"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied top-level SIMPLIS schematic, referenced child components, and matching SIMPLIS_Data artifacts. Lock files are intentionally excluded."

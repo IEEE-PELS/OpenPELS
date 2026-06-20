@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ltspice_buck_vm_async"
+title: "BUCK_VM_ASYNC"
+simulator: "ltspice"
+source:
+  family: "ltspice"
+  path: "library/ltspice/example/02_DC_DC_Converters/01_BuckFamily/BUCK_VM_ASYNC/BUCK_VM_ASYNC.asc"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ltspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/BUCK_VM_ASYNC.asc"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from library/ltspice/example with model-local files and referenced PowerSim dependencies."

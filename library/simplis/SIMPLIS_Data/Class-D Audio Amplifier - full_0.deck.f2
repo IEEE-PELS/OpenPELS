@@ -1,0 +1,25 @@
+$$$ 1  151 18    simplis  DATA FOR PLOTTING,  Sun May 10 00:31:47 2026     
+INPUT FILE: C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\SIMPLIS_Data/Class-D Audio Amplifier - full_0.deck
+Small-Signal AC Analysis
+151 DATA PTS                  
+18 VARIABLES                                      
+0   FREQUENCY
+1   V(39).REAL
+2   V(39).IMAG
+3   V(40).REAL
+4   V(40).IMAG
+5   V(47).REAL
+6   V(47).IMAG
+7   I(R1#P).REAL
+8   I(R1#P).IMAG
+9   V(35).REAL
+10  V(35).IMAG
+11  V(46).REAL
+12  V(46).IMAG
+13  V(34).REAL
+14  V(34).IMAG
+15  V(36).REAL
+16  V(36).IMAG
+17  V(57).REAL
+18  V(57).IMAG
+

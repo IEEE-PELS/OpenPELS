@@ -1,0 +1,22 @@
+schema_version: 1
+id: "plecs_type2_and_type3_compensator_analysis_for_power_supplies"
+title: "type2 and type3 compensator analysis for power supplies"
+simulator: "plecs"
+source:
+  family: "plecs"
+  path: "library/plecs/type2_and_type3_compensator_analysis_for_power_supplies/type2_and_type3_compensator_analysis_for_power_supplies.plecs"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "plecs"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/type2_and_type3_compensator_analysis_for_power_supplies.plecs"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one PLECS model directory with companion files. Simulation has not been re-run from the catalog entry."

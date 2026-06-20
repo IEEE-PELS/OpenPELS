@@ -1,0 +1,22 @@
+schema_version: 1
+id: "ngspice_plecs_vienna_rectifier_with_hysteresis_controller"
+title: "plecs_vienna_rectifier_with_hysteresis_controller"
+simulator: "ngspice"
+source:
+  family: "ngspice"
+  path: "library/ngspice/converted/plecs/plecs_vienna_rectifier_with_hysteresis_controller/plecs_vienna_rectifier_with_hysteresis_controller.cir"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ngspice"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/plecs_vienna_rectifier_with_hysteresis_controller.cir"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one ngspice model directory. Schematic image is copied from the referenced LTspice, PLECS, or SIMPLIS source model when available. The .cir file is self-contained unless noted in the original README."

@@ -1,0 +1,22 @@
+schema_version: 1
+id: "ngspice_plecs_half_bridge_llc_converter_with_analysis_tools"
+title: "plecs_half_bridge_llc_converter_with_analysis_tools"
+simulator: "ngspice"
+source:
+  family: "ngspice"
+  path: "library/ngspice/converted/plecs/plecs_half_bridge_llc_converter_with_analysis_tools/plecs_half_bridge_llc_converter_with_analysis_tools.cir"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ngspice"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/plecs_half_bridge_llc_converter_with_analysis_tools.cir"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one ngspice model directory. Schematic image is copied from the referenced LTspice, PLECS, or SIMPLIS source model when available. The .cir file is self-contained unless noted in the original README."

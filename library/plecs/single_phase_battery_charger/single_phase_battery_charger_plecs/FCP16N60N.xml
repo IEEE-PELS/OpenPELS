@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SemiconductorLibrary xmlns="http://www.plexim.com/xml/semiconductors/" version="1.0">
+    <Package class="MOSFET with Diode" vendor="Fairchild" partnumber="FCP16N60N">
+        <SemiconductorData type="MOSFET with Diode">
+            <TurnOnLoss>
+                <CurrentAxis> -1 0 10 20 30 40</CurrentAxis>
+                <VoltageAxis> 0 250 500</VoltageAxis>
+                <TemperatureAxis> 25</TemperatureAxis>
+                <Energy scale="1">
+                    <Temperature>
+                        <Voltage> 0 0 0 0 0 0</Voltage>
+                        <Voltage> 0 0 0.001401 0.002851 0.004349 0.005896</Voltage>
+                        <Voltage> 0 0 0.002807 0.00571 0.00871 0.01181</Voltage>
+                    </Temperature>
+                </Energy>
+            </TurnOnLoss>
+            <TurnOffLoss>
+                <CurrentAxis> -40 -30 -20 -10 0 10 20 30 40</CurrentAxis>
+                <VoltageAxis> 0 250 500</VoltageAxis>
+                <TemperatureAxis> 25</TemperatureAxis>
+                <Energy scale="1">
+                    <Temperature>
+                        <Voltage> 0 0 0 0 0 0 0 0 0</Voltage>
+                        <Voltage> 0.001375 0.001031 0.0006875 0.0003438 0 3.447e-05 0.0001321 0.0002928 0.0005166</Voltage>
+                        <Voltage> 0.00275 0.002063 0.001375 0.0006875 0 7.477e-05 0.0002758 0.0006031 0.001057</Voltage>
+                    </Temperature>
+                </Energy>
+            </TurnOffLoss>
+            <ConductionLoss>
+                <CurrentAxis> -97.35 -81.13 -64.9 -48.68 -32.45 -16.23 0 7.463 14.93 22.39 29.85 37.32 44.78</CurrentAxis>
+                <TemperatureAxis> 25 150</TemperatureAxis>
+                <VoltageDrop scale="1">
+                    <Temperature> -1.42 -1.333 -1.239 -1.142 -1.041 -0.925 0 1.421 3.132 4.916 7.314 10.63 17.96</Temperature>
+                    <Temperature> -1.481 -1.354 -1.226 -1.093 -0.9524 -0.7924 0 3.907 8.613 13.52 20.11 29.23 49.39</Temperature>
+                </VoltageDrop>
+            </ConductionLoss>
+        </SemiconductorData>
+        <ThermalModel>
+            <Branch type="Cauer">
+                <RCElement R="0.866" C="0.002"/>
+            </Branch>
+        </ThermalModel>
+        <Comment>
+            <Line></Line>
+        </Comment>
+    </Package>
+</SemiconductorLibrary>

@@ -1,0 +1,216 @@
+SIMetrixFile type=schematic format=1.0 revision=8
+.Component
+.Symbol
+Attributes format=1.0 revision=8 name="component" description="" track=1
+Segment x1=-120 y1=-360 x2=1320 y2=-360 
+Segment x1=-120 y1=-360 x2=-120 y2=360 
+Segment x1=1320 y1=-360 x2=1320 y2=360 
+Segment x1=-240 y1=0 x2=-120 y2=0 
+Segment x1=1440 y1=0 x2=1320 y2=0 
+Segment x1=-120 y1=360 x2=1320 y2=360 
+Pin name="FROM_PID" order=2 x=-240 y=0 visible=1 xlabel=180 ylabel=0 align=LeftBase rotated=0
+Pin name="PWM_OUT" order=1 x=1440 y=0 visible=1 xlabel=-180 ylabel=0 align=RightBase rotated=0
+Property name="Model" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="ModuleName" value="Special SystemDesigner PWM Digital Sub PWM" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="Ref" value="U?" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="SIMULATOR" value="Simplis" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+.EndSymbol
+.Schematic
+.SymbolLibrary
+.Symbol
+Attributes format=1.0 revision=8 name="bus_port" description="Module Bus Port" catalog="Connections;Terminals" track=1
+Segment x1=120 y1=-36 x2=300 y2=-36 
+Segment x1=120 y1=-36 x2=120 y2=36 
+Segment x1=300 y1=-36 x2=300 y2=36 
+Segment x1=120 y1=-30 x2=300 y2=-30 
+Segment x1=120 y1=-24 x2=300 y2=-24 
+Segment x1=120 y1=-18 x2=300 y2=-18 
+Segment x1=300 y1=-12 x2=120 y2=-12 
+Segment x1=6 y1=-6 x2=0 y2=0 
+Segment x1=300 y1=-6 x2=6 y2=-6 
+Segment x1=0 y1=0 x2=300 y2=0 
+Segment x1=0 y1=0 x2=6 y2=6 
+Segment x1=6 y1=6 x2=300 y2=6 
+Segment x1=300 y1=12 x2=120 y2=12 
+Segment x1=300 y1=18 x2=120 y2=18 
+Segment x1=120 y1=24 x2=300 y2=24 
+Segment x1=120 y1=30 x2=300 y2=30 
+Segment x1=120 y1=36 x2=300 y2=36 
+Pin name="A" order=1 x=0 y=0 visible=0
+Property name="BUSSIZE" value="4" autopos=0 x=0 y=240 align=LeftBase visible=0 font=Default order=-1
+Property name="LABEL" value="BUS[0..3]" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Property name="scterm" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="BUS" autopos=0 x=0 y=360 align=LeftBase visible=0 font=Default order=-1
+Property name="valuescript" value="edit_bus_port" autopos=0 x=0 y=120 align=LeftBase protected=1 visible=0 font=Default order=-1
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="gnd" description="Ground" catalog="Connections;Terminals" track=1
+Segment x1=0 y1=0 x2=0 y2=120 
+Segment x1=-120 y1=120 x2=120 y2=120 
+Segment x1=-72 y1=156 x2=72 y2=156 
+Segment x1=-24 y1=192 x2=24 y2=192 
+Pin name="GND" order=1 x=0 y=0 visible=0
+Property name="netname" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="0" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="modport" description="Module Port" catalog="Connections;Terminals" track=1
+FilledPoly x="120,120,299,299,120,120" y="0,35,35,-35,-35,0"
+Segment x1=120 y1=-36 x2=300 y2=-36 
+Segment x1=120 y1=-36 x2=120 y2=36 
+Segment x1=300 y1=-36 x2=300 y2=36 
+Segment x1=0 y1=0 x2=120 y2=0 
+Segment x1=120 y1=36 x2=300 y2=36 
+Pin name="A" order=1 x=0 y=0 visible=0
+Property name="netname" value="" autopos=1 normal=Left rotated=Left protected=1 font=Default order=-1
+Property name="scterm" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="VOUT" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="Ripper_0_1_3" description=""
+Segment x1=0 y1=120 x2=120 y2=120 
+Segment x1=120 y1=120 x2=240 y2=120 
+Segment x1=120 y1=120 x2=120 y2=240 
+Segment x1=132 y1=120 x2=132 y2=240 
+Segment x1=144 y1=120 x2=144 y2=240 
+Segment x1=0 y1=240 x2=120 y2=240 
+Pin name="1" order=1 x=0 y=120 visible=0
+Pin name="2" order=2 x=0 y=240 visible=0
+Pin name="3" order=3 x=240 y=120 visible=0
+Property name="pinprop$1$busripper" value="0" autopos=0 x=-49 y=120 align=RightBase font=Default order=-1
+Property name="pinprop$2$busripper" value="1" autopos=0 x=-49 y=240 align=RightBase font=Default order=-1
+Property name="pinprop$3$bus" value="" autopos=0 x=262 y=120 align=LeftBase font=Default order=-1
+Property name="Style" value="3" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+Property name="valuescript" value="edit_ripper" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+.EndSymbol
+.EndSymbolLibrary
+.Instance
+Attributes type=symbol name="bus_port" selected=0 protected=0 x=720 y=5400 orient=M0 
+Property name="bussize" value="20" autopos=0 x=0 y=240 align=LeftBase visible=0 font=Default order=-1
+Property name="Label" value="FROM_PID[0..19]" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Property name="scterm" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="value" value="FROM_PID" autopos=0 x=0 y=360 align=LeftBase visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="Ripper_0_1_3" selected=0 protected=0 x=2520 y=4680 orient=M0 
+Property name="pinprop$1$busripper" value="0" autopos=0 x=-49 y=120 align=RightBase font=Default order=-1
+Property name="pinprop$2$busripper" value="1" autopos=0 x=-49 y=240 align=RightBase font=Default order=-1
+Property name="pinprop$3$bus" value="" autopos=0 x=262 y=120 align=LeftBase font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Netnames pin1="#SD_BUS2$0" pin2="#SD_BUS2$1"
+.EndInstance
+.Instance
+Attributes type=symbol name="gnd" selected=0 protected=0 x=4560 y=5520 orient=N0 
+Property name="netname" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Netnames pin1="0"
+.EndInstance
+.Instance
+Attributes type=symbol name="modport" selected=0 protected=0 x=7080 y=4680 orient=N0 
+Property name="scterm" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="value" value="PWM_OUT" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Netnames pin1="#PWM_OUT"
+.EndInstance
+.Instance
+Attributes type=component path="../Modeling Blocks/clk_timing.sxcmp" selected=0 protected=0 x=1680 y=4560 orient=N0 
+Property name="Model" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="REF" value="U3" autopos=1 normal=Right rotated=Right font=Default order=1
+Netnames
+.EndInstance
+.Instance
+Attributes type=component path="../Modeling Blocks/PWM.sxcmp" selected=1 protected=0 x=3960 y=4320 orient=N0 
+Property name="Model" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="REF" value="U4" autopos=1 normal=Right rotated=Right font=Default order=1
+Netnames pin2="#PWM_OUT" pin3="0" pin4="#SD_BUS2$0"
+.EndInstance
+Wire x1=720 y1=5400 x2=3000 y2=5400 net="FROM_PID" branch=""
+.Wire
+Attributes x1=720 y1=5400 x2=3000 y2=5400 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="FROM_PID" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultBus" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelectedBus" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=2280 y1=4560 x2=3960 y2=4560 net="BUS1" branch=""
+.Wire
+Attributes x1=2280 y1=4560 x2=3960 y2=4560 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="BUS1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultBus" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelectedBus" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=2520 y1=4800 x2=3120 y2=4800 net="#SD_BUS2$0" branch="0"
+.Wire
+Attributes x1=2520 y1=4800 x2=3120 y2=4800 
+Property name="BranchFormula" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#SD_BUS2$0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=3000 y1=5040 x2=3000 y2=5400 net="FROM_PID" branch=""
+.Wire
+Attributes x1=3000 y1=5040 x2=3000 y2=5400 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="FROM_PID" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultBus" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelectedBus" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=3000 y1=5040 x2=3960 y2=5040 net="FROM_PID" branch=""
+.Wire
+Attributes x1=3000 y1=5040 x2=3960 y2=5040 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="FROM_PID" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultBus" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelectedBus" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=3120 y1=4320 x2=3120 y2=4800 net="#SD_BUS2$0" branch="0"
+.Wire
+Attributes x1=3120 y1=4320 x2=3120 y2=4800 
+Property name="BranchFormula" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#SD_BUS2$0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=3120 y1=4320 x2=3960 y2=4320 net="#SD_BUS2$0" branch="+:U4#CLK0"
+.Wire
+Attributes x1=3120 y1=4320 x2=3960 y2=4320 
+Property name="BranchFormula" value="+:U4#CLK0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#SD_BUS2$0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=4560 y1=5400 x2=4560 y2=5520 net="0" branch="-:U4#RTN"
+.Wire
+Attributes x1=4560 y1=5400 x2=4560 y2=5520 
+Property name="BranchFormula" value="-:U4#RTN" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=5160 y1=4680 x2=7080 y2=4680 net="#PWM_OUT" branch="-:U4#PWM_OUT"
+.Wire
+Attributes x1=5160 y1=4680 x2=7080 y2=4680 
+Property name="BranchFormula" value="-:U4#PWM_OUT" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#PWM_OUT" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Text value=""
+LicenseInfo version="9.40" product="SIMetrix/SIMPLIS"
+SimulatorMode value="Simplis"
+View x=-920 y=954 zoomlevel=31 zoom=8 snapgrid=120 offsetX=1600 offsetY=-954
+Property name="last_hierarchical_path" value="..\\Child Components\\" type=value
+Property name="UserVersion" value="23" type=value
+.EndSchematic
+.EndComponent

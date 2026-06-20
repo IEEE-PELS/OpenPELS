@@ -1,0 +1,53 @@
+{
+  "basis": {
+    "Vin": 12.0,
+    "Vout": 1.0,
+    "Iout": 10.0,
+    "conversion_ratio": "Vin/Vout = 3/D",
+    "ideal_D": 0.25,
+    "simulated_D_with_loss_compensation": 0.25165
+  },
+  "flying_capacitor_initial_voltages": {
+    "C1A": {
+      "terminals": "c1a_p to swb",
+      "voltage": 4.0
+    },
+    "C1B": {
+      "terminals": "c1b_p to swa",
+      "voltage": 4.0
+    },
+    "C2A": {
+      "terminals": "c2a_p to swa",
+      "voltage": 8.0
+    },
+    "C2B": {
+      "terminals": "c2b_p to swb",
+      "voltage": 8.0
+    }
+  },
+  "node_initial_conditions_at_start_of_T1A": {
+    "vout": 1.0,
+    "co_int": 1.0,
+    "cin_int": 12.0,
+    "swa": 0.0,
+    "swb": 4.0,
+    "a_q4_q3": 8.0,
+    "a_q3_q2": 8.0,
+    "b_q4_q3": 12.0,
+    "b_q3_q2": 4.0,
+    "c2a_p": 8.0,
+    "c1a_p": 8.0,
+    "c2b_p": 12.0,
+    "c1b_p": 4.0
+  },
+  "inductor_initial_currents": {
+    "Lla": {
+      "current_from_la_in_to_vout": 5.0,
+      "ngspice_application": "Lla la_in vout {LOUT} IC={IOUT/2}"
+    },
+    "Llb": {
+      "current_from_lb_in_to_vout": 5.0,
+      "ngspice_application": "Llb lb_in vout {LOUT} IC={IOUT/2}"
+    }
+  }
+}

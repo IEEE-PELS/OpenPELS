@@ -1,0 +1,15 @@
+{
+  "0": "ac_src",
+  "1": "battery",
+  "2": "cap",
+  "3": "curr_src",
+  "4": "diode",
+  "5": "ground",
+  "6": "inductor",
+  "7": "misc",
+  "8": "resistor",
+  "9": "swi_ideal",
+  "10": "swi_real",
+  "11": "volt_src",
+  "12": "xformer"
+}

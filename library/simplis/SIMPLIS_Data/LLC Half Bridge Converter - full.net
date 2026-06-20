@@ -1,0 +1,290 @@
+* C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\LLC Half Bridge Converter - full.sxsch
+*#SIMETRIX
+*.AC DEC 15 10 100k
+.PRINT
++ ALL
+.OPTIONS
++ PSP_NPT=20001
++ POP_ITRMAX=50
++ POP_USE_TRAN_SNAPSHOT
++ POP_OUTPUT_CYCLES=3
++ NEW_ANALYSIS
+.POP
++ TRIG_GATE={TRIG_GATE}
++ TRIG_COND=0_TO_1
++ MAX_PERIOD=15u
++ CONVERGENCE=1p
++ CYCLES_BEFORE_LAUNCH=10
+*.TRAN 450u 0
+
+.VAR VIN = 380
+
+*** Resonant Circuit Parameters
+.VAR Lp = 998u
+.VAR Lr = 234u
+.VAR Cr = 15n
+
+*** Turns ratio
+.VAR N = 7.5
+
+*** Output load
+.var ILOAD = 2.5
+.VAR Ro = {24 / ILOAD}
+
+*** Deadtime
+.VAR Tdead = 200n
+
+*** Output Capacitance
+.VAR Co = 4400u
+
+
+C1 40 37 12n
+C2 37 36 4.7n
+C5 39 36 47n
+X$Co 19 0 MULTI_LEVEL_CAP_QTY vars: LEVEL=2 C={Co} RLK=5Meg ESR=10m ESL=100n ESL_SHUNT=31.4159 USEIC=1 IC=24 USE_QTY=0 QTY=1 C_TOL=0 RLK_TOL=0 ESR_TOL=0 ESL_TOL=0 ESL_SHUNT_TOL=0 C_DIST='None' RLK_DIST='None' ESR_DIST='None' ESL_DIST='None' ESL_SHUNT_DIST='None'
+X$CR 22 0 MULTI_LEVEL_CAP_QTY vars: LEVEL=2 C={Cr} RLK=5Meg ESR=10m ESL=100n ESL_SHUNT=31.4159 USEIC=0 IC=3.708809360392971e+001 USE_QTY=0 QTY=1 C_TOL=0 RLK_TOL=0 ESR_TOL=0 ESL_TOL=0 ESL_SHUNT_TOL=0 C_DIST='None' RLK_DIST='None' ESR_DIST='None' ESL_DIST='None' ESL_SHUNT_DIST='None'
+CSS 32 0 100n
+X$D1 27 19 DIODE_SPICE_V3 vars: LIMIT_MAX_ROFF=1 TEMP=50 USER_DIODE_FWD_RES=19.057m LEVEL=0 USER_IC_A=1 USER_IC_B=1 USER_IC_C=1 USER_IC_D=1 USER_IC=1 DEVICE='BYW81P-100' VD_PEAK=50 LABEL='USER_LABEL' USER_DIODE_FWD_VOLTAGE=697.066m ID_PEAK=4 CONFIG=0 NUMSEG=3 IC_A=1 USER_DIODE_CJ=1.86331p IC_B=1 IC_C=1 IC_D=1 MAX_ROFF=100Meg IC=1 ID0=-4.862799114541602u ID1=59.17376096068845n ID2=1.183370935399005 ID3=4.000000000000091 VD0=-50.00000000000113 VD1=608.4331222293139m USER_DIODE_OFF_RESISTANCE=10.2821Meg VD2=719.6170312137502m VD3=773.2934109746425m USE_EXTRACTED=1 REF='D1'
+X$D2 18 19 DIODE_SPICE_V3 vars: LIMIT_MAX_ROFF=1 TEMP=50 USER_DIODE_FWD_RES=19.057m LEVEL=0 USER_IC_A=1 USER_IC_B=1 USER_IC_C=1 USER_IC_D=1 USER_IC=1 DEVICE='BYW81P-100' VD_PEAK=50 LABEL='USER_LABEL' USER_DIODE_FWD_VOLTAGE=697.066m ID_PEAK=4 CONFIG=0 NUMSEG=3 IC_A=1 USER_DIODE_CJ=1.86331p IC_B=1 IC_C=1 IC_D=1 MAX_ROFF=100Meg IC=1 ID0=-4.862799114541602u ID1=59.17376096068845n ID2=1.183370935399005 ID3=4.000000000000091 VD0=-50.00000000000113 VD1=608.4331222293139m USER_DIODE_OFF_RESISTANCE=10.2821Meg VD2=719.6170312137502m VD3=773.2934109746425m USE_EXTRACTED=1 REF='D2'
+X$I1 19 0 ONE_PULSE_SOURCE_I vars: _V1=0 _V2=2.5 _FREQ=10k _DELAY=5e-005 _DRATIOx100=50 _T_RISE=0 _T_FALL=0 _DAMP_COEF=0 _PWIDTH=200u _OFF_UNTIL_DELAY=0 _IDLE_IN_POP=0 _USEPHASE=0 _PHASE=0
+V$IPROBE1 15 20 0.0
+.PRINT I(V$IPROBE1)
+.GRAPH IPROBE1#P axisType="grid" axisName="IPri" persistence=1 graphName="Primary" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true curveLabel=Im GUID="1c42750f-ca7a-4986-8afa-8a3d9ecc06b2" disabled=false 
+V$IPROBE2 15 16 0.0
+.PRINT I(V$IPROBE2)
+.GRAPH IPROBE2#P axisType="grid" axisName="IPri" persistence=1 graphName="Primary" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true curveLabel=Ip GUID="a4cf5b29-ba89-4ad3-a04b-ed781f6dfb95" disabled=false 
+V$IPROBE3 12 13 0.0
+.PRINT I(V$IPROBE3)
+.GRAPH IPROBE3#P axisType="grid" axisName="IPri" persistence=1 graphName="Primary" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true curveLabel=Ir GUID="51797a42-3689-48f8-87a7-9cab70307608" disabled=false 
+V$IPROBE4 12 21 0.0
+.PRINT I(V$IPROBE4)
+.GRAPH IPROBE4#P axisType="grid" axisName="ISW" persistence=1 graphName="Primary" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true curveLabel=IDQ2 GUID="c5aa2a12-bdfd-4df6-b194-1bbe570b63a0" disabled=false 
+V$IPROBE5 8 9 0.0
+.PRINT I(V$IPROBE5)
+.GRAPH IPROBE5#P axisType="grid" axisName="ISW" persistence=1 graphName="Primary" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true curveLabel=IDQ1 GUID="fbe0d2c2-5f76-4df7-bee9-a3f4d1c61444" disabled=false 
+V$IPROBE6 17 18 0.0
+.PRINT I(V$IPROBE6)
+.GRAPH IPROBE6#P axisType="grid" axisName="xformer" persistence=1 graphName="Secondary" curveLabel="Is1" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="7706bdbb-48fd-4652-9c61-1d8cb6aeded3" disabled=false userid=IPROBE6. MeasureSpec="Maximum|0|0|0|0!Mean|0|0|0|0"
+.post_process probe_measure IPROBE6. Maximum|0|0|0|0!Mean|0|0|0|0
+V$IPROBE7 26 27 0.0
+.PRINT I(V$IPROBE7)
+.GRAPH IPROBE7#P axisType="grid" axisName="xformer" persistence=1 graphName="Secondary" curveLabel="Is2" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="b3703ae9-8651-45d5-883d-ef31ada82df2" disabled=false userid=IPROBE7. MeasureSpec="Maximum|0|0|0|1!Mean|0|0|0|1"
+.post_process probe_measure IPROBE7. Maximum|0|0|0|1!Mean|0|0|0|1
+LP 20 22 {Lp}
+LR 13 14 {Lr}
+.GRAPH "power(Vec('30'),RSS#P,0)+power(Vec('32'),RSS#N,0)" curveLabel="Power(RSS)" nowarn=true disabled=false GUID="6b32dcc5-5771-4662-8fe7-11992526c604" userid=Probe1. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe1. Mean|0|0|0|1
+.PRINT I(RSS#P) V(30) I(RSS#N) V(32)
+.GRAPH "power(Vec('19'),R3#P,0)" axisType="auto" persistence=-1 curveLabel="Power(R3)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="9c8bcd07-99d7-481a-b0d5-d7ce8acd011a" userid=Probe10. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe10. Mean|0|0|0|1
+.PRINT I(R3#P) V(19)
+.GRAPH "power(Vec('7'),V4#P,0)" axisType="auto" persistence=-1 curveLabel="Power(V4)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="9985e144-69c5-4bd3-ad13-cc61f185e4c9" userid=Probe11. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe11. Mean|0|0|0|1
+.PRINT I(V4#P) V(7)
+.PRINT V(38)
+.GRAPH :38 axisType="digital" persistence=-1 graphName="Secondary" curveLabel="Frequency" analysis="pop" xLog="auto" yLog="auto"  nowarn=true GUID="20658897-89a2-4a5f-ad7e-9a2e7a43ea1d" disabled=false PROBEREF=Probe12 userid=Probe12. MeasureSpec="Frequency|0|0|0|1"
+.post_process probe_measure Probe12. Frequency|0|0|0|1 
+.GRAPH "power(Vec('18'),D2#P,0)+power(Vec('19'),D2#N,0)" axisType="auto" persistence=-1 curveLabel="Power(D2)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="28918893-9611-4651-88a1-6b737ccbdede" userid=Probe13. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe13. Mean|0|0|0|1
+.PRINT I(X$D2#P) V(18) I(X$D2#N) V(19)
+.GRAPH "power(Vec('27'),D1#P,0)+power(Vec('19'),D1#N,0)" axisType="auto" persistence=-1 curveLabel="Power(D1)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="b0da29c7-9664-4f00-b5f5-f6f3b4f3d11a" userid=Probe14. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe14. Mean|0|0|0|1
+.PRINT I(X$D1#P) V(27) I(X$D1#N) V(19)
+.GRAPH "power(Vec('9'),Q1#D,0)+power(Vec('11'),Q1#G,0)+power(Vec('12'),Q1#S,0)" axisType="auto" persistence=-1 curveLabel="Power(Q1)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="0ea3691f-4db4-46da-9ed3-85aeafd6defa" userid=Probe15. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe15. Mean|0|0|0|1
+.PRINT I(X$Q1#D) V(9) I(X$Q1#G) V(11) I(X$Q1#S) V(12)
+.GRAPH "power(Vec('21'),Q2#D,0)+power(Vec('25'),Q2#G,0)" axisType="auto" persistence=-1 curveLabel="Power(Q2)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="dde0ea9b-8d45-48b2-abd4-ede86daf6300" userid=Probe16. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe16. Mean|0|0|0|1
+.PRINT I(X$Q2#D) V(21) I(X$Q2#G) V(25)
+.GRAPH "power(Vec('19'),Co#P,0)" axisType="auto" persistence=-1 graphName="Power" curveLabel="Power(Co)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="16f9e122-6914-448b-a15d-500a4d2c1252" userid=Probe17. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe17. Mean|0|0|0|1
+.PRINT I(X$Co#P) V(19)
+.GRAPH "power(Vec('22'),CR#P,0)" axisType="auto" persistence=-1 graphName="Power" curveLabel="Power(CR)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="01e77b0a-51f2-41a2-9b12-fbf41c4eaf07" userid=Probe18. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe18. Mean|0|0|0|1
+.PRINT I(X$CR#P) V(22)
+.PRINT V(28)
+.PRINT V(29)
+.GRAPH "db(:28/:29)" GUID="c412b584-f6d8-4479-a3be-35d9595901ed" Curvelabel="Compensator Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20 persistence=0 colourname=Probe19_bode_color    axisname=bodemag order=1    
+.GRAPH "ph(:28/:29)" Curvelabel="Compensator Phase" nowarn=true yunit="degrees" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe19_bode_color   axistype=grid axisname=bodephase order=0    
+E$Probe2$TP_DIFFPRB 41 0 11 12 1 
+.PRINT V(41)
+.graph :41 axisType="digital" persistence=0 graphName="Primary" curveLabel="VGSQ1" analysis="tran|pop" xLog="auto" yLog="lin" yUnit="V"  nowarn=true GUID="a19672f2-87ee-4517-a708-3095d218cb1a" disabled=false 
+.GRAPH "power(Vec('14'),RPrimary#P,0)+power(Vec('15'),RPrimary#N,0)" axisType="auto" persistence=-1 curveLabel="Power(RPri)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="e0145bc6-9cd7-4b44-bde8-3a82c2ad4b0e" userid=Probe20. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe20. Mean|0|0|0|1
+.PRINT I(RPrimary#P) V(14) I(RPrimary#N) V(15)
+.GRAPH "power(Vec('23'),RSecondary#P,0)" axisType="auto" persistence=-1 curveLabel="Power(RSec)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="08fc21dd-e542-4e94-b734-38837f1c32be" userid=Probe21. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe21. Mean|0|0|0|1
+.PRINT I(RSecondary#P) V(23)
+.GRAPH "power(Vec('7'),R11#P,0)+power(Vec('8'),R11#N,0)" axisType="auto" persistence=-1 curveLabel="Power(R11)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="e3ed25e9-01ae-4e29-abe5-e903504e128f" userid=Probe22. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe22. Mean|0|0|0|1
+.PRINT I(R11#P) V(7) I(R11#N) V(8)
+.GRAPH "power(Vec('30'),R5#P,0)+power(Vec('33'),R5#N,0)" curveLabel="Power(R5)" nowarn=true disabled=false GUID="a965e730-9f95-4233-b5bf-cd0a113e6c6c" userid=Probe23. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe23. Mean|0|0|0|1
+.PRINT I(R5#P) V(30) I(R5#N) V(33)
+.GRAPH "power(Vec('36'),U10#CATHODE,0)+power(Vec('37'),U10#REFIN,0)" curveLabel="Power(U10)" nowarn=true disabled=false GUID="44c0361e-8628-4914-a839-c7a662f96568" userid=Probe24. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe24. Mean|0|0|0|1
+.PRINT I(X$U10#CATHODE) V(36) I(X$U10#REFIN) V(37)
+.GRAPH "power(Vec('37'),R10#P,0)+power(Vec('39'),R10#N,0)" curveLabel="Power(R10)" nowarn=true disabled=false GUID="411e3283-6034-4775-a456-bb7481810cfc" userid=Probe25. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe25. Mean|0|0|0|1
+.PRINT I(R10#P) V(37) I(R10#N) V(39)
+.GRAPH "power(Vec('29'),R9#P,0)+power(Vec('35'),R9#N,0)" curveLabel="Power(R9)" nowarn=true disabled=false GUID="329ce2a9-19b8-4994-93e1-5948841cd06c" userid=Probe26. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe26. Mean|0|0|0|1
+.PRINT I(R9#P) V(29) I(R9#N) V(35)
+.GRAPH "power(Vec('29'),R4#P,0)+power(Vec('36'),R4#N,0)" curveLabel="Power(R4)" nowarn=true disabled=false GUID="52bfb115-40eb-4146-86d3-e22fbefd6a35" userid=Probe27. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe27. Mean|0|0|0|1
+.PRINT I(R4#P) V(29) I(R4#N) V(36)
+.GRAPH "power(Vec('29'),R6#P,0)+power(Vec('40'),R6#N,0)" curveLabel="Power(R6)" nowarn=true disabled=false GUID="185a69dc-b0ce-4afa-a8fd-4b779b11f23c" userid=Probe28. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe28. Mean|0|0|0|1
+.PRINT I(R6#P) V(29) I(R6#N) V(40)
+.GRAPH "power(Vec('29'),R7#P,0)+power(Vec('37'),R7#N,0)" curveLabel="Power(R7)" nowarn=true disabled=false GUID="4b76c273-9aa5-4f99-8b11-315eed736ede" userid=Probe29. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe29. Mean|0|0|0|1
+.PRINT I(R7#P) V(29) I(R7#N) V(37)
+.PRINT V(19)
+.GRAPH :19 axisType="auto" persistence=1 graphName="Secondary" curveLabel="Vout" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="fe653cb7-e452-4244-8415-aa21c2144e78" disabled=false PROBEREF=Probe3 userid=Probe3. MeasureSpec="Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0!Maximum|0|0|0|0!Minimum|0|0|0|0"
+.post_process probe_measure Probe3. Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0!Maximum|0|0|0|0!Minimum|0|0|0|0 
+.GRAPH "power(Vec('37'),R8#P,0)" curveLabel="Power(R8)" nowarn=true disabled=false GUID="cd6d92a4-2680-46bc-aba7-a083ff665a0f" userid=Probe30. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe30. Mean|0|0|0|1
+.PRINT I(R8#P) V(37)
+.GRAPH "power(Vec('19'),I1#P,0)" curveLabel="Power(I1)" nowarn=true disabled=false GUID="8a356046-fc03-478b-bdd6-3b35c482960e" userid=Probe31. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe31. Mean|0|0|0|1
+.PRINT I(X$I1#P) V(19)
+.GRAPH "power(Vec('35'),U2#A,0)+power(Vec('36'),U2#K,0)+power(Vec('33'),U2#C,0)" curveLabel="Power(U2)" nowarn=true disabled=false GUID="ef6e8176-78d3-4e00-b058-c17ba36e2170" userid=Probe32. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe32. Mean|0|0|0|1
+.PRINT I(X$U2#A) V(35) I(X$U2#K) V(36) I(X$U2#C) V(33)
+.PRINT V(12)
+.GRAPH :12 axisType="auto" persistence=1 graphName="Primary" curveLabel="VSW" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="14c82b6f-e466-4ee9-ae98-309f24836f25" disabled=false PROBEREF=Probe4  
+E$Probe5$TP_DIFFPRB 42 0 17 0 1 
+.PRINT V(42)
+.graph :42 axisType="grid" persistence=1 graphName="Secondary" curveLabel="Vs" analysis="tran|pop" xLog="auto" yLog="lin" yUnit="V"  nowarn=true GUID="eae1c7e7-46e3-46f8-a953-64ece03f1b06" disabled=false userid=Probe5. MeasureSpec="Peak\sTo\sPeak|0|0|0|0"
+.post_process probe_measure Probe5. Peak\sTo\sPeak|0|0|0|0
+.PRINT V(25)
+.GRAPH :25 axisType="digital" persistence=0 graphName="Primary" curveLabel="VGSQ2" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="35bc572b-4589-4ccc-8d4c-b7ddb9df92ee" disabled=false PROBEREF=Probe6  
+.PRINT V(19)
+.PRINT V(29)
+.GRAPH "db(:19/:29)" GUID="29bd70b5-942d-4d30-917b-3017981da9c5" Curvelabel="Loop Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20 persistence=0 colourname=Probe7_bode_color    axisname=bodemag order=1    
+.GRAPH "ph(:19/:29)" Curvelabel="Loop Phase" nowarn=true yunit="degrees" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe7_bode_color   axistype=grid axisname=bodephase order=0    
+.GRAPH "power(Vec('30'),RMin#P,0)" curveLabel="Power(RMin)" nowarn=true disabled=false GUID="ecba5f4c-7c47-43ac-9436-67985b0ed48a" userid=Probe8. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe8. Mean|0|0|0|1
+.PRINT I(RMin#P) V(30)
+.PRINT V(19)
+.PRINT V(28)
+.GRAPH "db(:19/:28)" GUID="6d9338fb-ede9-4114-8312-65fac5dac885" Curvelabel="Control->Output Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20 persistence=0 colourname=Probe9_bode_color    axisname=bodemag order=1    
+.GRAPH "ph(:19/:28)" Curvelabel="Control->Output Phase" nowarn=true yunit="degrees" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe9_bode_color   axistype=grid axisname=bodephase order=0    
+X$Q1 9 11 12 PWR_NMOS_SPICE_V3 vars: CDS_NSEG=4 IBD0=-1 LIMIT_MAX_ROFF=1 IBD1=0 IBD2=0 KP1=333.333m IBD3=996.399m KP2=1 IBD4=4 ROFF=100Meg USER_VT0=4.08287 USER_HYSTWD=2u TEMP=25 VCGS0=0 VCGS1=1 USER_DIODE_FWD_RES=21.1048m LEVEL=2 QCDS0=0 QCDS1=337.579p QCDS2=1.29327n QCDS3=2.08028n QCDS4=3.37579n RDSon=776.26m QCDG0=0 QCDG1=1.58819n QCDG2=8.08784n QCDG3=11.7603n QCDG4=15.8819n USER_COSS=48.1443p DEVICE='IRF840' RG=886.878m BD_NSEG=4 VD_PEAK=400 LABEL='USER_LABEL' QCGS0=0 QCGS1=1.2n CGS_NSEG=1 HYSTWD=2u USER_CGS=1.2n USER_DIODE_FWD_VOLTAGE=739.187m ID_PEAK=4 VGSON=15 USER_ROFF=100Meg USER_RG=886.878m CDG_NSEG=4 MAX_ROFF=100Meg USER_RDSON=776.26m VGS2=5.08287 VCDS0=0 VT0=4.08287 VCDS1=7.07978 VCDS2=63.3753 VCDS3=160 VCDS4=400 VCDG0=0 VCDG1=1.31186 ID2=5.8565 VCDG2=20.231 VD0=-10.001k VCDG3=160 VD1=-10k VCDG4=400 VD2=686.301m VD3=760.216m USE_EXTRACTED=1 VD4=823.606m REF='Q1'
+X$Q2 21 25 0 PWR_NMOS_SPICE_V3 vars: CDS_NSEG=4 IBD0=-1 LIMIT_MAX_ROFF=1 IBD1=0 IBD2=0 KP1=333.333m IBD3=996.399m KP2=1 IBD4=4 ROFF=100Meg USER_VT0=4.08287 USER_HYSTWD=2u TEMP=25 VCGS0=0 VCGS1=1 USER_DIODE_FWD_RES=21.1048m LEVEL=2 QCDS0=0 QCDS1=337.579p QCDS2=1.29327n QCDS3=2.08028n QCDS4=3.37579n RDSon=776.26m QCDG0=0 QCDG1=1.58819n QCDG2=8.08784n QCDG3=11.7603n QCDG4=15.8819n USER_COSS=48.1443p DEVICE='IRF840' RG=886.878m BD_NSEG=4 VD_PEAK=400 LABEL='USER_LABEL' QCGS0=0 QCGS1=1.2n CGS_NSEG=1 HYSTWD=2u USER_CGS=1.2n USER_DIODE_FWD_VOLTAGE=739.187m ID_PEAK=4 VGSON=15 USER_ROFF=100Meg USER_RG=886.878m CDG_NSEG=4 MAX_ROFF=100Meg USER_RDSON=776.26m VGS2=5.08287 VCDS0=0 VT0=4.08287 VCDS1=7.07978 VCDS2=63.3753 VCDS3=160 VCDS4=400 VCDG0=0 VCDG1=1.31186 ID2=5.8565 VCDG2=20.231 VD0=-10.001k VCDG3=160 VD1=-10k VCDG4=400 VD2=686.301m VD3=760.216m USE_EXTRACTED=1 VD4=823.606m REF='Q2'
+R1 10 11 5
+R10 37 39 33k
+R11 7 8 100m
+R2 24 25 5
+R3 19 0 {Ro}
+R4 29 36 10k
+R5 30 33 7.1k
+R6 29 40 2k
+R7 29 37 62k
+R8 37 0 7.21k
+R9 29 35 10k
+RMin 30 0 7.2k
+RPrimary 14 15 1.125
+RSecondary 23 0 20m
+RSS 30 32 3.8K
+!T$TX1 N_WIND=3 16 22 N1={N} 17 23 N2=1 23 26 N3=1
+
+
+X$U1 34 10 12 24 28 30 31 LLC_Modulator_Closed_Loop vars: Deadtime={TDEAD}
+X$U10 0 36 37 TL431 vars: USE_IC=0 IC_CP1=-1.257944233340815e-007 IC_CP2=7.261794415471998e-005 IC_RD1=2 IC_RD2=1 IC_RDC=2 IC_RDR=1
+X$U2 35 36 33 0 SIMPLIS_PARAM_OPTO vars: CTR=2.0 VCE_CAP=0 VF=750m VCE_SAT=1.0 DIODE_RES=10m VCE_RES=9.00901m F_POLE1=40k USE_2POLE=0 F_POLE2=40k
+V1 19 29 AC 1
+V4 7 0 {VIN}
+X1 34 38 PERIODIC_OP vars: VREF=2.5 VOL=0 VOH=5 HYSTWD=2m DIVIDE_BY_2=0 IC=1 DELAY=0 TRIG_COND=''0_TO_1''
+** From C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\Modeling Blocks\LLC_Modulator_Closed_Loop.sxcmp
+.subckt LLC_Modulator_Closed_Loop 32 34 35 37 33 36 38
+*#hierarchy
+.node_map POP_TRIGGER 32
+.node_map CONTROL 33
+.node_map OSC 38
+.node_map HS_SOURCE 35
+.node_map HS_GATE 34
+.node_map RES 36
+.node_map LS_GATE 37
+.keep *v
+
+H1 33 0 VH1$TP_CCVS 2.6k 
+VH1$TP_CCVS 25 36 0
+.GRAPH "power(Vec('19'),V2#P,0)+power(Vec('35'),V2#N,0)" axisType="auto" persistence=-1 graphName="Modulator" curveLabel="Power(HSGate)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true' disabled=false GUID="d2062301-cf66-4d0a-9321-0157255a8be9" userid=Probe2.LLC_Modulator_Closed_Loop MeasureSpec= Mean|0|0|0|0 
+.post_process probe_measure Probe2.LLC_Modulator_Closed_Loop Mean|0|0|0|0
+.PRINT I(V2#P) V(19) I(V2#N) V(35)
+.GRAPH "power(Vec('27'),V3#P,0)" axisType="auto" persistence=-1 graphName="Modulator" curveLabel="Power(LSGate)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true' disabled=false GUID="afb217f2-ce01-40dd-b37a-925c20cf7b0c" userid=Probe3.LLC_Modulator_Closed_Loop MeasureSpec= Mean|0|0|0|0 
+.post_process probe_measure Probe3.LLC_Modulator_Closed_Loop Mean|0|0|0|0
+.PRINT I(V3#P) V(27)
+X$U1 33 28 24 38 0 SIMPLIS_VCO_BB  vars: FREQ0=200k VTOP=1.1 VBOT=100m
+X$U2 20 26 0 23 38 SIMPLIS_DIGI1_TFF_Y vars: IC=1 RIN=10Meg ROUT=10 TH=2.5 HYSTWD=1 VOL=0 VOH=5 MIN_CLK=10p TRIG_COND='0_TO_1' CLK_TO_OUT_DELAY=20p SETUP_TIME=10p HOLD_TIME=1p GNDREF='Y'
+X$U3 31 0 26 SIMPLIS_DIGI1_D_ASYMMETRIC_DELAY_Y vars: IC=0 RIN=10Meg ROUT=10 TH=2.5 HYSTWD=1 VOL=0 VOH=5 RISE_DELAY={Deadtime} FALL_DELAY=2p GNDREF='Y'
+X$U4 22 0 20 SIMPLIS_DIGI1_D_ASYMMETRIC_DELAY_Y vars: IC=1 RIN=10Meg ROUT=10 TH=2.5 HYSTWD=1 VOL=0 VOH=5 RISE_DELAY={Deadtime} FALL_DELAY=2p GNDREF='Y'
+X$U5 29 30 0 26 31 SIMPLIS_DIGI1_AND2_Y vars: NumInv=0 IC=0 RIN=10Meg ROUT=10 HYSTWD=1 VOL=0 VOH=5 DELAY=2p TH=2.5
+X$U6 23 SIMPLIS_DIGI1_D_CONSTANTX$U6 vars: VALUE=1
+.SUBCKT SIMPLIS_DIGI1_D_CONSTANTX$U6 201  vars: VALUE=0
+.NODE_MAP B0 201
+A_D_CONSTANT [ 201 ] [] MODEL=MD_CONSTANTM
+.MODEL MD_CONSTANTM DIGITAL1 D_CONSTANT VALUE={VALUE}
+.ENDS SIMPLIS_DIGI1_D_CONSTANTX$U6
+
+X$U7 32 21 0 20 22 SIMPLIS_DIGI1_AND2_Y vars: NumInv=0 IC=1 RIN=10Meg ROUT=10 HYSTWD=1 VOL=0 VOH=5 DELAY=2p TH=2.5
+X$U8 19 34 35 32 0 SIMPLIS_MULTI_LEVEL_DRIVER vars: 
++ LEVEL=0
++ INVERTING=0
++ USE_DELAY=0
++ THRESHOLD=2.5 HYSTWD=1
++ RISE_DELAY=15n FALL_DELAY=10n
++ HS_RDSON=100m
++ HS_RSAT=10Meg
++ HS_ISAT=2
++ LS_RDSON=100m
++ LS_RSAT=10Meg
++ LS_ISAT=3
++ IC='Open'
++ HS_ROFF=10Meg
++ LS_ROFF=10Meg
++ HS_VON=100m
++ LS_VON=100m 
++ HS_RDSON_L2=10
++ HS_R2_L2=500m
++ HS_RSAT_L2=10Meg
++ HS1_V1_L2=500m
++ HS_ISAT_L2=2
++ LS_RDSON_L2=10
++ LS_R2_L2=500m
++ LS_RSAT_L2=10Meg
++ LS_V1_L2=500m
++ LS_ISAT_L2=2
+X$U9 27 37 0 29 0 SIMPLIS_MULTI_LEVEL_DRIVER vars: 
++ LEVEL=0
++ INVERTING=0
++ USE_DELAY=0
++ THRESHOLD=2.5 HYSTWD=1
++ RISE_DELAY=15n FALL_DELAY=10n
++ HS_RDSON=100m
++ HS_RSAT=10Meg
++ HS_ISAT=2
++ LS_RDSON=100m
++ LS_RSAT=10Meg
++ LS_ISAT=3
++ IC='Open'
++ HS_ROFF=10Meg
++ LS_ROFF=10Meg
++ HS_VON=100m
++ LS_VON=100m 
++ HS_RDSON_L2=10
++ HS_R2_L2=500m
++ HS_RSAT_L2=10Meg
++ HS1_V1_L2=500m
++ HS_ISAT_L2=2
++ LS_RDSON_L2=10
++ LS_R2_L2=500m
++ LS_RSAT_L2=10Meg
++ LS_V1_L2=500m
++ LS_ISAT_L2=2
+V2 19 35 12
+V3 27 0 12
+V6 25 0 2
+.ends LLC_Modulator_Closed_Loop
+

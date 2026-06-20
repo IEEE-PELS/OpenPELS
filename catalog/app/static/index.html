@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenPELS Database Manager</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div>
+            <h1>OpenPELS</h1>
+            <p>Simulation catalog manager</p>
+          </div>
+          <span id="totalCount" class="count-pill">0</span>
+        </div>
+
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="Search models, tags, files">
+        </div>
+
+        <div class="filter-group" aria-label="Simulator filters">
+          <button class="filter-button active" data-simulator="all">All</button>
+          <button class="filter-button" data-simulator="ltspice">LTspice</button>
+          <button class="filter-button" data-simulator="ngspice">ngspice</button>
+          <button class="filter-button" data-simulator="plecs">PLECS</button>
+          <button class="filter-button" data-simulator="simplis">SIMPLIS</button>
+        </div>
+
+        <label class="field-label" for="statusFilter">Status</label>
+        <select id="statusFilter">
+          <option value="all">All statuses</option>
+          <option value="verified">verified</option>
+          <option value="needs_verification">needs_verification</option>
+          <option value="missing_dependency">missing_dependency</option>
+          <option value="manual_export_required">manual_export_required</option>
+          <option value="failed">failed</option>
+        </select>
+
+        <div id="statsGrid" class="stats-grid"></div>
+        <div id="entryList" class="entry-list" aria-label="Database entries"></div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="detail-header">
+          <div>
+            <div id="selectedSimulator" class="sim-label">Select an entry</div>
+            <h2 id="selectedTitle">Database entries</h2>
+            <div id="selectedMeta" class="meta-line">Use the list to inspect and edit a simulation model.</div>
+          </div>
+          <div class="header-actions">
+            <button id="refreshButton" type="button">Refresh</button>
+            <a id="openFolderLink" class="button-link disabled" href="#" target="_blank" rel="noreferrer">Main File</a>
+          </div>
+        </header>
+
+        <section class="workspace">
+          <div class="schematic-panel">
+            <img id="schematicImage" alt="Selected schematic" hidden>
+            <div id="emptySchematic" class="empty-state">No schematic selected</div>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="overview" type="button">Overview</button>
+            <button class="tab" data-tab="analysis" type="button">Analysis</button>
+            <button class="tab" data-tab="files" type="button">Files</button>
+            <button class="tab" data-tab="edit" type="button">Edit</button>
+          </div>
+
+          <section id="overviewTab" class="tab-panel active">
+            <div class="info-grid">
+              <div>
+                <span class="label">Source</span>
+                <code id="sourcePath"></code>
+              </div>
+              <div>
+                <span class="label">Main file</span>
+                <code id="mainFile"></code>
+              </div>
+              <div>
+                <span class="label">Files</span>
+                <span id="fileCounts"></span>
+              </div>
+              <div>
+                <span class="label">Manifest</span>
+                <code id="manifestPath"></code>
+              </div>
+            </div>
+            <div id="tagRow" class="tag-row"></div>
+            <article id="descriptionView" class="description"></article>
+          </section>
+
+          <section id="analysisTab" class="tab-panel">
+            <div class="analysis-toolbar">
+              <div>
+                <span class="label">Recognizer</span>
+                <span id="analysisHealth" class="analysis-status">Checking runtime...</span>
+              </div>
+              <div class="analysis-actions">
+                <button id="analyzeButton" type="button">Recognize</button>
+                <button id="loadAnalysisButton" type="button">Load Saved</button>
+                <button id="drawBoxButton" type="button">Draw New Box</button>
+                <button id="removeBoxButton" type="button">Remove Selected</button>
+                <button id="rebuildConnectivityButton" type="button">Rebuild Wiring</button>
+                <button id="regenerateNetlistButton" type="button">Regenerate Netlist</button>
+                <button id="saveAnalysisButton" type="button">Save Labels</button>
+              </div>
+            </div>
+            <div id="analysisMessage" class="analysis-message"></div>
+            <div class="analysis-layout">
+              <div class="analysis-viewer">
+                <img id="analysisImage" alt="Schematic recognition view">
+                <canvas id="analysisOverlay"></canvas>
+              </div>
+              <div class="analysis-side">
+                <div class="analysis-summary">
+                  <strong id="analysisCount">0</strong>
+                  <span>components</span>
+                </div>
+                <div id="componentList" class="component-list"></div>
+              </div>
+            </div>
+            <label class="netlist-label" for="analysisNetlist">Detected netlist</label>
+            <textarea id="analysisNetlist" class="analysis-netlist" spellcheck="false"></textarea>
+          </section>
+
+          <section id="filesTab" class="tab-panel">
+            <div class="file-layout">
+              <div id="fileList" class="file-list"></div>
+              <pre id="filePreview" class="file-preview">Select a text file to preview it.</pre>
+            </div>
+          </section>
+
+          <section id="editTab" class="tab-panel">
+            <form id="editForm" class="edit-form">
+              <label>
+                Title
+                <input id="titleField" name="title" type="text" required>
+              </label>
+              <label>
+                Status
+                <select id="statusField" name="status">
+                  <option value="verified">verified</option>
+                  <option value="needs_verification">needs_verification</option>
+                  <option value="missing_dependency">missing_dependency</option>
+                  <option value="manual_export_required">manual_export_required</option>
+                  <option value="failed">failed</option>
+                </select>
+              </label>
+              <label>
+                Topology tags
+                <input id="topologyField" name="topology" type="text" placeholder="buck, resonant, inverter">
+              </label>
+              <label>
+                Application tags
+                <input id="applicationField" name="application" type="text" placeholder="dc-dc, pfc, motor drive">
+              </label>
+              <label>
+                Keywords
+                <input id="keywordsField" name="keywords" type="text">
+              </label>
+              <label class="wide">
+                Notes
+                <textarea id="notesField" name="notes" rows="5"></textarea>
+              </label>
+              <div class="form-actions">
+                <button id="saveButton" type="submit">Save Metadata</button>
+                <span id="saveMessage" class="save-message"></span>
+              </div>
+            </form>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

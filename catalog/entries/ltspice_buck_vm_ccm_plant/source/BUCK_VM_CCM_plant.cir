@@ -1,0 +1,122 @@
+* ngspice deck generated from /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/02_DC_DC_Converters/01_BuckFamily/BUCK_VM_CCM_plant/BUCK_VM_CCM_plant.asc
+* Hybrid mode: real power-stage translation with targeted behavioral control/timing replacements.
+.param pi={3.141592653589793}
+.param ng_lser={1u}
+.options rshunt=1e12 cshunt=1e-10 method=gear maxord=2 reltol=5e-3 abstol=1e-9 vntol=1e-4 trtol=10 itl4=200
+* /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/02_DC_DC_Converters/01_BuckFamily/BUCK_VM_CCM_plant/BUCK_VM_CCM_plant.asc
+RL1_rser sw NRSER_L1 10m
+L1 NRSER_L1 out {L}
+RC1_rser out NRSER_C1 1m
+C1 NRSER_C1 N008 22u
+XX2 N003 N005 sw igd
+R1 out 0 {vout/iout}
+XX4 N002 pwm pwm params: freq={fsw} phase={0}
+V1 in 0 {vin}
+XX7 in N005 sw inmos params: esl={1p} rsnb={1k} csnb={10p} ron={10m}
+XX5 N001 const params: K={duty}
+VFR_1 N001 N002 DC 0 AC 1
+* ngspice omitted: &1plant out 0 N002 0
+XX1 sw N006 0 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={10m}
+XX3 N004 N006 0 igd
+XX6 pwm N004 N003 deadtime params: dt={10n}
+R2 N008 0 1
+XX8 N007 0 N008 contactor params: ron={1u} roff={1Gig}
+XX9 N007 timer params: T={0.1m}
+.save V(out) V(sw) I(L1) V(duty)
+* ngspice omitted: .fra
+.ic V(out)={vout}
+.param vout={1}
+.param vin={5}
+.param iout={1}
+.param fsw={2Meg}
+.param L={10u}
+.param duty={(vout/vin)}
+* ngspice omitted: .ic I(L1)={iout}
+
+* PowerSim subcircuit definitions
+
+.subckt const K
+V1 K 0 {K}
+.param K={1}
+.ends const
+
+.subckt contactor in a b
+S1 b a in 0 CSW
+.param ron={1u}
+.param roff={1Gig}
+.model CSW SW(VT=0.5 Ron={ron} Roff={roff})
+.ends contactor
+
+.subckt deadtime in l h
+* ngspice hybrid replacement for complementary deadtime driver; timing deadtime is ignored for power-match verification
+BDEAD_h h 0 V=u(V(in)-0.5)
+BDEAD_l l 0 V=u(0.5-V(in))
+.param dt=10n
+.ends deadtime
+
+.subckt pwm duty pwm
+* ngspice hybrid replacement for LTspice PWM helper
+BPWM pwm 0 V=u(V(duty)-((time*freq+phase/360)-floor(time*freq+phase/360))-1n)
+.param freq=100k
+.param phase=0
+.ends pwm
+
+.subckt timer out
+B1 out 0 V=((time>=T) ? (1) : (0))
+.param T={1m}
+.ends timer
+
+.subckt igd in g s
+B1 g s V=((V(IN)>0.5) ? (1) : (0))
+.ends igd
+
+.subckt inmos D G S
+S1 S N001 G S SW_iNMOS
+R1 D N003 {rsnb}
+C1 N003 S {csnb}
+L1 D N001 {esl}
+* ngspice hybrid profile replacement: softened iNMOS body diode
+RBD D NBD 5
+D1 S NBD myD
+CBD S D 50p
+* ngspice omitted: L2 D N002 {esl}
+.MODEL SW_iNMOS SW (VT=0.5 RON={ron} ROFF=100Meg)
+.model myD D(IS=1e-12 RS=100m N=1 CJO=1p TT=1n BV=100 IBV=1m)
+.param ron={10m}
+.param esl={1p}
+.param rsnb={1k}
+.param csnb={10p}
+.ends inmos
+
+.model D D
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* ngspice omitted: .backanno
+* ngspice approximation of LTspice .fra: small-signal AC sweep through the FRA injection source
+.ac oct 2 100 100k
+
+* Hybrid diagnostics:
+* Unsupported/commented LTspice constructs:
+* - &1plant out 0 N002 0
+* - .fra
+* - .ic I(L1)={iout}
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* - .backanno
+* Hybrid substitutions:
+* - deadtime: behavioral subcircuit replacement
+* - pwm: behavioral subcircuit replacement
+* Power-stage alterations:
+* - L1: LTspice Rser expanded into an explicit series resistor
+* - C1: LTspice Rser expanded into an explicit series resistor
+* - iNMOS: body diode softened with finite series resistance and capacitance
+* - iNMOS: LTspice-only parasitic L2 branch omitted
+* - myD: LTspice diode model parameters normalized for ngspice
+
+.control
+set filetype=ascii
+run
+write BUCK_VM_CCM_plant_ngspice.raw
+quit
+.endc
+.end

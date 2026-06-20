@@ -1,0 +1,291 @@
+Plecs {
+  Name          "frequency_response_of_passive_circuit"
+  Version       "5.0"
+  CircuitModel  "ContStateSpace"
+  StartTime     "0.0"
+  TimeSpan      "1.0"
+  Timeout       ""
+  Solver        "auto"
+  MaxStep       "1e-3"
+  InitStep      "-1"
+  FixedStep     "1e-3"
+  Refine        "1"
+  ZCStepSize    "1e-9"
+  RelTol        "1e-3"
+  AbsTol        "-1"
+  TurnOnThreshold "0"
+  NonIdealSwitchResistance "1"
+  SyncFixedStepTasks "2"
+  UseSingleCommonBaseRate "2"
+  LossVariableLimitExceededMsg "3"
+  NegativeSwitchLossMsg "3"
+  DivisionByZeroMsg "2"
+  DatatypeOverflowMsg "2"
+  DatatypeInheritanceConflictMsg "1"
+  ContSampleTimeConflictMsg "1"
+  StiffnessDetectionMsg "2"
+  MaxConsecutiveZCs "1000"
+  AlgebraicLoopWithStateMachineMsg "2"
+  AssertionAction "1"
+  FixedPointDatatypeOverride "1"
+  InitializationCommands "R = 1; % RC filter resistance\nfc = 10e3; % RC filte"
+"r cutoff frequency\nC = 1/(2*pi*R*fc); % RC filter capacitance"
+  InitialState  "1"
+  SystemState   ""
+  JacobianComputation "2"
+  TaskingMode   "1"
+  TaskConfigurations ""
+  CodeGenParameterInlining "2"
+  CodeGenFloatingPointFormat "2"
+  CodeGenAbsTimeUsageMsg "3"
+  CodeGenBaseName ""
+  CodeGenOutputDir ""
+  CodeGenExtraOpts ""
+  CodeGenTarget "Generic"
+  CodeGenTargetSettings ""
+  ExtendedMatrixPrecision "1"
+  MatrixSignificanceCheck "2"
+  RemoveUnusedStateSpaceOutputs "1"
+  EnableStateSpaceSplitting "2"
+  DisplayStateSpaceSplitting "1"
+  DiscretizationMethod "2"
+  ExternalModeSettings ""
+  AlgebraicLoopMethod "1"
+  AlgebraicLoopTolerance "1e-6"
+  ScriptsDialogGeometry "[663 66 1046 581]"
+  ScriptsDialogSplitterPos "218"
+  MixedSignalSolverBypassOperatingPoint "1"
+  MixedSignalSolverInitialConditions "2"
+  MixedSignalSolverMaxNewtonIterations "25"
+  MixedSignalSolverNumThreads "-1"
+  OperatingPointMaxNewtonIterations "50"
+  OperatingPointRelativeNewtonTolerance "1e-3"
+  OperatingPointAbsoluteNewtonTolerance "1e-12"
+  OperatingPointNodalVoltageNewtonTolerance "1e-6"
+  SpiceTemperature "27"
+  NetlistParserDetails "2"
+  InvalidNetlistFunctionEvaluationMsg "1"
+  IncompatibleInitialConditionMsg "2"
+  Schematic {
+    Location      [0, 66; 473, 370]
+    ZoomFactor    1
+    SliderPosition [-4, 0]
+    ShowBrowser   off
+    BrowserWidth  100
+    Component {
+      Type          VoltageSource
+      Name          "V"
+      Show          on
+      Position      [130, 110]
+      Direction     down
+      Flipped       on
+      LabelPosition east
+      Parameter {
+        Variable      "DiscretizationBehavior"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "StateSpaceInlining"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R1"
+      Show          off
+      Position      [195, 60]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "R"
+        Show          on
+      }
+    }
+    Component {
+      Type          Capacitor
+      Name          "C1"
+      Show          off
+      Position      [285, 110]
+      Direction     down
+      Flipped       on
+      LabelPosition west
+      Parameter {
+        Variable      "C"
+        Value         "C"
+        Show          on
+      }
+      Parameter {
+        Variable      "v_init"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          SmallSignalPerturbation
+      Name          "Perturbation"
+      Show          on
+      Position      [65, 110]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "ShowInput"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          SmallSignalResponse
+      Name          "Response"
+      Show          on
+      Position      [425, 110]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "ShowReference"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "InvertReference"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Voltmeter
+      Name          "Vm1"
+      Show          off
+      Position      [350, 110]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V"
+      SrcTerminal   1
+      Points        [130, 60]
+      DstComponent  "R1"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Perturbation"
+      SrcTerminal   1
+      DstComponent  "V"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V"
+      SrcTerminal   2
+      Points        [130, 165; 285, 165]
+      Branch {
+        Points        [350, 165]
+        DstComponent  "Vm1"
+        DstTerminal   2
+      }
+      Branch {
+        DstComponent  "C1"
+        DstTerminal   2
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "C1"
+      SrcTerminal   1
+      Points        [285, 60]
+      Branch {
+        DstComponent  "R1"
+        DstTerminal   1
+      }
+      Branch {
+        Points        [350, 60]
+        DstComponent  "Vm1"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Vm1"
+      SrcTerminal   3
+      DstComponent  "Response"
+      DstTerminal   1
+    }
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Frequency response of p"
+"assive circuit</p></body></html>"
+      Position      [135, 30]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Generated the frequency"
+" response of the RC network using the pre-defined</p>\n<p align=\"center\">AC"
+" Sweep analysis (accessed in &quot;Analysis Tools...&quot; from the Simulatio"
+"n menu). </p>\n<p align=\"center\"> </p>\n<p align=\"center\">There is also a"
+" simulation script &quot;Filter Frequency Response Sweep&quot; (also accessed"
+"</p>\n<p align=\"center\">from the Simulation menu) to generate the frequency"
+" response for three different</p>\n<p align=\"center\">combinations of RC val"
+"ues. The script can be easily modified for customization.</p></body></html>"
+      Position      [235, 240]
+    } 
+  }
+  Analysis {
+    Type          ACSweep
+    Name          "AC Sweep"
+    ShowLegend    "1"
+    OperatingPoint "2"
+    TimeSpan      "0"
+    StartTime     "0"
+    Tolerance     "1e-4"
+    MaxIter       "20"
+    FrequencyRange "[1e1 1e8]"
+    FrequencyScale "2"
+    AdditionalFreqs "[]"
+    AmplitudeRange "1e-3"
+    NumPoints     "50"
+    Perturbation  "Perturbation"
+    Response      "Response"
+    JacobianPerturbation "1e-4"
+    JacobianCalculation "1"
+    InitCycles    "0"
+    MaxNumberOfThreads "-1"
+  }
+  Analysis {
+    Type          FrequencyResponseAnalysis
+    Name          "Frequency Response"
+    ShowLegend    "1"
+    StartTime     ""
+    InitSimulationTime "1e-3"
+    SettlingTime  "1e-3"
+    ExtractionCycles "10"
+    FrequencyRange "[1e1 1e8]"
+    FrequencyScale "2"
+    AdditionalFreqs "[]"
+    AmplitudeRange "1e-3"
+    NumPoints     "50"
+    MaxNumberOfThreads "-1"
+    Perturbation  "Perturbation"
+    Response      "Response"
+  }
+  Script {
+    Name          "Sweep filter configuration with small-signal analysis"
+    Script        "% parameter definitions, create simStruct with field 'Model"
+"Vars'\nmdlVars = struct('R', 1, 'C', 100e-6, 'fc', 10e3);  \nsimStruct = stru"
+"ct('ModelVars', mdlVars); \n\nANALYSIS = 'Frequency Response'; % options are "
+"'Frequency Response' or 'AC Sweep'\npath = ['./Analyses/' ANALYSIS];\n% clear"
+" all traces in frequency response plot window in the current model\nplecs('sc"
+"ope', path, 'ClearTraces');\nfcValues = [10e2, 10e3, 10e4]; % cutoff frequenc"
+"ies \nfor ix = 1:length(fcValues)\nfc = 10e3; % RC filter cutoff frequency\n "
+" simStruct.ModelVars.C = 1/(2*pi*simStruct.ModelVars.R*fcValues(ix)); % RC fi"
+"lter capacitance\n  plecs('analyze', ANALYSIS, simStruct); % start AC Sweep a"
+"nalysis\n  plecs('scope', path, 'HoldTrace', ...\n  \t\t['fc=' mat2str(fcValu"
+"es(ix)/1000) 'kHz']); % hold and label trace\nend"
+  }
+}
+DemoSignature "XvfyBrjt1x5YodT5cqFm3vMkiDIr1T81vypXJrhH9rw="

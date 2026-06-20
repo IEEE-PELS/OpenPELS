@@ -1,0 +1,49 @@
+{
+  "source": {
+    "image": "/Users/minjiec/Desktop/Screenshot 2026-06-17 at 5.29.50 PM.png",
+    "modeled_scope": "simplified topology comparison, not full device-level gate-driver extraction"
+  },
+  "global_parameters": {
+    "Vin": "12 V",
+    "Vhalf": "Vin/2 = 6 V",
+    "duty_ratio": "30%",
+    "xfly6s_switching_frequency": "500 kHz",
+    "c3l_switching_frequency": "250 kHz, half of Xfly6S",
+    "load": "0.18 ohm per converter, corresponding to 10 A at ideal 1.8 V",
+    "output_filter": "two 1 uH coupled inductors, K=0.7, 20 mOhm DCR each, 1000 uF output capacitor with 0.5 mOhm ESR"
+  },
+  "simplification": {
+    "power_cell_model": "Each topology is reduced to two ideal 0-to-Vin/2 phase-node voltage sources feeding identical coupled output inductors.",
+    "reason": "The user requested a simplified C3L/Xfly6S comparison. This makes the frequency and output-filter consequences directly comparable without guessing every self-driven transistor path from the screenshot.",
+    "flying_capacitors": "Flying capacitors are represented as Vin/2 monitor nodes. Detailed charge redistribution and automatic balancing are not modeled in this simplified deck."
+  },
+  "topologies": {
+    "Xfly6S": {
+      "phase_nodes": {
+        "x_sw1": "0 to Vin/2 pulse, 30% duty, 500 kHz",
+        "x_sw2": "0 to Vin/2 pulse, 30% duty, 500 kHz, 180 degrees interleaved"
+      },
+      "flying_capacitor_assumption": "cross-balanced capacitors sit near Vin/2",
+      "output": "x_vout"
+    },
+    "C3L": {
+      "phase_nodes": {
+        "c_sw1": "0 to Vin/2 pulse, 30% duty, 250 kHz",
+        "c_sw2": "0 to Vin/2 pulse, 30% duty, 250 kHz, 180 degrees interleaved"
+      },
+      "flying_capacitor_assumption": "local C3L flying capacitors sit near Vin/2",
+      "output": "c_vout"
+    }
+  },
+  "dot_convention": {
+    "description": "SPICE dots the first node of each inductor. The second phase inductor is reversed in both converters so K=+0.7 models the opposite physical dot relationship used for ripple cancellation.",
+    "xfly6s": {
+      "Lx_l1_dot": "x_l1_in / x_sw1 side",
+      "Lx_l2_dot": "x_vout side"
+    },
+    "c3l": {
+      "Lc_l1_dot": "c_l1_in / c_sw1 side",
+      "Lc_l2_dot": "c_vout side"
+    }
+  }
+}

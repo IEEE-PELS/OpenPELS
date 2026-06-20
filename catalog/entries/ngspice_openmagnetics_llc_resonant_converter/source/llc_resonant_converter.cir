@@ -1,0 +1,52 @@
+* LLC Resonant Converter v3.3 (Integrated Ls)
+* Full-Bridge
+* Vin=400V  fsw=100kHz  outputs=1
+* Ls=165.128uH  Cr=15.3398nF  Lm=825.639uH
+*   output 0: Vout=48V Iout=10.4167A n=8.33
+
+Vin vin_dc 0 400
+
+Vbridge bridge_a bridge_b PULSE(-400 400 0 5.000000e-07 5.000000e-07 4.500000e-06 1.000000e-05)
+Vpri_sense bridge_a lr_in 0
+Vbus_gnd bridge_b 0 0
+
+* Resonant cap (no separate inductor — leakage provides Ls)
+Cr lr_in pri_top 1.533981e-08
+
+* Transformer: Lpri=Lm+Ls=9.907672e+02uH, k=9.128709e-01
+Lpri pri_top pri_bot 9.907672e-04
+Lsec_o1 sec_pos_sec_o1 sec_neg_sec_o1 1.427847e-05
+K1 Lpri Lsec_o1 9.128709e-01
+
+Rpri_ret pri_bot bridge_b 0.001
+
+Evpri_w vpri_w 0 pri_top pri_bot 1
+Evsec_w_o1 vsec_w_o1 0 sec_pos_sec_o1 sec_neg_sec_o1 1
+
+.model DRECT D(Is=1e-8 N=0.01 RS=0.01)
+* Output 1 rectifier (FB Vout=4.800000e+01V Rload=4.608000e+00)
+Dh1_o1 sec_pos_o1 vout_pos_o1 DRECT
+Dh2_o1 sec_neg_o1 vout_pos_o1 DRECT
+Dl1_o1 vout_neg_o1 sec_pos_o1 DRECT
+Dl2_o1 vout_neg_o1 sec_neg_o1 DRECT
+Rsnh1_o1 sec_pos_o1 vout_pos_o1 100
+Csnh1_o1 sec_pos_o1 vout_pos_o1 100p
+Rsnh2_o1 sec_neg_o1 vout_pos_o1 100
+Csnh2_o1 sec_neg_o1 vout_pos_o1 100p
+Vsec_sense_o1 sec_pos_sec_o1 sec_pos_o1 0
+Vsec_ret_o1 sec_neg_o1 sec_neg_sec_o1 0
+Vgnd_o1 vout_neg_o1 0 0
+Resr_o1 vout_pos_o1 vout_cap_o1 0.05
+Cout_o1 vout_cap_o1 vout_neg_o1 4.700000e-05
+Rload_o1 vout_cap_o1 vout_neg_o1 4.608000e+00
+
+.ic v(vout_cap_o1)=4.800000e+01
+
+.options RELTOL=1.000000e-02 ABSTOL=1.000000e-07 VNTOL=1.000000e-04 ITL1=500 ITL4=500
+.options METHOD=GEAR TRTOL=7.000000
+
+.tran 5.000000e-08 8.000000e-05 3.000000e-05 5.000000e-08 UIC
+
+.save v(vin_dc) i(Vin) v(vpri_w) v(pri_top) v(pri_bot) i(Vpri_sense) v(bridge_a) v(bridge_b) v(sec_pos_o1) v(sec_neg_o1) v(vsec_w_o1) v(vout_pos_o1) v(vout_cap_o1) i(Vsec_sense_o1)
+
+.end

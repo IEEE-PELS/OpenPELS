@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ltspice_tlvr_4phbuck_powerstage"
+title: "TLVR_4phBUCK_powerstage"
+simulator: "ltspice"
+source:
+  family: "ltspice"
+  path: "library/ltspice/example/02_DC_DC_Converters/03_TLVR/TLVR_4phBUCK_powerstage/TLVR_4phBUCK_powerstage.asc"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ltspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/TLVR_4phBUCK_powerstage.asc"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from library/ltspice/example with model-local files and referenced PowerSim dependencies."

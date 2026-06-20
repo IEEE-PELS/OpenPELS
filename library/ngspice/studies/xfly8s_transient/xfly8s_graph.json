@@ -1,0 +1,63 @@
+{
+  "source": {
+    "image": "user-provided Xfly8S corrected timing screenshot, 2026-06-18 00:35:13",
+    "topology": "Xfly8S, modified from C3L, with two cross-linked flying capacitors"
+  },
+  "operating_point": {
+    "Vin": "3.6 V",
+    "Vout_target": "0.65 V",
+    "Iout_target": "4 A",
+    "duty_ratio": "40%",
+    "switching_frequency": "50 MHz, half of the 100 MHz Xfly6S deck",
+    "load": "0.1625 ohm",
+    "self_inductance": "3 nH per phase",
+    "flying_capacitance": "100 nF",
+    "output_capacitance": "100 nF",
+    "inductor_dcr": "20 mOhm per phase",
+    "coupling": "K=0.7, opposite physical dots for ripple cancellation",
+    "switches": "all devices modeled as NMOS"
+  },
+  "left_leg": {
+    "stack": [
+      {"id": "A", "terminals": ["vin", "l_top"], "gate": "g_a"},
+      {"id": "C", "terminals": ["l_top", "l_sw"], "gate": "g_c"},
+      {"id": "Cbar", "terminals": ["l_sw", "l_bot"], "gate": "g_cbar"},
+      {"id": "Bbar", "terminals": ["l_bot", "0"], "gate": "g_bbar"}
+    ],
+    "output_switch_node": "l_sw"
+  },
+  "right_leg": {
+    "stack": [
+      {"id": "B", "terminals": ["vin", "r_top"], "gate": "g_b"},
+      {"id": "D", "terminals": ["r_top", "r_sw"], "gate": "g_d"},
+      {"id": "Dbar", "terminals": ["r_sw", "r_bot"], "gate": "g_dbar"},
+      {"id": "Abar", "terminals": ["r_bot", "0"], "gate": "g_abar"}
+    ],
+    "output_switch_node": "r_sw"
+  },
+  "flying_caps": [
+    {"id": "Cfly1", "terminals": ["r_top", "l_bot"], "initial_voltage": "0 V"},
+    {"id": "Cfly2", "terminals": ["l_top", "r_bot"], "initial_voltage": "0 V"}
+  ],
+  "output_network": {
+    "L1": {"terminals": ["l_sw", "vout"], "dcr": "20 mOhm"},
+    "L2": {"terminals": ["vout", "r_sw"], "dcr": "20 mOhm"},
+    "coupling": "K L1 L2 = +0.7 with L2 element reversed to represent opposite physical dots",
+    "Cout": {"terminals": ["vout", "0"], "value": "100 nF", "esr": "0.5 mOhm"},
+    "Rload": {"terminals": ["vout", "0"], "value": "0.1625 ohm"}
+  },
+  "timing": {
+    "phase_order": ["A", "B", "C", "D"],
+    "phase_spacing": "90 electrical degrees, equal to TS/4 at the Xfly8S switching frequency",
+    "unbarred_pulse_width": "DUTY/2 of the Xfly8S switching period",
+    "barred_devices": "Abar, Bbar, Cbar, and Dbar are complementary to A, B, C, and D respectively, with 50 ps non-overlap dead time.",
+    "corrected_physical_assignment": "The corrected drawing places Bbar at the bottom of the left stack and Abar at the bottom of the right stack."
+  },
+  "initial_conditions": {
+    "Cfly1": "0 V from cfly1_p to l_bot",
+    "Cfly2": "0 V from cfly2_p to r_bot",
+    "Cout": "0 V",
+    "L1": "0 A",
+    "L2": "0 A"
+  }
+}

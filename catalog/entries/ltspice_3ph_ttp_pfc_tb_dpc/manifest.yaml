@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ltspice_3ph_ttp_pfc_tb_dpc"
+title: "3Ph-TTP-PFC_TB-DPC"
+simulator: "ltspice"
+source:
+  family: "ltspice"
+  path: "library/ltspice/example/04_PowerFactorCorrection/02_ThreePhaseTotemPole/3Ph-TTP-PFC_TB-DPC/3Ph-TTP-PFC_TB-DPC.asc"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ltspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/3Ph-TTP-PFC_TB-DPC.asc"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from library/ltspice/example with model-local files and referenced PowerSim dependencies."

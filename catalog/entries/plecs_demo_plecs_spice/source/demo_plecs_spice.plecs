@@ -1,0 +1,2233 @@
+Plecs {
+  Name          "demo_plecs_spice"
+  Version       "5.0"
+  CircuitModel  "ContStateSpace"
+  StartTime     "0.0"
+  TimeSpan      "5e-3"
+  Timeout       ""
+  Solver        "sdirk"
+  MaxStep       "1e-3"
+  InitStep      "-1"
+  FixedStep     "1e-3"
+  Refine        "10"
+  ZCStepSize    "1e-9"
+  RelTol        "1e-3"
+  AbsTol        "-1"
+  TurnOnThreshold "0"
+  NonIdealSwitchResistance "1"
+  SyncFixedStepTasks "2"
+  UseSingleCommonBaseRate "2"
+  LossVariableLimitExceededMsg "3"
+  NegativeSwitchLossMsg "3"
+  DivisionByZeroMsg "3"
+  DatatypeOverflowMsg "2"
+  DatatypeInheritanceConflictMsg "1"
+  ContSampleTimeConflictMsg "2"
+  StiffnessDetectionMsg "2"
+  MaxConsecutiveZCs "1000"
+  AlgebraicLoopWithStateMachineMsg "3"
+  AssertionAction "1"
+  FixedPointDatatypeOverride "1"
+  InitializationCommands "%% DEMO PLECS Spice\n% Buck Converter with Peak Curr"
+"ent Control\n\n% Converter parameters\n\nVin \t= 400;\t\t% Input voltage [V]"
+"\nVref \t= 100;\t\t% Output voltage reference [V]\nLo \t= 100e-6;   % Output "
+"inductance [H]\nCo \t= 50e-6;    % Output capacitance [F]\nRL \t= 1.250;  \t%"
+" Load resistance [Ohm]\nfsw \t= 100e3;   \t% Switching frequency [Hz]\n\n% SP"
+"ICE only Parameters\n\nRg \t= 4.0;\t\t% External gate resistance [Ohm]\nVgon "
+"\t= 15;\t\t\t% MOSFET Turn-ON voltage [V]\ntr \t= 10e-9;\t\t% Gate driver ris"
+"ing edge time [s]\ntf \t= 10e-9;\t\t% Gate driver falling edge time [s]\nLpar"
+" \t= 1e-9;\t\t% Parasitic inductance of power path [H]\n\n% Voltage controlle"
+"r\nLPF.BW = 100e3;\t% Low-Pass Filter Bandwidth [rad/s1]\n\nRv.F \t= fsw/10; "
+"  % Voltage control loop frequency [Hz]\nRv.Ts = 1/Rv.F;   % Sample time [s]"
+"\nRv.Tp = Rv.Ts/2; \t% Equivalent delay [s]\n\nRv.Ti = 8/Co*Rv.Tp*Rv.Tp;\nRv."
+"Tn = 4*Rv.Tp;\n\nkp \t= Rv.Tn/Rv.Ti;\nki \t= 1/Rv.Ti;\n\n% Peak current contr"
+"oller\n\nduty_min = 5;\t\t% Minimum duty cycle [0-100]\nduty_max = 95;\t\t% M"
+"aximum duty cycle [0-100]\nslope \t= 20;\t\t% Slope compensation [A]"
+  InitialState  "1"
+  SystemState   ""
+  JacobianComputation "2"
+  TaskingMode   "1"
+  TaskConfigurations ""
+  CodeGenParameterInlining "2"
+  CodeGenFloatingPointFormat "2"
+  CodeGenAbsTimeUsageMsg "3"
+  CodeGenBaseName ""
+  CodeGenOutputDir ""
+  CodeGenExtraOpts ""
+  CodeGenTarget "Generic"
+  CodeGenTargetSettings ""
+  ExtendedMatrixPrecision "1"
+  MatrixSignificanceCheck "2"
+  RemoveUnusedStateSpaceOutputs "1"
+  EnableStateSpaceSplitting "2"
+  DisplayStateSpaceSplitting "1"
+  DiscretizationMethod "2"
+  ExternalModeSettings ""
+  AlgebraicLoopMethod "1"
+  AlgebraicLoopTolerance "1e-6"
+  ScriptsDialogGeometry "[103 491 472 272]"
+  ScriptsDialogSplitterPos "74"
+  MixedSignalSolverBypassOperatingPoint "1"
+  MixedSignalSolverInitialConditions "2"
+  MixedSignalSolverMaxNewtonIterations "25"
+  MixedSignalSolverNumThreads "-1"
+  OperatingPointMaxNewtonIterations "50"
+  OperatingPointRelativeNewtonTolerance "1e-3"
+  OperatingPointAbsoluteNewtonTolerance "1e-12"
+  OperatingPointNodalVoltageNewtonTolerance "1e-6"
+  SpiceTemperature "25"
+  NetlistParserDetails "2"
+  InvalidNetlistFunctionEvaluationMsg "1"
+  IncompatibleInitialConditionMsg "2"
+  Schematic {
+    Location      [-1351, 388; -596, 819]
+    ZoomFactor    1
+    SliderPosition [0, 0]
+    ShowBrowser   off
+    BrowserWidth  100
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc"
+      Show          off
+      Position      [120, 140]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "V"
+        Value         "Vin"
+        Show          on
+      }
+    }
+    Component {
+      Type          Inductor
+      Name          "L1"
+      Show          off
+      Position      [300, 140]
+      Direction     left
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "L"
+        Value         "Lo"
+        Show          on
+      }
+      Parameter {
+        Variable      "i_init"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Capacitor
+      Name          "C1"
+      Show          off
+      Position      [360, 195]
+      Direction     down
+      Flipped       on
+      LabelPosition west
+      Parameter {
+        Variable      "C"
+        Value         "Co"
+        Show          on
+      }
+      Parameter {
+        Variable      "v_init"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R1"
+      Show          off
+      Position      [460, 195]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "R"
+        Value         "RL"
+        Show          on
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "Out&L"
+      Show          on
+      Position      [580, 60]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "C1"
+        Path          ""
+        Signals       {"Capacitor voltage"}
+      }
+      Probe {
+        Component     "L1"
+        Path          ""
+        Signals       {"Inductor current"}
+      }
+    }
+    Component {
+      Type          Scope
+      Name          "Out&LScope"
+      Show          on
+      Position      [700, 60]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-15, -15; 15, 15]
+      Location      [0, 554; 756, 1019]
+      State         "AAAA/wAAAAD9AAAAAgAAAAEAAACUAAABtfwCAAAAA/sAAAAQAFoAbwBvA"
+"G0AQQByAGUAYQAAAAAA/////wAAAFwA////+wAAAAwAVAByAGEAYwBlAHMBAAAAHAAAAOAAAABmAP"
+"////sAAAAUAFMAYQB2AGUAZABWAGkAZQB3AHMBAAAA/QAAANQAAABmAP///wAAAAMAAAL7AAAAX/w"
+"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQAAAAAAAAAAvsAAAA+AP///wAAAl8AAAG1AAAA"
+"BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
+"AAAAA=="
+      SavedViews    "AAAAAgAAAAUAAAASAE0ATwBTAEYARQBUACAATwBOP2BhQWN3np0/YGiYb"
+"83uNQAAAAIAf/gAAAAAAAB/+AAAAAAAAAB/+AAAAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+"AAAAAAEABEAGkAbwBkAGUAIABPAE4/YGUHwZVhJj9geV9nbqQjAAAAAgB/+AAAAAAAAH/4AAAAAAA"
+"AAH/4AAAAAAAAf/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAE0ATwBTAEYARQBUACAAdAB1"
+"AHIAbgAgAE8ATj9gYjL6/w8/P2Bi5CXZ2VAAAAACAH/4AAAAAAAAf/gAAAAAAAAAf/gAAAAAAAB/+"
+"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4ATQBPAFMARgBFAFQAIAB0AHUAcgBuACAATwBGAE"
+"Y/YGdxKGFIGT9gZ/dgHk3JAAAAAgB/+AAAAAAAAH/4AAAAAAAAAH/4AAAAAAAAf/gAAAAAAAAAAAA"
+"AAAAAAAAAAAAAAAAAAAAAAAAKAEMAeQBjAGwAZT9gYUFjd56dP2B7eEZiuuAAAAACAH/4AAAAAAAA"
+"f/gAAAAAAAAAf/gAAAAAAAB/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":127,\"Labels\":[\""
+"Mean\"],\"VisualIdxs\":[8]}"
+      PlotPalettes  "AAAAAQAAAAEAAAABAAAAAQAAAAEC//8u4P//zMwAAAAAAAEAAAABAAAAA"
+"AEAAAABAAAAAQAAAAEAAAABAAAAAAEAAAABP/AAAAAAAAAAAAABAAAAAQAAAAABAAAAAQAAAAEAAA"
+"ABAv//LuD//8zMAAAAAAABAAAAAQAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAABAAAAAT/wAAAAAAA"
+"AAAAAAQAAAAEA"
+      Axes          "2"
+      TimeRange     "0"
+      ScrollingMode "1"
+      SingleTimeAxis "1"
+      Open          "0"
+      Ts            "-1"
+      SampleLimit   "0"
+      XAxisLabel    "Time / s"
+      ShowLegend    "2"
+      Axis {
+        Name          "Load voltage"
+        AutoScale     1
+        MinValue      0
+        MaxValue      15
+        Signals       {"Vout"}
+        SignalTypes   [ ]
+        AxisLabel     "Voltage / V"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Axis {
+        Name          "Inductor current"
+        AutoScale     1
+        MinValue      0
+        MaxValue      6
+        Signals       {"I_L"}
+        SignalTypes   [ ]
+        AxisLabel     "Current / A"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Fourier {
+        SingleXAxis       on
+        AxisLabel         "Frequency"
+        Scaling           0
+        PhaseDisplay      0
+        ShowFourierLegend off
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {"Vout"}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {"I_L"}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux"
+      Show          off
+      Position      [640, 60]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Frame         [-7, -10; 2, 10]
+      Parameter {
+        Variable      "Width"
+        Value         "2"
+        Show          off
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "Vout"
+      Show          on
+      Position      [80, 345]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "C1"
+        Path          ""
+        Signals       {"Capacitor voltage"}
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "IL"
+      Show          on
+      Position      [320, 390]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "L1"
+        Path          ""
+        Signals       {"Inductor current"}
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Control/Continuous/Continuous PID\\nController"
+      Name          "Voltage\nController"
+      Show          on
+      Position      [320, 305]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-40, -25; 40, 25]
+      Parameter {
+        Variable      "cont_type"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "par_source"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "kp"
+        Value         "kp"
+        Show          off
+      }
+      Parameter {
+        Variable      "ki"
+        Value         "ki"
+        Show          off
+      }
+      Parameter {
+        Variable      "kd"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "kf"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "ex_reset"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "x0_source"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "x0"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "ex_sat"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "sat_lim"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "up_limit"
+        Value         "inf"
+        Show          off
+      }
+      Parameter {
+        Variable      "low_limit"
+        Value         "-inf"
+        Show          off
+      }
+      Parameter {
+        Variable      "aw_method"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "kbc"
+        Value         "1"
+        Show          off
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, 0]
+        Direction     left
+      }
+      Terminal {
+        Type          Output
+        Position      [44, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-5, -25]
+        Direction     up
+      }
+      Terminal {
+        Type          Input
+        Position      [5, -25]
+        Direction     up
+      }
+      Terminal {
+        Type          Input
+        Position      [15, -25]
+        Direction     up
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, -15]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, 10]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [25, -25]
+        Direction     up
+      }
+      Terminal {
+        Type          Input
+        Position      [35, -25]
+        Direction     up
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, -20]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, -10]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, 20]
+        Direction     left
+      }
+    }
+    Component {
+      Type          Constant
+      Name          "Vref"
+      Show          off
+      Position      [80, 305]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-15, -10; 15, 10]
+      Parameter {
+        Variable      "Value"
+        Value         "Vref"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+    }
+    Component {
+      Type          Sum
+      Name          "Sum"
+      Show          off
+      Position      [240, 305]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "IconShape"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Inputs"
+        Value         "|+-"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Control/Modulators/Peak Current\\nController"
+      Name          "Peak Current\nController"
+      Show          on
+      Position      [420, 315]
+      Direction     up
+      Flipped       on
+      LabelPosition south
+      Frame         [-20, -20; 20, 20]
+      Parameter {
+        Variable      "fs"
+        Value         "fsw"
+        Show          off
+      }
+      Parameter {
+        Variable      "dmin"
+        Value         "duty_min"
+        Show          off
+      }
+      Parameter {
+        Variable      "dmax"
+        Value         "duty_max"
+        Show          off
+      }
+      Parameter {
+        Variable      "Islope"
+        Value         "slope"
+        Show          off
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, -10]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, 10]
+        Direction     left
+      }
+      Terminal {
+        Type          Output
+        Position      [24, 0]
+        Direction     right
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto"
+      Show          off
+      Position      [485, 315]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "SW"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From"
+      Show          off
+      Position      [165, 110]
+      Direction     right
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "Tag"
+        Value         "SW"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          TransferFunction
+      Name          "LPF"
+      Show          on
+      Position      [160, 305]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-30, -15; 30, 15]
+      Parameter {
+        Variable      "Numerator"
+        Value         "[1]"
+        Show          off
+      }
+      Parameter {
+        Variable      "Denominator"
+        Value         "[1/LPF.BW 1]"
+        Show          off
+      }
+      Parameter {
+        Variable      "X0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Ground
+      Name          "Ground"
+      Show          off
+      Position      [460, 260]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "MOSFET"
+      Show          on
+      Position      [580, 140]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "Configurable Power Stage"
+        Path          ""
+        Signals       {"MOSFET channel voltage", "MOSFET channel current", "MO"
+"SFET gate voltage"}
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux1"
+      Show          off
+      Position      [640, 140]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Frame         [-7, -15; 2, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "3"
+        Show          off
+      }
+    }
+    Component {
+      Type          Scope
+      Name          "MOSFETScope"
+      Show          on
+      Position      [700, 140]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-15, -20; 15, 20]
+      Location      [0, 388; 759, 846]
+      State         "AAAA/wAAAAD9AAAAAgAAAAEAAACSAAABrvwCAAAAA/sAAAAQAFoAbwBvA"
+"G0AQQByAGUAYQAAAAAA/////wAAAIQA////+wAAAAwAVAByAGEAYwBlAHMBAAAAHAAAAOIAAABmAP"
+"////sAAAAUAFMAYQB2AGUAZABWAGkAZQB3AHMBAAAA/wAAAMsAAABmAP///wAAAAMAAAL3AAAAiPw"
+"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQAAAAAAAAAAvcAAAA+AP///wAAAmQAAAGuAAAA"
+"BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
+"AAAAA=="
+      SavedViews    "AAAAAgAAAAUAAAASAE0ATwBTAEYARQBUACAATwBOP2BhQWN3np0/YGiYb"
+"83uNQAAAAMAf/gAAAAAAAB/+AAAAAAAAAB/+AAAAAAAAH/4AAAAAAAAAH/4AAAAAAAAf/gAAAAAAA"
+"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAEQAaQBvAGQAZQAgAE8ATj9gZQfBlWEmP2B5X2dupCMAAAA"
+"DAH/4AAAAAAAAf/gAAAAAAAAAf/gAAAAAAAB/+AAAAAAAAAB/+AAAAAAAAH/4AAAAAAAAAAAAAAAA"
+"AAAAAAAAAAAAAAAAAAAAHABNAE8AUwBGAEUAVAAgAHQAdQByAG4AIABPAE4/YGIy+v8PPz9gYuQl2"
+"dlQAAAAAwB/+AAAAAAAAH/4AAAAAAAAAH/4AAAAAAAAf/gAAAAAAAAAf/gAAAAAAAB/+AAAAAAAAA"
+"AAAAAAAAAAAAAAAAAAAAAAAAAAAB4ATQBPAFMARgBFAFQAIAB0AHUAcgBuACAATwBGAEY/YGdxKGF"
+"IGT9gZ/dgHk3JAAAAAwB/+AAAAAAAAH/4AAAAAAAAAH/4AAAAAAAAf/gAAAAAAAAAf/gAAAAAAAB/"
+"+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAQwB5AGMAbABlP2BhQWN3np0/YHt4RmK64AAAA"
+"AMAf/gAAAAAAAB/+AAAAAAAAAB/+AAAAAAAAH/4AAAAAAAAAH/4AAAAAAAAf/gAAAAAAAABP1tOhF"
+"T8L2E/a06FsgrZxwA="
+      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":174,\"Labels\":[],"
+"\"VisualIdxs\":[]}"
+      PlotPalettes  "AAAAAQAAAAIAAAACAAAAAQAAAAIC//8u4P//zMwAAAL//y7g//+ZmQAAA"
+"AAAAQAAAAIAAAAAAAEAAAACAAAAAQAAAAEAAAABAAAAAgAAAAAAAQAAAAI/8AAAAAAAAD/wAAAAAA"
+"AAAAAAAQAAAAIAAAAAAAIAAAACAAAAAQAAAAIC//8u4P//zMwAAAL//y7g//+ZmQAAAAAAAQAAAAI"
+"AAAAAAAEAAAACAAAAAQAAAAEAAAABAAAAAgAAAAAAAQAAAAI/8AAAAAAAAD/wAAAAAAAAAAAAAQAA"
+"AAIAAAAAAAIAAAACAAAAAQAAAAIC//8u4P//zMwAAAL//y7g//+ZmQAAAAAAAQAAAAIAAAAAAAEAA"
+"AACAAAAAQAAAAEAAAABAAAAAgAAAAAAAQAAAAI/8AAAAAAAAD/wAAAAAAAAAAAAAQAAAAIAAA=="
+      Axes          "3"
+      TimeRange     "0"
+      ScrollingMode "1"
+      SingleTimeAxis "1"
+      Open          "0"
+      Ts            "-1"
+      SampleLimit   "0"
+      XAxisLabel    "Time / s"
+      ShowLegend    "2"
+      Axis {
+        Name          "MOSFET channel voltage"
+        AutoScale     1
+        MinValue      0
+        MaxValue      1
+        Signals       {"Vds"}
+        SignalTypes   [ ]
+        AxisLabel     "Voltage / V"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Axis {
+        Name          "MOSFET channel current"
+        AutoScale     1
+        MinValue      0
+        MaxValue      1
+        Signals       {"Ids"}
+        SignalTypes   [ ]
+        AxisLabel     "Current / A"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Axis {
+        Name          "MOSFET gate voltage"
+        AutoScale     1
+        MinValue      0
+        MaxValue      1
+        Signals       {"Vgs"}
+        SignalTypes   [ ]
+        AxisLabel     "Voltage / V"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Fourier {
+        SingleXAxis       on
+        AxisLabel         "Frequency / Hz"
+        Scaling           0
+        PhaseDisplay      0
+        ShowFourierLegend off
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {"Vds"}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {"Ids"}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {"Vgs"}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "Diode"
+      Show          on
+      Position      [580, 220]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "Configurable Power Stage"
+        Path          ""
+        Signals       {"Diode voltage", "Diode current"}
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux2"
+      Show          off
+      Position      [640, 220]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Frame         [-7, -10; 2, 10]
+      Parameter {
+        Variable      "Width"
+        Value         "2"
+        Show          off
+      }
+    }
+    Component {
+      Type          Scope
+      Name          "DiodeScope"
+      Show          on
+      Position      [700, 220]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-15, -15; 15, 15]
+      Location      [757, 554; 1518, 1021]
+      State         "AAAA/wAAAAD9AAAAAgAAAAEAAACVAAABt/wCAAAAA/sAAAAQAFoAbwBvA"
+"G0AQQByAGUAYQAAAAAA/////wAAAFwA////+wAAAAwAVAByAGEAYwBlAHMBAAAAHAAAANUAAABmAP"
+"////sAAAAUAFMAYQB2AGUAZABWAGkAZQB3AHMBAAAA8gAAAOEAAABmAP///wAAAAMAAAL5AAAAg/w"
+"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQAAAAAAAAAAvkAAAA+AP///wAAAmMAAAG3AAAA"
+"BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
+"AAAAA=="
+      SavedViews    "AAAAAgAAAAUAAAASAE0ATwBTAEYARQBUACAATwBOP2BhQWN3np0/YGiYb"
+"83uNQAAAAIAf/gAAAAAAAB/+AAAAAAAAAB/+AAAAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+"AAAAAAEABEAGkAbwBkAGUAIABPAE4/YGUHwZVhJj9geV9nbqQjAAAAAgB/+AAAAAAAAH/4AAAAAAA"
+"AAH/4AAAAAAAAf/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAE0ATwBTAEYARQBUACAAdAB1"
+"AHIAbgAgAE8ATj9gYjL6/w8/P2Bi5CXZ2VAAAAACAH/4AAAAAAAAf/gAAAAAAAAAf/gAAAAAAAB/+"
+"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4ATQBPAFMARgBFAFQAIAB0AHUAcgBuACAATwBGAE"
+"Y/YGdxKGFIGT9gZ/dgHk3JAAAAAgB/+AAAAAAAAH/4AAAAAAAAAH/4AAAAAAAAf/gAAAAAAAAAAAA"
+"AAAAAAAAAAAAAAAAAAAAAAAAKAEMAeQBjAGwAZT9gYUFjd56dP2B7eEZiuuAAAAACAH/4AAAAAAAA"
+"f/gAAAAAAAAAf/gAAAAAAAB/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":147,\"Labels\":[],"
+"\"VisualIdxs\":[]}"
+      PlotPalettes  "AAAAAQAAAAEAAAABAAAAAQAAAAEC//8u4P//zMwAAAAAAAEAAAABAAAAA"
+"AEAAAABAAAAAQAAAAEAAAABAAAAAAEAAAABP/AAAAAAAAAAAAABAAAAAQAAAAABAAAAAQAAAAEAAA"
+"ABAv//LuD//8zMAAAAAAABAAAAAQAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAABAAAAAT/wAAAAAAA"
+"AAAAAAQAAAAEA"
+      Axes          "2"
+      TimeRange     "0"
+      ScrollingMode "1"
+      SingleTimeAxis "1"
+      Open          "0"
+      Ts            "-1"
+      SampleLimit   "0"
+      XAxisLabel    "Time / s"
+      ShowLegend    "2"
+      Axis {
+        Name          "Diode Voltage"
+        AutoScale     1
+        MinValue      0
+        MaxValue      1
+        Signals       {"Diode voltage"}
+        SignalTypes   [ ]
+        AxisLabel     "Voltage / V"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Axis {
+        Name          "Diode Current"
+        AutoScale     1
+        MinValue      0
+        MaxValue      1
+        Signals       {"Diode current"}
+        SignalTypes   [ ]
+        AxisLabel     "Current / A"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Fourier {
+        SingleXAxis       on
+        AxisLabel         "Frequency / Hz"
+        Scaling           0
+        PhaseDisplay      0
+        ShowFourierLegend off
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {"Diode voltage"}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {"Diode current"}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+      }
+    }
+    Component {
+      Type          ConfigurableSubsystem
+      Name          "Configurable Power Stage"
+      Show          off
+      Position      [220, 140]
+      Direction     up
+      Flipped       off
+      LabelPosition northNortheast
+      Frame         [-25, -90; 25, 90]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskType      "Configurable Power Stage"
+      MaskDescription "This subsystem implements a configurable Power Stage wi"
+"th two configurations:\n"
+"\n"
+"- PLECS: Ideal models for MOSFET and diode\n"
+"- SPICE: Netlist-based models for MOSFET and diode. Minimal gate driving circ"
+"uitry is included."
+      MaskDisplay   "local IconLib = require('PlecsIconLib')\n"
+"local isPLECS = Dialog:get('Configuration')\n"
+"\n"
+"local function drawSwitch(x, y, options)\n"
+"    IconLib.MOSFETD(x, y, options)\n"
+"end\n"
+"\n"
+"drawSwitch(0, -30)\n"
+"IconLib.Diode(0, 30)\n"
+"\n"
+"\n"
+"--MOSFET control terminal\n"
+"Icon:line({-20, -25}, {-30, -30})\n"
+"\n"
+"-- Positive DC bus connection\n"
+"Icon:line({0, 0}, {-50, -55})\n"
+"-- Mosfet to diode vertical connection\n"
+"Icon:line({0, 0}, {-10, 15})\n"
+"-- Negative DC bus connection\n"
+"Icon:line({0, 0}, {45, 55})\n"
+"\n"
+"-- Output connection\n"
+"Icon:line({0, 25}, {0, 0})\n"
+"--Output node\n"
+"IconLib.Node(0, 0)\n"
+"\n"
+"if isPLECS == \"1\" then\n"
+"-- Positive DC bus connection\n"
+"Icon:line({0,0},{-40, -90})\n"
+"-- Negative DC bus Pconnection\n"
+"Icon:line({0,0},{40, 90})\n"
+"\n"
+"else\n"
+"-- Positive DC bus Parasitic inductor\n"
+"IconLib.Inductor(0, -70, {rot=90})\n"
+"-- Negative DC bus Parasitic inductor\n"
+"IconLib.Inductor(0, 70, {rot=90})\n"
+"end"
+      MaskDisplayLang "2"
+      MaskIconFrame off
+      MaskIconOpaque on
+      MaskIconRotates on
+      Terminal {
+        Type          Port
+        Position      [30, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [0, 95]
+        Direction     down
+      }
+      Terminal {
+        Type          Input
+        Position      [-25, -30]
+        Direction     left
+      }
+      Terminal {
+        Type          Port
+        Position      [0, -95]
+        Direction     up
+      }
+      TerminalNames { "OUT", "DC-", "SW", "DC+" }
+      Location      [-954, 342; -417, 759]
+      ZoomFactor    1
+      SliderPosition [0, 0]
+      ShowBrowser   off
+      BrowserWidth  100
+      Configurations {
+        Name          "PLECS"
+        Schematic {
+          Component {
+            Type          MosfetWithDiode
+            Name          "MOSFET"
+            Show          on
+            Position      [320, 120]
+            Direction     up
+            Flipped       off
+            LabelPosition east
+            Parameter {
+              Variable      "Ron"
+              Value         "0"
+              Show          off
+            }
+            Parameter {
+              Variable      "s_init"
+              Value         "0"
+              Show          off
+            }
+            Parameter {
+              Variable      "thermal"
+              Value         ""
+              Show          off
+            }
+            Parameter {
+              Variable      "Rth"
+              Value         "0"
+              Show          off
+            }
+            Parameter {
+              Variable      "Np"
+              Value         "1"
+              Show          off
+            }
+            Parameter {
+              Variable      "T_init"
+              Value         "0"
+              Show          off
+            }
+          }
+          Component {
+            Type          Diode
+            Name          "D"
+            Show          on
+            Position      [320, 200]
+            Direction     down
+            Flipped       off
+            LabelPosition east
+            Parameter {
+              Variable      "Vf"
+              Value         "0"
+              Show          off
+            }
+            Parameter {
+              Variable      "Ron"
+              Value         "0"
+              Show          off
+            }
+            Parameter {
+              Variable      "thermal"
+              Value         ""
+              Show          off
+            }
+            Parameter {
+              Variable      "Rth"
+              Value         "0"
+              Show          off
+            }
+            Parameter {
+              Variable      "Np"
+              Value         "1"
+              Show          off
+            }
+            Parameter {
+              Variable      "T_init"
+              Value         "0"
+              Show          off
+            }
+            Parameter {
+              Variable      "SwitchModel"
+              Value         "1"
+              Show          off
+            }
+            Parameter {
+              Variable      "f_grid"
+              Value         "0"
+              Show          off
+            }
+          }
+          Component {
+            Type          Port
+            Name          "OUT"
+            Show          on
+            Position      [415, 160]
+            Direction     right
+            Flipped       on
+            LabelPosition east
+            Parameter {
+              Variable      "Index"
+              Value         "1"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Port
+            Name          "DC-"
+            Show          on
+            Position      [320, 260]
+            Direction     up
+            Flipped       off
+            LabelPosition east
+            Parameter {
+              Variable      "Index"
+              Value         "2"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Input
+            Name          "SW"
+            Show          on
+            Position      [260, 120]
+            Direction     right
+            Flipped       off
+            LabelPosition west
+            Parameter {
+              Variable      "Index"
+              Value         "3"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Port
+            Name          "DC+"
+            Show          on
+            Position      [320, 60]
+            Direction     up
+            Flipped       on
+            LabelPosition east
+            Parameter {
+              Variable      "Index"
+              Value         "4"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "D"
+            SrcTerminal   2
+            Points        [320, 160]
+            Branch {
+              DstComponent  "OUT"
+              DstTerminal   1
+            }
+            Branch {
+              DstComponent  "MOSFET"
+              DstTerminal   2
+            }
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "DC-"
+            SrcTerminal   1
+            DstComponent  "D"
+            DstTerminal   1
+          }
+          Connection {
+            Type          Signal
+            SrcComponent  "SW"
+            SrcTerminal   1
+            DstComponent  "MOSFET"
+            DstTerminal   3
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "DC+"
+            SrcTerminal   1
+            DstComponent  "MOSFET"
+            DstTerminal   1
+          }
+        }
+        Name          "SPICE"
+        Schematic {
+          Component {
+            Type          Port
+            Name          "OUT"
+            Show          on
+            Position      [420, 220]
+            Direction     right
+            Flipped       on
+            LabelPosition east
+            Parameter {
+              Variable      "Index"
+              Value         "1"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Port
+            Name          "DC-"
+            Show          on
+            Position      [320, 380]
+            Direction     up
+            Flipped       off
+            LabelPosition east
+            Parameter {
+              Variable      "Index"
+              Value         "2"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Input
+            Name          "SW"
+            Show          on
+            Position      [60, 160]
+            Direction     right
+            Flipped       off
+            LabelPosition west
+            Parameter {
+              Variable      "Index"
+              Value         "3"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Port
+            Name          "DC+"
+            Show          on
+            Position      [320, 60]
+            Direction     up
+            Flipped       on
+            LabelPosition east
+            Parameter {
+              Variable      "Index"
+              Value         "4"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Netlist
+            Name          "MOSFET Netlist"
+            Show          on
+            Position      [320, 160]
+            Direction     up
+            Flipped       off
+            LabelPosition east
+            Frame         [-20, -20; 20, 20]
+            IconDisplayCommands "local IconLib = require('PlecsIconLib')\n"
+"IconLib.mosfetDiode(0, 0)"
+            IconDisplayLanguage "2"
+            IconFrame           off
+            IconOpaque          on
+            IconRotates         on
+            Parameter {
+              Variable      "Netlist"
+              Value         base64 "KiBCdWlsZCBkYXRlIDE5IE1heSAyMDI1CiogCiogTW"
+"ljcm9jaGlwIG1ha2VzIG5vIHdhcnJhbnR5LCByZXByZXNlbnRhdGlvbiwgb3IgZ3VhcmFudGVlIHJ"
+"lZ2FyZGluZyB0aGUgaW5mb3JtYXRpb24gCiogY29udGFpbmVkIGhlcmVpbiBvciB0aGUgc3VpdGFi"
+"aWxpdHkgb2YgaXRzIHByb2R1Y3RzIGFuZCBzZXJ2aWNlcyBmb3IgYW55IHBhcnRpY3VsYXIgCiogc"
+"HVycG9zZSwgbm9yIGRvZXMgTWljcm9jaGlwIGFzc3VtZSBhbnkgbGlhYmlsaXR5IHdoYXRzb2V2ZX"
+"IgYXJpc2luZyBvdXQgb2YgdGhlIAoqIGFwcGxpY2F0aW9uIG9yIHVzZSBvZiBhbnkgcHJvZHVjdCB"
+"vciBjaXJjdWl0LiBUaGUgcHJvZHVjdHMgc29sZCBoZXJldW5kZXIgYW5kIGFueSAKKiBvdGhlciBw"
+"cm9kdWN0cyBzb2xkIGJ5IE1pY3JvY2hpcCBoYXZlIGJlZW4gc3ViamVjdCB0byBsaW1pdGVkIHRlc"
+"3RpbmcgYW5kIHNob3VsZCAKKiBub3QgYmUgdXNlZCBpbiBjb25qdW5jdGlvbiB3aXRoIG1pc3Npb2"
+"4tY3JpdGljYWwgZXF1aXBtZW50IG9yIGFwcGxpY2F0aW9ucy4KKiBBbnkgcGVyZm9ybWFuY2Ugc3B"
+"lY2lmaWNhdGlvbnMgYXJlIGJlbGlldmVkIHRvIGJlIHJlbGlhYmxlIGJ1dCBhcmUgbm90IHZlcmlm"
+"aWVkLCAKKiBhbmQgQnV5ZXIgbXVzdCBjb25kdWN0IGFuZCBjb21wbGV0ZSBhbGwgcGVyZm9ybWFuY"
+"2UgYW5kIG90aGVyIHRlc3Rpbmcgb2YgdGhlIHByb2R1Y3RzLCAKKiBhbG9uZSBhbmQgdG9nZXRoZX"
+"Igd2l0aCwgb3IgaW5zdGFsbGVkIGluLCBhbnkgZW5kLXByb2R1Y3RzLiAKKiAKKiBCdXllciBzaGF"
+"sbCBub3QgcmVseSBvbiBhbnkgZGF0YSBhbmQgcGVyZm9ybWFuY2Ugc3BlY2lmaWNhdGlvbnMgb3Ig"
+"cGFyYW1ldGVycyAKKiBwcm92aWRlZCBieSBNaWNyb2NoaXAuIEl0IGlzIHRoZSBCdXllcidzIHJlc"
+"3BvbnNpYmlsaXR5IHRvIGluZGVwZW5kZW50bHkgZGV0ZXJtaW5lIAoqIHN1aXRhYmlsaXR5IG9mIG"
+"FueSBwcm9kdWN0cyBhbmQgdG8gdGVzdCBhbmQgdmVyaWZ5IHRoZSBzYW1lLiBUaGUgaW5mb3JtYXR"
+"pb24gCiogcHJvdmlkZWQgYnkgTWljcm9jaGlwIGhlcmV1bmRlciBpcyBwcm92aWRlZCDvv71hcyBp"
+"cywgd2hlcmUgaXPvv70gYW5kIHdpdGggYWxsIGZhdWx0cywKKiBhbmQgdGhlIGVudGlyZSByaXNrI"
+"GFzc29jaWF0ZWQgd2l0aCBzdWNoIGluZm9ybWF0aW9uIGlzIGVudGlyZWx5IHdpdGggdGhlIEJ1eW"
+"VyLiAKKiAKKiBNaWNyb2NoaXAgZG9lcyBub3QgZ3JhbnQsIGV4cGxpY2l0bHkgb3IgaW1wbGljaXR"
+"seSwgdG8gYW55IHBhcnR5IGFueSBwYXRlbnQgcmlnaHRzLAoqIGxpY2Vuc2VzLCBvciBhbnkgb3Ro"
+"ZXIgSVAgcmlnaHRzLCB3aGV0aGVyIHdpdGggcmVnYXJkIHRvIHN1Y2ggaW5mb3JtYXRpb24gaXRzZ"
+"WxmIG9yIAoqIGFueXRoaW5nIGRlc2NyaWJlZCBieSBzdWNoIGluZm9ybWF0aW9uLiBJbmZvcm1hdG"
+"lvbiBwcm92aWRlZCBpbiB0aGlzIGRvY3VtZW50IGlzIAoqIHByb3ByaWV0YXJ5IHRvIE1pY3JvY2h"
+"pcCwgYW5kIE1pY3JvY2hpcCByZXNlcnZlcyB0aGUgcmlnaHQgdG8gbWFrZSBhbnkgY2hhbmdlcyB0"
+"byAKKiB0aGUgaW5mb3JtYXRpb24gaW4gdGhpcyBkb2N1bWVudCBvciB0byBhbnkgcHJvZHVjdHMgY"
+"W5kIHNlcnZpY2VzIGF0IGFueSB0aW1lIHdpdGhvdXQgbm90aWNlLgoqIAoqKioqKioqKioqKioqKi"
+"oqKioqKioqKioqCiogCiogVGhlc2UgU1BJQ0UgbW9kZWxzIHdlcmUgY3JlYXRlZCB0byBzaW11bGF"
+"0ZSB0aGUgY2hhcmFjdGVyaXN0aWNzIG9mIGEgdHlwaWNhbCBkZXZpY2UuCiogSG93ZXZlciwgYXMg"
+"d2l0aCBhbnkgc2ltdWxhdGlvbiBtb2RlbCwgaXQgaXMgbm90IGZlYXNpYmxlIHRvIG1vZGVsCiogd"
+"GhlIGV4YWN0IGRldmljZSBwZXJmb3JtYW5jZSB1bmRlciBhbGwgb3BlcmF0aW5nIGNvbmRpdGlvbn"
+"MuIAoqIAoqIC0gVGhlIHRlbXBlcmF0dXJlIGRlZmF1bHRzIHRvIDI3QyBhbmQgY2FuIGJlIGNoYW5"
+"nZWQgd2l0aCBhICJQQVJBTVM6IHh4IiBzdGF0ZW1lbnQuCiogLSBQYWNrYWdlIGdhdGUgaW5kdWN0"
+"YW5jZSBpcyBpbmNsdWRlZC4gU291cmNlIGluZHVjdGFuY2Ugb24gMyBsZWFkIGRldmljZXMgaXMga"
+"W5jbHVkZWQgCiogYXNzdW1pbmcgdGhlIHNvdXJjZSBsZWFkIGxlbmd0aCBpcyAxLzQgaW5jaC4gV2"
+"l0aCBLZWx2aW4gcGFja2FnZXMgdGhlIHNvdXJjZSBsZWFkIGluZHVjdGFuY2UgCiogaXMgbm90IGl"
+"uY2x1ZGVkCiogLSBEcmFpbiBsZWFkIGluZHVjdGFuY2UgYW5kIGhlYWRlciB0byBoZWF0IHNpbmsg"
+"Y2FwYWNpdGFuY2Ugc2hvdWxkIGJlIG1vZGVsZWQgZXh0ZXJuYWwgdG8gdGhlIG1vZGVsLiAKKiAtI"
+"FRoZSBUTy0yNDctNCBwaW4gc2VxdWVuY2UgaXMgZHJhaW4sIGdhdGUsIHNvdXJjZSBzZW5zZSwgc2"
+"91cmNlLiAKKiAtIFRoZXNlIG1vZGVscyBkbyBub3QgaW5jbHVkZSByZXZlcnNlIHJlY292ZXJ5IGN"
+"oYXJnZSBkdWUgdG8gYmlwb2xhciBjb25kdWN0aW9uLiBFb24gd2lsbCBnZW5lcmFsbHkgc2ltdWxh"
+"dGUgbG93LgoqIAoqIE1vZGVscyBpbiB0aGlzIGZpbGU6CiogTVNDMDE1U01BMDcwRCAxNW1vaG0gN"
+"zAwViBTaUMgTU9TRkVULCBkaWUKKiBNU0MwMTVTTUEwNzBCIDE1bW9obSA3MDBWIFNpQyBNT1NGRV"
+"QsIFRPLTI0NwoqIE1TQzAxNVNNQTA3MEI0IDE1bW9obSA3MDBWIFNpQyBNT1NGRVQsIFRPLTI0Ny0"
+"0CiogTVNDMDE1U01BMDcwUyAxNW1vaG0gNzAwViBTaUMgTU9TRkVULCBUTy0yNjgKKiBNU0MwMTVT"
+"TUEwNzBKIDE1bW9obSA3MDBWIFNpQyBNT1NGRVQsIFNPVC0yMjcKKiBNU0MwMTVTTUEwNzBTRCAxN"
+"W1vaG0gNzAwViBTaUMgTU9TRkVULCBEMlBBSywgVE8yNjMtNwoqIE1TQzAzNVNNQTA3MEQgMTVtb2"
+"htIDcwMFYgU2lDIE1PU0ZFVCwgZGllCiogTVNDMDM1U01BMDcwQiAzNW1vaG0gNzAwViBTaUMgTU9"
+"TRkVULCBUTy0yNDcKKiBNU0MwMzVTTUEwNzBCNCAzNW1vaG0gNzAwViBTaUMgTU9TRkVULCBUTy0y"
+"NDctNAoqIE1TQzAzNVNNQTA3MFMgMzVtb2htIDcwMFYgU2lDIE1PU0ZFVCwgVE8tMjY4CiogTVNDM"
+"DM1U01BMDcwU0MgMzVtb2htIDcwMFYgU2lDIE1PU0ZFVCwgUFNNVC0xNkwKKiBNU0MwMzVTTUEwNz"
+"BTRCAzNW1vaG0gNzAwViBTaUMgTU9TRkVULCBEMlBBSywgVE8yNjMtNwoqIE1TQzA2MFNNQTA3MEQ"
+"gNjBtb2htIDcwMFYgU2lDIE1PU0ZFVCwgZGllCiogTVNDMDYwU01BMDcwQiA2MG1vaG0gNzAwViBT"
+"aUMgTU9TRkVULCBUTy0yNDcKKiBNU0MwNjBTTUEwNzBCNCA2MG1vaG0gNzAwViBTaUMgTU9TRkVUL"
+"CBUTy0yNDctNAoqIE1TQzA2MFNNQTA3MFMgNjBtb2htIDcwMFYgU2lDIE1PU0ZFVCwgVE8tMjY4Ci"
+"ogTVNDMDYwU01BMDcwU0EgNjBtb2htIDcwMFYgU2lDIE1PU0ZFVCwgVE8yNjMtNwoqIE1TQzA2MFN"
+"NQTA3MFNDIDYwbW9obSA3MDBWIFNpQyBNT1NGRVQsIFBTTVQtMTZMCiogTVNDMDYwU01BMDcwU0Qg"
+"NjBtb2htIDcwMFYgU2lDIE1PU0ZFVCwgRDJQQUssIFRPMjYzLTcKKiBNU0MwOTBTTUEwNzBEIDkwb"
+"W9obSA3MDBWIFNpQyBNT1NGRVQsIGRpZQoqIE1TQzA5MFNNQTA3MEIgOTBtb2htIDcwMFYgU2lDIE"
+"1PU0ZFVCwgVE8tMjQ3CiogTVNDMDkwU01BMDcwUyA5MG1vaG0gNzAwViBTaUMgTU9TRkVULCBUTy0"
+"yNjgKKiBNU0MwOTBTTUEwNzBTQSA5MG1vaG0gNzAwViBTaUMgTU9TRkVULCBUTzI2My03CiogTVND"
+"MDkwU01BMDcwU0MgOTBtb2htIDcwMFYgU2lDIE1PU0ZFVCwgUFNNVC0xNkwKKiBNU0MwOTBTTUEwN"
+"zBTRCA5MG1vaG0gNzAwViBTaUMgTU9TRkVULCBEMlBBSywgVE8yNjMtNwoqIAoqKioqKioqKioqKi"
+"oqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio"
+"qKioqKioqKioqCioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq"
+"KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioKKiBNU0MwMTVTTUEwNzBELCAxNW1PaG0sI"
+"DcwMFYgU2lDIE1PU0ZFVCwgZGllCioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKi"
+"oqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioKKioqKioqKioqKioqKio"
+"qKioqKioqIEQgIEcgIFMgKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq"
+"KioqKioqKgouc3ViY2t0IE1TQzAxNVNNQTA3MEQgNDIgMjIxIDMyMSBQQVJBTVM6ICBHTT0xLjAgV"
+"lRPPTIuMCBURU1QPTI3CiojQVNTT0MgQ2F0ZWdvcnk9Tk1PUyBTeW1ib2w9bm1vc19zaWMKUmcyID"
+"IyMSAyMyAwLjY5ClJzIDMyMSAzMiAwLjVtCi5wYXJhbSBNREUgPSAwMi4zMDMKWE0xIDQyIDIzIDM"
+"yIE1TQ1NJQ0ZFVDcwMCBQQVJBTVM6IFRFTVA9e1RFTVB9IEdNPXtHTX0gVlRPPXtWVE99IE1ERT1N"
+"REUKLmVuZHMKCiotLS0tLS0tLS0tLS0tLS0gRW5kIG9mIG1haW4gc3ViY2lyY3VpdCAtLS0tLS0tL"
+"S0tLS0tLS0tLS0tLS0tCiotLS0tLS0tLS0tLS0tLS0gUmVmZXJlbmNlcyBhcmUgYXBwZW5kZWQgYm"
+"Vsb3cgLS0tLS0tLS0tLS0tLS0tCgouU1VCQ0tUIE1TQ1NJQ0ZFVDcwMCA0MiAyMyAzMiBQQVJBTVM"
+"6IFRFTVA9MjcgR009MSBWVE89MyBNREU9MQoucGFyYW0gTEFNMT0yMAoucGFyYW0gTEFNMj0zMAou"
+"cGFyYW0gVkVSID0gMjAyNS40MgoucGFyYW0gUkVGPTAxNjA2LjM1Ci5wYXJhbSBtZGMgPSBtZGUgL"
+"yAyLjMwMwoucGFyYW0gdnQgPSB7VlRPIC0gVEVNUCowLjUvMTUwfSAKRWZWRFMgMTAwIDAgdmFsdW"
+"U9IHtWKDQyLDMyKX0KRWZWR1MgMTAxIDAgdmFsdWU9e1YoMjMsMzIpLXZ0fQpFZlZHRCAxMDIgMCB"
+"2YWx1ZT17VigyMyw0MiktdnR9CkJ4IDQyIDMyICBJPW1kZSooKGlmKHYoMTAwKT4wICYgdigxMDEp"
+"PjAsdigxMDYpLDApKSArIChpZih2KDEwMCk8MCAmIHYoMTAyKT4wLHYoMTA0KSp2KDEwMCksMCkgK"
+"yAoa2QyMC0gZXhwKCgtdigxMDApLWtkMjIpL2tkMjMpKSkpClIxMyA0MiAzMiAxRwpDZ2QgNDIgMj"
+"MgcSA9IG1kYyAqIHggKiBpZih4PDAsMy43NTdlLTA5LCAoMy43NTdlLTA5ICsgNC41NGUtOSAqIHg"
+"gKyAxLjQ1MWUtMTEgKiB4KioyKS8oMSszLjE4MjQgKiB4ICsgMC4zNjM2MyAqIHgqKjIpKQpSMjEg"
+"MjMgNDIgMUcKUjIzIDIzIDMyIDFHCkNncyAyMyAzMiB7NC42ZS05Kk1ERSouNDM0fQpSMjQgMjMgM"
+"zIgMUcKUjQwIDEyIDQyIHtrMC9tZGV9CkNkcyA0MiAzMiBxID0gbWRjICogeCAqIGlmKHg8MCw0Lj"
+"g5ZS05LCAoNC44OWUtOSArIDMuMDE1N2UtMTAgKiB4ICsgNy42NDJlLTEzICogeCoqMikvKDErMC4"
+"xMzI1ICogeCArIDAuMDAxNzM3MyAqIHgqKjIpKQoucGFyYW0ga2QyMiA9IHsyLjY1LTAuMDAyKlRF"
+"TVB9IAoucGFyYW0ga2QyMyA9IHswLjU0MC8yLjYwNn0gICAgICAKLnBhcmFtIGtkMjAgPSB7ZXhwK"
+"C1rZDIyL2tkMjMpfQoucGFyYW0gSUxJTSA9IHs2MzAqKDEgLSAxLjJlLTMgKiBURU1QKSpHTX0gIC"
+"AgICAgCi5wYXJhbSBrNCA9IHswLjA0MDYtazAtMS4xNjdlLTQqVEVNUCs3LjUxOEUtNypURU1QKlR"
+"FTVB9IAoucGFyYW0gVkdNID0gMjAgICAgICAgICAgCi5wYXJhbSBWRkFNID0gNzAwICAgICAgICAg"
+"ICAgICAgIAoucGFyYW0gazAgPSAwLjAxMCAgICAgICAgICAgICAgICAKLnBhcmFtIGsxID0gezEvK"
+"Gs0Kih2Z20tdnQpKX0KRWsyIDEwNyAwIHZhbHVlID0gICB7KCh2KDEwMCkrTEFNMSkvKHYoMTAwKS"
+"tMQU0yKSkqSUxJTS8oKHZnbS12dCkqKHZnbS12dCkpfQpFZmIgMTA2IDAgdmFsdWUgPSB7KGsxKnY"
+"oMTAwKSp2KDEwNykqdigxMDMpKnYoMTAzKSkvKGsxKnYoMTAwKSt2KDEwNykqdigxMDMpKX0KRXJl"
+"bWFwdmdzIDEwMyAwIHZhbHVlPSB7digxMDEpKnYoMTAxKSooMC4xNDEtMC4wMjg1KnYoMTAxKSswL"
+"jAwMDExMjQyKjMwKnYoMTAxKSp2KDEwMSkpICAvKDErdigxMDEpKnYoMTAxKSooLTAuMDA1ODA0OC"
+"swLjAwMDM4ODQ0KnYoMTAxKSswLjAwMDExMjQqdigxMDEpKnYoMTAxKSkpfQpFcmVtYXB2Z2QgMTA"
+"0IDAgdmFsdWU9IHt2KDEwMikqdigxMDIpKigwLjE0MS0wLjAyODUqdigxMDIpKzAuMDAwMTEyNDIq"
+"MzAqdigxMDIpKnYoMTAyKSkgIC8oMSt2KDEwMikqdigxMDIpKigtMC4wMDU4MDQ4KzAuMDAwMzg4N"
+"DQqdigxMDIpKzAuMDAwMTEyNCp2KDEwMikqdigxMDIpKSl9ClJFazIgMTA3IDAgMUcKQ0VrMiAxMD"
+"cgMCAxZgpSRWZiIDEwNiAwIDFHCkNFZmIgMTA2IDAgMWYKUkVncyAxMDMgMCAxRwpDRWdzIDEwMyA"
+"wIDFmClJFZ2QgMTA0IDAgMUcKQ0VnZCAxMDQgMCAxZgouZW5kcwoK"
+              Show          off
+            }
+            Terminal {
+              Type          Port
+              Position      [0, -25]
+              Direction     up
+              Name          "D"
+              NetlistName   "42"
+            }
+            Terminal {
+              Type          Port
+              Position      [-25, 0]
+              Direction     left
+              Name          "G"
+              NetlistName   "221"
+            }
+            Terminal {
+              Type          Port
+              Position      [0, 25]
+              Direction     down
+              Name          "S"
+              NetlistName   "321"
+            }
+            NetlistProbe {
+              Type          "V"
+              Name          "MOSFET channel voltage"
+              Details       "D  S"
+            }
+            NetlistProbe {
+              Type          "V"
+              Name          "MOSFET gate voltage"
+              Details       "G  S"
+            }
+            NetlistProbe {
+              Type          "I"
+              Name          "MOSFET channel current"
+              Details       "D"
+            }
+          }
+          Component {
+            Type          Resistor
+            Name          "Rg"
+            Show          on
+            Position      [220, 160]
+            Direction     right
+            Flipped       off
+            LabelPosition south
+            Parameter {
+              Variable      "R"
+              Value         "Rg"
+              Show          off
+            }
+          }
+          Component {
+            Type          ConfigurableSubsystem
+            Name          "Simple Gate Driver"
+            Show          off
+            Position      [140, 160]
+            Direction     up
+            Flipped       off
+            LabelPosition north
+            Frame         [-20, -20; 20, 20]
+            SampleTime    "-1"
+            CodeGenDiscretizationMethod "2"
+            CodeGenTarget "Generic"
+            MaskDisplay   "--Icon:color(\"spice\")\n"
+"\n"
+"--Vertical line\n"
+"Icon:line({-20,-20}, {20, -20})\n"
+"--Lower oblique line\n"
+"Icon:line({-20,20}, {20, 0})\n"
+"--Lower oblique line\n"
+"Icon:line({-20,20}, {-20, 0})\n"
+"--Ground connection\n"
+"Icon:line({0,0}, {10, 20})\n"
+"\n"
+"--Icon:text(-10, -5, 'EN', 'FontSize', '8')--, 'Color', 'thermal'\n"
+"Icon:text(-12, 0, 'IN', 'FontSize', '8')--, 'Color', 'thermal'"
+            MaskDisplayLang "2"
+            MaskIconFrame off
+            MaskIconOpaque on
+            MaskIconRotates on
+            Parameter {
+              Variable      "Von"
+              Prompt        "Turn on voltage"
+              Type          FreeText
+              Value         "Vgon"
+              Show          off
+              Tunable       off
+              TabName       ""
+            }
+            Parameter {
+              Variable      "tr"
+              Prompt        "Rising time"
+              Type          FreeText
+              Value         "tr"
+              Show          off
+              Tunable       off
+              TabName       ""
+            }
+            Parameter {
+              Variable      "tf"
+              Prompt        "Falling Time"
+              Type          FreeText
+              Value         "tf"
+              Show          off
+              Tunable       off
+              TabName       ""
+            }
+            Terminal {
+              Type          Input
+              Position      [-20, 0]
+              Direction     left
+            }
+            Terminal {
+              Type          Port
+              Position      [25, 0]
+              Direction     right
+            }
+            Terminal {
+              Type          Port
+              Position      [0, 25]
+              Direction     down
+            }
+            TerminalNames { "IN", "OUT", "GND" }
+            Location      [0, 71; 403, 348]
+            ZoomFactor    1
+            SliderPosition [0, 0]
+            ShowBrowser   off
+            BrowserWidth  100
+            Configurations {
+              Name          "Simple Gate Driver"
+              Schematic {
+                Component {
+                  Type          Input
+                  Name          "IN"
+                  Show          on
+                  Position      [60, 80]
+                  Direction     right
+                  Flipped       off
+                  LabelPosition west
+                  Parameter {
+                    Variable      "Index"
+                    Value         "1"
+                    Show          on
+                  }
+                  Parameter {
+                    Variable      "Width"
+                    Value         "-1"
+                    Show          off
+                  }
+                }
+                Component {
+                  Type          Gain
+                  Name          "Gain1"
+                  Show          off
+                  Position      [200, 80]
+                  Direction     right
+                  Flipped       off
+                  LabelPosition south
+                  Parameter {
+                    Variable      "K"
+                    Value         "Von"
+                    Show          off
+                  }
+                  Parameter {
+                    Variable      "Multiplication"
+                    Value         "1"
+                    Show          off
+                  }
+                  Parameter {
+                    Variable      "OutputDataType"
+                    Value         "11"
+                    Show          off
+                  }
+                  Parameter {
+                    Variable      "DataTypeOverflowMode"
+                    Value         "1"
+                    Show          off
+                  }
+                  Parameter {
+                    Variable      "GainDataType"
+                    Value         "11"
+                    Show          off
+                  }
+                }
+                Component {
+                  Type          VoltageSource
+                  Name          "V1"
+                  Show          off
+                  Position      [260, 80]
+                  Direction     down
+                  Flipped       on
+                  LabelPosition east
+                  Parameter {
+                    Variable      "DiscretizationBehavior"
+                    Value         "2"
+                    Show          off
+                  }
+                  Parameter {
+                    Variable      "StateSpaceInlining"
+                    Value         "1"
+                    Show          off
+                  }
+                }
+                Component {
+                  Type          Port
+                  Name          "OUT"
+                  Show          on
+                  Position      [300, 40]
+                  Direction     left
+                  Flipped       off
+                  LabelPosition east
+                  Parameter {
+                    Variable      "Index"
+                    Value         "2"
+                    Show          on
+                  }
+                  Parameter {
+                    Variable      "Width"
+                    Value         "-1"
+                    Show          off
+                  }
+                }
+                Component {
+                  Type          Port
+                  Name          "GND"
+                  Show          on
+                  Position      [300, 120]
+                  Direction     right
+                  Flipped       on
+                  LabelPosition east
+                  Parameter {
+                    Variable      "Index"
+                    Value         "3"
+                    Show          on
+                  }
+                  Parameter {
+                    Variable      "Width"
+                    Value         "-1"
+                    Show          off
+                  }
+                }
+                Component {
+                  Type          RateLimiter
+                  Name          "Rate Limiter"
+                  Show          off
+                  Position      [120, 80]
+                  Direction     right
+                  Flipped       off
+                  LabelPosition south
+                  Parameter {
+                    Variable      "RisingRateLimit"
+                    Value         "1/tr"
+                    Show          off
+                  }
+                  Parameter {
+                    Variable      "FallingRateLimit"
+                    Value         "-1/tf"
+                    Show          off
+                  }
+                  Parameter {
+                    Variable      "SampleTimeMode"
+                    Value         "2"
+                    Show          off
+                  }
+                }
+                Connection {
+                  Type          Wire
+                  SrcComponent  "OUT"
+                  SrcTerminal   1
+                  Points        [260, 40]
+                  DstComponent  "V1"
+                  DstTerminal   1
+                }
+                Connection {
+                  Type          Wire
+                  SrcComponent  "V1"
+                  SrcTerminal   2
+                  Points        [260, 120]
+                  DstComponent  "GND"
+                  DstTerminal   1
+                }
+                Connection {
+                  Type          Signal
+                  SrcComponent  "IN"
+                  SrcTerminal   1
+                  DstComponent  "Rate Limiter"
+                  DstTerminal   1
+                }
+                Connection {
+                  Type          Signal
+                  SrcComponent  "Rate Limiter"
+                  SrcTerminal   2
+                  DstComponent  "Gain1"
+                  DstTerminal   1
+                }
+                Connection {
+                  Type          Signal
+                  SrcComponent  "Gain1"
+                  SrcTerminal   2
+                  DstComponent  "V1"
+                  DstTerminal   3
+                }
+              }
+            }
+            Parameter {
+              Variable      "Configuration"
+              Value         "1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Inductor
+            Name          "Lpar+"
+            Show          on
+            Position      [320, 100]
+            Direction     down
+            Flipped       off
+            LabelPosition west
+            Parameter {
+              Variable      "L"
+              Value         "Lpar"
+              Show          off
+            }
+            Parameter {
+              Variable      "i_init"
+              Value         ""
+              Show          off
+            }
+          }
+          Component {
+            Type          Inductor
+            Name          "Lpar-"
+            Show          on
+            Position      [320, 340]
+            Direction     down
+            Flipped       off
+            LabelPosition west
+            Parameter {
+              Variable      "L"
+              Value         "Lpar"
+              Show          off
+            }
+            Parameter {
+              Variable      "i_init"
+              Value         ""
+              Show          off
+            }
+          }
+          Component {
+            Type          Netlist
+            Name          "Diode Netlist"
+            Show          on
+            Position      [320, 270]
+            Direction     up
+            Flipped       off
+            LabelPosition east
+            Frame         [-10, -15; 10, 15]
+            IconDisplayCommands "local IconLib = require('PlecsIconLib')\n"
+"IconLib.diode(0, 0)"
+            IconDisplayLanguage "2"
+            IconFrame           off
+            IconOpaque          on
+            IconRotates         on
+            Parameter {
+              Variable      "Netlist"
+              Value         base64 "KiAKKiBCdWlsZCBkYXRlIE1hcmNoIDE3IDIwMjUKKi"
+"AKKiBUaGVzZSBTUElDRSBtb2RlbHMgd2VyZSBjcmVhdGVkIHRvIHNpbXVsYXRlIHRoZSBjaGFyYWN"
+"0ZXJpc3RpY3Mgb2YgYSB0eXBpY2FsCiogZGV2aWNlLiAgSG93ZXZlciwgYXMgd2l0aCBhbnkgc2lt"
+"dWxhdGlvbiBtb2RlbCwgaXQgaXMgbm90IGZlYXNpYmxlIHRvIG1vZGVsCiogZXhhY3QgZGV2aWNlI"
+"HBlcmZvcm1hbmNlIHVuZGVyIGFsbCBvcGVyYXRpbmcgY29uZGl0aW9ucy4gCiogUGxlYXNlIHJlZm"
+"VyIHRvIHRoZSBkZXZpY2UgZGF0YXNoZWV0IGZvciByYXRpbmdzIGFuZCBkZXRhaWxlZCBkZXZpY2U"
+"KKiBjaGFyYWN0ZXJpemF0aW9uLiAgSW4gYWRkaXRpb24gdG8gc2ltdWxhdGlvbiwgb3BlcmF0aW9u"
+"IG9mIHRoZXNlIGRldmljZXMKKiBzaG91bGQgYmUgdmVyaWZpZWQgYnkgaW4tY2lyY3VpdCB0ZXN0a"
+"W5nLgoqIAoqIE1pY3Jvc2VtaSByZXNlcnZlcyB0aGUgcmlnaHQgdG8gY2hhbmdlIFNQSUNFIG1vZG"
+"VscyB3aXRob3V0IG5vdGljZS4KKiAKKiBNaWNyb3NlbWkgbWFrZXMgbm8gd2FycmFudHksIHJlcHJ"
+"lc2VudGF0aW9uLCBvciBndWFyYW50ZWUgcmVnYXJkaW5nIHRoZSBpbmZvcm1hdGlvbiAKKiBjb250"
+"YWluZWQgaGVyZWluIG9yIHRoZSBzdWl0YWJpbGl0eSBvZiBpdHMgcHJvZHVjdHMgYW5kIHNlcnZpY"
+"2VzIGZvciBhbnkgcGFydGljdWxhciAKKiBwdXJwb3NlLCBub3IgZG9lcyBNaWNyb3NlbWkgYXNzdW"
+"1lIGFueSBsaWFiaWxpdHkgd2hhdHNvZXZlciBhcmlzaW5nIG91dCBvZiB0aGUgCiogYXBwbGljYXR"
+"pb24gb3IgdXNlIG9mIGFueSBwcm9kdWN0IG9yIGNpcmN1aXQuIFRoZSBwcm9kdWN0cyBzb2xkIGhl"
+"cmV1bmRlciBhbmQgYW55IAoqIG90aGVyIHByb2R1Y3RzIHNvbGQgYnkgTWljcm9zZW1pIGhhdmUgY"
+"mVlbiBzdWJqZWN0IHRvIGxpbWl0ZWQgdGVzdGluZyBhbmQgc2hvdWxkIAoqIG5vdCBiZSB1c2VkIG"
+"luIGNvbmp1bmN0aW9uIHdpdGggbWlzc2lvbi1jcml0aWNhbCBlcXVpcG1lbnQgb3IgYXBwbGljYXR"
+"pb25zLgoqIEFueSBwZXJmb3JtYW5jZSBzcGVjaWZpY2F0aW9ucyBhcmUgYmVsaWV2ZWQgdG8gYmUg"
+"cmVsaWFibGUgYnV0IGFyZSBub3QgdmVyaWZpZWQsIAoqIGFuZCBCdXllciBtdXN0IGNvbmR1Y3QgY"
+"W5kIGNvbXBsZXRlIGFsbCBwZXJmb3JtYW5jZSBhbmQgb3RoZXIgdGVzdGluZyBvZiB0aGUgcHJvZH"
+"VjdHMsIAoqIGFsb25lIGFuZCB0b2dldGhlciB3aXRoLCBvciBpbnN0YWxsZWQgaW4sIGFueSBlbmQ"
+"tcHJvZHVjdHMuIAoqIAoqIEJ1eWVyIHNoYWxsIG5vdCByZWx5IG9uIGFueSBkYXRhIGFuZCBwZXJm"
+"b3JtYW5jZSBzcGVjaWZpY2F0aW9ucyBvciBwYXJhbWV0ZXJzIAoqIHByb3ZpZGVkIGJ5IE1pY3Jvc"
+"2VtaS4gSXQgaXMgdGhlIEJ1eWVyJ3MgcmVzcG9uc2liaWxpdHkgdG8gaW5kZXBlbmRlbnRseSBkZX"
+"Rlcm1pbmUgCiogc3VpdGFiaWxpdHkgb2YgYW55IHByb2R1Y3RzIGFuZCB0byB0ZXN0IGFuZCB2ZXJ"
+"pZnkgdGhlIHNhbWUuIFRoZSBpbmZvcm1hdGlvbiAKKiBwcm92aWRlZCBieSBNaWNyb3NlbWkgaGVy"
+"ZXVuZGVyIGlzIHByb3ZpZGVkIO+/vWFzIGlzLCB3aGVyZSBpc++/vSBhbmQgd2l0aCBhbGwgZmF1b"
+"HRzLAoqIGFuZCB0aGUgZW50aXJlIHJpc2sgYXNzb2NpYXRlZCB3aXRoIHN1Y2ggaW5mb3JtYXRpb2"
+"4gaXMgZW50aXJlbHkgd2l0aCB0aGUgQnV5ZXIuIAoqIAoqIE1pY3Jvc2VtaSBkb2VzIG5vdCBncmF"
+"udCwgZXhwbGljaXRseSBvciBpbXBsaWNpdGx5LCB0byBhbnkgcGFydHkgYW55IHBhdGVudCByaWdo"
+"dHMsCiogbGljZW5zZXMsIG9yIGFueSBvdGhlciBJUCByaWdodHMsIHdoZXRoZXIgd2l0aCByZWdhc"
+"mQgdG8gc3VjaCBpbmZvcm1hdGlvbiBpdHNlbGYgb3IgCiogYW55dGhpbmcgZGVzY3JpYmVkIGJ5IH"
+"N1Y2ggaW5mb3JtYXRpb24uIEluZm9ybWF0aW9uIHByb3ZpZGVkIGluIHRoaXMgZG9jdW1lbnQgaXM"
+"gCiogcHJvcHJpZXRhcnkgdG8gTWljcm9zZW1pLCBhbmQgTWljcm9zZW1pIHJlc2VydmVzIHRoZSBy"
+"aWdodCB0byBtYWtlIGFueSBjaGFuZ2VzIHRvIAoqIHRoZSBpbmZvcm1hdGlvbiBpbiB0aGlzIGRvY"
+"3VtZW50IG9yIHRvIGFueSBwcm9kdWN0cyBhbmQgc2VydmljZXMgYXQgYW55IHRpbWUgd2l0aG91dC"
+"Bub3RpY2UuCiogCioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKgoqIAoqIE1vZGVscyB"
+"3aXRoIGEgIl8xIiBzdWZmaXggYXJlIG9wdGltaXplZCBmb3Igc3BlZWQuIFRoZXJtYWwgY2FsY3Vs"
+"YXRpb25zIGFyZSBjb25zdGFudHMuCiogTW9kZWxzIHdpdGggYSAiXzIiIHN1ZmZpeCBpbmNsdWRlI"
+"HRoZXJtYWwgY2FsY3VsYXRpb25zIGFzIHZhcmlhYmxlcy4KKiBQYWNrYWdlIGluZHVjdGFuY2Ugb2"
+"4gVE8tMjQ3IGFuZCBUTy0yMjAgaXMgbWVhc3VyZWQgZnJvbSB0aGUgc291cmNlIGxlYWQgdG8gdGh"
+"lIGJhY2sgbWV0YWwuIAoqIFRoZSBzb3VyY2UgbGVhZCBpcyBtZWFzdXJlZWQgMS80IGZyb20gdGhl"
+"IHBhY2thZ2UuIAoqIFBhY2thZ2UgaW5kdWN0YW5jZSBvbiBUTy0yNjggaXMgbWVhc3VyZWQgZnJvb"
+"SBzb3VyY2UgbGVhZCBwYWQgdG8gYmFjayBtZXRhbC4KKiBUTy0yNjggYm9uZHMgYmFjayBtZXRhbC"
+"B0byBsZWFkLiBJZiBpbmR1Y3RhbmNlIGlzIG9mIGNvbmNlcm4gdXNlIHRoZSBiYWNrIG1ldGFsIGN"
+"vbm5lY3Rpb24uCiogCiogTW9kZWxzIGluIHRoaXMgZmlsZToKKiAKKiBNU0MwMTBTREEwNzBEX0wx"
+"ICAxMEEgNzAwViBTaUMgTmV4dEdlbiBTQkRpb2RlLCBkaWUKKiBNU0MwMTBTREEwNzBCX0wxICAxM"
+"EEgNzAwViBTaUMgTmV4dEdlbiBTQkRpb2RlLCBUTy0yNDcKKiBNU0MwMTBTREEwNzBLX0wxICAxME"
+"EgNzAwViBTaUMgTmV4dEdlbiBTQkRpb2RlLCBUTy0yMjAKKiBNU0MwMzBTREEwNzBEX0wxICAzMEE"
+"gNzAwViBTaUMgTmV4dEdlbiBTQkRpb2RlLCBkaWUKKiBNU0MwMzBTREEwNzBCX0wxICAzMEEgNzAw"
+"ViBTaUMgTmV4dEdlbiBTQkRpb2RlLCBUTy0yNDcKKiBNU0MwMzBTREEwNzBLX0wxICAzMEEgNzAwV"
+"iBTaUMgTmV4dEdlbiBTQkRpb2RlLCBUTy0yMjAKKiBNU0MwMzBTREEwNzBTX0wxICAzMEEgNzAwVi"
+"BTaUMgTmV4dEdlbiBTQkRpb2RlLCBUTy0yNjgKKiBNU0MyWDMwU0RBMDcwSl9MMSAgMzBBIDcwMFY"
+"gU2lDIE5leHRHZW4gU0JEaW9kZSwgU09ULTIyNwoqIE1TQzJYMzFTREEwNzBKX0wxICAzMEEgNzAw"
+"ViBTaUMgTmV4dEdlbiBTQkRpb2RlLCBTT1QtMjI3CiogTVNDMDUwU0RBMDcwRF9MMSAgNTBBIDcwM"
+"FYgU2lDIE5leHRHZW4gU0JEaW9kZSwgZGllCiogTVNDMDUwU0RBMDcwQl9MMSAgNTBBIDcwMFYgU2"
+"lDIE5leHRHZW4gU0JEaW9kZSwgVE8tMjQ3CiogTVNDMDUwU0RBMDcwU19MMSAgNTBBIDcwMFYgU2l"
+"DIE5leHRHZW4gU0JEaW9kZSwgVE8tMjY4CiogTVNDMlg1MFNEQTA3MEpfTDEgIDUwQSA3MDBWIFNp"
+"QyBOZXh0R2VuIFNCRGlvZGUsIFNPVC0yMjcKKiBNU0MyWDUxU0RBMDcwSl9MMSAgNTBBIDcwMFYgU"
+"2lDIE5leHRHZW4gU0JEaW9kZSwgU09ULTIyNwoqIE1TQzJYMTAwU0RBMDcwSl9MMSAgMTAwQSA3MD"
+"BWIFNpQyBOZXh0R2VuIFNCRGlvZGUsIFNPVC0yMjcKKiBNU0MyWDEwMVNEQTA3MEpfTDEgIDEwMEE"
+"gNzAwViBTaUMgTmV4dEdlbiBTQkRpb2RlLCBTT1QtMjI3CiogCioqKioqKioqKioqKioqKioqKioq"
+"KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqK"
+"ioKKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKi"
+"oqKioqKioqKioqKioqKioqKioqKioqKgoqIE1TQzAxMFNEQTA3MERfTDEsIDEwQSwgNzAwViBTaUM"
+"gTmV4dEdlbiBTQkRpb2RlLCBkaWUKKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq"
+"KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKgoqKioqKioqKioqKioqK"
+"ioqKioqKiogQSAgSyAgKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKi"
+"oqKioqKioqCgoKKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio"
+"qKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKgoqKioqKioqKioqKioqKioqKioqKioqKioq"
+"KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqCiogT"
+"VNDMlgxMDBTREEwNzBKX0wxLCAxMDBBLCA3MDBWIFNpQyBOZXh0R2VuIFNCRGlvZGUsIFNPVC0yMj"
+"cKKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio"
+"qKioqKioqKioqKioqKioqKioqKioqKgoqKioqKioqKioqKioqKioqKioqKiogQSAgSyAgKioqKioq"
+"KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqCi5zdWJja3QgTVNDM"
+"lgxMDBTREEwNzBKX0wxIDEwIDIwIFBBUkFNUzogVEVNUD0yNwoqI0FTU09DIENhdGVnb3J5PURpb2"
+"RlIFN5bWJvbD1kaW9kZV9zaWMKKiBNaXNjLiBwYXJhbWV0ZXJzIGFuZCB1dGlsaXR5IGZ1bmN0aW9"
+"ucwouUEFSQU0gVE5PTUsgPSAyOTguMTUKLlBBUkFNIEJXX1JITyA9IDIuNjU0OGUtNgouUEFSQU0g"
+"QldfVEMgPSAwLjAwMzgKLlBBUkFNIEJXX1RSRUYgPSAyOTMuMTUgCi5QQVJBTSBBQV8gPSAwLjIxN"
+"AouUEFSQU0gRFNfID0gMC4yMzYKLlBBUkFNIEJXX0RJQSA9IDE1Ci5QQVJBTSBCV19MRU4gPSAwLj"
+"M3NQouUEFSQU0gQldfUVRZID0gOAouUEFSQU0gQldfTCA9IDAuMjM2bgouRlVOQyBkZWdrKCkgeyB"
+"0ZW1wICsgMjczLjE1IH0KLkZVTkMgZlJidygpIHsgZlJid1RyZWYoKSooMSArIEJXX1RDKihkZWdr"
+"KCktQldfVFJFRikpIH0KLkZVTkMgZlJid1RyZWYoKSB7KEJXX1JITyAqIEJXX0xFTiAqIDIuNTQgL"
+"yAocGkgKiAoQldfRElBICogMi41NGUtMyAvIDIpKioyICkpIC8gQldfUVRZfQpWMTAgMTAgMTEgMA"
+"pMMTEgMTEgMTIge0JXX0x9ClIxMSAxMSAxMiAxCkUxMiAxMiAxMyB2YWx1ZT17SShWMTApKmZSYnc"
+"oKX0KWEQxIDEzIDIwIE1TQ1NJQ0pCUzcwMFZ0IFBBUkFNUzogQUE9e0FBX30gRFM9e0RTX30gVEVN"
+"UD17VEVNUH0gCi5lbmRzIE1TQzJYMTAwU0RBMDcwSl9MMSAgCgoqLS0tLS0tLS0tLS0tLS0tIEVuZ"
+"CBvZiBtYWluIHN1YmNpcmN1aXQgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQoqLS0tLS0tLS0tLS0tLS"
+"0tIFJlZmVyZW5jZXMgYXJlIGFwcGVuZGVkIGJlbG93IC0tLS0tLS0tLS0tLS0tLQoKLlNVQkNLVCB"
+"NU0NTSUNKQlM3MDBWdCAxMSAyMSBQQVJBTVM6IEFBPTEgRFM9MSBURU1QPXRlbXAKUjE0IDIxIDEx"
+"IDFlMTIKLnBhcmFtIFJTID0gKDAuMDA5OSAqIEFBIC8gMC4xMTUpCkQxIDExIDIxIE9iczcwMAoub"
+"W9kZWwgT2JzNzAwIEQoSXM9LjFwIFJzPXtyc30gVFJTMT0wLjAwMTUgVFJTMj0yLjRlLTUgTj0xLj"
+"EgQ2pvPTJwIE09LjMgRUc9MS4xNSBUX0FCUz17dGVtcH0pClYxMyAyMSAyMiAwCkMxNCAyMiAxMSA"
+"xZS0xMgpGZHMgMjEgMTEgVkFMVUUgPSB7aShWMTMpKjMuMWUzKmFhLzAuMTE1KmlmKHYoMjEsMTEp"
+"PDAsIDEsIG1heCggKDEvKDErLjQ1KnYoMjEsMTEpKiowLjU4KSksMC4wODMpKX0KLkVORFMKCg=="
+              Show          off
+            }
+            Terminal {
+              Type          Port
+              Position      [0, 20]
+              Direction     down
+              Name          "A"
+              NetlistName   "10"
+            }
+            Terminal {
+              Type          Port
+              Position      [0, -20]
+              Direction     up
+              Name          "K"
+              NetlistName   "20"
+            }
+            NetlistProbe {
+              Type          "V"
+              Name          "Diode voltage"
+              Details       "A  K"
+            }
+            NetlistProbe {
+              Type          "I"
+              Name          "Diode current"
+              Details       "A"
+            }
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "OUT"
+            SrcTerminal   1
+            Points        [320, 220]
+            Branch {
+              DstComponent  "MOSFET Netlist"
+              DstTerminal   3
+            }
+            Branch {
+              DstComponent  "Diode Netlist"
+              DstTerminal   2
+            }
+            Branch {
+              Points        [140, 220]
+              DstComponent  "Simple Gate Driver"
+              DstTerminal   3
+            }
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "DC+"
+            SrcTerminal   1
+            DstComponent  "Lpar+"
+            DstTerminal   2
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "DC-"
+            SrcTerminal   1
+            DstComponent  "Lpar-"
+            DstTerminal   1
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "Lpar-"
+            SrcTerminal   2
+            DstComponent  "Diode Netlist"
+            DstTerminal   1
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "Simple Gate Driver"
+            SrcTerminal   2
+            DstComponent  "Rg"
+            DstTerminal   2
+          }
+          Connection {
+            Type          Signal
+            SrcComponent  "SW"
+            SrcTerminal   1
+            DstComponent  "Simple Gate Driver"
+            DstTerminal   1
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "Lpar+"
+            SrcTerminal   1
+            DstComponent  "MOSFET Netlist"
+            DstTerminal   1
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "Rg"
+            SrcTerminal   1
+            DstComponent  "MOSFET Netlist"
+            DstTerminal   2
+          }
+        }
+      }
+      Parameter {
+        Variable      "Configuration"
+        Value         "2"
+        Show          on
+      }
+      MaskProbe {
+        Name          "MOSFET channel voltage"
+        Probe {
+          Component     "MOSFET"
+          Path          "PLECS"
+          Signals       {"Device voltage"}
+        }
+        Probe {
+          Component     "MOSFET Netlist"
+          Path          "SPICE"
+          Signals       {"MOSFET channel voltage"}
+        }
+      }
+      MaskProbe {
+        Name          "MOSFET channel current"
+        Probe {
+          Component     "MOSFET"
+          Path          "PLECS"
+          Signals       {"Device current"}
+        }
+        Probe {
+          Component     "MOSFET Netlist"
+          Path          "SPICE"
+          Signals       {"MOSFET channel current"}
+        }
+      }
+      MaskProbe {
+        Name          "MOSFET gate voltage"
+        Probe {
+          Component     "MOSFET"
+          Path          "PLECS"
+          Signals       {"Device gate input"}
+        }
+        Probe {
+          Component     "MOSFET Netlist"
+          Path          "SPICE"
+          Signals       {"MOSFET gate voltage"}
+        }
+      }
+      MaskProbe {
+        Name          "Diode voltage"
+        Probe {
+          Component     "D"
+          Path          "PLECS"
+          Signals       {"Diode voltage"}
+        }
+        Probe {
+          Component     "Diode Netlist"
+          Path          "SPICE"
+          Signals       {"Diode voltage"}
+        }
+      }
+      MaskProbe {
+        Name          "Diode current"
+        Probe {
+          Component     "D"
+          Path          "PLECS"
+          Signals       {"Diode current"}
+        }
+        Probe {
+          Component     "Diode Netlist"
+          Path          "SPICE"
+          Signals       {"Diode current"}
+        }
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc"
+      SrcTerminal   2
+      Points        [120, 240; 220, 240]
+      Branch {
+        Points        [360, 240]
+        Branch {
+          Points        [460, 240]
+          Branch {
+            DstComponent  "Ground"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "R1"
+            DstTerminal   2
+          }
+        }
+        Branch {
+          DstComponent  "C1"
+          DstTerminal   2
+        }
+      }
+      Branch {
+        DstComponent  "Configurable Power Stage"
+        DstTerminal   2
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Configurable Power Stage"
+      SrcTerminal   1
+      DstComponent  "L1"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "L1"
+      SrcTerminal   2
+      Points        [360, 140]
+      Branch {
+        Points        [460, 140]
+        DstComponent  "R1"
+        DstTerminal   1
+      }
+      Branch {
+        DstComponent  "C1"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Out&L"
+      SrcTerminal   1
+      DstComponent  "Demux"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux"
+      SrcTerminal   3
+      DstComponent  "Out&LScope"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Sum"
+      SrcTerminal   1
+      DstComponent  "Voltage\nController"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Vout"
+      SrcTerminal   1
+      Points        [240, 345]
+      DstComponent  "Sum"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "IL"
+      SrcTerminal   1
+      Points        [380, 390; 380, 325]
+      DstComponent  "Peak Current\nController"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From"
+      SrcTerminal   1
+      DstComponent  "Configurable Power Stage"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Vref"
+      SrcTerminal   1
+      DstComponent  "LPF"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Voltage\nController"
+      SrcTerminal   2
+      DstComponent  "Peak Current\nController"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc"
+      SrcTerminal   1
+      Points        [120, 40; 220, 40]
+      DstComponent  "Configurable Power Stage"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "MOSFET"
+      SrcTerminal   1
+      DstComponent  "Demux1"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux1"
+      SrcTerminal   2
+      DstComponent  "MOSFETScope"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux1"
+      SrcTerminal   3
+      DstComponent  "MOSFETScope"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux1"
+      SrcTerminal   4
+      DstComponent  "MOSFETScope"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Diode"
+      SrcTerminal   1
+      DstComponent  "Demux2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux2"
+      SrcTerminal   2
+      DstComponent  "DiodeScope"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux2"
+      SrcTerminal   3
+      DstComponent  "DiodeScope"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Peak Current\nController"
+      SrcTerminal   3
+      DstComponent  "Goto"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux"
+      SrcTerminal   2
+      DstComponent  "Out&LScope"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "LPF"
+      SrcTerminal   2
+      DstComponent  "Sum"
+      DstTerminal   2
+    }
+  }
+}
+DemoSignature "ufW1okf9DTf0nXSyDdkmJ8F0RJ+rqIb8tNboM4Qy5zc="

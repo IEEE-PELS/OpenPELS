@@ -1,0 +1,98 @@
+* ngspice deck generated from /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/02_DC_DC_Converters/04_SwitchedCap/SCC_Ladder_2to1_openloop/SCC_Ladder_2to1_openloop.asc
+* Hybrid mode: real power-stage translation with targeted behavioral control/timing replacements.
+.param pi={3.141592653589793}
+.param ng_lser={1u}
+.options rshunt=1e12 cshunt=1e-10 method=gear maxord=2 reltol=5e-3 abstol=1e-9 vntol=1e-4 trtol=10 itl4=200
+* /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/02_DC_DC_Converters/04_SwitchedCap/SCC_Ladder_2to1_openloop/SCC_Ladder_2to1_openloop.asc
+V1 in 0 10
+RC1_rser sw2 NRSER_C1 3m
+C1 NRSER_C1 0 22u
+R1 sw2 0 20
+XX2 sw1 G2 sw2 inmos params: esl={fetesl} rsnb={1k} csnb={10p} ron={fetron}
+XX3 sw2 G3 sw3 inmos params: esl={fetesl} rsnb={1k} csnb={10p} ron={fetron}
+XX1 in G1 sw1 inmos params: esl={fetesl} rsnb={1k} csnb={10p} ron={fetron}
+XX4 sw3 G4 0 inmos params: esl={fetesl} rsnb={1k} csnb={10p} ron={fetron}
+RCfly1_rser sw1 NRSER_Cfly1 5m
+Cfly1 NRSER_Cfly1 sw3 2.2u
+XX5 N003 G1 sw1 igd
+XX6 N004 G2 sw2 igd
+XX7 N002 N004 N003 deadtime params: dt={10n}
+XX8 N001 N002 vco
+XX9 N001 const params: K={50k}
+XX10 N003 G3 sw3 igd
+XX11 N004 G4 0 igd
+.tran 1u 1m 0.8m
+* .options solver="norm" requires newer LTspice; omitted for LTspice 17
+.options method="gear"
+.param fetron={100m}
+.param fetesl={0.5n}
+.save V(sw1) V(sw3) V(out) I(Cfly1)
+
+* PowerSim subcircuit definitions
+
+.subckt const K
+V1 K 0 {K}
+.param K={1}
+.ends const
+
+.subckt deadtime in l h
+* ngspice hybrid replacement for complementary deadtime driver; timing deadtime is ignored for power-match verification
+BDEAD_h h 0 V=u(V(in)-0.5)
+BDEAD_l l 0 V=u(0.5-V(in))
+.param dt=10n
+.ends deadtime
+
+.subckt vco freq clk
+* ngspice hybrid replacement for LTspice VCO clock helper
+BVCO clk 0 V=u((time*V(freq)-floor(time*V(freq)))-0.5)
+.ends vco
+
+.subckt igd in g s
+B1 g s V=((V(IN)>0.5) ? (1) : (0))
+.ends igd
+
+.subckt inmos D G S
+S1 S N001 G S SW_iNMOS
+R1 D N003 {rsnb}
+C1 N003 S {csnb}
+L1 D N001 {esl}
+* ngspice hybrid profile replacement: softened iNMOS body diode
+RBD D NBD 5
+D1 S NBD myD
+CBD S D 50p
+* ngspice omitted: L2 D N002 {esl}
+.MODEL SW_iNMOS SW (VT=0.5 RON={ron} ROFF=100Meg)
+.model myD D(IS=1e-12 RS=100m N=1 CJO=1p TT=1n BV=100 IBV=1m)
+.param ron={10m}
+.param esl={1p}
+.param rsnb={1k}
+.param csnb={10p}
+.ends inmos
+
+.model D D
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* ngspice omitted: .backanno
+
+* Hybrid diagnostics:
+* Unsupported/commented LTspice constructs:
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* - .backanno
+* Hybrid substitutions:
+* - deadtime: behavioral subcircuit replacement
+* - vco: behavioral subcircuit replacement
+* Power-stage alterations:
+* - C1: LTspice Rser expanded into an explicit series resistor
+* - Cfly1: LTspice Rser expanded into an explicit series resistor
+* - iNMOS: body diode softened with finite series resistance and capacitance
+* - iNMOS: LTspice-only parasitic L2 branch omitted
+* - myD: LTspice diode model parameters normalized for ngspice
+
+.control
+set filetype=ascii
+run
+write SCC_Ladder_2to1_openloop_ngspice.raw
+quit
+.endc
+.end

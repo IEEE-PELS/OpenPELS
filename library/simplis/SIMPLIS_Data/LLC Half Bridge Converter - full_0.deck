@@ -1,0 +1,803 @@
+* C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\LLC Half Bridge Converter - full.sxsch
+.PRINT  ALL
+.options PSP_NPT=20001 POP_ITRMAX=50 POP_USE_TRAN_SNAPSHOT POP_OUTPUT_CYCLES=3 NEW_ANALYSIS
+.POP  TRIG_GATE=X1.!D_CYCLE  TRIG_COND=0_TO_1  MAX_PERIOD=15u  CONVERGENCE=1p  CYCLES_BEFORE_LAUNCH=10
+C1 40 37 12n
+C2 37 36 4.7n
+C5 39 36 47n
+X$Co 19 0 MULTI_LEVEL_CAP_QTY$1
+X$CR 22 0 MULTI_LEVEL_CAP_QTY$2
+CSS 32 0 100n
+X$D1 27 19 DIODE_SPICE_V3$3
+X$D2 18 19 DIODE_SPICE_V3$4
+X$I1 19 0 ONE_PULSE_SOURCE_I$5
+V$IPROBE1 15 20 0.0
+.PRINT I(V$IPROBE1)
+.GRAPH IPROBE1#P axisType="grid" axisName="IPri" persistence=1 graphName="Primary"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true curveLabel=Im GUID="1c42750f-ca7a-4986-8afa-8a3d9ecc06b2"
++ disabled=false 
+V$IPROBE2 15 16 0.0
+.PRINT I(V$IPROBE2)
+.GRAPH IPROBE2#P axisType="grid" axisName="IPri" persistence=1 graphName="Primary"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true curveLabel=Ip GUID="a4cf5b29-ba89-4ad3-a04b-ed781f6dfb95"
++ disabled=false 
+V$IPROBE3 12 13 0.0
+.PRINT I(V$IPROBE3)
+.GRAPH IPROBE3#P axisType="grid" axisName="IPri" persistence=1 graphName="Primary"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true curveLabel=Ir GUID="51797a42-3689-48f8-87a7-9cab70307608"
++ disabled=false 
+V$IPROBE4 12 21 0.0
+.PRINT I(V$IPROBE4)
+.GRAPH IPROBE4#P axisType="grid" axisName="ISW" persistence=1 graphName="Primary"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true curveLabel=IDQ2 GUID="c5aa2a12-bdfd-4df6-b194-1bbe570b63a0"
++ disabled=false 
+V$IPROBE5 8 9 0.0
+.PRINT I(V$IPROBE5)
+.GRAPH IPROBE5#P axisType="grid" axisName="ISW" persistence=1 graphName="Primary"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true curveLabel=IDQ1 GUID="fbe0d2c2-5f76-4df7-bee9-a3f4d1c61444"
++ disabled=false 
+V$IPROBE6 17 18 0.0
+.PRINT I(V$IPROBE6)
+.GRAPH IPROBE6#P axisType="grid" axisName="xformer" persistence=1 graphName="Secondary"
++ curveLabel="Is1" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="7706bdbb-48fd-4652-9c61-1d8cb6aeded3"
++ disabled=false userid=IPROBE6. MeasureSpec="Maximum|0|0|0|0!Mean|0|0|0|0"
+.post_process probe_measure IPROBE6. Maximum|0|0|0|0!Mean|0|0|0|0
+V$IPROBE7 26 27 0.0
+.PRINT I(V$IPROBE7)
+.GRAPH IPROBE7#P axisType="grid" axisName="xformer" persistence=1 graphName="Secondary"
++ curveLabel="Is2" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="b3703ae9-8651-45d5-883d-ef31ada82df2"
++ disabled=false userid=IPROBE7. MeasureSpec="Maximum|0|0|0|1!Mean|0|0|0|1"
+.post_process probe_measure IPROBE7. Maximum|0|0|0|1!Mean|0|0|0|1
+LP 20 22 0.000998
+LR 13 14 0.000234
+.GRAPH "power(Vec('30'),RSS#P,0)+power(Vec('32'),RSS#N,0)" curveLabel="Power(RSS)"
++ nowarn=true disabled=false GUID="6b32dcc5-5771-4662-8fe7-11992526c604" userid=Probe1.
++ MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe1. Mean|0|0|0|1
+.PRINT I(RSS#P) V(30) I(RSS#N) V(32)
+.GRAPH "power(Vec('19'),R3#P,0)" axisType="auto" persistence=-1 curveLabel="Power(R3)"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="9c8bcd07-99d7-481a-b0d5-d7ce8acd011a"
++ userid=Probe10. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe10. Mean|0|0|0|1
+.PRINT I(R3#P) V(19)
+.GRAPH "power(Vec('7'),V4#P,0)" axisType="auto" persistence=-1 curveLabel="Power(V4)"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="9985e144-69c5-4bd3-ad13-cc61f185e4c9"
++ userid=Probe11. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe11. Mean|0|0|0|1
+.PRINT I(V4#P) V(7)
+.PRINT V(38)
+.GRAPH :38 axisType="digital" persistence=-1 graphName="Secondary" curveLabel="Frequency"
++ analysis="pop" xLog="auto" yLog="auto"  nowarn=true GUID="20658897-89a2-4a5f-ad7e-9a2e7a43ea1d"
++ disabled=false PROBEREF=Probe12 userid=Probe12. MeasureSpec="Frequency|0|0|0|1"
+.post_process probe_measure Probe12. Frequency|0|0|0|1 
+.GRAPH "power(Vec('18'),D2#P,0)+power(Vec('19'),D2#N,0)" axisType="auto" persistence=-1
++ curveLabel="Power(D2)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false
++ GUID="28918893-9611-4651-88a1-6b737ccbdede" userid=Probe13. MeasureSpec= Mean|0|0|0|1
++ 
+.post_process probe_measure Probe13. Mean|0|0|0|1
+.PRINT I(X$D2#P) V(18) I(X$D2#N) V(19)
+.GRAPH "power(Vec('27'),D1#P,0)+power(Vec('19'),D1#N,0)" axisType="auto" persistence=-1
++ curveLabel="Power(D1)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false
++ GUID="b0da29c7-9664-4f00-b5f5-f6f3b4f3d11a" userid=Probe14. MeasureSpec= Mean|0|0|0|1
++ 
+.post_process probe_measure Probe14. Mean|0|0|0|1
+.PRINT I(X$D1#P) V(27) I(X$D1#N) V(19)
+.GRAPH "power(Vec('9'),Q1#D,0)+power(Vec('11'),Q1#G,0)+power(Vec('12'),Q1#S,0)" axisType="auto"
++ persistence=-1 curveLabel="Power(Q1)" analysis="tran|pop" xLog="auto" yLog="lin"
++  nowarn=true disabled=false GUID="0ea3691f-4db4-46da-9ed3-85aeafd6defa" userid=Probe15.
++ MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe15. Mean|0|0|0|1
+.PRINT I(X$Q1#D) V(9) I(X$Q1#G) V(11) I(X$Q1#S) V(12)
+.GRAPH "power(Vec('21'),Q2#D,0)+power(Vec('25'),Q2#G,0)" axisType="auto" persistence=-1
++ curveLabel="Power(Q2)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false
++ GUID="dde0ea9b-8d45-48b2-abd4-ede86daf6300" userid=Probe16. MeasureSpec= Mean|0|0|0|1
++ 
+.post_process probe_measure Probe16. Mean|0|0|0|1
+.PRINT I(X$Q2#D) V(21) I(X$Q2#G) V(25)
+.GRAPH "power(Vec('19'),Co#P,0)" axisType="auto" persistence=-1 graphName="Power"
++ curveLabel="Power(Co)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false
++ GUID="16f9e122-6914-448b-a15d-500a4d2c1252" userid=Probe17. MeasureSpec= Mean|0|0|0|1
++ 
+.post_process probe_measure Probe17. Mean|0|0|0|1
+.PRINT I(X$Co#P) V(19)
+.GRAPH "power(Vec('22'),CR#P,0)" axisType="auto" persistence=-1 graphName="Power"
++ curveLabel="Power(CR)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false
++ GUID="01e77b0a-51f2-41a2-9b12-fbf41c4eaf07" userid=Probe18. MeasureSpec= Mean|0|0|0|1
++ 
+.post_process probe_measure Probe18. Mean|0|0|0|1
+.PRINT I(X$CR#P) V(22)
+.PRINT V(28)
+.PRINT V(29)
+.GRAPH "db(:28/:29)" GUID="c412b584-f6d8-4479-a3be-35d9595901ed" Curvelabel="Compensator
++ Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20
++ persistence=0 colourname=Probe19_bode_color    axisname=bodemag order=1    
+.GRAPH "ph(:28/:29)" Curvelabel="Compensator Phase" nowarn=true yunit="degrees" complete=True
++ analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe19_bode_color
++   axistype=grid axisname=bodephase order=0    
+E$Probe2$TP_DIFFPRB 41 0 11 12 1 
+.PRINT V(41)
+.graph :41 axisType="digital" persistence=0 graphName="Primary" curveLabel="VGSQ1"
++ analysis="tran|pop" xLog="auto" yLog="lin" yUnit="V"  nowarn=true GUID="a19672f2-87ee-4517-a708-3095d218cb1a"
++ disabled=false 
+.GRAPH "power(Vec('14'),RPrimary#P,0)+power(Vec('15'),RPrimary#N,0)" axisType="auto"
++ persistence=-1 curveLabel="Power(RPri)" analysis="tran|pop" xLog="auto" yLog="lin"
++  nowarn=true disabled=false GUID="e0145bc6-9cd7-4b44-bde8-3a82c2ad4b0e" userid=Probe20.
++ MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe20. Mean|0|0|0|1
+.PRINT I(RPrimary#P) V(14) I(RPrimary#N) V(15)
+.GRAPH "power(Vec('23'),RSecondary#P,0)" axisType="auto" persistence=-1 curveLabel="Power(RSec)"
++ analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false GUID="08fc21dd-e542-4e94-b734-38837f1c32be"
++ userid=Probe21. MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe21. Mean|0|0|0|1
+.PRINT I(RSecondary#P) V(23)
+.GRAPH "power(Vec('7'),R11#P,0)+power(Vec('8'),R11#N,0)" axisType="auto" persistence=-1
++ curveLabel="Power(R11)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true disabled=false
++ GUID="e3ed25e9-01ae-4e29-abe5-e903504e128f" userid=Probe22. MeasureSpec= Mean|0|0|0|1
++ 
+.post_process probe_measure Probe22. Mean|0|0|0|1
+.PRINT I(R11#P) V(7) I(R11#N) V(8)
+.GRAPH "power(Vec('30'),R5#P,0)+power(Vec('33'),R5#N,0)" curveLabel="Power(R5)" nowarn=true
++ disabled=false GUID="a965e730-9f95-4233-b5bf-cd0a113e6c6c" userid=Probe23. MeasureSpec=
++ Mean|0|0|0|1 
+.post_process probe_measure Probe23. Mean|0|0|0|1
+.PRINT I(R5#P) V(30) I(R5#N) V(33)
+.GRAPH "power(Vec('36'),U10#CATHODE,0)+power(Vec('37'),U10#REFIN,0)" curveLabel="Power(U10)"
++ nowarn=true disabled=false GUID="44c0361e-8628-4914-a839-c7a662f96568" userid=Probe24.
++ MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe24. Mean|0|0|0|1
+.PRINT I(X$U10#CATHODE) V(36) I(X$U10#REFIN) V(37)
+.GRAPH "power(Vec('37'),R10#P,0)+power(Vec('39'),R10#N,0)" curveLabel="Power(R10)"
++ nowarn=true disabled=false GUID="411e3283-6034-4775-a456-bb7481810cfc" userid=Probe25.
++ MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe25. Mean|0|0|0|1
+.PRINT I(R10#P) V(37) I(R10#N) V(39)
+.GRAPH "power(Vec('29'),R9#P,0)+power(Vec('35'),R9#N,0)" curveLabel="Power(R9)" nowarn=true
++ disabled=false GUID="329ce2a9-19b8-4994-93e1-5948841cd06c" userid=Probe26. MeasureSpec=
++ Mean|0|0|0|1 
+.post_process probe_measure Probe26. Mean|0|0|0|1
+.PRINT I(R9#P) V(29) I(R9#N) V(35)
+.GRAPH "power(Vec('29'),R4#P,0)+power(Vec('36'),R4#N,0)" curveLabel="Power(R4)" nowarn=true
++ disabled=false GUID="52bfb115-40eb-4146-86d3-e22fbefd6a35" userid=Probe27. MeasureSpec=
++ Mean|0|0|0|1 
+.post_process probe_measure Probe27. Mean|0|0|0|1
+.PRINT I(R4#P) V(29) I(R4#N) V(36)
+.GRAPH "power(Vec('29'),R6#P,0)+power(Vec('40'),R6#N,0)" curveLabel="Power(R6)" nowarn=true
++ disabled=false GUID="185a69dc-b0ce-4afa-a8fd-4b779b11f23c" userid=Probe28. MeasureSpec=
++ Mean|0|0|0|1 
+.post_process probe_measure Probe28. Mean|0|0|0|1
+.PRINT I(R6#P) V(29) I(R6#N) V(40)
+.GRAPH "power(Vec('29'),R7#P,0)+power(Vec('37'),R7#N,0)" curveLabel="Power(R7)" nowarn=true
++ disabled=false GUID="4b76c273-9aa5-4f99-8b11-315eed736ede" userid=Probe29. MeasureSpec=
++ Mean|0|0|0|1 
+.post_process probe_measure Probe29. Mean|0|0|0|1
+.PRINT I(R7#P) V(29) I(R7#N) V(37)
+.PRINT V(19)
+.GRAPH :19 axisType="auto" persistence=1 graphName="Secondary" curveLabel="Vout" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="fe653cb7-e452-4244-8415-aa21c2144e78"
++ disabled=false PROBEREF=Probe3 userid=Probe3. MeasureSpec="Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0!Maximum|0|0|0|0!Minimum|0|0|0|0"
+.post_process probe_measure Probe3. Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0!Maximum|0|0|0|0!Minimum|0|0|0|0
++ 
+.GRAPH "power(Vec('37'),R8#P,0)" curveLabel="Power(R8)" nowarn=true disabled=false
++ GUID="cd6d92a4-2680-46bc-aba7-a083ff665a0f" userid=Probe30. MeasureSpec= Mean|0|0|0|1
++ 
+.post_process probe_measure Probe30. Mean|0|0|0|1
+.PRINT I(R8#P) V(37)
+.GRAPH "power(Vec('19'),I1#P,0)" curveLabel="Power(I1)" nowarn=true disabled=false
++ GUID="8a356046-fc03-478b-bdd6-3b35c482960e" userid=Probe31. MeasureSpec= Mean|0|0|0|1
++ 
+.post_process probe_measure Probe31. Mean|0|0|0|1
+.PRINT I(X$I1#P) V(19)
+.GRAPH "power(Vec('35'),U2#A,0)+power(Vec('36'),U2#K,0)+power(Vec('33'),U2#C,0)" curveLabel="Power(U2)"
++ nowarn=true disabled=false GUID="ef6e8176-78d3-4e00-b058-c17ba36e2170" userid=Probe32.
++ MeasureSpec= Mean|0|0|0|1 
+.post_process probe_measure Probe32. Mean|0|0|0|1
+.PRINT I(X$U2#A) V(35) I(X$U2#K) V(36) I(X$U2#C) V(33)
+.PRINT V(12)
+.GRAPH :12 axisType="auto" persistence=1 graphName="Primary" curveLabel="VSW" analysis="tran|pop"
++ xLog="auto" yLog="auto"  nowarn=true GUID="14c82b6f-e466-4ee9-ae98-309f24836f25"
++ disabled=false PROBEREF=Probe4  
+E$Probe5$TP_DIFFPRB 42 0 17 0 1 
+.PRINT V(42)
+.graph :42 axisType="grid" persistence=1 graphName="Secondary" curveLabel="Vs" analysis="tran|pop"
++ xLog="auto" yLog="lin" yUnit="V"  nowarn=true GUID="eae1c7e7-46e3-46f8-a953-64ece03f1b06"
++ disabled=false userid=Probe5. MeasureSpec="Peak\sTo\sPeak|0|0|0|0"
+.post_process probe_measure Probe5. Peak\sTo\sPeak|0|0|0|0
+.PRINT V(25)
+.GRAPH :25 axisType="digital" persistence=0 graphName="Primary" curveLabel="VGSQ2"
++ analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="35bc572b-4589-4ccc-8d4c-b7ddb9df92ee"
++ disabled=false PROBEREF=Probe6  
+.PRINT V(19)
+.PRINT V(29)
+.GRAPH "db(:19/:29)" GUID="29bd70b5-942d-4d30-917b-3017981da9c5" Curvelabel="Loop
++ Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20
++ persistence=0 colourname=Probe7_bode_color    axisname=bodemag order=1    
+.GRAPH "ph(:19/:29)" Curvelabel="Loop Phase" nowarn=true yunit="degrees" complete=True
++ analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe7_bode_color
++   axistype=grid axisname=bodephase order=0    
+.GRAPH "power(Vec('30'),RMin#P,0)" curveLabel="Power(RMin)" nowarn=true disabled=false
++ GUID="ecba5f4c-7c47-43ac-9436-67985b0ed48a" userid=Probe8. MeasureSpec= Mean|0|0|0|1
++ 
+.post_process probe_measure Probe8. Mean|0|0|0|1
+.PRINT I(RMin#P) V(30)
+.PRINT V(19)
+.PRINT V(28)
+.GRAPH "db(:19/:28)" GUID="6d9338fb-ede9-4114-8312-65fac5dac885" Curvelabel="Control->Output
++ Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20
++ persistence=0 colourname=Probe9_bode_color    axisname=bodemag order=1    
+.GRAPH "ph(:19/:28)" Curvelabel="Control->Output Phase" nowarn=true yunit="degrees"
++ complete=True analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=0 colourname=Probe9_bode_color
++   axistype=grid axisname=bodephase order=0    
+X$Q1 9 11 12 PWR_NMOS_SPICE_V3$6
+X$Q2 21 25 0 PWR_NMOS_SPICE_V3$7
+R1 10 11 5
+R10 37 39 33k
+R11 7 8 100m
+R2 24 25 5
+R3 19 0 9.6
+R4 29 36 10k
+R5 30 33 7.1k
+R6 29 40 2k
+R7 29 37 62k
+R8 37 0 7.21k
+R9 29 35 10k
+RMin 30 0 7.2k
+RPrimary 14 15 1.125
+RSecondary 23 0 20m
+RSS 30 32 3.8K
+!T$TX1 N_WIND=3 16 22 N1=7.5 17 23 N2=1 23 26 N3=1
+X$U1 34 10 12 24 28 30 31 LLC_Modulator_Closed_Loop$8
+X$U10 0 36 37 TL431$9
+X$U2 35 36 33 0 SIMPLIS_PARAM_OPTO$10
+V1 19 29 AC 1
+V4 7 0 380
+X1 34 38 PERIODIC_OP$11
+.subckt PERIODIC_OP$11  1 3
+.NODE_MAP IN 1
+.NODE_MAP OUT 3
+!D_CYCLE 3 0 1 302 M1M IC=1
+VREF 302 0 DC 2.5
+.MODEL M1M COMP RIN=10MEG ROUT=50 VOL=0 VOH=5  HYSTWD=0.002 DELAY=0
+.ends PERIODIC_OP$11
+
+.subckt SIMPLIS_PARAM_OPTO$10  1 2 3 4
+.NODE_MAP A 1
+.NODE_MAP K 2
+.NODE_MAP C 3
+.NODE_MAP E 4
+!R_D_OPTO 1 2 D_EMITTER IC=1
+.MODEL D_EMITTER VPWLR NSEG=2  X0=0 Y0=0 X1=0.75 Y1=7.5e-09 X2=1.75 Y2=100.0000000075
+F_POLE_1 0 12 !R_D_OPTO 1.0
+R_POLE_1 12 0 1.0
+C_POLE_1 12 0 3.97887357729738e-06
+QQ1 3 4 12 0 OPTO_OUTPUT IC=OPEN
+.MODEL OPTO_OUTPUT VCQPOS
++ TH=2u HYSTWD=2e-06 GAIN=2 ROFF=100000000 RSAT=0.00900901 
++ VSAT=1 LOGIC=POS LEVEL=2 IFLOW=UNIDIR
+.ends SIMPLIS_PARAM_OPTO$10
+
+.subckt TL431$9  2 3 1
+.NODE_MAP ANODE		2
+.NODE_MAP CATHODE	3
+.NODE_MAP REFIN		1
+!RD1 1 10 MD1M IC=1
+F2 10 1 !RD2 0.5
+!RD2 1 3 MD1M IC=1
+F1 3 1 !RD1 0.5
+RIN 10 2 500K
+IVR 2 20 DC 1.00
+RVR 20 2 1.8841
+GM 2 30 10 20 1.1534332086985
+RGM 30 2 1000K
+CP1 30 40 15.92p 
+RZ1 40 2 20K
+RP2 30 50 10MEG
+CP2 50 2 0.265p 
+!RDC 2 30 MDCLAMPM IC=2
+GO 3 2 50 2 3.0581818181818u
+!RDR 2 3 MDNOM IC=1
+.MODEL MDNOM VPWLR NSEG=2 	X0= 0	Y0= 0 	X1= 0.5	Y1= 1U 	X2= 0.6 Y2= 0.100001
+.MODEL MDCLAMPM VPWLR NSEG=2 	X0= -10	Y0= -1U 	X1= 0	Y1= 0 	X2= 1U	Y2= 1
+.MODEL MD1M VPWLR NSEG=2 	X0= 0		Y0= 0 	X1= 0.614	Y1= 0.1N 	X2= 0.714	Y2= 0.01
+.INIT !RD1=2
+.INIT !RD2=1
+.INIT !RDC=2
+.INIT !RDR=1
+.ends TL431$9
+
+.subckt LLC_Modulator_Closed_Loop$8  32 34 35 37 33 36 38
+.node_map POP_TRIGGER 32
+.node_map CONTROL 33
+.node_map OSC 38
+.node_map HS_SOURCE 35
+.node_map HS_GATE 34
+.node_map RES 36
+.node_map LS_GATE 37
+.keep *v
+H1 33 0 VH1$TP_CCVS 2.6k 
+VH1$TP_CCVS 25 36 0
+.GRAPH "power(Vec('19'),V2#P,0)+power(Vec('35'),V2#N,0)" axisType="auto" persistence=-1
++ graphName="Modulator" curveLabel="Power(HSGate)" analysis="tran|pop" xLog="auto"
++ yLog="lin"  nowarn=true' disabled=false GUID="d2062301-cf66-4d0a-9321-0157255a8be9"
++ userid=Probe2.LLC_Modulator_Closed_Loop MeasureSpec= Mean|0|0|0|0 
+.post_process probe_measure Probe2.LLC_Modulator_Closed_Loop Mean|0|0|0|0
+.PRINT I(V2#P) V(19) I(V2#N) V(35)
+.GRAPH "power(Vec('27'),V3#P,0)" axisType="auto" persistence=-1 graphName="Modulator"
++ curveLabel="Power(LSGate)" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true'
++ disabled=false GUID="afb217f2-ce01-40dd-b37a-925c20cf7b0c" userid=Probe3.LLC_Modulator_Closed_Loop
++ MeasureSpec= Mean|0|0|0|0 
+.post_process probe_measure Probe3.LLC_Modulator_Closed_Loop Mean|0|0|0|0
+.PRINT I(V3#P) V(27)
+X$U1 33 28 24 38 0 SIMPLIS_VCO_BB$12
+X$U2 20 26 0 23 38 SIMPLIS_DIGI1_TFF_Y$13
+X$U3 31 0 26 SIMPLIS_DIGI1_D_ASYMMETRIC_DELAY_Y$14
+X$U4 22 0 20 SIMPLIS_DIGI1_D_ASYMMETRIC_DELAY_Y$15
+X$U5 29 30 0 26 31 SIMPLIS_DIGI1_AND2_Y$16
+X$U6 23 SIMPLIS_DIGI1_D_CONSTANTX$U6$17
+X$U7 32 21 0 20 22 SIMPLIS_DIGI1_AND2_Y$18
+X$U8 19 34 35 32 0 SIMPLIS_MULTI_LEVEL_DRIVER$19
+X$U9 27 37 0 29 0 SIMPLIS_MULTI_LEVEL_DRIVER$20
+V2 19 35 12
+V3 27 0 12
+V6 25 0 2
+.subckt SIMPLIS_MULTI_LEVEL_DRIVER$20  9811 9813 9815 9801 9800
+.NODE_MAP TOP 9811
+.NODE_MAP OUT 9813
+.NODE_MAP BOT 9815
+.NODE_MAP IN  9801
+.NODE_MAP RTN 9800
+.KEEP -**V
+.KEEP -**I
+.REQUIRED_VERSION 8.00
+.LICENSE_FEATURE simplis=2015.0301
+X$U_ZERO_DELAY 1000 12 9800 9801 SIMPLIS_LOGIC_BB_BUF$21
+V_ON_TOP 9811 9821 0.1
+V_ON_BOT 9825 9815 0.1
+SW_TOP   9821 9813 1000 9800 MSW_TOPM IC=Open
+SW_BOT   9813 9825 1000 9800 MSW_BOTM IC=CLOSE
+.MODEL MSW_TOPM VCSW TH=2.5 HYSTWD=3 	LOGIC=POS RON=0.1 ROFF=10000000
+.MODEL MSW_BOTM VCSW TH=2.5 HYSTWD=3 	LOGIC=NEG RON=0.1 ROFF=10000000
+.subckt SIMPLIS_LOGIC_BB_BUF$21  201 202 100 101
+.NODE_MAP OUT 201
+.NODE_MAP OUT_BAR 202
+.NODE_MAP RTN 100
+.NODE_MAP IN1 101
+!DCOMP 2000 100 101 102 MCOMP IC=0
+VV1 102 100 2.5
+.MODEL MCOMP COMP RIN=10000000 ROUT=1024 VOL=0 VOH=1  HYSTWD=1 DELAY=0
+IOUT   100 201 0
+GOUT   100 201 2000 100 0.5
+ROUT   201 100 10
+IOUTB  100 202 0.5
+GOUTB  100 202 2000 100 -0.5
+ROUTB  202 100 10
+.ends SIMPLIS_LOGIC_BB_BUF$21
+
+.ends SIMPLIS_MULTI_LEVEL_DRIVER$20
+
+.subckt SIMPLIS_MULTI_LEVEL_DRIVER$19  9811 9813 9815 9801 9800
+.NODE_MAP TOP 9811
+.NODE_MAP OUT 9813
+.NODE_MAP BOT 9815
+.NODE_MAP IN  9801
+.NODE_MAP RTN 9800
+.KEEP -**V
+.KEEP -**I
+.REQUIRED_VERSION 8.00
+.LICENSE_FEATURE simplis=2015.0301
+X$U_ZERO_DELAY 1000 12 9800 9801 SIMPLIS_LOGIC_BB_BUF$22
+V_ON_TOP 9811 9821 0.1
+V_ON_BOT 9825 9815 0.1
+SW_TOP   9821 9813 1000 9800 MSW_TOPM IC=Open
+SW_BOT   9813 9825 1000 9800 MSW_BOTM IC=CLOSE
+.MODEL MSW_TOPM VCSW TH=2.5 HYSTWD=3 	LOGIC=POS RON=0.1 ROFF=10000000
+.MODEL MSW_BOTM VCSW TH=2.5 HYSTWD=3 	LOGIC=NEG RON=0.1 ROFF=10000000
+.subckt SIMPLIS_LOGIC_BB_BUF$22  201 202 100 101
+.NODE_MAP OUT 201
+.NODE_MAP OUT_BAR 202
+.NODE_MAP RTN 100
+.NODE_MAP IN1 101
+!DCOMP 2000 100 101 102 MCOMP IC=0
+VV1 102 100 2.5
+.MODEL MCOMP COMP RIN=10000000 ROUT=1024 VOL=0 VOH=1  HYSTWD=1 DELAY=0
+IOUT   100 201 0
+GOUT   100 201 2000 100 0.5
+ROUT   201 100 10
+IOUTB  100 202 0.5
+GOUTB  100 202 2000 100 -0.5
+ROUTB  202 100 10
+.ends SIMPLIS_LOGIC_BB_BUF$22
+
+.ends SIMPLIS_MULTI_LEVEL_DRIVER$19
+
+.subckt SIMPLIS_DIGI1_AND2_Y$18  201 202 100 101 102
+.NODE_MAP OUT 201
+.NODE_MAP OUT_BAR 202
+.NODE_MAP RTN 100
+.NODE_MAP IN1 101
+.NODE_MAP IN2 102
+A_AND %gnd_ref 100 [ 201 202 ] [ 101 102 ] MODEL=MD_ANDM IC=1
+.MODEL MD_ANDM DIGITAL1 D_AND ROUT=10 VOL=0 VOH=5  RIN=10000000 TH=2.5 HYSTWD=1  NUM_INVERTED_INPUTS=0
++ OUT_DELAY=2e-12
+.ends SIMPLIS_DIGI1_AND2_Y$18
+
+.subckt SIMPLIS_DIGI1_D_CONSTANTX$U6$17  201
+.NODE_MAP B0 201
+A_D_CONSTANT [ 201 ] [] MODEL=MD_CONSTANTM
+.MODEL MD_CONSTANTM DIGITAL1 D_CONSTANT VALUE=1
+.ends SIMPLIS_DIGI1_D_CONSTANTX$U6$17
+
+.subckt SIMPLIS_DIGI1_AND2_Y$16  201 202 100 101 102
+.NODE_MAP OUT 201
+.NODE_MAP OUT_BAR 202
+.NODE_MAP RTN 100
+.NODE_MAP IN1 101
+.NODE_MAP IN2 102
+A_AND %gnd_ref 100 [ 201 202 ] [ 101 102 ] MODEL=MD_ANDM IC=0
+.MODEL MD_ANDM DIGITAL1 D_AND ROUT=10 VOL=0 VOH=5  RIN=10000000 TH=2.5 HYSTWD=1  NUM_INVERTED_INPUTS=0
++ OUT_DELAY=2e-12
+.ends SIMPLIS_DIGI1_AND2_Y$16
+
+.subckt SIMPLIS_DIGI1_D_ASYMMETRIC_DELAY_Y$15  201 100 101
+.NODE_MAP OUT	201
+.NODE_MAP RTN	100
+.NODE_MAP IN	101
+A_BUF %gnd_ref 100 [ 201 ] [ 101 ] MODEL=MD_BUFM IC=1
+.MODEL MD_BUFM DIGITAL1 D_BUFFER ROUT=10 VOL=0 VOH=5  RIN=10000000 TH=2.5 HYSTWD=1
++  RISE_DELAY=2e-07  FALL_DELAY=2e-12
+.ends SIMPLIS_DIGI1_D_ASYMMETRIC_DELAY_Y$15
+
+.subckt SIMPLIS_DIGI1_D_ASYMMETRIC_DELAY_Y$14  201 100 101
+.NODE_MAP OUT	201
+.NODE_MAP RTN	100
+.NODE_MAP IN	101
+A_BUF %gnd_ref 100 [ 201 ] [ 101 ] MODEL=MD_BUFM IC=0
+.MODEL MD_BUFM DIGITAL1 D_BUFFER ROUT=10 VOL=0 VOH=5  RIN=10000000 TH=2.5 HYSTWD=1
++  RISE_DELAY=2e-07  FALL_DELAY=2e-12
+.ends SIMPLIS_DIGI1_D_ASYMMETRIC_DELAY_Y$14
+
+.subckt SIMPLIS_DIGI1_TFF_Y$13  201 202 100 101 191
+.NODE_MAP Q    201
+.NODE_MAP QN   202
+.NODE_MAP RTN  100
+.NODE_MAP T    101
+.NODE_MAP CLK  191
+.NODE_MAP SET  192
+.NODE_MAP RST  193
+A_TFF  %gnd_ref 100 [ 201 202 ] [ 101 191 192 193 ] MODEL=MD_TFFM IC=1
+.MODEL MD_TFFM DIGITAL1 D_TFF  RIN=10000000 TH=2.5 HYSTWD=1  ROUT=10 VOL=0 VOH=5 
++ MIN_CLK=1e-11 TRIG_COND=0_TO_1 CLK_TO_OUT_DELAY=2e-11  SETUP_TIME=1e-11 HOLD_TIME=1e-12
++  SET_RESET_DELAY=5e-12  SET_RESET_TYPE=ASYNC SET_RESET_LEVEL=1
+.ends SIMPLIS_DIGI1_TFF_Y$13
+
+.subckt SIMPLIS_VCO_BB$12  36 40 35 37 41
+.NODE_MAP VF 36
+.NODE_MAP OFF 40
+.NODE_MAP RAMP 35
+.NODE_MAP CLK 37
+.NODE_MAP RTN 41
+.NODE_MAP V_OSC 39
+.KEEP -**V
+.KEEP -**I
+.REQUIRED_VERSION 8.10
+C_OSC 39 41 1e-09 IC=1.100001
+EBB9313 9313 41 RBB9311 1
+EBB9331 9331 41 C_OSC 1
+EBB9344 37 41 33 41 1
+EBB9353 38 41 9351 41 1
+EBB9361 9361 41 C_OSC 500000
+EBB9371 41 9371 C_OSC 500000
+GBB9312 41 9312 RBB9311 0.0004
+GBB9315 9315 41 9314 41 0.0008
+GBB9364 39 41 9363 41 0.0022
+GBB9374 41 39 9373 41 0.0022
+HBB9316 9316 41 VHBB9316$TP_CCVS 500 
+VHBB9316$TP_CCVS 9312 9315 0
+RBB9311 36 41 1G
+RBB9332 9331 35 10 
+RBB9352 9351 41 1K
+X$SBB9324 9312 39 9321 41 SIMPLIS_VC_SWITCH$23
+X$SBB9325 9312 41 9321 41 SIMPLIS_VC_SWITCH$24
+X$SBB9351 9316 9351 9322 41 SIMPLIS_VC_SWITCH$25
+X$UBB1 33 34 41 9342 9322 SIMPLIS_LOGIC_BB_AND2$26
+X$UBB9314 9314 41 9313 37 SIMPLIS_SWITCH_VCVS_BB$27
+X$UBB9321 9321 9322 41 40 SIMPLIS_LOGIC_BB_BUF$28
+X$UBB9342 9342 9343 41 39 9341 SIMPLIS_LOGIC_BB_COMP$29
+X$UBB9363 9363 9364 41 9362 9321 SIMPLIS_LOGIC_BB_AND2$30
+X$UBB9373 9373 9374 41 9372 9321 SIMPLIS_LOGIC_BB_AND2$31
+VBB9341 9341 41 0.6
+VBB9362 9362 9361 2
+VBB9372 9372 9371 2
+.subckt SIMPLIS_LOGIC_BB_AND2$31  201 202 100 101 102
+.NODE_MAP OUT 201
+.NODE_MAP OUT_BAR 202
+.NODE_MAP RTN 100
+.NODE_MAP IN1 101
+.NODE_MAP IN2 102
+!DAND 2000 100 101 102 MANDM IC=0
+.MODEL MANDM AND2 RIN=10000000 ROUT=1024 VOL=0 VOH=1  HYSTWD=1 DELAY=0 TH=2.5  LOGIC=POS
+IOUT   100 201 0
+GOUT   100 201 2000 100 0.1
+ROUT   201 100 10
+IOUTB  100 202 0.1
+GOUTB  100 202 2000 100 -0.1
+ROUTB  202 100 10
+.ends SIMPLIS_LOGIC_BB_AND2$31
+
+.subckt SIMPLIS_LOGIC_BB_AND2$30  201 202 100 101 102
+.NODE_MAP OUT 201
+.NODE_MAP OUT_BAR 202
+.NODE_MAP RTN 100
+.NODE_MAP IN1 101
+.NODE_MAP IN2 102
+!DAND 2000 100 101 102 MANDM IC=0
+.MODEL MANDM AND2 RIN=10000000 ROUT=1024 VOL=0 VOH=1  HYSTWD=1 DELAY=0 TH=2.5  LOGIC=POS
+IOUT   100 201 0
+GOUT   100 201 2000 100 0.1
+ROUT   201 100 10
+IOUTB  100 202 0.1
+GOUTB  100 202 2000 100 -0.1
+ROUTB  202 100 10
+.ends SIMPLIS_LOGIC_BB_AND2$30
+
+.subckt SIMPLIS_LOGIC_BB_COMP$29  201 202 100 101 102
+.NODE_MAP OUT 201
+.NODE_MAP OUT_BAR 202
+.NODE_MAP RTN 100
+.NODE_MAP INP 101
+.NODE_MAP INN 102
+!DCOMP 2000 100 101 102 MCOMP IC=1
+.MODEL MCOMP COMP RIN=1000000000 ROUT=1024 VOL=0 VOH=1  HYSTWD=1 DELAY=0
+IOUT   100 201 0
+GOUT   100 201 2000 100 0.5
+ROUT   201 100 10
+IOUTB  100 202 0.5
+GOUTB  100 202 2000 100 -0.5
+ROUTB  202 100 10
+.ends SIMPLIS_LOGIC_BB_COMP$29
+
+.subckt SIMPLIS_LOGIC_BB_BUF$28  201 202 100 101
+.NODE_MAP OUT 201
+.NODE_MAP OUT_BAR 202
+.NODE_MAP RTN 100
+.NODE_MAP IN1 101
+!DCOMP 2000 100 101 102 MCOMP IC=0
+VV1 102 100 2.5
+.MODEL MCOMP COMP RIN=1000000000 ROUT=1024 VOL=0 VOH=1  HYSTWD=1 DELAY=0
+IOUT   100 201 0
+GOUT   100 201 2000 100 0.5
+ROUT   201 100 10
+IOUTB  100 202 0.5
+GOUTB  100 202 2000 100 -0.5
+ROUTB  202 100 10
+.ends SIMPLIS_LOGIC_BB_BUF$28
+
+.subckt SIMPLIS_SWITCH_VCVS_BB$27  9922 9900 9901 9902
+.NODE_MAP VOUT 9922
+.NODE_MAP RTN 9900
+.NODE_MAP VSENSE 9901
+.NODE_MAP CNTL 9902
+EBB9901 9911 9900 9901 9900 1
+SBB9902 9912 9900 9902 9900 MSWM IC=CLOSE
+.MODEL MSWM VCSW ROFF=384 RON=128 TH=2.5 HYSTWD=1 LOGIC=NEG
+RBB9903 9911 9912 128
+EBB9904 9921 9900 9912 9900 4
+EBB9905 9922 9921 9901 9900 -2
+.ends SIMPLIS_SWITCH_VCVS_BB$27
+
+.subckt SIMPLIS_LOGIC_BB_AND2$26  201 202 100 101 102
+.NODE_MAP OUT 201
+.NODE_MAP OUT_BAR 202
+.NODE_MAP RTN 100
+.NODE_MAP IN1 101
+.NODE_MAP IN2 102
+!DAND 2000 100 101 102 MANDM IC=0
+.MODEL MANDM AND2 RIN=10000000 ROUT=1024 VOL=0 VOH=1  HYSTWD=1 DELAY=0 TH=2.5  LOGIC=POS
+IOUT   100 201 0
+GOUT   100 201 2000 100 0.5
+ROUT   201 100 10
+IOUTB  100 202 0.5
+GOUTB  100 202 2000 100 -0.5
+ROUTB  202 100 10
+.ends SIMPLIS_LOGIC_BB_AND2$26
+
+.subckt SIMPLIS_VC_SWITCH$25  1 2 3 4
+.NODE_MAP P 1
+.NODE_MAP N 2
+.NODE_MAP CP 3
+.NODE_MAP CN 4
+S1 1 2 3 4 SW IC=CLOSE
+.MODEL SW VCSW TH=2.5 HYSTWD=1 LOGIC=POS
+.ends SIMPLIS_VC_SWITCH$25
+
+.subckt SIMPLIS_VC_SWITCH$24  1 2 3 4
+.NODE_MAP P 1
+.NODE_MAP N 2
+.NODE_MAP CP 3
+.NODE_MAP CN 4
+S1 1 2 3 4 SW IC=OPEN
+.MODEL SW VCSW RON=1e-05 TH=2.5 HYSTWD=1 LOGIC=POS
+.ends SIMPLIS_VC_SWITCH$24
+
+.subckt SIMPLIS_VC_SWITCH$23  1 2 3 4
+.NODE_MAP P 1
+.NODE_MAP N 2
+.NODE_MAP CP 3
+.NODE_MAP CN 4
+S1 1 2 3 4 SW IC=CLOSE
+.MODEL SW VCSW TH=2.5 HYSTWD=1 LOGIC=NEG
+.ends SIMPLIS_VC_SWITCH$23
+
+.ends SIMPLIS_VCO_BB$12
+
+.ends LLC_Modulator_Closed_Loop$8
+
+.subckt PWR_NMOS_SPICE_V3$7  1 2 3
+.NODE_MAP D 1
+.NODE_MAP G 2
+.NODE_MAP S 3
+X_DEBUG 1 2 3 PWR_MOS_DEBUG_SPICE_V3$32
+X1_BASE 1 2 3 PWR_MOS_BASE_SPICE_V3$33
+?@@--START ENCRYPTION: "PWR_MOS_BASE_SPICE_V3"
+?@@mFL2ktbsdELeoAlpBXf5s4/YfqvYLlku/t3FJYO3stlXdu5BDF4NDcFVErGztcfAkJ4V?##
+?@@6QoAh1GGxuZttTxUQ6CngBSvQfM/DspM4N1+L3kySyv7BgN095s2u47a6XP7HOYw7YAV?##
+?@@Uvi3aW9Cdc6mKCUccdCbODhtxEusKPxwPuYGrbIHEPoMAFiwF2WL7ro3H/JPQ6Zr9XAl?##
+?@@jwRjed5pc24r46tBWNHAki6u/l4rBsCK/SxcsK2O18uAkbwu2yAFQ8mnTUKewjBHYQ0h?##
+?@@rP6MfBZbr1GsROlGE3Hoa9IX/0i9svb1F9R9gOr0o0vVSCUFk/jNMyY+zenDt+kxFNZq?##
+?@@qeRTczHQcwppXsei5hHjlCyLcN1fuA/mTLPNZmwfaJ74GD5Y2EnzJJH+i2j1BziHwK6C?##
+?@@oqjOCFk3gpxtO1giFg577JCU7cFm5mzg84fpF6gtfk/roTAEfP/OoRH1DBvTYPHklGtU?##
+?@@q/V5JL4aQ7YYHp/O2qvqJrPt0OXzSR1cX4r9mgZ+DpbWVCMFTVviUQ18p/2POS/m5ngq?##
+?@@wKoKZK0RYkQWkj24f08H1mRSVPbgOWcpVBnnUFMM0PSxOLSX72xEGIoOapDCjhk+0FGe?##
+?@@MdxgB6JyAgvfwEs9SG51AIy1BV1BdOxzdqGVa/eKy/zh57qiOwKwXGcxtd+NyeKEOF+O?##
+?@@quxmyxcDGHNnxctblifXoXxZhNDrq+XxiXPtGUMIzwqAQHu9m03Lxh+M8BfF9A0hOV6X?##
+?@@W0WChmNsfaRAG8PEfJlpNwNAxg2KujR3sGjvgPqJghUE06C9W82240RNFbFvP3y/BGGp?##
+?@@yO6jJqsBPwzbTlbZPub79hfOnOcKlyTP77yVByB5d2TfvC9OCN64cNnO8Pxb/G5K+ICt?##
+?@@0TxPQgjy7NGJm1E43TzYSaxXleYQLk36Cc9QM/bOUFM42s37AQOHX6v2xXpWLLhGFpUx?##
+?@@oqjOCPWsBu7CLnqJa9VPSIHZ4bXxWu5ul7FprTGxLdhDnx0X4zFOxb440+9pEvVgskxv?##
+?@@x+aQzg489OLG1nmZyzTJ2BQGQaYuZiJhhhIU1/kG87JBj6zUpvnboxWpvt7v9SmQshh5?##
+?@@SKIX95WjgB1AjNTbAt+5w73kzgdoq6M15MuYp0ScacYxxeulnFlSNZC0/i1vO8MrXxax?##
+?@@9XH+r3VsgyUYBuQuSDQZiKvlVRvbxzDZ2e298EA0RZ/pcdx8io3OihsRu+ibeaPPtM6L?##
+?@@Hjn1eP5zln+bCnaQQawTi3EoH0/fnp/JAgOwpqdX7augCy91xBwj3yRDJnRvrgz+EQ/7?##
+?@@b/EAbh/vqw2fKiZyDW482RupnXTJ3kkiqXhgixFiDfekaHZYx4/cHc+ja2AQD/IEjqfR?##
+?@@4L1tbxoVOS+WMkjj3cjWafPJQTaCPBEvekOcx5FbrOreXqtar3N0G2NmlMfzR9IQVEcL?##
+?@@yfe2fyowP+8qaLpC9iN+TZsJ/cXKzyoLILbmFCttx7L4qgA8KHJJ/oMtDTzVjhNiGjDO?##
+?@@NgfAwY/H9Vi+sc46Ib9u20/6j8SxORytvJzHcZLRL1+r+Qz6lqhFL/ZnL51ojVg9zZr6?##
+?@@J4ahk/HKTanQgIuqXd77fe9kbaMw41XuFJGM5+92c9pxjfXqwdRWQev19vezdZsr7XR3?##
+?@@VAn8HIbMJ4q3G+9iCpWfVES+wKrhBD8RUW23N08m9beaQ1oLPWuWbgbcb9OsL+WUgUxn?##
+?@@mVoi7Uc7yy7VCeHKcD+2tfQO8GuxQQu06vVCV9pdBzXdF8saFsl19wa/1h26RJkf6pHm?##
+?@@8lfFppSjtgfWKZmMIPQing2up9Ko4NPNXp/yvsYFUSjknTc8knDMCiOc01PWroehirpI?##
+?@@g51+Ve7nIt5PCUJn5R4vBPIHcgd19YP/lUT6Xxi21inokwdLtLYgZ3nIJzMGhAmk7KFC?##
+?@@iMjdDwbXT6nt/SEtfwqFedgpAk3nFRc9w+Y1OgvntL457lgJpId17rDDsqw52D5Vub/a?##
+?@@BWIY1t2OYCmKSzMd9QhZ8WkINBd622iAx69W03T+MU41yYzxkY2D9uBuhV9+NoFsKKNp?##
+?@@4s6TIJXq0jHn/XwNGUGPIQvdvlTQBjr3kkyrOtAHOYO86ExwxlecpCayRawBZRIfSsr7?##
+?@@Y4obSamnr48SQ/dOqCjJ5eVU5ACATGdQL5WvtKmRZ0kaSsQ6M+n6ZBxigqLaG+a7Ccnz?##
+?@@7CRSlLSm8pQt55F2F9MihI5fqQZt3FjDR3CSCW32vxWQP8oMERJ0kUT8JBnzGAtI4WID?##
+?@@0TxPQuNi54Niq3kYBmzQRzQ/OiS50cuTTjQTJDSBAw0znL0sCzT6tOCSdrCPVmNsWQbU?##
+?@@Uvi9a5WovSnwJipPllKIw/3XUjHPPq55AncGrbIHEPoMAFiwF2WL7ro3H/JPQ6Zr9XAl?##
+?@@--END ENCRYPTION: "PWR_MOS_BASE_SPICE_V3", 37 lines
+.subckt PWR_MOS_DEBUG_SPICE_V3$32  10 20 30
+.ends PWR_MOS_DEBUG_SPICE_V3$32
+
+.ends PWR_NMOS_SPICE_V3$7
+
+.subckt PWR_NMOS_SPICE_V3$6  1 2 3
+.NODE_MAP D 1
+.NODE_MAP G 2
+.NODE_MAP S 3
+X_DEBUG 1 2 3 PWR_MOS_DEBUG_SPICE_V3$37
+X1_BASE 1 2 3 PWR_MOS_BASE_SPICE_V3$38
+?@@--START ENCRYPTION: "PWR_MOS_BASE_SPICE_V3"
+?@@B3MlhFxHroG6eFgb0CrXxfw3LycO0DqP6XenrS1vLec7ObambDVIYPy8raaa7sx9vAj/?##
+?@@eD6ThVdnOjQUFko4CeU/IwhzOA2m0ILO5aqS7tNQPImbn90Nsmg/DcXLS41KBVlX1MSK?##
+?@@GQ53vJTMTjQuuzTV8FS42MtStYUroa3tcAy0zIAZT6S1khAjL1/8vyrZ3QpVIZoIJnON?##
+?@@fnIem+LfB0hSF2my/v2nQ0BhnDLH58u6KWo0547gmCQX00X/SreMyD1MqqRsbhMWGNQ2?##
+?@@/8e9I0Qy5ki7cgE68CRfeEka2GAMbacOyxdp9+OhxjFqZndJPWPKnHqfTrlZ0MiL3xpW?##
+?@@RH/Llh1tGkxeBhMb01GNsBCI6/Ub8W9aBjXVTunjd6Qj3v7aLqBCyfkuP9nBHk4X6se1?##
+?@@eUe/4YhBiqqHDu925Vdb/po+ea7zNki1Pholim/MarD5vycJrH0qRUpre9pYwqDFyNtJ?##
+?@@KqDbnCTLU4qRST5Tj9hL9V/AtPWne7ZAtRncZrfSacy7/ZE9Yq8eBCFJLIymR7/o66pO?##
+?@@l0n8PFti4XLB9oedzArccxb6x3xqpQpwglcJ1KDr24OqPpIK/gz5705zV6gCWHNi7EaJ?##
+?@@vIe+ArlrezWp1ParZVxYH19oOchrVl+fH4ucioKRYlxuBRU2nbNSdTAmiMVhaWiVXbD2?##
+?@@IVIvgeHc9RV8UrjecG6oauxqaBXMUtqwg8eJaPBtBgEtw+axsoLYHYuKLwwtuWMH7Arl?##
+?@@OikMIkHPkuT4wlULtVU/aR7iinP/vA4Mn802cty01FRju8cXWxCmlITuF9yT97kc88SC?##
+?@@00118x7rMMBs/YNKmX2tBTCqQf/T7jpmnWWlRW8C9vBRdpwX5b6F6rM4mkCz+MdeYD+6?##
+?@@DJ6eQT/mxukz0oBGcc3GhPGp0bhrmFRFnjstJalKpVGhn3a+vM820LNGadlC/+/reD+k?##
+?@@jfM9yTx8kOUE93sOVN+MNQzEtry1d6JFWt36VIUtwYTVxRGUnJ5odxanrTIncXc+b7Qz?##
+?@@Hjn1eDhEOQ9t/+h25Wm5oXF3hpEw6wvuSpGtpMsNMmCx7a4SlZQmFgS8lPrdN/++WXL2?##
+?@@rxfGhVhrzmVK/mJAP4U8CEAgxVmkQzMU5ths2Jsd6oS1Ee3oLKuMVsciiK/HkWJoidLr?##
+?@@HCfPx1lI0H6CWMMr5o5MmeMRw3WXULXs2K2AMls07MtBByZS1hL1PYc//iFxD2xku1r9?##
+?@@xdVqHdpjqMdqf2Nbuye6NfBIjGEKYfmNpTo6GmijGrKkXRCiHCHeNvhcSrQ1KoK3Dc10?##
+?@@ziIWOcgCEye81/RhTIe7/Ub3vj+V+svSosEVVSh15TEiZYvDKNrHsFLmdyGUg2E7Q5Es?##
+?@@D7jXStxI7WPu51GmjqOYLhP7d+izcKquImELXCq7pwTNOLLb7rhqOPp4A+Lg55AoXXXV?##
+?@@8Eaf9d8dchRV9tJkCjrwkP0Mu+kqksGXn3Q/h0EekVPxLNwIfyrtu8qe0j2Ia0NyYF2r?##
+?@@9XH+rx9DQTrdtu2KoF8LSvCgtL4t0zzahm/0oi9ctF4BS7G1WgHzWeEqXUsq86h8gqkl?##
+?@@xt19drEKS6JgABYu8yc0K7IW0090CcgLaBJlLXeswcNv89q+kLG1pWw4MRcJxKL8cbG/?##
+?@@x+aQzpRs8yrJERftiSFiI+FaLi7j3UVJi8erM8sIgHK25xxhja0KLdmKLZuCEhWEM7L5?##
+?@@6AEGMo6bXtle1OTBkzm/36ML9zMeAf9FEp6T8s2xY6Da4vAMDEvTb0wx134AsHkyuUQG?##
+?@@zRkC4MEao/PzyaYVK9JTvKYsvbRZss5QPZAYbWDW6pOweirArYf0Fknqc3/q8KwObHMm?##
+?@@quxmy7/HZtwykaEFmhjFLCKW8chs8Bkcdd7Xanny3uCSHTj+q9Kr7DPBUlcRety4kNGr?##
+?@@zyspkX7zkSmS5yySa7AL0fuMpk0idwMJOTxN7slrQAbu01le+t32l1f8Ibaj+3MhyAkY?##
+?@@6AEGMiseqfqYrVOT8gq52KUFLgfb9TSShmMA1xHhtv7XMPMHsp8BVrFYgZJhL+bNtbte?##
+?@@JXV74oV3LDGIqziwhAVfWelTPol8ZzMTV/qOBIC8AtoKQIN1cnyhTV2BP0rFQDOuDVcf?##
+?@@Co14kAwfFClp9UvIaic36caeKuYUPTZtWMFrDISkAEBEKIoz7VtAz+39PkWoAbTpV+UY?##
+?@@P1Rs3Ohq5EpSx02oUgqbMcsx5pj7narvVml1OE6maRTFCpCaVLpxI2qx+WufWEzb9K51?##
+?@@YHDiQDOkine8ivwOO1YjlRdNj8o8uCYTzvebpO+mu8L5aA+4Zp0iCeYvmYf/7g5BP8b9?##
+?@@idHXZwxhKVfKPjgWLFQPeVrLkfIYpKWeOb/li2n/6jvHgc7Z6rvNvZs8lQjCC5z2uPB0?##
+?@@--END ENCRYPTION: "PWR_MOS_BASE_SPICE_V3", 37 lines
+.subckt PWR_MOS_DEBUG_SPICE_V3$37  10 20 30
+.ends PWR_MOS_DEBUG_SPICE_V3$37
+
+.ends PWR_NMOS_SPICE_V3$6
+
+.subckt ONE_PULSE_SOURCE_I$5  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+I1 1 2 PWL   NSEG=4   X0=0 Y0=0   X1=5e-05 Y1=0   X2=5e-05 Y2=2.5   X3=0.00025 Y3=2.5
++   X4=0.00025 Y4=0
+.ends ONE_PULSE_SOURCE_I$5
+
+.subckt DIODE_SPICE_V3$4  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+X_DEBUG 1 2 DIODE_SPICE_DEBUG_V3$42
+X_BASE 1 2 DIODE_SPICE_BASE_V3$43
+?@@--START ENCRYPTION: "DIODE_SPICE_BASE_V3"
+?@@MuVaXPCTPBX6mcgtYlaZp8GGPWTJ6suM7DvTdwKgm6pQKkZ8vW+977+tWM7mkzgCOZWa?##
+?@@u3+SporW89Fr38ruWL/McbNO/ABHgjWk+pQl4WwPgkj9sTqKBtpOHMTki5Dl7tjq3jaN?##
+?@@SKL49RdI48nHzZKtonPxS7VlDQmM/5kW9tbGnEs3jJEBXUK/q/gKDkx8IdeufDQ6uvy5?##
+?@@sSnsNncCvcd4OFtTDMcV0FM68wvosJowKUQuBPGQ4yZtOqLx7NTtKtdLS9y9wsKpw8pl?##
+?@@wrswFDcBRzM8sxfGp9eypK2evnZnXGIfHCbaynegujsyqly9EY6fRHtBNvrkDd/B8SUQ?##
+?@@NxDTGVRLcXu9GqkMn/O3okxhpVQ5mS+H8zA0DF1ZZnXXiU0qNULflxDCLSHy+ibCGB7Q?##
+?@@HCfPx+SxVf46Wl9KNVvc4+0xanK9KTBRRAXSYSakO2+2JUZxDFx1MmgSOu3vFUjPpnvl?##
+?@@1V6boyPwK7PIr870YwzzPE6uvwVA85ecBgqTjC8OD+bqhsadJPXEWC9j9OjBdYUzdbEF?##
+?@@tlRL8LzgCg6kC5tr1lT4LIBPd37tUHb/Fa1/beitwkxreoZSIdAIuj8r2FPmYGiJgrSi?##
+?@@/8e9Iy6CJ0g8f1BpE9O14mPdg79yJ2RLHS9Sb1nmMqhRB6EJiNpqpE8kvn/P30a+ns4+?##
+?@@5N+60b8lOAik5Jyogohu0K1d6VCN+FlSyAC+6yGo5FgeoqEUD4M5GnFPvQpYPzqMiwBI?##
+?@@Ue+wEnt1fQFReglh21OovbckJVotZsycWnejTjf8dBu+iu/+jI1kPmKLOQkLFht/bzGB?##
+?@@--END ENCRYPTION: "DIODE_SPICE_BASE_V3", 14 lines
+.subckt DIODE_SPICE_DEBUG_V3$42  1 2
+.ends DIODE_SPICE_DEBUG_V3$42
+
+.ends DIODE_SPICE_V3$4
+
+.subckt DIODE_SPICE_V3$3  1 2
+.NODE_MAP P 1
+.NODE_MAP N 2
+X_DEBUG 1 2 DIODE_SPICE_DEBUG_V3$44
+X_BASE 1 2 DIODE_SPICE_BASE_V3$45
+?@@--START ENCRYPTION: "DIODE_SPICE_BASE_V3"
+?@@unZ/Ts4KMVHVo3R9kYJvDH7z6sPd795aWhNrX68TDz6vOtHYewMobGw4paehwUz/WPfp?##
+?@@6xsmN8keSueaLeg30hljSX1lZm0SsHhWIeDxM/QoM0CX89TYDUuDGz0ztUaBd/0H+P5e?##
+?@@aLVbAZfOHNiRV77dngSq3NNeVVu+HnA3EAn50/udAeG9NFTzBe3YDkcG6PsWLaKjdtZF?##
+?@@dSVygJV8py29Yca7IUatcQv2zISesH9GINfrnXi7idSnA741d3w1UIA9wyz5yCKOgYD6?##
+?@@di2G2J/DovmX/O1Ma99QnOOHbPbY8q8ocrjWEz4xOMrSYfEZHs8ke02cTZY53zgVQ3u1?##
+?@@I2RVMZ2wMeapOfYzqPuNxX2qBmh/StOmovYVGx8JAm3C+780Uls6AtdeKMcS38zJbBJh?##
+?@@WCtJffqnWQQ8Ej3TIznOjx9yMR46jc6Zd+JwJQl7xVCQkalIQDUs1I/ktTk9cm6GlL/o?##
+?@@rQag1Ip8LRTmIMiq/fgx8eshLu863Gi5tPNESouJXLmCIZ9WPu2Jevx/ZNnK0v6DPJ1x?##
+?@@Dq/E8pS42u+2J61kLkmGKpfgZUko1ZHRL4MfaEHt1vUwiNmgaFd6S9GKTqwxc6HLKvZ3?##
+?@@i+IWGBr4k1xpy/IpIIZlCb6/FhkAIUL9QGFz/g6ujPmQci4W8lA5ollyMEIh93I95sVW?##
+?@@VAn8HCaZzWLfkKOewAmKMnbMDdUgsWRWs8m9DIvYWrdAQdPY4d5W9mySDnJMJC/e0+PS?##
+?@@idHdZza928Ua9Ab0H9CBeHxPsg5d4zLI3Yqxj05XUcfHgc7Z6rvNvZs8lQjCC5z2uPB0?##
+?@@--END ENCRYPTION: "DIODE_SPICE_BASE_V3", 14 lines
+.subckt DIODE_SPICE_DEBUG_V3$44  1 2
+.ends DIODE_SPICE_DEBUG_V3$44
+
+.ends DIODE_SPICE_V3$3
+
+.subckt MULTI_LEVEL_CAP_QTY$2  1 9
+.NODE_MAP P 1
+.NODE_MAP N 9
+CAP 1 2 1.5e-08
+RLK 1 2 5000000
+RESR 2 9 0.01
+.ends MULTI_LEVEL_CAP_QTY$2
+
+.subckt MULTI_LEVEL_CAP_QTY$1  1 9
+.NODE_MAP P 1
+.NODE_MAP N 9
+CAP 1 2 0.0044
++ IC=24
+RLK 1 2 5000000
+RESR 2 9 0.01
+.ends MULTI_LEVEL_CAP_QTY$1
+
+.end
+

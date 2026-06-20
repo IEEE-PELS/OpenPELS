@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SemiconductorLibrary
+  xmlns="http://www.plexim.com/xml/semiconductors/"
+  version="1.0">
+  <Package class="MOSFET" vendor="Infineon" partnumber="SPP20N60C3">
+    <SemiconductorData type="MOSFET">
+      <TurnOnLoss>
+        <CurrentAxis> 0 3 6 9 18</CurrentAxis>
+        <VoltageAxis> 0 190 380</VoltageAxis>
+        <TemperatureAxis> 25</TemperatureAxis>
+        <Energy scale="1e-06">
+          <Temperature>
+            <Voltage> 0 0 0 0 0</Voltage>
+            <Voltage> 0 1.75 3.25 5 11</Voltage>
+            <Voltage> 0 3.5 6.5 10 22</Voltage>
+          </Temperature>
+        </Energy>
+      </TurnOnLoss>
+      <TurnOffLoss>
+        <CurrentAxis> 0 3 6 9 18</CurrentAxis>
+        <VoltageAxis> 0 190 380</VoltageAxis>
+        <TemperatureAxis> 25</TemperatureAxis>
+        <Energy scale="1e-06">
+          <Temperature>
+            <Voltage> 0 0 0 0 0</Voltage>
+            <Voltage> 0 5.25 7.5 11.5 31.25</Voltage>
+            <Voltage> 0 10.5 15 23 62.5</Voltage>
+          </Temperature>
+        </Energy>
+      </TurnOffLoss>
+      <ConductionLoss>
+        <CurrentAxis> 0 20 30</CurrentAxis>
+        <TemperatureAxis> 25 150</TemperatureAxis>
+        <VoltageDrop scale="1">
+          <Temperature> 0 3.3 5.4</Temperature>
+          <Temperature> 0 8.3 14.2</Temperature>
+        </VoltageDrop>
+      </ConductionLoss>
+    </SemiconductorData>
+    <ThermalModel>
+      <Branch type="Cauer">
+      </Branch>
+    </ThermalModel>
+  </Package>
+</SemiconductorLibrary>

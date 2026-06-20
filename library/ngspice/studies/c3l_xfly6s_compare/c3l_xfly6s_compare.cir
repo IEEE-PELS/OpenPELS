@@ -1,0 +1,134 @@
+* Simplified C3L vs Xfly6S comparison deck
+* Equivalent switch-node model:
+* - Both topologies synthesize 0-to-Vin/2 phase nodes into identical filters.
+* - Xfly6S switches at 500 kHz.
+* - C3L switches at half of Xfly6S frequency, 250 kHz.
+
+.param VIN=12
+.param VHALF={VIN/2}
+.param DUTY=0.30
+.param FSW_X=500k
+.param FSW_C={FSW_X/2}
+.param TS_X={1/FSW_X}
+.param TS_C={1/FSW_C}
+.param TDEAD=2n
+.param PW_X={DUTY*TS_X-2*TDEAD}
+.param PW_C={DUTY*TS_C-2*TDEAD}
+.param IOUT_NOM=10
+.param RLOAD={DUTY*VHALF/IOUT_NOM}
+.param VOUT_EST={DUTY*VHALF/(1+LDCR/(2*RLOAD))}
+.param IOUT_EST={VOUT_EST/RLOAD}
+
+.param LOUT=1u
+.param KCOUP=0.70
+.param LDCR=20m
+.param COUT=1000u
+.param ESROUT=0.5m
+.param CIN=100u
+.param ESRIN=1m
+.param CFLY_EQ=100u
+.param ESRFLY_EQ=0.5m
+.param RLEAK=1G
+
+.option reltol=1e-4 abstol=1e-8 vntol=1e-6 method=gear maxord=2
+
+* Input references for the two independent comparison converters.
+Vvin_x x_vin 0 DC {VIN}
+Rcin_x x_vin x_cin_int {ESRIN}
+Ccin_x x_cin_int 0 {CIN} IC={VIN}
+
+Vvin_c c_vin 0 DC {VIN}
+Rcin_c c_vin c_cin_int {ESRIN}
+Ccin_c c_cin_int 0 {CIN} IC={VIN}
+
+* Xfly6S equivalent phase nodes.
+* These are the simplified terminal waveforms of the cross-balanced cell.
+Vxsw1 x_sw1 0 PULSE(0 {VHALF} {TDEAD} 2n 2n {PW_X} {TS_X})
+Vxsw2 x_sw2 0 PULSE(0 {VHALF} {TS_X/2+TDEAD} 2n 2n {PW_X} {TS_X})
+
+* C3L equivalent phase nodes.
+* Same volt-second conversion, but each phase switches at FSW_X/2.
+Vcsw1 c_sw1 0 PULSE(0 {VHALF} {TDEAD} 2n 2n {PW_C} {TS_C})
+Vcsw2 c_sw2 0 PULSE(0 {VHALF} {TS_C/2+TDEAD} 2n 2n {PW_C} {TS_C})
+
+* Equivalent flying-capacitor voltage monitors.
+* In this simplified deck, the flying caps are represented by the ideal
+* half-input switch-node synthesis above. These capacitors are not in the
+* power path; they document the assumed Vin/2 charge state and provide
+* saved monitor voltages for comparison plots.
+Rxfly1 x_vfly1 x_vfly1_int {ESRFLY_EQ}
+Cxfly1 x_vfly1_int 0 {CFLY_EQ} IC={VHALF}
+Rxfly2 x_vfly2 x_vfly2_int {ESRFLY_EQ}
+Cxfly2 x_vfly2_int 0 {CFLY_EQ} IC={VHALF}
+Bxfly1 x_vfly1 0 v={VHALF}
+Bxfly2 x_vfly2 0 v={VHALF}
+
+Rcfly1 c_vfly1 c_vfly1_int {ESRFLY_EQ}
+Ccfly1 c_vfly1_int 0 {CFLY_EQ} IC={VHALF}
+Rcfly2 c_vfly2 c_vfly2_int {ESRFLY_EQ}
+Ccfly2 c_vfly2_int 0 {CFLY_EQ} IC={VHALF}
+Bcfly1 c_vfly1 0 v={VHALF}
+Bcfly2 c_vfly2 0 v={VHALF}
+
+* Xfly6S coupled output inductors.
+* SPICE dots the first node of each L. Lx2 is reversed so K=+0.7 models
+* opposite physical dots for ripple cancellation.
+Rx_l1 x_sw1 x_l1_in {LDCR}
+Lx_l1 x_l1_in x_vout {LOUT} IC={IOUT_EST/2}
+Rx_l2 x_sw2 x_l2_in {LDCR}
+Vx_l2sense x_l2_in x_l2_sense 0
+Lx_l2 x_vout x_l2_sense {LOUT} IC={-IOUT_EST/2}
+Kx Lx_l1 Lx_l2 {KCOUP}
+Rx_co x_vout x_co_int {ESROUT}
+Cx_out x_co_int 0 {COUT} IC={VOUT_EST}
+Rx_load x_vout 0 {RLOAD}
+
+* C3L coupled output inductors with the same dot convention.
+Rc_l1 c_sw1 c_l1_in {LDCR}
+Lc_l1 c_l1_in c_vout {LOUT} IC={IOUT_EST/2}
+Rc_l2 c_sw2 c_l2_in {LDCR}
+Vc_l2sense c_l2_in c_l2_sense 0
+Lc_l2 c_vout c_l2_sense {LOUT} IC={-IOUT_EST/2}
+Kc Lc_l1 Lc_l2 {KCOUP}
+Rc_co c_vout c_co_int {ESROUT}
+Cc_out c_co_int 0 {COUT} IC={VOUT_EST}
+Rc_load c_vout 0 {RLOAD}
+
+* Leakage references.
+Rleak_x_co x_co_int 0 {RLEAK}
+Rleak_c_co c_co_int 0 {RLEAK}
+Rleak_x_vfly1 x_vfly1_int 0 {RLEAK}
+Rleak_x_vfly2 x_vfly2_int 0 {RLEAK}
+Rleak_c_vfly1 c_vfly1_int 0 {RLEAK}
+Rleak_c_vfly2 c_vfly2_int 0 {RLEAK}
+
+.ic V(x_vout)={VOUT_EST} V(x_co_int)={VOUT_EST}
+.ic V(c_vout)={VOUT_EST} V(c_co_int)={VOUT_EST}
+
+.save v(x_sw1) v(x_sw2) v(c_sw1) v(c_sw2)
+.save v(x_vout) v(c_vout) v(x_co_int) v(c_co_int)
+.save v(x_vfly1) v(x_vfly2) v(c_vfly1) v(c_vfly2)
+.save i(Lx_l1) i(Vx_l2sense) i(Lx_l2)
+.save i(Lc_l1) i(Vc_l2sense) i(Lc_l2)
+
+.tran 10n 2m 1.8m 10n uic
+
+.control
+set filetype=ascii
+run
+write output/c3l_xfly6s_compare/c3l_xfly6s_compare.raw
+wrdata output/c3l_xfly6s_compare/c3l_xfly6s_compare_timeseries.csv time v(x_vout) v(c_vout) v(x_sw1) v(x_sw2) v(c_sw1) v(c_sw2) i(Lx_l1) i(Vx_l2sense) i(Lc_l1) i(Vc_l2sense)
+meas tran x_vout_avg AVG v(x_vout) FROM=1.8m TO=2m
+meas tran x_vout_min MIN v(x_vout) FROM=1.8m TO=2m
+meas tran x_vout_max MAX v(x_vout) FROM=1.8m TO=2m
+meas tran c_vout_avg AVG v(c_vout) FROM=1.8m TO=2m
+meas tran c_vout_min MIN v(c_vout) FROM=1.8m TO=2m
+meas tran c_vout_max MAX v(c_vout) FROM=1.8m TO=2m
+meas tran x_il1_avg AVG i(Lx_l1) FROM=1.8m TO=2m
+meas tran x_il2_avg AVG i(Vx_l2sense) FROM=1.8m TO=2m
+meas tran c_il1_avg AVG i(Lc_l1) FROM=1.8m TO=2m
+meas tran c_il2_avg AVG i(Vc_l2sense) FROM=1.8m TO=2m
+quit
+.endc
+
+.end

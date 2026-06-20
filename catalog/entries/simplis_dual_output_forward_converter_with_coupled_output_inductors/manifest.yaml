@@ -1,0 +1,22 @@
+schema_version: 1
+id: "simplis_dual_output_forward_converter_with_coupled_output_inductors"
+title: "Dual-Output Forward Converter with Coupled Output Inductors"
+simulator: "simplis"
+source:
+  family: "simplis"
+  path: "library/simplis/Dual-Output Forward Converter with Coupled Output Inductors.sxsch"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "simplis"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/Dual-Output Forward Converter with Coupled Output Inductors.sxsch"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied top-level SIMPLIS schematic, referenced child components, and matching SIMPLIS_Data artifacts. Lock files are intentionally excluded."

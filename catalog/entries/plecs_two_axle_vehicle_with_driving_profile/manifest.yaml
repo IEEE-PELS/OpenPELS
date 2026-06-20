@@ -1,0 +1,22 @@
+schema_version: 1
+id: "plecs_two_axle_vehicle_with_driving_profile"
+title: "two axle vehicle with driving profile"
+simulator: "plecs"
+source:
+  family: "plecs"
+  path: "library/plecs/two_axle_vehicle_with_driving_profile/two_axle_vehicle_with_driving_profile.plecs"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "plecs"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/two_axle_vehicle_with_driving_profile.plecs"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one PLECS model directory with companion files. Simulation has not been re-run from the catalog entry."

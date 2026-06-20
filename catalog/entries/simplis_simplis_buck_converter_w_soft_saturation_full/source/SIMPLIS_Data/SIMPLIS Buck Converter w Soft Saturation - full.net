@@ -1,0 +1,233 @@
+* C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\SIMPLIS Buck Converter w Soft Saturation - full.sxsch
+*#SIMETRIX
+.node_map B 28
+.node_map A 29
+.AC DEC 100 1k 400k
+.PRINT
++ ALL
+.OPTIONS
++ PSP_NPT=10001
++ POP_ITRMAX=20
++ POP_OUTPUT_CYCLES=5
++ SNAPSHOT_INTVL=0
++ SNAPSHOT_NPT=11
++ MIN_AVG_TOPOLOGY_DUR=1a
++ AVG_TOPOLOGY_DUR_MEASUREMENT_WINDOW=128
+.POP
++ TRIG_GATE={TRIG_GATE}
++ TRIG_COND=1_TO_0
++ MAX_PERIOD=2.2u
++ CONVERGENCE=1p
++ CYCLES_BEFORE_LAUNCH=5
++ TD_RUN_AFTER_POP_FAILS=-1
+.TRAN 70u 0
+
+
+.VAR ILOAD = 5
+.VAR VO    = 1.2
+.VAR RLOAD = {VO/ILOAD}
+
+X$C1 24 0 MULTI_LEVEL_CAP_QTY vars: LEVEL=2 C=220u RLK=1Meg ESR=4m ESL=100n ESL_SHUNT=31.4159 USEIC=0 IC=0 USE_QTY=0 QTY=1 C_TOL=0 RLK_TOL=0 ESR_TOL=0 ESL_TOL=0 ESL_SHUNT_TOL=0 C_DIST='None' RLK_DIST='None' ESR_DIST='None' ESL_DIST='None' ESL_SHUNT_DIST='None'
+X$D1 0 28 DIODE_SPICE_V3 vars: USE_EXTRACTED=0 DEVICE='D1n4148' LABEL='ideal_sr' CONFIG=0 ID_PEAK=200m VD_PEAK=62 TEMP=50 LEVEL=0 NUMSEG=2 IC=1 LIMIT_MAX_ROFF=1 MAX_ROFF=100Meg USER_DIODE_FWD_VOLTAGE=0 USER_DIODE_OFF_RESISTANCE=100Meg USER_DIODE_FWD_RES=10m USER_DIODE_CJ=0 IC_A=1 IC_B=1 IC_C=1 IC_D=1 USER_IC=1 USER_IC_A=1 USER_IC_B=1 USER_IC_C=1 USER_IC_D=1 ID0=-1e-008 ID1=0 ID2=100 VD0=-1 VD1=0 VD2=1 CJ_NSEG=0 REF='D1'
+F2 0 21 V$IPROBE1 1
+X$I1 13 0 ONE_PULSE_SOURCE_I vars: _V1=0 _V2=5 _FREQ=10k _DELAY=10.22u _DRATIOx100=50 _T_RISE=100n _T_FALL=100n _DAMP_COEF=0 _PWIDTH=29.68u _OFF_UNTIL_DELAY=0 _IDLE_IN_POP=1 _USEPHASE=0 _PHASE=10.22u
+V$IPROBE1 29 23 0.0
+.PRINT I(V$IPROBE1)
+.GRAPH IPROBE1#P axisType="grid" axisName="currents" persistence=-1 curveLabel="IL" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="7dce4e86-2f46-40f1-9da7-d4977c51025b" disabled=false userid=IPROBE1. MeasureSpec="Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0"
+.post_process probe_measure IPROBE1. Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0
+V$IPROBE2 24 13 0.0
+.PRINT I(V$IPROBE2)
+.GRAPH IPROBE2#P axisType="grid" axisName="currents" persistence=-1 curveLabel="I LOAD" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="2632a80a-bbe3-44b2-9316-cdd94f65d172" disabled=false userid=IPROBE2. MeasureSpec="Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0"
+.post_process probe_measure IPROBE2. Mean|0|0|0|0!Peak\sTo\sPeak|0|0|0|0
+X$L1 23 24 MULTI_LEVEL_LOSSY_PWL_IND_QTY vars: NSEG=7 X0=-13 Y0=-6.75u X1=-11 Y1=-6.3u X2=-7.5 Y2=-5.03608u X3=-1 Y3=-0.68136u X4=1 Y4=0.68136u X5=7.5 Y5=5.03608u X6=11 Y6=6.3u X7=13 Y7=6.75u L_TOL=0 L_DIST='None' ESR=500u ESR_TOL=0 ESR_DIST='None' R_SHUNT=42.7257k USEIC=1 IC=0 USE_QTY=0 QTY=1 LEVEL=1
+.PRINT V(13)
+.GRAPH :13 axisType="grid" persistence=-1 curveLabel="VOUT" analysis="tran|pop" order="A" xLog="auto" yLog="auto"  nowarn=true GUID="19719613-7f0a-449c-803d-1ca82b13106f" disabled=false PROBEREF=Probe1 userid=Probe1. MeasureSpec="Mean|0|0|0|1!Peak\sTo\sPeak|0|0|0|1"
+.post_process probe_measure Probe1. Mean|0|0|0|1!Peak\sTo\sPeak|0|0|0|1 
+.PRINT V(#B)
+.GRAPH :#B axisType="auto" persistence=-1 curveLabel="SW" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="d15797e9-8834-4b96-86dd-48fa86cbd218" disabled=false PROBEREF=Probe2 userid=Probe2. MeasureSpec="Minimum|0|0|0|0!Maximum|0|0|0|0"
+.post_process probe_measure Probe2. Minimum|0|0|0|0!Maximum|0|0|0|0 
+.PRINT V(13)
+.PRINT V(12)
+.GRAPH "db(:13/:12)" GUID="ba0e4fce-08a0-4ea1-a5b3-6a203a988fa5" Curvelabel="Gain" nowarn=true yunit="dB" complete=True analysis="none" ylog=lin xlog=auto  ydelta=20 persistence=-1 colourname=Probe3_bode_color    axisname=bodemag order=1    userid=Probe3$GAIN. MeasureSpec="Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0"
+.post_process probe_measure Probe3$GAIN. Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0
+.GRAPH "ph(:13/:12)" Curvelabel="Phase" nowarn=true yunit="degrees" complete=True analysis="none" ylog=lin xlog=auto  ydelta=45 persistence=-1 colourname=Probe3_bode_color    axisname=bodephase order=0    
+E_VERT$Probe4 30 0 21 0 1.0
+V_HORIZ$Probe4 28 29 0.0
+.PRINT I(V_HORIZ$Probe4)
+.PRINT V(30)
+.GRAPH "XY(:30,:V_HORIZ$Probe4#P)" axisType="auto" persistence=-1 graphName="BH" curveLabel="PWL Inductor" analysis="tran" xLog="auto" yLog="lin" xLabel="Magnetizing Current" xUnit="A" yLabel="Flux Linkage" yUnit="Weber"  nowarn=true GUID="1a6cfaa9-3e33-421f-b14a-1ddab9d2f747" disabled=false 
+.PRINT V(13)
+.PRINT V(26)
+.GRAPH "db(:13/:26)" GUID="15df6691-08a1-47b3-968a-2cc15f2dc5d1" Curvelabel="Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20 persistence=-1 colourname=Probe5_bode_color    axisname=bodemag order=1    userid=Probe5$GAIN. MeasureSpec="Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0!Gain\sMargin\s(dB\sPlot)|0|0|0|0"
+.post_process probe_measure Probe5$GAIN. Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0!Gain\sMargin\s(dB\sPlot)|0|0|0|0
+.GRAPH "ph(:13/:26)" Curvelabel="Phase" nowarn=true yunit="degrees" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=-1 colourname=Probe5_bode_color   axistype=grid axisname=bodephase order=0    userid=Probe5$PHASE. MeasureSpec="Phase\sMargin\s(Phase\sPlot)|0|0|0|0"
+.post_process probe_measure Probe5$PHASE. Phase\sMargin\s(Phase\sPlot)|0|0|0|0
+X$Q1 14 20 28 PWR_NMOS_SPICE_V3 vars: CDS_NSEG=0 IBD0=-1 LIMIT_MAX_ROFF=1 IBD1=0 IBD2=0 KP1=333.333m IBD3=2.96041 KP2=1 IBD4=15 ROFF=23.9008Meg USER_VT0=2.77531 USER_HYSTWD=277.531m TEMP=55 VCGS0=0 VCGS1=1 USER_DIODE_FWD_RES=12.6404m LEVEL=0 RDSon=18.5008m USER_COSS=0 DEVICE='Si4410DY' RG=1.55168 BD_NSEG=4 VD_PEAK=20 LABEL='USER_LABEL' QCGS0=0 QCGS1=1.08325n CGS_NSEG=1 HYSTWD=277.531m USER_CGS=1.08325n USER_DIODE_FWD_VOLTAGE=434.846m ID_PEAK=15 VGSON=5 USER_ROFF=23.9008Meg USER_RG=1.55168 CDG_NSEG=0 MAX_ROFF=100Meg USER_RDSON=18.5008m VGS2=3.77531 VT0=2.77531 ID2=21.5015 VD0=-10.001k VD1=-10k VD2=367.093m VD3=472.267m USE_EXTRACTED=1 VD4=624.452m REF='Q1'
+R1 13 0 {RLoad}
+R2 19 20 1.5
+!R$R3 21 0 R3$TP_SSPWLR IC=1 
+.MODEL R3$TP_SSPWLR VPWLR NSEG=7 X0=-6.75u Y0=-13 X1=-6.3u Y1=-11 X2=-5.03608u Y2=-7.5 X3=-0.68136u Y3=-1 X4=0.68136u Y4=1 X5=5.03608u Y5=7.5 X6=6.3u Y6=11 X7=6.75u Y7=13 
+X$U1 17 18 0 16 12 SIMPLIS_LOGIC_BB_COMP vars: IC=0 RIN=10Meg ROUT=10 HYSTWD=2M VOL=0 VOH=5 DELAY=0
+X$U2 15 19 28 18 0 SIMPLIS_MULTI_LEVEL_DRIVER vars: 
++ LEVEL=0
++ INVERTING=0
++ USE_DELAY=0
++ THRESHOLD=2.5 HYSTWD=1
++ RISE_DELAY=15n FALL_DELAY=10n
++ HS_RDSON=1
++ HS_RSAT=10Meg
++ HS_ISAT=2
++ LS_RDSON=1
++ LS_RSAT=10Meg
++ LS_ISAT=3
++ IC='Open'
++ HS_ROFF=10Meg
++ LS_ROFF=10Meg
++ HS_VON=0
++ LS_VON=0 
++ HS_RDSON_L2=10
++ HS_R2_L2=500m
++ HS_RSAT_L2=10Meg
++ HS1_V1_L2=500m
++ HS_ISAT_L2=2
++ LS_RDSON_L2=10
++ LS_R2_L2=500m
++ LS_RSAT_L2=10Meg
++ LS_V1_L2=500m
++ LS_ISAT_L2=3
+X$U3 25 27 12 26 3p2zcompensator
+V1 14 0 12
+X$V2 16 0 SAW_SOURCE vars: _V1=0 _V2=1 _FREQ=500k _DELAY=0 _DRATIOx100=100 _T_RISE=220n _T_FALL=0 _DAMP_COEF=0 _PWIDTH=0 _OFF_UNTIL_DELAY=0 _IDLE_IN_POP=0 _USEPHASE=0 _PHASE=0
+V4 15 28 5
+V5 13 26 AC 1
+V6 25 0 5
+V7 27 0 0.6
+X1 16 22 PERIODIC_OP vars: VREF=500m VOL=0 VOH=5 HYSTWD=2m DIVIDE_BY_2=0 IC=0 DELAY=0 TRIG_COND='0_TO_1'
+** From C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\Modeling Blocks\3p2zcompensator.sxcmp
+.subckt 3p2zcompensator 11 12 13 14
+*#hierarchy
+.node_map VCC 11
+.node_map VREF 12
+.node_map COMP 13
+.node_map FB 14
+******************************
+*** Circuit Specifications ***
+******************************
+
+.VAR VIN = 12
+.VAR VRAMP = 1
+.VAR L = 680n
+.VAR C = 220u
+.VAR VOUT = 1.2
+.VAR VREF = 0.6
+.VAR ESR = 4m
+.VAR FXOVER = 80k
+.VAR FSW = 500k
+
+*** Calculated Parameters - not used in calculations
+.VAR FLC = 13012.31
+.VAR FESR = 180857.89
+
+*********************************************************
+*** Compensator Design - Find desired poles and zeros ***
+*********************************************************
+
+*** Place Second Zero at LC
+.VAR FZ2 = {1/(2*pi*SQRT(L*C))}
+
+*** Place First Zero at 75% of FZ2
+.VAR FZ1 = {0.75*FZ2}
+
+*** Place Second Pole (1st pole at origin) at ESR zero
+.VAR FP2 = {1/(2*pi*ESR*C)}
+
+*** You will get better performance putting the pole
+*** above ESR zero (different than design procedure)
+.VAR FP2 = {0.75*FSW}
+
+*** Place Third Pole at 1/2 the switching frequency
+.VAR FP3 = {0.5*FSW}
+
+*******************************************************************
+*** Compensator Design - Assign resistor and capacitor values   ***
+*** The design procedure was taken from IR/Infineon an-1162.pdf ***
+***                                                             ***
+*** http://www.irf.com/technical-info/appnotes/an-1162.pdf      ***
+*******************************************************************
+
+*** Choose C4 to be 2.2nF This is somewhat arbitrary,
+*** it sets the magnitude of other compensator values.
+.VAR C4 = 2.2n
+
+*** From C4 and FP2, Calculate R4
+.VAR R4 = {1/(2*pi*C4*FP2)}
+
+*** From C4, R4 and FZ2, Calculate R3
+.VAR R3 = {1/(2*pi*C4*FZ2)-R4}
+
+*** From R3, VREF and Nominal VOUT, Calculate R6
+.VAR R6 = {R3*VREF/(VOUT-VREF)}
+
+*** Calculate R7 as the parallel combination of R3 and R6
+.VAR R7 = {R3*R6/(R3+R6)}
+
+*** Calculate R5. Modify VRAMP to adjust final loop characteristics
+.VAR R5 = {2*pi*FXOVER*L*C*VRAMP/(VIN*C4)}
+
+*** From R5 and FZ1, Calculate C2
+.VAR C2 = {1/(2*pi*R5*FZ1)}
+
+*** From R5 and FP3, Calculate C3
+.VAR C3 = {1/(2*pi*R5*FP3)}
+
+*****************************************************************
+*** Debug. These statements come out in the deck as comments. ***
+*** Simulator -> Edit Netlist (after preprocess) opens file   ***
+*****************************************************************
+
+{'*'} FZ2 : {FZ2}
+{'*'} FZ1 : {FZ1}
+{'*'} FP2 : {FP2}
+{'*'} FP3 : {FP3}
+
+{'*'} C4 : {C4}
+{'*'} R4 : {R4}
+{'*'} R3 : {R3}
+{'*'} R6 : {R6}
+{'*'} R5 : {R5}
+{'*'} C2 : {C2}
+{'*'} C3 : {C3}
+
+C2 9 13 {C2}
+C3 8 13 {C3}
+C4 10 8 {C4}
+.PRINT V(#COMP)
+.PRINT V(#FB)
+.GRAPH "db(:#COMP/:#FB)" GUID="5432dc2e-d187-4d13-bee6-d31e3deeeff3" Curvelabel="Compensator Gain" nowarn=true yunit="dB" complete=True analysis="none" ylog=lin xlog=auto  ydelta=20 persistence=-1 colourname=Probe4_bode_color    axisname=bodemag order=1    userid=Probe4$GAIN.3p2zcompensator MeasureSpec="Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0"
+.post_process probe_measure Probe4$GAIN.3p2zcompensator Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0
+.GRAPH "ph(:#COMP/:#FB)" Curvelabel="Compensator Phase" nowarn=true yunit="degrees" complete=True analysis="none" ylog=lin xlog=auto  ydelta=45 persistence=-1 colourname=Probe4_bode_color    axisname=bodephase order=0    
+R3 14 8 {R3}
+R4 14 10 {R4}
+R5 8 9 {R5}
+R6 8 0 {R6}
+R7 12 7 {R7}
+X2 7 8 11 0 13 PARAM_OPAMP vars: A0=100k
++ CMRR=100k
++ GBW=1Meg
++ IB=100n
++ IBOS=0
++ IO_SNK_MAX=5m
++ IO_SRC_MAX=5m
++ IQ=1m
++ LEVEL=2
++ PSRR=100k
++ RIN=1Meg
++ ROUT=100
++ RO_AC=50
++ SR_NEG=1Meg
++ SR_POS=1Meg
++ VDIFF_NEG=0
++ VDIFF_POS=0
++ VOS=0
+.ends 3p2zcompensator
+

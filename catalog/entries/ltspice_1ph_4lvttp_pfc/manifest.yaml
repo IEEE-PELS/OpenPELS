@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ltspice_1ph_4lvttp_pfc"
+title: "1Ph-4LvTTP-PFC"
+simulator: "ltspice"
+source:
+  family: "ltspice"
+  path: "library/ltspice/example/04_PowerFactorCorrection/01_SinglePhaseTotemPole/1Ph-4LvTTP-PFC/1Ph-4LvTTP-PFC.asc"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ltspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/1Ph-4LvTTP-PFC.asc"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from library/ltspice/example with model-local files and referenced PowerSim dependencies."

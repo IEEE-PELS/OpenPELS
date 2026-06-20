@@ -1,0 +1,16 @@
+$$$ 1 1120 9    simplis  DATA FOR PLOTTING,  Sun May 10 00:31:46 2026      
+INPUT FILE: C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\SIMPLIS_Data/Class-D Audio Amplifier - full_0.deck
+POP Analysis
+1120 DATA PTS                 
+9 VARIABLES                                       
+0   TIME
+1   V(39)
+2   V(40)
+3   V(47)
+4   I(R1#P)
+5   V(35)
+6   V(46)
+7   V(34)
+8   V(36)
+9   V(57)
+

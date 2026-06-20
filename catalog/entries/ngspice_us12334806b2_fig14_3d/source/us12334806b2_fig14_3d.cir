@@ -1,0 +1,142 @@
+* US12334806B2 Figure 14 hybrid dual-phase 3/D step-down converter
+* Six-state Figure 17/18 timing, Vin=12 V, Vout=1 V, Iout=10 A, fsw=500 kHz.
+
+.param VIN=12
+.param VOUT_TARGET=1
+.param IOUT=10
+.param RLOAD={VOUT_TARGET/IOUT}
+.param FSW=500k
+.param TS={1/FSW}
+* Ideal 3/D duty is 0.25. DCOMP compensates modeled Ron/DCR/ESR at 10 A.
+.param DCOMP=1.65m
+.param DWIN={3*VOUT_TARGET/VIN+DCOMP}
+.param TEQ={DWIN*TS/6}
+.param TMAIN={5*DWIN*TS/6}
+.param TFW={0.5*(1-2*DWIN)*TS}
+.param B1={TEQ}
+.param B2={TEQ+TMAIN}
+.param B3={TEQ+TMAIN+TFW}
+.param B4={TEQ+TMAIN+TFW+TEQ}
+.param B5={TEQ+TMAIN+TFW+TEQ+TMAIN}
+.param VDRV=5
+
+.param LOUT=1u
+.param LDCR=0.5m
+.param CFLY=100u
+.param ESRFLY=1m
+.param COUT=1000u
+.param ESROUT=0.5m
+.param CIN=100u
+.param ESRIN=1m
+.param RLEAK=1G
+.param COFF=20p
+
+.option reltol=1e-4 abstol=1e-8 vntol=1e-6 method=gear maxord=2
+.model SWIDEAL SW(Ron=0.5m Roff=1e9 Vt=2.5 Vh=0.2)
+
+* Sources and load.
+Vvin vin 0 DC {VIN}
+Rcin_esr vin cin_int {ESRIN}
+Ccin cin_int 0 {CIN} IC={VIN}
+Rload vout 0 {RLOAD}
+
+* Figure 14 A phase leg: Vin - Q4A - Q3A - Q2A - Q1A - ground.
+S_Q4A vin a_q4_q3 g_q4a 0 SWIDEAL
+S_Q3A a_q4_q3 a_q3_q2 g_q3a 0 SWIDEAL
+S_Q2A a_q3_q2 swa g_q2a 0 SWIDEAL
+S_Q1A swa 0 g_q1a 0 SWIDEAL
+
+* Figure 14 B phase leg: Vin - Q4B - Q3B - Q2B - Q1B - ground.
+S_Q4B vin b_q4_q3 g_q4b 0 SWIDEAL
+S_Q3B b_q4_q3 b_q3_q2 g_q3b 0 SWIDEAL
+S_Q2B b_q3_q2 swb g_q2b 0 SWIDEAL
+S_Q1B swb 0 g_q1b 0 SWIDEAL
+
+* Explicit switch off-capacitances.
+Coff_q4a vin a_q4_q3 {COFF}
+Coff_q3a a_q4_q3 a_q3_q2 {COFF}
+Coff_q2a a_q3_q2 swa {COFF}
+Coff_q1a swa 0 {COFF}
+Coff_q4b vin b_q4_q3 {COFF}
+Coff_q3b b_q4_q3 b_q3_q2 {COFF}
+Coff_q2b b_q3_q2 swb {COFF}
+Coff_q1b swb 0 {COFF}
+
+* Cross-coupled flying capacitors with ESR. Polarity follows fig14_graph.json.
+Rc2a_esr a_q4_q3 c2a_p {ESRFLY}
+Cc2a c2a_p swa {CFLY} IC={2*VIN/3}
+Rc1a_esr a_q3_q2 c1a_p {ESRFLY}
+Cc1a c1a_p swb {CFLY} IC={VIN/3}
+Rc2b_esr b_q4_q3 c2b_p {ESRFLY}
+Cc2b c2b_p swb {CFLY} IC={2*VIN/3}
+Rc1b_esr b_q3_q2 c1b_p {ESRFLY}
+Cc1b c1b_p swa {CFLY} IC={VIN/3}
+
+* Output filter and load path.
+Rla_dcr swa la_in {LDCR}
+Lla la_in vout {LOUT} IC={IOUT/2}
+Rlb_dcr swb lb_in {LDCR}
+Llb lb_in vout {LOUT} IC={IOUT/2}
+Rco_esr vout co_int {ESROUT}
+Cout co_int 0 {COUT} IC={VOUT_TARGET}
+
+* High-value leakage paths keep isolated switch/cap nodes numerically referenced.
+Rleak_swa swa 0 {RLEAK}
+Rleak_swb swb 0 {RLEAK}
+Rleak_a43 a_q4_q3 0 {RLEAK}
+Rleak_a32 a_q3_q2 0 {RLEAK}
+Rleak_b43 b_q4_q3 0 {RLEAK}
+Rleak_b32 b_q3_q2 0 {RLEAK}
+Rleak_c2a c2a_p 0 {RLEAK}
+Rleak_c1a c1a_p 0 {RLEAK}
+Rleak_c2b c2b_p 0 {RLEAK}
+Rleak_c1b c1b_p 0 {RLEAK}
+Rleak_cin cin_int 0 {RLEAK}
+Rleak_co co_int 0 {RLEAK}
+
+* Phase timer. One period begins in T1A:
+* [0,B1)=T1A, [B1,B2)=T1, [B2,B3)=T1B,
+* [B3,B4)=T3A, [B4,B5)=T3, [B5,TS)=T3B.
+Bphase tphase 0 v={time-TS*floor(time/TS)}
+
+* Gate sources from Figure 17/18 switch table.
+Bq1a g_q1a 0 v={VDRV*((v(tphase)<B3) + (v(tphase)>=B5))}
+Bq1b g_q1b 0 v={VDRV*(v(tphase)>=B2)}
+Bq2a g_q2a 0 v={VDRV*((v(tphase)>=B4)*(v(tphase)<B5))}
+Bq4a g_q4a 0 v={VDRV*((v(tphase)>=B4)*(v(tphase)<B5))}
+Bq2b g_q2b 0 v={VDRV*((v(tphase)>=B1)*(v(tphase)<B2))}
+Bq4b g_q4b 0 v={VDRV*((v(tphase)>=B1)*(v(tphase)<B2))}
+Bq3a g_q3a 0 v={VDRV*(v(tphase)<B2)}
+Bq3b g_q3b 0 v={VDRV*((v(tphase)>=B3)*(v(tphase)<B5))}
+
+* Initial steady-state values at the start of T1A.
+* Flying caps: C1A=C1B=Vin/3=4 V, C2A=C2B=2Vin/3=8 V.
+* Inductor current ICs are on Lla and Llb because ngspice .ic does not accept inductor current syntax.
+.ic V(vout)={VOUT_TARGET} V(co_int)={VOUT_TARGET} V(cin_int)={VIN}
+.ic V(swa)=0 V(swb)={VIN/3}
+.ic V(a_q4_q3)={2*VIN/3} V(a_q3_q2)={2*VIN/3}
+.ic V(b_q4_q3)={VIN} V(b_q3_q2)={VIN/3}
+.ic V(c2a_p)={2*VIN/3} V(c1a_p)={2*VIN/3}
+.ic V(c2b_p)={VIN} V(c1b_p)={VIN/3}
+
+.save v(g_q1a) v(g_q2a) v(g_q3a) v(g_q4a)
+.save v(g_q1b) v(g_q2b) v(g_q3b) v(g_q4b)
+.save v(tphase) v(vin) v(swa) v(swb) v(a_q4_q3) v(a_q3_q2) v(b_q4_q3) v(b_q3_q2) v(vout)
+.save i(Lla) i(Llb)
+
+.tran 5n 1.2m 0 5n uic
+
+.control
+set filetype=ascii
+run
+write output/us12334806b2_fig14/us12334806b2_fig14_3d.raw
+wrdata output/us12334806b2_fig14/us12334806b2_fig14_3d_timeseries.csv time v(vout) v(swa) v(swb) v(a_q4_q3) v(a_q3_q2) v(b_q4_q3) v(b_q3_q2) i(Lla) i(Llb) v(g_q1a) v(g_q2a) v(g_q3a) v(g_q4a) v(g_q1b) v(g_q2b) v(g_q3b) v(g_q4b)
+meas tran vout_avg AVG v(vout) FROM=1.0m TO=1.2m
+meas tran vout_min MIN v(vout) FROM=1.0m TO=1.2m
+meas tran vout_max MAX v(vout) FROM=1.0m TO=1.2m
+meas tran ila_avg AVG i(Lla) FROM=1.0m TO=1.2m
+meas tran ilb_avg AVG i(Llb) FROM=1.0m TO=1.2m
+quit
+.endc
+
+.end

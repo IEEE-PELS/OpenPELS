@@ -1,0 +1,252 @@
+* ngspice deck generated from /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/02_DC_DC_Converters/01_BuckFamily/BUCK_VM_discrete/BUCK_VM_discrete.asc
+* Hybrid mode: real power-stage translation with targeted behavioral control/timing replacements.
+.param pi={3.141592653589793}
+.param ng_lser={1u}
+.options rshunt=1e12 cshunt=1e-10 method=gear maxord=2 reltol=5e-3 abstol=1e-9 vntol=1e-4 trtol=10 itl4=200
+* /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/02_DC_DC_Converters/01_BuckFamily/BUCK_VM_discrete/BUCK_VM_discrete.asc
+RL1_rser sw NRSER_L1 10m
+L1 NRSER_L1 out 10u
+RC1_rser out NRSER_C1 1m
+C1 NRSER_C1 0 22u
+XX2 N008 N010 sw igd
+XX3 N009 N011 0 igd
+XX1 pwm N009 N008 deadtime params: dt={10n}
+R1 out 0 1
+XX6 ref const params: K={1}
+RFRA_1 out fb 1u
+* ngspice omitted: &1plant out 0 duty 0
+* ngspice omitted: &1comp duty 0 fb 0
+V1 in 0 5
+XX7 in N010 sw inmos params: esl={1p} rsnb={1k} csnb={10p} ron={10m}
+XX8 sw N011 0 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={10m}
+XX10 N007 duty quantize params: vh={1} vl={0} bits={12}
+XX5 ref fb N003 sub
+XX12 N003 N004 lpf params: f={400k} n={1} q={0.5}
+XX13 ctrlclk N004 N005 samplehold
+XX14 N001 const params: K={2Meg}
+XX4 saw duty pwm cmp params: hys={0}
+XX11 N001 N002 ctrlclk pwmclk phaseshift2
+XX15 N002 const params: K={30}
+XX17 N005 N006 quantize params: vh={1} vl={-1} bits={14}
+XX16 pwmclk saw saw params: f={2Meg} td={10n}
+XX18 ctrlclk N006 N007 zpid params: vh={5} vl={0} fs={2Meg} g={0.3} fz1={3k} fz2={5k} fp1={50k}
+.tran 10n 1m 0.99m 10n
+.ic V(out)=1
+* ngspice omitted: .ic I(L1)=0
+* .options solver="norm" requires newer LTspice; omitted for LTspice 17
+.options method="gear"
+.save V(out) I(L1)
+
+* PowerSim subcircuit definitions
+
+.subckt cmp inn inp out
+* ngspice hybrid replacement for LTspice comparator helper; hysteresis is approximated
+BCMP out 0 V=u(V(inp)-V(inn)-1n)
+.param hys=0
+.ends cmp
+
+.subckt const K
+V1 K 0 {K}
+.param K={1}
+.ends const
+
+.subckt deadtime in l h
+* ngspice hybrid replacement for complementary deadtime driver; timing deadtime is ignored for power-match verification
+BDEAD_h h 0 V=u(V(in)-0.5)
+BDEAD_l l 0 V=u(0.5-V(in))
+.param dt=10n
+.ends deadtime
+
+.subckt lpf in out
+R1 a N001 1k
+C1 a 0 {Co}
+B1 N001 0 V=V(in)
+B2 v0 0 V=V(a)
+B3 out 0 V=(({n}==1) ? (V(v0)) : (V(v1)))
+R2 v1 0 1Gig
+C2 v1 0 1
+B5 0 v1 I=V(v2)
+R3 v2 0 1Gig
+C3 v2 0 1
+B4 0 v2 I=-(2*pi*f)*(2*pi*f)*V(v1)-(2*pi*f/q)*V(v2)+(2*pi*f)*(2*pi*f)*V(in)
+.param f={100k}
+.param n={1}
+.param q={0.5}
+.param Co={1/(f*2k*pi)}
+.ends lpf
+
+.subckt phaseshift2 freq phase clk1 clk2
+* ngspice hybrid replacement for LTspice state-machine phase-shifted clock generator
+BPHASESHIFT2_clk1 NDRV_PHASESHIFT2_clk1 0 V=u(0.5-(time*V(freq)-floor(time*V(freq))))
+RPHASESHIFT2_clk1 NDRV_PHASESHIFT2_clk1 clk1 1
+BPHASESHIFT2_clk2 NDRV_PHASESHIFT2_clk2 0 V=u(0.5-((time*V(freq)+V(phase)/360)-floor(time*V(freq)+V(phase)/360)))
+RPHASESHIFT2_clk2 NDRV_PHASESHIFT2_clk2 clk2 1
+.ends phaseshift2
+
+.subckt limit in out
+B1 a 0 V=((V(in)>{vmax}) ? ({vmax}) : (V(in)))
+B2 out 0 V=((V(a)<{vmin}) ? ({vmin}) : (V(a)))
+R1 in 0 1Meg
+.param vmax={1}
+.param vmin={0}
+.ends limit
+
+.subckt quantize IN OUT
+B1 OUT 0 V={lsb}*floor(((V(IN_)-{vl})/{lsb})+0.5)+{vl}
+XX1 IN IN_ limit params: vmax={vh} vmin={vl}
+.param vh={5}
+.param vl={-5}
+.param bits={12}
+.param vfs={(vh-vl)}
+.param lsb={(vfs/(2**bits-1))}
+.ends quantize
+
+.subckt samplehold CLK IN OUT
+* ngspice hybrid replacement for LTspice .machine sample-and-hold
+CSAMPLEHOLD o 0 1n IC=0
+RSAMPLEHOLD_leak o 0 1e12
+BSAMPLEHOLD_clk NCLK 0 V=u(V(clk)-0.5)
+RSAMPLEHOLD_delay NCLK NCLKD 1k
+CSAMPLEHOLD_delay NCLKD 0 {(td)/(0.693147*1k)} IC=0
+BSAMPLEHOLD_track 0 o I=u(V(clk)-0.5)*u(0.5-V(NCLKD))*(V(in)-V(o))/10
+B1 OUT 0 V=V(o)
+.param td={10n}
+.ends samplehold
+
+.subckt exor in1 in2 out
+BA1_ng NDRV_BA1_ng 0 V=(u(V(in1)-0.5)+u(V(in2)-0.5)-2*u(V(in1)-0.5)*u(V(in2)-0.5))
+RBA1_ng_out NDRV_BA1_ng out 10
+.ends exor
+
+.subckt posedge in out
+* ngspice hybrid replacement for LTspice delayed positive-edge detector
+BIN NIN 0 V=u(V(in)-0.5)
+RPOSEDGE_delay NIN NDELAY 1k
+CPOSEDGE_delay NDELAY 0 {(td)/(0.693147*1k)} IC=0
+BPOSEDGE out 0 V=u(V(in)-0.5)*u(0.5-V(NDELAY))
+.param td={10n}
+.ends posedge
+
+.subckt slope in out
+I1 0 a {ibias}
+C3 a 0 {cacc}
+B1 out 0 V=((V(in)>0.5) ? (se*(V(a)-V(b))) : (0))
+R1 o 0 1k
+B2 b 0 V=V(o)
+B3 N001 0 V=((V(in)>0.5) ? (1) : (0))
+R2 N001 0 1k
+.param se={1}
+.param cacc={1u}
+.param ibias={1u}
+.ic V(a)=0
+* ngspice translated complementary LTspice .machine block 5
+BMACH5_o_out NDRV_BMACH5_o_out 0 V=((((((V(in)>.5) ? (1) : (0)))==1)) ? (V(b)) : (V(a)))
+RBMACH5_o_out_out NDRV_BMACH5_o_out o 10
+.ends slope
+
+.subckt saw clk saw
+* ngspice hybrid replacement for LTspice resettable sawtooth helper
+BSAW saw 0 V={vh}*((time-td)*f-floor((time-td)*f))
+.param f={1Meg}
+.param td={10n}
+.param vh={1}
+.ends saw
+
+.subckt sub in1 in2 out
+B1 OUT 0 V=V(IN1)-V(IN2)
+.ends sub
+
+.subckt igd in g s
+B1 g s V=((V(IN)>0.5) ? (1) : (0))
+.ends igd
+
+.subckt inmos D G S
+S1 S N001 G S SW_iNMOS
+R1 D N003 {rsnb}
+C1 N003 S {csnb}
+L1 D N001 {esl}
+* ngspice hybrid profile replacement: softened iNMOS body diode
+RBD D NBD 5
+D1 S NBD myD
+CBD S D 50p
+* ngspice omitted: L2 D N002 {esl}
+.MODEL SW_iNMOS SW (VT=0.5 RON={ron} ROFF=100Meg)
+.model myD D(IS=1e-12 RS=100m N=1 CJO=1p TT=1n BV=100 IBV=1m)
+.param ron={10m}
+.param esl={1p}
+.param rsnb={1k}
+.param csnb={10p}
+.ends inmos
+
+.subckt gain in out
+B1 out 0 V={G}*V(in)
+.param G={1}
+.ends gain
+
+.subckt sum in1 in2 out
+B1 OUT 0 V=V(IN1)+V(IN2)
+.ends sum
+
+.subckt zpid clk in out
+XX1 in N001 gain params: G={gd}
+XX2 N002 N003 gain params: G={zl}
+XX3 N005 N006 gain params: G={zz}
+XX4 N001 N003 N004 sub
+XX8 N004 N006 N007 sub
+XX9 N007 N008 N009 sum
+XX10 N012 out limit params: vmax={vh} vmin={vl}
+XX12 N010 N008 gain params: G={zp}
+XX13 N009 N011 N012 sum
+XX6 clk N001 N002 samplehold
+XX7 clk N004 N005 samplehold
+XX11 clk N009 N010 samplehold
+XX14 clk out N011 samplehold
+.param fs={1Meg}
+.param g={1}
+.param fz1={1k}
+.param fz2={5k}
+.param fp1={30k}
+.param vh={5}
+.param vl={0}
+.param fprewarp = {sqrt(fz2*fp1)}
+.param gd={(g*fp1*(1+a*fz1/fprewarp)*(1+a*fz2/fprewarp))/(fz2*(1+a*fp1/fprewarp))}
+.param a={tan(pi*fprewarp/fs)}
+.param zl={(1-a*fz1/fprewarp)/(1+a*fz1/fprewarp)}
+.param zz={(1-a*fz2/fprewarp)/(1+a*fz2/fprewarp)}
+.param zp={(1-a*fp1/fprewarp)/(1+a*fp1/fprewarp)}
+.ends zpid
+
+.model D D
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* ngspice omitted: .backanno
+
+* Hybrid diagnostics:
+* Unsupported/commented LTspice constructs:
+* - &1plant out 0 duty 0
+* - &1comp duty 0 fb 0
+* - .ic I(L1)=0
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* - .backanno
+* Hybrid substitutions:
+* - cmp: behavioral subcircuit replacement
+* - deadtime: behavioral subcircuit replacement
+* - phaseshift2: behavioral subcircuit replacement
+* - samplehold: behavioral subcircuit replacement
+* - posedge: behavioral subcircuit replacement
+* - saw: behavioral subcircuit replacement
+* Power-stage alterations:
+* - L1: LTspice Rser expanded into an explicit series resistor
+* - C1: LTspice Rser expanded into an explicit series resistor
+* - iNMOS: body diode softened with finite series resistance and capacitance
+* - iNMOS: LTspice-only parasitic L2 branch omitted
+* - myD: LTspice diode model parameters normalized for ngspice
+
+.control
+set filetype=ascii
+run
+write BUCK_VM_discrete_ngspice.raw
+quit
+.endc
+.end

@@ -1,0 +1,82 @@
+{
+  "source": {
+    "image": "/Users/minjiec/Desktop/Screenshot 2026-06-17 at 5.29.50 PM.png",
+    "scope": "transistor-level ideal-switch implementation for comparing C3L and Xfly6S"
+  },
+  "global_parameters": {
+    "Vin": "12 V",
+    "duty_ratio": "30%",
+    "Xfly6S_fsw": "500 kHz",
+    "C3L_fsw": "250 kHz, half of Xfly6S",
+    "load": "0.18 ohm per converter",
+    "inductors": "two 1 uH coupled inductors per converter, K=0.7, 20 mOhm DCR each",
+    "flying_caps": "100 uF with 0.5 mOhm ESR",
+    "output_caps": "1000 uF with 0.5 mOhm ESR",
+    "switch_model": "NGSpice SW, Ron=1 mOhm, Roff=1e9 ohm, plus 20 pF explicit off-capacitance"
+  },
+  "Xfly6S": {
+    "description": "Two 3-switch stacks with cross-linked flying capacitors.",
+    "left_stack": [
+      {"id": "Sx_A", "terminals": ["x_vin", "x_l_top"], "gate": "x_g_a"},
+      {"id": "Sx_B", "terminals": ["x_l_top", "x_l_sw"], "gate": "x_g_b"},
+      {"id": "Sx_Bbar", "terminals": ["x_l_sw", "0"], "gate": "x_g_bbar"}
+    ],
+    "right_stack": [
+      {"id": "Sx_Btop", "terminals": ["x_vin", "x_r_top"], "gate": "x_g_b"},
+      {"id": "Sx_Amid", "terminals": ["x_r_top", "x_r_sw"], "gate": "x_g_a"},
+      {"id": "Sx_Abar", "terminals": ["x_r_sw", "0"], "gate": "x_g_abar"}
+    ],
+    "flying_caps": [
+      {"id": "Cxfly1", "terminals": ["x_cfly1_p", "x_l_sw"], "series_esr_from": "x_r_top", "initial_voltage": "Vin/2"},
+      {"id": "Cxfly2", "terminals": ["x_cfly2_p", "x_r_sw"], "series_esr_from": "x_l_top", "initial_voltage": "Vin/2"}
+    ],
+    "timing": {
+      "A": "30% duty at 500 kHz",
+      "B": "30% duty at 500 kHz, 180 degrees shifted",
+      "Abar": "complement of A with dead time",
+      "Bbar": "complement of B with dead time"
+    }
+  },
+  "C3L": {
+    "description": "Two 4-switch flying-capacitor legs. Each leg alternates the two Vin/2 states during the on-window to balance capacitor charge.",
+    "left_stack": [
+      {"id": "Sc_A", "terminals": ["c_vin", "c_l_top"], "gate": "c_g_a"},
+      {"id": "Sc_C", "terminals": ["c_l_top", "c_l_sw"], "gate": "c_g_c"},
+      {"id": "Sc_Cbar", "terminals": ["c_l_sw", "c_l_bot"], "gate": "c_g_cbar"},
+      {"id": "Sc_Abar", "terminals": ["c_l_bot", "0"], "gate": "c_g_abar"}
+    ],
+    "right_stack": [
+      {"id": "Sc_B", "terminals": ["c_vin", "c_r_top"], "gate": "c_g_b"},
+      {"id": "Sc_D", "terminals": ["c_r_top", "c_r_sw"], "gate": "c_g_d"},
+      {"id": "Sc_Dbar", "terminals": ["c_r_sw", "c_r_bot"], "gate": "c_g_dbar"},
+      {"id": "Sc_Bbar", "terminals": ["c_r_bot", "0"], "gate": "c_g_bbar"}
+    ],
+    "flying_caps": [
+      {"id": "Cc_fly_l", "terminals": ["c_l_fly_p", "c_l_bot"], "series_esr_from": "c_l_top", "initial_voltage": "Vin/2"},
+      {"id": "Cc_fly_r", "terminals": ["c_r_fly_p", "c_r_bot"], "series_esr_from": "c_r_top", "initial_voltage": "Vin/2"}
+    ],
+    "timing": {
+      "left_phase_period": "4 us, 250 kHz",
+      "right_phase_period": "4 us, 250 kHz, 180 degrees shifted",
+      "left_M1": "A + Cbar, first half of on-window, synthesizes Vin/2",
+      "left_M2": "C + Abar, second half of on-window, synthesizes Vin/2",
+      "left_zero": "Cbar + Abar",
+      "right_M1": "B + Dbar, first half of on-window, synthesizes Vin/2",
+      "right_M2": "D + Bbar, second half of on-window, synthesizes Vin/2",
+      "right_zero": "Dbar + Bbar"
+    }
+  },
+  "outputs": {
+    "Xfly6S": {
+      "phase_nodes": ["x_l_sw", "x_r_sw"],
+      "output": "x_vout"
+    },
+    "C3L": {
+      "phase_nodes": ["c_l_sw", "c_r_sw"],
+      "output": "c_vout"
+    }
+  },
+  "dot_convention": {
+    "description": "SPICE dots the first terminal of each inductor. The second phase inductor is reversed in each converter so positive K=0.7 represents opposite physical dots for ripple cancellation."
+  }
+}

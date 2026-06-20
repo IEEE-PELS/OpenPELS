@@ -1,0 +1,151 @@
+* Xfly8S long settling transient for flying-capacitor envelope check.
+* Eight NMOS devices from the C3L stack and two cross-linked Xfly
+* capacitors. Timing follows an A-B-C-D 90-degree phase sequence.
+
+.param VIN=3.6
+.param VOUT_TARGET=0.65
+.param FSW_XFLY=100Meg
+.param FSW={FSW_XFLY/2}
+.param TS={1/FSW}
+.param TDEAD=50p
+.param VDRV=5
+.param VHIGH={VIN/2}
+.param IOUT_NOM=4
+.param LDCR=20m
+.param RLOAD={VOUT_TARGET/IOUT_NOM}
+.param DUTY=0.40
+.param PHASE_DUTY={DUTY/2}
+.param TON={PHASE_DUTY*TS}
+.param VOUT_EST={DUTY*VHIGH/(1+LDCR/(2*RLOAD))}
+.param IOUT_EST={VOUT_EST/RLOAD}
+
+.param LOUT=3n
+.param KCOUP=0.70
+.param CFLY=100n
+.param ESRFLY=0.5m
+.param COUT=100n
+.param ESROUT=0.5m
+.param CIN=1u
+.param ESRIN=1m
+.param COFF=20p
+.param RLEAK=1G
+.param WSW=1000u
+.param LSW=1u
+
+.option reltol=1e-4 abstol=1e-8 vntol=1e-6 method=gear maxord=2
+.model NMOS_SW NMOS(Level=1 VTO=1 KP=1 LAMBDA=0.001 RD=1m RS=1m CGSO=0 CGDO=0 CBD=0 CBS=0)
+
+Vvin vin 0 DC {VIN}
+Rcin_esr vin cin_int {ESRIN}
+Ccin cin_int 0 {CIN} IC={VIN}
+Rload vout 0 {RLOAD}
+
+* Xfly8S left stack: Vin - A - l_top - C - l_sw - Cbar - l_bot - Bbar - ground.
+* MOS syntax: Mname drain gate source bulk model.
+* Every NMOS body is tied to its local source.
+M_A_L    vin   gate_a_l    l_top l_top NMOS_SW W={WSW} L={LSW}
+M_C_L    l_top gate_c_l    l_sw  l_sw  NMOS_SW W={WSW} L={LSW}
+M_CBAR_L l_sw  gate_cbar_l l_bot l_bot NMOS_SW W={WSW} L={LSW}
+M_BBAR_L l_bot gate_bbar_l 0     0     NMOS_SW W={WSW} L={LSW}
+
+* Xfly8S right stack: Vin - B - r_top - D - r_sw - Dbar - r_bot - Abar - ground.
+M_B_R    vin   gate_b_r    r_top r_top NMOS_SW W={WSW} L={LSW}
+M_D_R    r_top gate_d_r    r_sw  r_sw  NMOS_SW W={WSW} L={LSW}
+M_DBAR_R r_sw  gate_dbar_r r_bot r_bot NMOS_SW W={WSW} L={LSW}
+M_ABAR_R r_bot gate_abar_r 0     0     NMOS_SW W={WSW} L={LSW}
+
+* Local gate-source drives for all-NMOS implementation.
+Bdrv_a_l    gate_a_l    l_top v={v(g_a)}
+Bdrv_c_l    gate_c_l    l_sw  v={v(g_c)}
+Bdrv_cbar_l gate_cbar_l l_bot v={v(g_cbar)}
+Bdrv_bbar_l gate_bbar_l 0     v={v(g_bbar)}
+Bdrv_b_r    gate_b_r    r_top v={v(g_b)}
+Bdrv_d_r    gate_d_r    r_sw  v={v(g_d)}
+Bdrv_dbar_r gate_dbar_r r_bot v={v(g_dbar)}
+Bdrv_abar_r gate_abar_r 0     v={v(g_abar)}
+
+* Explicit switch off-capacitances.
+Coff_a_l    vin   l_top {COFF}
+Coff_c_l    l_top l_sw  {COFF}
+Coff_cbar_l l_sw  l_bot {COFF}
+Coff_bbar_l l_bot 0     {COFF}
+Coff_b_r    vin   r_top {COFF}
+Coff_d_r    r_top r_sw  {COFF}
+Coff_dbar_r r_sw  r_bot {COFF}
+Coff_abar_r r_bot 0     {COFF}
+
+* Cross-linked flying capacitors from the Xfly8S pattern.
+* Cfly1: right upper node to left lower node. Cfly2: left upper node to
+* right lower node. Each cap starts uncharged.
+Rcfly1 r_top cfly1_p {ESRFLY}
+Cfly1 cfly1_p l_bot {CFLY}
+Rcfly2 l_top cfly2_p {ESRFLY}
+Cfly2 cfly2_p r_bot {CFLY}
+
+* Coupled output inductors.
+* SPICE dots the first node of each L element.
+* L1 dot is at l1_in/l_sw, L2 dot is at vout; K=+0.7 therefore models
+* opposite physical dots for interleaved ripple cancellation.
+Rl1 l_sw l1_in {LDCR}
+L1 l1_in vout {LOUT} IC=0
+Rl2 r_sw l2_in {LDCR}
+Vl2sense l2_in l2_sense 0
+L2 vout l2_sense {LOUT} IC=0
+Kout L1 L2 {KCOUP}
+
+Rco_esr vout co_int {ESROUT}
+Cout co_int 0 {COUT} IC=0
+
+* Leakage references for NMOS stack floating nodes.
+Rleak_ltop l_top 0 {RLEAK}
+Rleak_lsw l_sw 0 {RLEAK}
+Rleak_lbot l_bot 0 {RLEAK}
+Rleak_rtop r_top 0 {RLEAK}
+Rleak_rsw r_sw 0 {RLEAK}
+Rleak_rbot r_bot 0 {RLEAK}
+Rleak_cfly1 cfly1_p 0 {RLEAK}
+Rleak_cfly2 cfly2_p 0 {RLEAK}
+Rleak_co co_int 0 {RLEAK}
+Rleak_cin cin_int 0 {RLEAK}
+
+* Xfly8S timing. A, B, C, and D are 90-degree shifted phase clocks.
+* Each phase uses DUTY/2 pulse width, matching the C3L-style sub-phase
+* schedule.
+Bphase_a t_a 0 v={time-TS*floor(time/TS)}
+Bphase_b t_b 0 v={(time-TS/4)-TS*floor((time-TS/4)/TS)}
+Bphase_c t_c 0 v={(time-TS/2)-TS*floor((time-TS/2)/TS)}
+Bphase_d t_d 0 v={(time-3*TS/4)-TS*floor((time-3*TS/4)/TS)}
+
+Bg_a    g_a    0 v={VDRV*((v(t_a)>=TDEAD)*(v(t_a)<(TON-TDEAD)))}
+Bg_b    g_b    0 v={VDRV*((v(t_b)>=TDEAD)*(v(t_b)<(TON-TDEAD)))}
+Bg_c    g_c    0 v={VDRV*((v(t_c)>=TDEAD)*(v(t_c)<(TON-TDEAD)))}
+Bg_d    g_d    0 v={VDRV*((v(t_d)>=TDEAD)*(v(t_d)<(TON-TDEAD)))}
+Bg_abar g_abar 0 v={VDRV*(v(t_a)>=(TON+TDEAD))}
+Bg_bbar g_bbar 0 v={VDRV*(v(t_b)>=(TON+TDEAD))}
+Bg_cbar g_cbar 0 v={VDRV*(v(t_c)>=(TON+TDEAD))}
+Bg_dbar g_dbar 0 v={VDRV*(v(t_d)>=(TON+TDEAD))}
+
+* Startup initial conditions. Flying capacitors are intentionally uncharged;
+* output and inductor currents start from zero for NMOS convergence.
+.ic V(cin_int)={VIN}
+
+.save v(g_a) v(g_c) v(g_cbar) v(g_abar)
+.save v(g_b) v(g_d) v(g_dbar) v(g_bbar)
+.save v(vout) v(l_sw) v(r_sw) v(l_top) v(l_bot) v(r_top) v(r_bot)
+.save v(cfly1_p) v(cfly2_p) i(L1) i(Vl2sense) i(L2)
+
+.tran 50p 20u 0 50p uic
+
+.control
+set filetype=ascii
+run
+wrdata output/xfly8s_transient/xfly8s_long_settling_timeseries.csv time v(vout) v(cfly1_p) v(l_bot) v(cfly2_p) v(r_bot) i(L1) i(Vl2sense)
+meas tran vout_avg AVG v(vout) FROM=19.8u TO=20u
+meas tran vout_min MIN v(vout) FROM=19.8u TO=20u
+meas tran vout_max MAX v(vout) FROM=19.8u TO=20u
+meas tran il1_avg AVG i(L1) FROM=19.8u TO=20u
+meas tran il2_avg AVG i(Vl2sense) FROM=19.8u TO=20u
+quit
+.endc
+
+.end

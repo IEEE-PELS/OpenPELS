@@ -1,0 +1,4633 @@
+Plecs {
+  Name          "servo_drive_with_optimum_braking"
+  Version       "4.7"
+  CircuitModel  "ContStateSpace"
+  StartTime     "0.0"
+  TimeSpan      "1.2"
+  Timeout       ""
+  Solver        "dopri"
+  MaxStep       "1e-3"
+  InitStep      "-1"
+  FixedStep     "1e-3"
+  Refine        "1"
+  ZCStepSize    "1e-9"
+  RelTol        "1e-3"
+  AbsTol        "-1"
+  TurnOnThreshold "0"
+  SyncFixedStepTasks "2"
+  UseSingleCommonBaseRate "2"
+  LossVariableLimitExceededMsg "3"
+  NegativeSwitchLossMsg "3"
+  DivisionByZeroMsg "2"
+  StiffnessDetectionMsg "2"
+  MaxConsecutiveZCs "1000"
+  AlgebraicLoopWithStateMachineMsg "2"
+  AssertionAction "1"
+  InitializationCommands "% Plant parameters\n% =============================="
+"=========================================\n\n%% Inertias and masses in system"
+"\nP.Jm = 0.001; % motor\nP.Jc = 0.0003; % coupling\nP.Js = 0.0005; % screw\nP"
+".msp = 1000; % mass of slide and part\n\n%% Compliance\nP.K = 100000; % sprin"
+"g constant (should be defined in pu for consistency)\n\n%% ball screw lead (d"
+"isplacement per revolution)\nP.dpr = 0.012; \n\n%% gear backlash\nP.bl = 2*pi"
+"/2000;\n\n%% Hard stop for slide\nP.hs = 0.07;\n\n%% Total (equivalent) inert"
+"ia\nP.Jtot = P.Jm + P.Jc + P.Js + P.msp * (P.dpr / (2*pi))^2;\n\n% Position C"
+"ontroller\n% ================================================================"
+"=======\n\n%% Per-unit references\nR1.T_ref = 6; % nominal torque of electric"
+" machine\nR1.W_ref = 4000/30*pi; % nominal speed of electric machine\nR1.Thet"
+"a_ref = 0.2*2*pi; % arbitrary\nR1.r_ref = P.dpr / (2*pi);\nR1.d_ref = R1.Thet"
+"a_ref * R1.r_ref; % reference for displacement\nR1.v_ref = R1.W_ref * R1.r_re"
+"f; % reference for translational speed\nR1.P_ref = R1.T_ref * R1.W_ref; % pow"
+"er reference\n\n%% Plant parameters (in pu)\nR1.Tm = P.Jtot * R1.W_ref/R1.T_r"
+"ef; % mechanical time-constant \n\t\n%% Equivalent delays limiting achievable"
+" bandwidth\nR1.Ts = 1.0e-3;\nR1.Tem = 0.033e-3;\nR1.Tr = 0.167e-3;\nR1.Tmes ="
+" R1.Ts/2;\n\nR1.TpEp = R1.Ts/2+R1.Tem+R1.Tr;\nR1.TpE = R1.TpEp + R1.Tmes;\n\n"
+"\n% Electric drive\n% ======================================================="
+"================\nD.Vbat = 400; % battery voltage\nD.Cbus = 2.5e-3; % bus cap"
+"acitance\nD.Rbus = 0.001; % bus cap ESR\n\n% PWM and sampling\nD.fpwm = 10000"
+";\nD.fs = D.fpwm;\nD.Tpwm = 1/D.fpwm;\nD.Tdt = 0.01*D.Tpwm; % dead time\nD.Ts"
+" = 1/D.fs;\nD.Tcs = 1/(2*pi*100000); % current sensor bandwidth\n\n%% Motor P"
+"arameters (low-inertia servo BSM90N-175A)\nM.Rs = 1.24/2;\nM.Ld = 0.00414; \n"
+"M.Lq = 0.00414;\nM.Lss = (M.Ld + M.Lq)/50;\nM.P = 2*4;\nM.Psir  = 0.101;\n%% "
+"Initial conditions assuming initial position = 0 and Y connection\nM.wm0 = 0;"
+"\nM.thm0 = 0;\nM.Id0 = 0;\nM.Iq0 = 0;\nM.Is0 = [0 0];\n\n%% equivalent small "
+"time constant (used for current regulator tuning)\nRi.Ts = D.Ts;\nRi.Tcalc = "
+"0.5/D.fs;\nRi.Ta = 0.5/D.fpwm;\nRi.Tsh = 0.5/D.fs;\nRi.Tp = Ri.Tcalc + Ri.Ta "
+"+ Ri.Tsh + D.Tcs;\n\n%% current regulator tuning\nRi.Ra = 0.0;\nRi.R = M.Rs +"
+" Ri.Ra;\n\nRi.Tii = 2/Ri.R*Ri.Tp;\nRi.Tni_D = M.Ld/Ri.R;\nRi.Tni_Q = M.Lq/Ri."
+"R;\n\n%%% analog gains\nRia.Ki_D = 1/Ri.Tii;\nRia.Ki_Q = 1/Ri.Tii;\nRia.Kp_D "
+"= Ri.Tni_D/Ri.Tii;\nRia.Kp_Q = Ri.Tni_Q/Ri.Tii;\nRi.Kp = [Ria.Kp_D Ria.Kp_Q];"
+"\nRi.Ki = [Ria.Ki_D Ria.Ki_Q];\n\n%%% initial conditions\nRi.Vd0 = M.Rs * M.I"
+"q0;\nRi.Vq0 = M.Rs * M.Id0 + M.wm0*M.P/2*(M.Psir+M.Ld*M.Id0);\nRi.V0 = [Ri.Vd"
+"0 Ri.Vq0];"
+  InitialState  "2"
+  SystemState   ""
+  TaskingMode   "1"
+  TaskConfigurations ""
+  CodeGenParameterInlining "2"
+  CodeGenFloatingPointFormat "2"
+  CodeGenAbsTimeUsageMsg "3"
+  CodeGenBaseName ""
+  CodeGenOutputDir ""
+  CodeGenExtraOpts ""
+  CodeGenTarget "Generic"
+  CodeGenTargetSettings ""
+  ExtendedMatrixPrecision "1"
+  MatrixSignificanceCheck "2"
+  EnableStateSpaceSplitting "2"
+  DisplayStateSpaceSplitting "1"
+  DiscretizationMethod "2"
+  ExternalModeSettings ""
+  AlgebraicLoopMethod "1"
+  AlgebraicLoopTolerance "1e-6"
+  ScriptsDialogGeometry ""
+  ScriptsDialogSplitterPos "0"
+  Schematic {
+    Location      [0, 53; 902, 531]
+    ZoomFactor    1
+    SliderPosition [0, 6]
+    ShowBrowser   off
+    BrowserWidth  100
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Electrical/Machines/Perm.-Magnet SM"
+      Name          "PMSM"
+      Show          on
+      Position      [285, 95]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-25, -25; 25, 35]
+      Parameter {
+        Variable      "configuration"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "R"
+        Value         "M.Rs"
+        Show          off
+      }
+      Parameter {
+        Variable      "L"
+        Value         "[M.Ld M.Lq]"
+        Show          off
+      }
+      Parameter {
+        Variable      "phi"
+        Value         "M.Psir"
+        Show          off
+      }
+      Parameter {
+        Variable      "J"
+        Value         "P.Jm"
+        Show          off
+      }
+      Parameter {
+        Variable      "F"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "p"
+        Value         "M.P/2"
+        Show          off
+      }
+      Parameter {
+        Variable      "wm0"
+        Value         "M.wm0"
+        Show          off
+      }
+      Parameter {
+        Variable      "thm0"
+        Value         "M.thm0"
+        Show          off
+      }
+      Parameter {
+        Variable      "is0"
+        Value         "M.Is0"
+        Show          off
+      }
+      Terminal {
+        Type          Port
+        Position      [-30, -10]
+        Direction     left
+      }
+      Terminal {
+        Type          Port
+        Position      [-30, 0]
+        Direction     left
+      }
+      Terminal {
+        Type          Port
+        Position      [-30, 10]
+        Direction     left
+      }
+      Terminal {
+        Type          Rotational
+        Position      [30, 30]
+        Direction     right
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Electrical/Converters/2-Level\\nIGBT\\nConv."
+      Name          "2-Level\nIGBT\nConv."
+      Show          off
+      Position      [180, 95]
+      Direction     down
+      Flipped       on
+      LabelPosition west
+      Frame         [-25, -25; 25, 25]
+      Parameter {
+        Variable      "therm"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "Rth"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "T_init"
+        Value         "0"
+        Show          off
+      }
+      Terminal {
+        Type          Port
+        Position      [-30, -10]
+        Direction     left
+      }
+      Terminal {
+        Type          Port
+        Position      [-30, 0]
+        Direction     left
+      }
+      Terminal {
+        Type          Port
+        Position      [-30, 10]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-15, -25]
+        Direction     up
+      }
+      Terminal {
+        Type          Port
+        Position      [0, -30]
+        Direction     up
+      }
+      Terminal {
+        Type          Port
+        Position      [0, 30]
+        Direction     down
+      }
+    }
+    Component {
+      Type          Voltmeter
+      Name          "Vm4"
+      Show          off
+      Position      [95, 95]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Component {
+      Type          ThreePhaseMeter
+      Name          "3ph Meter"
+      Show          off
+      Position      [235, 95]
+      Direction     up
+      Flipped       off
+      LabelPosition southSoutheast
+      Parameter {
+        Variable      "voltage"
+        Value         "2"
+        Show          off
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc"
+      Show          on
+      Position      [55, 95]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "V"
+        Value         "D.Vbat"
+        Show          off
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Control/Modulators/Space Vector PWM"
+      Name          "Space Vector\nModulator"
+      Show          on
+      Position      [585, 340]
+      Direction     up
+      Flipped       on
+      LabelPosition south
+      Frame         [-20, -20; 20, 20]
+      Parameter {
+        Variable      "pattern"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "fs"
+        Value         "1/D.Tpwm"
+        Show          off
+      }
+      Parameter {
+        Variable      "output_values"
+        Value         "[-1 1]"
+        Show          off
+      }
+      Terminal {
+        Type          Output
+        Position      [24, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, -10]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, 10]
+        Direction     left
+      }
+    }
+    Component {
+      Type          RotationalSpeedSensor
+      Name          "Motor\nSpeed"
+      Show          off
+      Position      [385, 200]
+      Direction     right
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "SecondFlange"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          AngleSensor
+      Name          "Motor\nAngle"
+      Show          off
+      Position      [335, 200]
+      Direction     right
+      Flipped       on
+      LabelPosition east
+      Parameter {
+        Variable      "SecondFlange"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "theta0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Mass
+      Name          "Slide &\nPart"
+      Show          on
+      Position      [635, 195]
+      Direction     right
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "m"
+        Value         "P.msp"
+        Show          off
+      }
+      Parameter {
+        Variable      "v0"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "x0"
+        Value         ""
+        Show          off
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Mechanical/Translational/Components/Rack and P"
+"inion"
+      Name          "Ball screw"
+      Show          on
+      Position      [635, 135]
+      Direction     down
+      Flipped       off
+      LabelPosition east
+      Frame         [-5, -20; 5, 20]
+      Parameter {
+        Variable      "R"
+        Value         "P.dpr / (2*pi)"
+        Show          off
+      }
+      Terminal {
+        Type          Rotational
+        Position      [10, 10]
+        Direction     right
+      }
+      Terminal {
+        Type          Translational
+        Position      [0, -25]
+        Direction     up
+      }
+    }
+    Component {
+      Type          Inertia
+      Name          "Coupling &\nScrew Interia"
+      Show          on
+      Position      [530, 125]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "J"
+        Value         "P.Jc + P.Js"
+        Show          off
+      }
+      Parameter {
+        Variable      "w0"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "theta0"
+        Value         ""
+        Show          off
+      }
+    }
+    Component {
+      Type          PositionSensor
+      Name          "Part\nPosition"
+      Show          off
+      Position      [665, 260]
+      Direction     right
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "SecondFlange"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "x0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          RotationalBacklash
+      Name          "Gear\nBacklash"
+      Show          on
+      Position      [600, 125]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "b"
+        Value         "P.bl"
+        Show          off
+      }
+      Parameter {
+        Variable      "theta0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          RotationalSpring
+      Name          "Shaft Stiffness"
+      Show          on
+      Position      [445, 145]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "c"
+        Value         "P.K"
+        Show          off
+      }
+      Parameter {
+        Variable      "theta0"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "dtheta0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          RotationalDamper
+      Name          "Shaft Damping"
+      Show          on
+      Position      [445, 105]
+      Direction     up
+      Flipped       on
+      LabelPosition north
+      Parameter {
+        Variable      "D"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "theta0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          TranslationalHardStop
+      Name          "Hard Stop"
+      Show          on
+      Position      [635, 260]
+      Direction     right
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "x_max"
+        Value         "P.hs"
+        Show          off
+      }
+      Parameter {
+        Variable      "x_min"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "x0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          TranslationalReference
+      Name          "Translational\nFrame"
+      Show          off
+      Position      [635, 280]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+    }
+    Component {
+      Type          Subsystem
+      Name          "3ph->SRF1"
+      Show          off
+      Position      [320, 315]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-15, -15; 15, 15]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskType      "Transformation 3ph->SRF"
+      MaskDescription base64 "VHJhbnNmb3JtcyBhIHRocmVlLXBoYXNlIHNpZ25hbCBpbnRv"
+"IGEgdHdvLWRpbWVuc2lvbmFsIHZlY3RvciBpbiB0aGUgc3RhdGlvbmFyeSByZWZlcmVuY2UgZnJhb"
+"WU6IApbYSBiIGNdIC0+IFvOsSDOsl0="
+      MaskHelp      "abc2alphabeta.html"
+      MaskDisplay   base64 "bGluZShbLTE1LDE1XSxbMTUsLTE1XSkKdGV4dCgtNiwtNiwnYW"
+"JjJywgOSkKdGV4dCg2LDYsJ86xzrInLDkp"
+      MaskIconFrame on
+      MaskIconOpaque on
+      MaskIconRotates on
+      Terminal {
+        Type          Input
+        Position      [-15, 0]
+        Direction     left
+      }
+      Terminal {
+        Type          Output
+        Position      [19, 0]
+        Direction     right
+      }
+      Schematic {
+        Location      [415, 55; 779, 222]
+        ZoomFactor    1
+        SliderPosition [0, 0]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Input
+          Name          "abc"
+          Show          on
+          Position      [50, 65]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "3"
+            Show          off
+          }
+        }
+        Component {
+          Type          Output
+          Name          base64 "zrHOsg=="
+          Show          on
+          Position      [230, 65]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "2"
+            Show          off
+          }
+        }
+        Component {
+          Type          Function
+          Name          "alpha"
+          Show          on
+          Position      [135, 40]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Frame         [-20, -10; 20, 10]
+          Parameter {
+            Variable      "f(u)"
+            Value         "(2*u[1]-u[2]-u[3])/3"
+            Show          off
+          }
+        }
+        Component {
+          Type          Function
+          Name          "beta"
+          Show          on
+          Position      [135, 90]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Frame         [-20, -10; 20, 10]
+          Parameter {
+            Variable      "f(u)"
+            Value         "(u[2]-u[3])/sqrt(3)"
+            Show          off
+          }
+        }
+        Component {
+          Type          SignalMux
+          Name          "CMux"
+          Show          off
+          Position      [185, 65]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Width"
+            Value         "2"
+            Show          off
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "abc"
+          SrcTerminal   1
+          Points        [95, 65]
+          Branch {
+            Points        [95, 40]
+            DstComponent  "alpha"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [95, 90]
+            DstComponent  "beta"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "CMux"
+          SrcTerminal   1
+          DstComponent  base64 "zrHOsg=="
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "alpha"
+          SrcTerminal   2
+          Points        [165, 40; 165, 60]
+          DstComponent  "CMux"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "beta"
+          SrcTerminal   2
+          Points        [165, 90; 165, 70]
+          DstComponent  "CMux"
+          DstTerminal   3
+        }
+      }
+    }
+    Component {
+      Type          Gain
+      Name          "wm->we"
+      Show          off
+      Position      [320, 440]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "K"
+        Value         "M.P/2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Multiplication"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "11"
+        Show          off
+      }
+    }
+    Component {
+      Type          Gain
+      Name          "thm->the"
+      Show          off
+      Position      [320, 350]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "K"
+        Value         "M.P/2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Multiplication"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "11"
+        Show          off
+      }
+    }
+    Component {
+      Type          Subsystem
+      Name          "State-Space\nController"
+      Show          on
+      Position      [160, 285]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-35, -30; 35, 30]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskType      "State-space position controller"
+      MaskDescription "State-space position controller with speed and torque l"
+"imiting and anti-windup, implemented in a per-unit (pu) system.\n"
+"\n"
+"Two options for the speed limiting are provided:\n"
+"a) fixed limit equal to 1 pu\n"
+"b) optimum speed limit with maximum speed of 1 pu\n"
+"\n"
+"The optimum speed limit reduces the maximum allowable speed based on the rema"
+"ining distance to the target position, capping the maximum value at 1 pu.\n"
+"\n"
+"The controller gains are calculated based on the mechanical time constant of "
+"the system, the equivalent delay of the control loop (sensors and actuators),"
+" as well as the sampling period."
+      MaskIconFrame on
+      MaskIconOpaque off
+      MaskIconRotates on
+      MaskInit      "Ty = Theta_ref/W_ref; \n"
+"\n"
+"% Compensator gains\n"
+"R1.rn = 1/(2*TpE);\n"
+"\n"
+"R1.knn = Tm/(2*TpE);\n"
+"R1.kwn = R1.knn;\n"
+"\n"
+"R1.r = 1/(4*TpE);\n"
+"R1.r4 = -R1.r;\n"
+"\n"
+"R1.a0 = 2*R1.r^4;\n"
+"R1.a1 = 6*R1.r^3;\n"
+"R1.a2 = 7*R1.r^2;\n"
+"R1.a3 = 1/TpE;\n"
+"\n"
+"R1.kn = R1.a2 * Tm * TpE;\n"
+"R1.ky = R1.a1 * Tm * Ty * TpE;\n"
+"R1.kr = R1.a0 * Tm * Ty * TpE * Ts;\n"
+"R1.kw = R1.kr/(-R1.r4*Ts);\n"
+"\n"
+"%% anti-windup gains\n"
+"R1.kwy = R1.kw/R1.kwn;\n"
+"R1.kyn = (R1.kn-R1.knn)/R1.kwn;\n"
+"R1.kyy = R1.ky/R1.kwn;\n"
+"R1.kry = R1.kr/R1.kwn;\n"
+"\n"
+"R1.kyyp = R1.kyy - R1.kry/2;\n"
+"R1.kwyp = R1.kwy - R1.kry/2;\n"
+"\n"
+"R1.cn = 1/R1.kwn;\n"
+"\n"
+"%% optimum braking\n"
+"R1.m_lim = 1.0;  % maximum available break torque\n"
+"\n"
+"m_r = 0;\n"
+"\n"
+"kob = Tm/(2*Ty*(R1.m_lim + m_r));\n"
+"\n"
+"n_lim = 1;\n"
+"Nn = 10;\n"
+"\n"
+"for k = 1:Nn\n"
+"\tn = n_lim/Nn*(k-1);\n"
+"\tR1.ob.lim(k) = n;\n"
+"\tR1.ob.delta(k) = kob*n*n*1.1;\n"
+"end"
+      Parameter {
+        Variable      "config"
+        Prompt        "Configuration"
+        Type          FixedText
+        PossibleValues {"Fixed Speed Limit", "Optimum Speed Limit"}
+        Value         "1"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "T_ref"
+        Prompt        "Reference torque"
+        Type          FreeText
+        Value         "R1.T_ref"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "W_ref"
+        Prompt        "Reference rotational speed"
+        Type          FreeText
+        Value         "R1.W_ref"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "Theta_ref"
+        Prompt        "Reference angle"
+        Type          FreeText
+        Value         "R1.Theta_ref"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "d_ref"
+        Prompt        "Reference displacement"
+        Type          FreeText
+        Value         "R1.d_ref"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "Tm"
+        Prompt        "Mechanical time constant"
+        Type          FreeText
+        Value         "R1.Tm"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "TpE"
+        Prompt        "Sensor/actuator delay"
+        Type          FreeText
+        Value         "R1.TpE"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "Ts"
+        Prompt        "Sample Time"
+        Type          FreeText
+        Value         "R1.Ts"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Terminal {
+        Type          Output
+        Position      [39, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-35, 20]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-35, 0]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-35, -20]
+        Direction     left
+      }
+      Schematic {
+        Location      [205, 490; 1141, 929]
+        ZoomFactor    1
+        SliderPosition [-1, 0]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Gain
+          Name          "T_ref"
+          Show          off
+          Position      [810, 55]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "K"
+            Value         "T_ref"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "1/Theta_ref"
+          Show          off
+          Position      [810, 350]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "K"
+            Value         "1/d_ref"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "1/W_ref"
+          Show          off
+          Position      [810, 290]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "K"
+            Value         "1/W_ref"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "Gain"
+          Show          off
+          Position      [310, 70]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "K"
+            Value         "R1.kwy"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "Gain2"
+          Show          off
+          Position      [385, 245]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "K"
+            Value         "R1.kyy"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "Gain3"
+          Show          off
+          Position      [480, 250]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "K"
+            Value         "R1.kyn"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Sum
+          Name          "Sum"
+          Show          off
+          Position      [430, 70]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "|++"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Sum
+          Name          "Sum1"
+          Show          off
+          Position      [430, 155]
+          Direction     left
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "IconShape"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "+-|"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Sum
+          Name          "Sum2"
+          Show          off
+          Position      [430, 200]
+          Direction     left
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "IconShape"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "+|+"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Sum
+          Name          "Sum3"
+          Show          off
+          Position      [240, 155]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "-++"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "Gain5"
+          Show          off
+          Position      [595, 55]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "K"
+            Value         "R1.kwn"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "Gain6"
+          Show          off
+          Position      [645, 205]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "K"
+            Value         "R1.knn"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Sum
+          Name          "Sum4"
+          Show          off
+          Position      [645, 55]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "|+-"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "Gain7"
+          Show          off
+          Position      [240, 105]
+          Direction     down
+          Flipped       off
+          LabelPosition west
+          Parameter {
+            Variable      "K"
+            Value         "R1.kwyp"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Sum
+          Name          "Sum5"
+          Show          off
+          Position      [240, 200]
+          Direction     left
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "IconShape"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "+|+"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "Gain8"
+          Show          off
+          Position      [295, 245]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "K"
+            Value         "R1.kyn"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "Gain9"
+          Show          off
+          Position      [195, 245]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "K"
+            Value         "R1.kyyp"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "Gain10"
+          Show          off
+          Position      [645, 390]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "K"
+            Value         "R1.cn"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Saturation
+          Name          "Torque Limit"
+          Show          on
+          Position      [730, 55]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "UpperLimit"
+            Value         "R1.m_lim"
+            Show          off
+          }
+          Parameter {
+            Variable      "LowerLimit"
+            Value         "-R1.m_lim"
+            Show          off
+          }
+        }
+        Component {
+          Type          Sum
+          Name          "Sum6"
+          Show          off
+          Position      [730, 130]
+          Direction     right
+          Flipped       on
+          LabelPosition east
+          Parameter {
+            Variable      "IconShape"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "+|-"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Sum
+          Name          "Sum7"
+          Show          off
+          Position      [560, 390]
+          Direction     down
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "+-|"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          TransferFunction
+          Name          "Pseudo Continuous"
+          Show          on
+          Position      [315, 155]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Frame         [-30, -15; 30, 15]
+          Parameter {
+            Variable      "Numerator"
+            Value         "[1]"
+            Show          off
+          }
+          Parameter {
+            Variable      "Denominator"
+            Value         "[Ts/2 1]"
+            Show          off
+          }
+          Parameter {
+            Variable      "X0"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "1/Theta_ref1"
+          Show          off
+          Position      [95, 70]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "K"
+            Value         "1/d_ref"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Output
+          Name          "T*"
+          Show          on
+          Position      [875, 55]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "Speed"
+          Show          on
+          Position      [875, 290]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "Pos"
+          Show          on
+          Position      [875, 350]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "3"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "Pos*"
+          Show          on
+          Position      [40, 70]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "4"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Sum
+          Name          "Sum8"
+          Show          off
+          Position      [150, 40]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "|+-"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConfigurableSubsystem
+          Name          "Speed Limit"
+          Show          on
+          Position      [490, 55]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Frame         [-25, -20; 25, 20]
+          SampleTime    "-1"
+          CodeGenDiscretizationMethod "2"
+          CodeGenTarget "Generic"
+          MaskIconFrame on
+          MaskIconOpaque off
+          MaskIconRotates on
+          Terminal {
+            Type          Input
+            Position      [-25, -10]
+            Direction     left
+          }
+          Terminal {
+            Type          Input
+            Position      [-25, 10]
+            Direction     left
+          }
+          Terminal {
+            Type          Output
+            Position      [29, 0]
+            Direction     right
+          }
+          TerminalNames { "delta", "n**", "n*" }
+          Location      [468, 133; 1195, 342]
+          ZoomFactor    1
+          SliderPosition [0, 0]
+          ShowBrowser   off
+          BrowserWidth  100
+          Configurations {
+            Name          "Fixed Speed Limit"
+            Schematic {
+              Component {
+                Type          Saturation
+                Name          "Speed Limit"
+                Show          on
+                Position      [160, 45]
+                Direction     right
+                Flipped       off
+                LabelPosition south
+                Parameter {
+                  Variable      "UpperLimit"
+                  Value         "1"
+                  Show          off
+                }
+                Parameter {
+                  Variable      "LowerLimit"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Input
+                Name          "delta"
+                Show          on
+                Position      [80, 90]
+                Direction     right
+                Flipped       off
+                LabelPosition south
+                Parameter {
+                  Variable      "Index"
+                  Value         "1"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Input
+                Name          "n**"
+                Show          on
+                Position      [80, 45]
+                Direction     right
+                Flipped       off
+                LabelPosition south
+                Parameter {
+                  Variable      "Index"
+                  Value         "2"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Output
+                Name          "n*"
+                Show          on
+                Position      [255, 45]
+                Direction     right
+                Flipped       off
+                LabelPosition south
+                Parameter {
+                  Variable      "Index"
+                  Value         "3"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Connection {
+                Type          Signal
+                SrcComponent  "Speed Limit"
+                SrcTerminal   2
+                DstComponent  "n*"
+                DstTerminal   1
+              }
+              Connection {
+                Type          Signal
+                SrcComponent  "n**"
+                SrcTerminal   1
+                DstComponent  "Speed Limit"
+                DstTerminal   1
+              }
+            }
+            Name          "Optimal Speed Limit"
+            Schematic {
+              Component {
+                Type          Input
+                Name          "delta"
+                Show          on
+                Position      [80, 75]
+                Direction     right
+                Flipped       off
+                LabelPosition south
+                Parameter {
+                  Variable      "Index"
+                  Value         "1"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Input
+                Name          "n**"
+                Show          on
+                Position      [290, 140]
+                Direction     right
+                Flipped       off
+                LabelPosition south
+                Parameter {
+                  Variable      "Index"
+                  Value         "2"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Output
+                Name          "n*"
+                Show          on
+                Position      [520, 80]
+                Direction     right
+                Flipped       off
+                LabelPosition south
+                Parameter {
+                  Variable      "Index"
+                  Value         "3"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Lookup1D
+                Name          "1D-Table"
+                Show          off
+                Position      [200, 75]
+                Direction     right
+                Flipped       off
+                LabelPosition south
+                Parameter {
+                  Variable      "x"
+                  Value         " R1.ob.delta"
+                  Show          off
+                }
+                Parameter {
+                  Variable      "f(x)"
+                  Value         " R1.ob.lim"
+                  Show          off
+                }
+                Parameter {
+                  Variable      "ZeroCrossingSignals"
+                  Value         "1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Abs
+                Name          "Abs"
+                Show          off
+                Position      [130, 75]
+                Direction     right
+                Flipped       off
+                LabelPosition south
+              }
+              Component {
+                Type          MinMax
+                Name          "Min/Max"
+                Show          off
+                Position      [290, 80]
+                Direction     up
+                Flipped       off
+                LabelPosition south
+                Parameter {
+                  Variable      "Operation"
+                  Value         "2"
+                  Show          off
+                }
+                Parameter {
+                  Variable      "Inputs"
+                  Value         "2"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Constant
+                Name          "Constant"
+                Show          off
+                Position      [190, 125]
+                Direction     right
+                Flipped       off
+                LabelPosition south
+                Frame         [-20, -10; 20, 10]
+                Parameter {
+                  Variable      "Value"
+                  Value         "0.05"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "DataType"
+                  Value         "10"
+                  Show          off
+                }
+              }
+              Component {
+                Type          MinMax
+                Name          "Min/Max1"
+                Show          off
+                Position      [385, 85]
+                Direction     up
+                Flipped       off
+                LabelPosition south
+                Parameter {
+                  Variable      "Operation"
+                  Value         "1"
+                  Show          off
+                }
+                Parameter {
+                  Variable      "Inputs"
+                  Value         "2"
+                  Show          off
+                }
+              }
+              Component {
+                Type          MinMax
+                Name          "Min/Max2"
+                Show          off
+                Position      [450, 80]
+                Direction     up
+                Flipped       off
+                LabelPosition south
+                Parameter {
+                  Variable      "Operation"
+                  Value         "2"
+                  Show          off
+                }
+                Parameter {
+                  Variable      "Inputs"
+                  Value         "2"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Gain
+                Name          "Gain1"
+                Show          off
+                Position      [390, 40]
+                Direction     right
+                Flipped       off
+                LabelPosition south
+                Parameter {
+                  Variable      "K"
+                  Value         "-1"
+                  Show          off
+                }
+                Parameter {
+                  Variable      "Multiplication"
+                  Value         "1"
+                  Show          off
+                }
+                Parameter {
+                  Variable      "DataType"
+                  Value         "11"
+                  Show          off
+                }
+              }
+              Connection {
+                Type          Signal
+                SrcComponent  "Abs"
+                SrcTerminal   2
+                DstComponent  "1D-Table"
+                DstTerminal   1
+              }
+              Connection {
+                Type          Signal
+                SrcComponent  "1D-Table"
+                SrcTerminal   2
+                DstComponent  "Min/Max"
+                DstTerminal   2
+              }
+              Connection {
+                Type          Signal
+                SrcComponent  "Constant"
+                SrcTerminal   1
+                Points        [235, 125; 235, 85]
+                DstComponent  "Min/Max"
+                DstTerminal   3
+              }
+              Connection {
+                Type          Signal
+                SrcComponent  "Min/Max"
+                SrcTerminal   1
+                Points        [330, 80]
+                Branch {
+                  DstComponent  "Min/Max1"
+                  DstTerminal   2
+                }
+                Branch {
+                  Points        [330, 40]
+                  DstComponent  "Gain1"
+                  DstTerminal   1
+                }
+              }
+              Connection {
+                Type          Signal
+                SrcComponent  "Min/Max1"
+                SrcTerminal   1
+                DstComponent  "Min/Max2"
+                DstTerminal   3
+              }
+              Connection {
+                Type          Signal
+                SrcComponent  "Gain1"
+                SrcTerminal   2
+                Points        [415, 40; 415, 75]
+                DstComponent  "Min/Max2"
+                DstTerminal   2
+              }
+              Connection {
+                Type          Signal
+                SrcComponent  "Min/Max2"
+                SrcTerminal   1
+                DstComponent  "n*"
+                DstTerminal   1
+              }
+              Connection {
+                Type          Signal
+                SrcComponent  "n**"
+                SrcTerminal   1
+                Points        [325, 140; 325, 90]
+                DstComponent  "Min/Max1"
+                DstTerminal   3
+              }
+              Connection {
+                Type          Signal
+                SrcComponent  "delta"
+                SrcTerminal   1
+                DstComponent  "Abs"
+                DstTerminal   1
+              }
+            }
+          }
+          Parameter {
+            Variable      "Configuration"
+            Value         "config"
+            Show          off
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "1/W_ref"
+          SrcTerminal   2
+          Points        [645, 290]
+          Branch {
+            DstComponent  "Gain6"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [480, 290]
+            Branch {
+              Points        [295, 290]
+              DstComponent  "Gain8"
+              DstTerminal   1
+            }
+            Branch {
+              DstComponent  "Gain3"
+              DstTerminal   1
+            }
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain"
+          SrcTerminal   2
+          DstComponent  "Sum"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain2"
+          SrcTerminal   2
+          Points        [385, 200]
+          DstComponent  "Sum2"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain3"
+          SrcTerminal   2
+          Points        [480, 200]
+          DstComponent  "Sum2"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sum1"
+          SrcTerminal   1
+          DstComponent  "Sum"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Pseudo Continuous"
+          SrcTerminal   2
+          DstComponent  "Sum1"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sum2"
+          SrcTerminal   1
+          DstComponent  "Sum1"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sum3"
+          SrcTerminal   1
+          DstComponent  "Pseudo Continuous"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain7"
+          SrcTerminal   2
+          DstComponent  "Sum3"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sum7"
+          SrcTerminal   1
+          Points        [110, 390; 110, 155]
+          DstComponent  "Sum3"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sum5"
+          SrcTerminal   1
+          DstComponent  "Sum3"
+          DstTerminal   4
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain5"
+          SrcTerminal   2
+          DstComponent  "Sum4"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain6"
+          SrcTerminal   2
+          DstComponent  "Sum4"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain9"
+          SrcTerminal   2
+          Points        [195, 200]
+          DstComponent  "Sum5"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain8"
+          SrcTerminal   2
+          Points        [295, 200]
+          DstComponent  "Sum5"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sum6"
+          SrcTerminal   1
+          Points        [730, 390]
+          DstComponent  "Gain10"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain10"
+          SrcTerminal   2
+          DstComponent  "Sum7"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "T_ref"
+          SrcTerminal   2
+          DstComponent  "T*"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Speed"
+          SrcTerminal   1
+          DstComponent  "1/W_ref"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Pos"
+          SrcTerminal   1
+          DstComponent  "1/Theta_ref"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Pos*"
+          SrcTerminal   1
+          DstComponent  "1/Theta_ref1"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "1/Theta_ref1"
+          SrcTerminal   2
+          Points        [125, 70]
+          Branch {
+            Points        [240, 70]
+            Branch {
+              DstComponent  "Gain"
+              DstTerminal   1
+            }
+            Branch {
+              DstComponent  "Gain7"
+              DstTerminal   1
+            }
+          }
+          Branch {
+            DstComponent  "Sum8"
+            DstTerminal   2
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sum8"
+          SrcTerminal   1
+          Points        [450, 40]
+          DstComponent  "Speed Limit"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sum4"
+          SrcTerminal   1
+          Points        [685, 55]
+          Branch {
+            Points        [685, 130]
+            DstComponent  "Sum6"
+            DstTerminal   2
+          }
+          Branch {
+            DstComponent  "Torque Limit"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Torque Limit"
+          SrcTerminal   2
+          Points        [765, 55]
+          Branch {
+            Points        [765, 130]
+            DstComponent  "Sum6"
+            DstTerminal   3
+          }
+          Branch {
+            DstComponent  "T_ref"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sum"
+          SrcTerminal   1
+          Points        [450, 70]
+          DstComponent  "Speed Limit"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Speed Limit"
+          SrcTerminal   3
+          Points        [560, 55]
+          Branch {
+            DstComponent  "Gain5"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "Sum7"
+            DstTerminal   2
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "1/Theta_ref"
+          SrcTerminal   2
+          Points        [385, 350]
+          Branch {
+            Points        [150, 350; 150, 290]
+            Branch {
+              DstComponent  "Sum8"
+              DstTerminal   3
+            }
+            Branch {
+              Points        [195, 290]
+              DstComponent  "Gain9"
+              DstTerminal   1
+            }
+          }
+          Branch {
+            DstComponent  "Gain2"
+            DstTerminal   1
+          }
+        }
+      }
+    }
+    Component {
+      Type          Gain
+      Name          "Iq*"
+      Show          on
+      Position      [235, 285]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "K"
+        Value         "1/(3/2*M.P/2*M.Psir)"
+        Show          off
+      }
+      Parameter {
+        Variable      "Multiplication"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "11"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux1"
+      Show          off
+      Position      [285, 280]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Width"
+        Value         "2"
+        Show          off
+      }
+    }
+    Component {
+      Type          Constant
+      Name          "Id*"
+      Show          on
+      Position      [225, 250]
+      Direction     left
+      Flipped       on
+      LabelPosition north
+      Frame         [-20, -10; 20, 10]
+      Parameter {
+        Variable      "Value"
+        Value         "M.Id0"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+    }
+    Component {
+      Type          Step
+      Name          "Pos*"
+      Show          on
+      Position      [55, 265]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Time"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Before"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "After"
+        Value         "0.05"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "Position"
+      Show          on
+      Position      [740, 120]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "Pos*"
+        Path          ""
+        Signals       {"Output"}
+      }
+      Probe {
+        Component     "Slide &\nPart"
+        Path          ""
+        Signals       {"Position"}
+      }
+    }
+    Component {
+      Type          Constant
+      Name          "Limit"
+      Show          on
+      Position      [740, 160]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-20, -10; 20, 10]
+      Parameter {
+        Variable      "Value"
+        Value         "P.hs"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux2"
+      Show          off
+      Position      [805, 140]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Width"
+        Value         "[2 1]"
+        Show          off
+      }
+    }
+    Component {
+      Type          Scope
+      Name          "Scope"
+      Show          on
+      Position      [865, 80]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Location      [903, 58; 1508, 647]
+      State         "AAAA/wAAAAD9AAAAAgAAAAEAAAC0AAACMfwCAAAAA/sAAAAQAFoAbwBvA"
+"G0AQQByAGUAYQAAAAAA/////wAAAIQA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
+"///wAAAGYA////+wAAAAwAVAByAGEAYwBlAHMAAAAAHAAAAjEAAABmAP///wAAAAMAAAG0AAAAavw"
+"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQAAAAAAAAAAbQAAABCAP///wAAAl0AAAIxAAAA"
+"BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
+"AAAAA=="
+      SavedViews    "AAAAAgAAAAA="
+      HeaderState   "AAAA/wAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAL/gMAAAAJAAAAA"
+"QAAAGQAAAAIAAAAZAAAAAkAAABkAAAABgAAAGQAAAAHAAAAZAAAAAQAAABkAAAABQAAAGQAAAACAA"
+"AAZAAAAAMAAABkAAABBAAAAAsBAAABAAAAAAAAAAAAAAAAZP////8AAACBAAAAAAAAAAsAAADxAAA"
+"AAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAA"
+"AAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAA"
+"AATAAAAAQAAAAAAAAPoAAAAABM="
+      PlotPalettes  "AAAAAQAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA"
+"AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+"=="
+      Axes          "3"
+      TimeRange     "0"
+      ScrollingMode "1"
+      SingleTimeAxis "1"
+      Open          "1"
+      Ts            "-1"
+      SampleLimit   "0"
+      XAxisLabel    "Time / s"
+      ShowLegend    "1"
+      Axis {
+        Name          "Motor Torque (reference, actual)"
+        AutoScale     1
+        MinValue      0
+        MaxValue      1
+        Signals       {"Reference", "Actual"}
+        SignalTypes   [ ]
+        AxisLabel     "Torque / Nm"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Axis {
+        Name          "Part Speed, Scaled Motor Speed"
+        AutoScale     1
+        MinValue      0
+        MaxValue      1
+        Signals       {"Part", "Motor"}
+        SignalTypes   [ ]
+        AxisLabel     "Speed / (m/s)"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Axis {
+        Name          "Part Position (reference, actual, limit)"
+        AutoScale     1
+        MinValue      0
+        MaxValue      1
+        Signals       {"Reference", "Actual"}
+        SignalTypes   [ ]
+        AxisLabel     "Position / m"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Fourier {
+        SingleXAxis       on
+        AxisLabel         "Frequency"
+        Scaling           0
+        PhaseDisplay      0
+        ShowFourierLegend off
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {"Reference", "Actual"}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {"Part", "Motor"}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {"Reference", "Actual"}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "Torque"
+      Show          on
+      Position      [740, 40]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "Iq*"
+        Path          ""
+        Signals       {"Input"}
+      }
+      Probe {
+        Component     "PMSM"
+        Path          ""
+        Signals       {"Electrical torque"}
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "Speed"
+      Show          on
+      Position      [740, 80]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "Slide &\nPart"
+        Path          ""
+        Signals       {"Speed"}
+      }
+      Probe {
+        Component     "Motor\nSpeed"
+        Path          ""
+        Signals       {"Speed"}
+      }
+    }
+    Component {
+      Type          Gain
+      Name          "Scaling"
+      Show          on
+      Position      [800, 80]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "K"
+        Value         "[1 P.dpr / (2*pi)]"
+        Show          off
+      }
+      Parameter {
+        Variable      "Multiplication"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "11"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto"
+      Show          off
+      Position      [700, 260]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "pos"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto1"
+      Show          off
+      Position      [300, 200]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "thm"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          TransferFunction
+      Name          "Sensor\nDelay"
+      Show          on
+      Position      [445, 200]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-30, -15; 30, 15]
+      Parameter {
+        Variable      "Numerator"
+        Value         "[1]"
+        Show          off
+      }
+      Parameter {
+        Variable      "Denominator"
+        Value         "[R1.Tmes 1]"
+        Show          off
+      }
+      Parameter {
+        Variable      "X0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto2"
+      Show          off
+      Position      [495, 200]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "wm"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto3"
+      Show          off
+      Position      [125, 95]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "vdc"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto4"
+      Show          off
+      Position      [240, 40]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "Tag"
+        Value         "is"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From"
+      Show          off
+      Position      [195, 40]
+      Direction     down
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "Tag"
+        Value         "sw"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From1"
+      Show          off
+      Position      [280, 315]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "is"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From2"
+      Show          off
+      Position      [280, 350]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "thm"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From3"
+      Show          off
+      Position      [280, 440]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "wm"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From4"
+      Show          off
+      Position      [545, 350]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "vdc"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From5"
+      Show          off
+      Position      [105, 285]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "pos"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From6"
+      Show          off
+      Position      [105, 305]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "wm"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto5"
+      Show          off
+      Position      [625, 340]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "sw"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Subsystem
+      Name          "Digital \nSynchronous Frame \nRegulator"
+      Show          on
+      Position      [475, 360]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-40, -40; 40, 40]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskType      "Digital Synchronous Frame Regulator"
+      MaskDescription "Digital synchronous frame regulator with decoupling and"
+" feed-forward. The amplitude of the output vector is limited and regulator wi"
+"nd-up prevented by means of a realizable reference calculation. \n"
+"\n"
+"Calculation delay from sampling to output update is assumed to be 1/2 samplin"
+"g period, corresponding to the typical delay betwen an ADC interrupt and modu"
+"lator update.\n"
+"\n"
+"Regulator parameters are discretized according to Tustin's approximation."
+      MaskIconFrame on
+      MaskIconOpaque off
+      MaskIconRotates on
+      Parameter {
+        Variable      "Ts"
+        Prompt        "Sample time"
+        Type          FreeText
+        Value         "Ri.Ts"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "Kp"
+        Prompt        "Proportional gain [Kpd Kpq]"
+        Type          FreeText
+        Value         "Ri.Kp"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "Ki"
+        Prompt        "Integral gain [Kid Kiq]"
+        Type          FreeText
+        Value         "Ri.Ki"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "Ra"
+        Prompt        "Activate resistance"
+        Type          FreeText
+        Value         "Ri.Ra"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "V0"
+        Prompt        "Initial output [Vd0 Vq0]"
+        Type          FreeText
+        Value         "Ri.V0"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, -30]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, -20]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, 20]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, -10]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, 30]
+        Direction     left
+      }
+      Terminal {
+        Type          Output
+        Position      [44, -30]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, 0]
+        Direction     left
+      }
+      Schematic {
+        Location      [161, 366; 791, 750]
+        ZoomFactor    1
+        SliderPosition [-9, 0]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Input
+          Name          "idq*"
+          Show          on
+          Position      [30, 70]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "iab"
+          Show          on
+          Position      [30, 120]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "ws"
+          Show          on
+          Position      [30, 285]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "3"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "theta"
+          Show          on
+          Position      [30, 235]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "4"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "vff"
+          Show          on
+          Position      [30, 165]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "5"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Output
+          Name          "vab*"
+          Show          on
+          Position      [570, 130]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "6"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          ZeroOrderHold
+          Name          "Zero-Order\nHold"
+          Show          off
+          Position      [85, 70]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Ts"
+            Value         "Ts"
+            Show          off
+          }
+        }
+        Component {
+          Type          ZeroOrderHold
+          Name          "Zero-Order\nHold1"
+          Show          off
+          Position      [85, 120]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Ts"
+            Value         "Ts"
+            Show          off
+          }
+        }
+        Component {
+          Type          ZeroOrderHold
+          Name          "Zero-Order\nHold2"
+          Show          off
+          Position      [85, 235]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Ts"
+            Value         "Ts"
+            Show          off
+          }
+        }
+        Component {
+          Type          ZeroOrderHold
+          Name          "Zero-Order\nHold3"
+          Show          off
+          Position      [85, 285]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Ts"
+            Value         "Ts"
+            Show          off
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "Components/Control/Transformations/SRF->RRF"
+          Name          "SRF->RRF"
+          Show          on
+          Position      [155, 125]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Frame         [-15, -15; 15, 15]
+          Terminal {
+            Type          Input
+            Position      [-15, -5]
+            Direction     left
+          }
+          Terminal {
+            Type          Output
+            Position      [19, 0]
+            Direction     right
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 5]
+            Direction     left
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "Components/Control/Transformations/RRF->SRF"
+          Name          "RRF->SRF"
+          Show          on
+          Position      [460, 130]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Frame         [-15, -15; 15, 15]
+          Terminal {
+            Type          Input
+            Position      [-15, -5]
+            Direction     left
+          }
+          Terminal {
+            Type          Output
+            Position      [19, 0]
+            Direction     right
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 5]
+            Direction     left
+          }
+        }
+        Component {
+          Type          Sum
+          Name          "Sum"
+          Show          off
+          Position      [195, 70]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "|+-"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Subsystem
+          Name          "Regulator"
+          Show          on
+          Position      [280, 150]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Frame         [-35, -25; 35, 25]
+          SampleTime    "-1"
+          CodeGenDiscretizationMethod "2"
+          CodeGenTarget "Generic"
+          MaskType      "Digital dq-regulator"
+          MaskDescription "DQ-regulator with decoupling, anti-windup (realizab"
+"le references) and feed-forward."
+          MaskIconFrame on
+          MaskIconOpaque off
+          MaskIconRotates on
+          MaskInit      "Kpd = Kp(1);\n"
+"Kpq = Kp(2);\n"
+"\n"
+"Kid = Ki(1);\n"
+"Kiq = Ki(2);\n"
+"\n"
+"Vd0 = V0(1);\n"
+"Vq0 = V0(2);\n"
+"\n"
+"% Discretization of continuous gains\n"
+"Kpzd = (Kpd/Kid-Ts/2)*Kid;\n"
+"Kizd = Ts*Kid;\n"
+"\n"
+"Kpzq = (Kpq/Kiq-Ts/2)*Kiq;\n"
+"Kizq = Ts*Kiq;\n"
+"\n"
+          Parameter {
+            Variable      "Ts"
+            Prompt        "Sample time"
+            Type          FreeText
+            Value         "Ts"
+            Show          off
+            Tunable       off
+            TabName       ""
+          }
+          Parameter {
+            Variable      "Kp"
+            Prompt        "Proportional gain [Kpd Kpq]"
+            Type          FreeText
+            Value         "Kp"
+            Show          off
+            Tunable       off
+            TabName       ""
+          }
+          Parameter {
+            Variable      "Ki"
+            Prompt        "Integral gain [Kid Kiq]"
+            Type          FreeText
+            Value         "Ki"
+            Show          off
+            Tunable       off
+            TabName       ""
+          }
+          Parameter {
+            Variable      "Ra"
+            Prompt        "Activate resistance"
+            Type          FreeText
+            Value         "Ra"
+            Show          off
+            Tunable       off
+            TabName       ""
+          }
+          Parameter {
+            Variable      "V0"
+            Prompt        "Initial output [Vd0 Vq0]"
+            Type          FreeText
+            Value         "V0"
+            Show          off
+            Tunable       off
+            TabName       ""
+          }
+          Terminal {
+            Type          Input
+            Position      [-35, -15]
+            Direction     left
+          }
+          Terminal {
+            Type          Input
+            Position      [-35, -5]
+            Direction     left
+          }
+          Terminal {
+            Type          Input
+            Position      [-35, 5]
+            Direction     left
+          }
+          Terminal {
+            Type          Input
+            Position      [-35, 15]
+            Direction     left
+          }
+          Terminal {
+            Type          Output
+            Position      [39, -15]
+            Direction     right
+          }
+          Schematic {
+            Location      [196, 539; 568, 761]
+            ZoomFactor    1
+            SliderPosition [-1, 0]
+            ShowBrowser   off
+            BrowserWidth  100
+            Component {
+              Type          Input
+              Name          "e"
+              Show          on
+              Position      [50, 55]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "1"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Input
+              Name          "ws"
+              Show          on
+              Position      [50, 90]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "2"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Input
+              Name          "out"
+              Show          on
+              Position      [50, 125]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "3"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Input
+              Name          "ff"
+              Show          on
+              Position      [50, 160]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "4"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Output
+              Name          "out*"
+              Show          on
+              Position      [285, 110]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "5"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          SignalMux
+              Name          "Mux"
+              Show          off
+              Position      [140, 110]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Width"
+                Value         "[2,1,2,2]"
+                Show          off
+              }
+            }
+            Component {
+              Type          CScript
+              Name          "C-Script1"
+              Show          on
+              Position      [210, 110]
+              Direction     up
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "DialogGeometry"
+                Value         "[177 45 588 787]"
+                Show          off
+              }
+              Parameter {
+                Variable      "NumInputs"
+                Value         "7"
+                Show          off
+              }
+              Parameter {
+                Variable      "NumOutputs"
+                Value         "2"
+                Show          off
+              }
+              Parameter {
+                Variable      "NumContStates"
+                Value         "0"
+                Show          off
+              }
+              Parameter {
+                Variable      "NumDiscStates"
+                Value         "2"
+                Show          off
+              }
+              Parameter {
+                Variable      "NumZCSignals"
+                Value         "0"
+                Show          off
+              }
+              Parameter {
+                Variable      "DirectFeedthrough"
+                Value         "[1 1 1 0 0 1 1]"
+                Show          off
+              }
+              Parameter {
+                Variable      "Ts"
+                Value         "Ts"
+                Show          off
+              }
+              Parameter {
+                Variable      "Parameters"
+                Value         "Ts, Kpzd, Kizd, Kpzq, Kizq, Ra, Vd0, Vq0"
+                Show          off
+              }
+              Parameter {
+                Variable      "LangStandard"
+                Value         "2"
+                Show          off
+              }
+              Parameter {
+                Variable      "GnuExtensions"
+                Value         "2"
+                Show          off
+              }
+              Parameter {
+                Variable      "RuntimeCheck"
+                Value         "2"
+                Show          off
+              }
+              Parameter {
+                Variable      "Declarations"
+                Value         "/*\t\n"
+"\tReference:\n"
+"\t\n"
+"\t\"Current and Flux Regulation in Field-Weakening Operation\", \n"
+"\tFernando Briz, Alberto Diez, Michael W. Degner, Robert D. Lorenz\n"
+"\t\n"
+"*/\n"
+"\n"
+"\n"
+"#define\tIN_e_d\t\tInput(0)\n"
+"#define\tIN_e_q\t\tInput(1)\n"
+"#define\tIN_ws\t\tInput(2)\n"
+"#define\tIN_y_d\t\tInput(3)\n"
+"#define\tIN_y_q\t\tInput(4)\n"
+"#define\tIN_yff_d\tInput(5)\n"
+"#define\tIN_yff_q\tInput(6)\n"
+"\n"
+"#define\tOUT_yset_d\tOutput(0)\n"
+"#define\tOUT_yset_q\tOutput(1)\n"
+"\n"
+"#define DS_Int_d DiscState(0)\n"
+"#define DS_Int_q DiscState(1)\n"
+"\n"
+"struct Parameters {\n"
+"\tdouble Ts;\n"
+"\tdouble Kp_d;\n"
+"\tdouble Ki_d;\n"
+"\tdouble Kp_q;\n"
+"\tdouble Ki_q;\n"
+"\tdouble Ra;\n"
+"};\n"
+"\n"
+"struct Constants {\n"
+"\tdouble Kpi_d;\n"
+"\tdouble Kpi_q;\n"
+"    \n"
+"\tdouble KpD_KpiD; \n"
+"\tdouble KpQ_KpiQ;\n"
+"};\n"
+"\n"
+"static struct Parameters P;\n"
+"static struct Constants C;\n"
+"\n"
+"/* values passed from output to update call */\n"
+"static double we, y_d, y_q;"
+                Show          off
+              }
+              Parameter {
+                Variable      "StartFcn"
+                Value         "if (NumParameters != 8){\n"
+"   SetErrorMessage(\"Number of parameters does not match.\");\n"
+"   return;\n"
+"}\n"
+"\n"
+"P.Ts = ParamRealData(0, 0);\n"
+"P.Kp_d = ParamRealData(1, 0);\n"
+"P.Ki_d = ParamRealData(2, 0);\n"
+"P.Kp_q = ParamRealData(3, 0);\n"
+"P.Ki_q = ParamRealData(4, 0);\n"
+"P.Ra = ParamRealData(5, 0);\n"
+"\n"
+"C.Kpi_d = P.Kp_d + P.Ki_d;\n"
+"C.Kpi_q = P.Kp_q + P.Ki_q;\n"
+"    \n"
+"C.KpD_KpiD = P.Kp_d / C.Kpi_d; // good fixed-point quantity < 1\n"
+"C.KpQ_KpiQ = P.Kp_q / C.Kpi_q; // good fixed-point quantity < 1\n"
+"\n"
+"DS_Int_d = ParamRealData(6, 0);\n"
+"DS_Int_q = ParamRealData(7, 0);"
+                Show          off
+              }
+              Parameter {
+                Variable      "OutputFcn"
+                Value         "double Kw_d, Kw_q;\n"
+"\n"
+"we = IN_ws * P.Ts;\n"
+"\n"
+"Kw_d = P.Kp_d * we;\n"
+"Kw_q = P.Kp_q * we;\n"
+"\t\n"
+"y_d = IN_e_d * C.Kpi_d - IN_e_q * Kw_q + DS_Int_d;\n"
+"y_q = IN_e_q * C.Kpi_q + IN_e_d * Kw_d + DS_Int_q;\n"
+"\n"
+"OUT_yset_d = y_d - P.Ra * IN_e_d;\n"
+"OUT_yset_q = y_q - P.Ra * IN_e_q;"
+                Show          off
+              }
+              Parameter {
+                Variable      "UpdateFcn"
+                Value         "#if 1\n"
+"/* determine realizable references */\n"
+"double den = we * we * C.KpD_KpiD * C.KpQ_KpiQ + 1;\n"
+"\n"
+"double Kc1_d = -we * C.KpD_KpiD * C.KpQ_KpiQ / den;\n"
+"double Kc1_q = -Kc1_d;\n"
+"\t\n"
+"double Kc2_d = -C.KpD_KpiD / den;\n"
+"double Kc2_q = -C.KpQ_KpiQ / den;\n"
+"\n"
+"double Kpep_d = Kc1_d*(IN_y_q - DS_Int_q) + Kc2_d*(IN_y_d - DS_Int_d);\n"
+"double Kpep_q = Kc1_q*(IN_y_d - DS_Int_d) + Kc2_q*(IN_y_q - DS_Int_q);\n"
+"\t\n"
+"/* update integrators */\t\n"
+"DS_Int_d = IN_y_d + Kpep_d;\n"
+"DS_Int_q = IN_y_q + Kpep_q;\t\n"
+"\n"
+"#else \n"
+"/* implementation w/o anti-windup */\n"
+"we = IN_ws * P.Ts;\n"
+"\n"
+"double Kw_d = P.Kp_d * we;\n"
+"double Kw_q = P.Kp_q * we;\n"
+"\n"
+"DS_Int_d += (P.Ki_d * IN_e_d - Kw_q * IN_e_q);\n"
+"DS_Int_q += (P.Ki_q * IN_e_q + Kw_d * IN_e_d);\n"
+"\n"
+"#endif"
+                Show          off
+              }
+              Parameter {
+                Variable      "DerivativeFcn"
+                Value         ""
+                Show          off
+              }
+              Parameter {
+                Variable      "TerminateFcn"
+                Value         ""
+                Show          off
+              }
+              Parameter {
+                Variable      "StoreCustomStateFcn"
+                Value         ""
+                Show          off
+              }
+              Parameter {
+                Variable      "RestoreCustomStateFcn"
+                Value         ""
+                Show          off
+              }
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "C-Script1"
+              SrcTerminal   2
+              DstComponent  "out*"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Mux"
+              SrcTerminal   1
+              DstComponent  "C-Script1"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "e"
+              SrcTerminal   1
+              Points        [105, 55; 105, 95]
+              DstComponent  "Mux"
+              DstTerminal   2
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "ws"
+              SrcTerminal   1
+              Points        [95, 90; 95, 105]
+              DstComponent  "Mux"
+              DstTerminal   3
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "ff"
+              SrcTerminal   1
+              Points        [105, 160; 105, 125]
+              DstComponent  "Mux"
+              DstTerminal   5
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "out"
+              SrcTerminal   1
+              Points        [95, 125; 95, 115]
+              DstComponent  "Mux"
+              DstTerminal   4
+            }
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "Gain"
+          Show          on
+          Position      [275, 285]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "K"
+            Value         "2*Ts/2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Sum
+          Name          "Sum1"
+          Show          off
+          Position      [330, 235]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "|++"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Delay
+          Name          "Delay"
+          Show          on
+          Position      [515, 130]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "N"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "X0"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "Ts"
+            Value         "Ts/2"
+            Show          on
+          }
+        }
+        Component {
+          Type          Subsystem
+          Name          "LimiterDQ"
+          Show          on
+          Position      [365, 125]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Frame         [-25, -20; 25, 20]
+          SampleTime    "-1"
+          CodeGenDiscretizationMethod "2"
+          CodeGenTarget "Generic"
+          MaskIconFrame on
+          MaskIconOpaque off
+          MaskIconRotates on
+          Terminal {
+            Type          Input
+            Position      [-25, 10]
+            Direction     left
+          }
+          Terminal {
+            Type          Output
+            Position      [29, 0]
+            Direction     right
+          }
+          Terminal {
+            Type          Input
+            Position      [-25, -10]
+            Direction     left
+          }
+          Schematic {
+            Location      [631, 46; 1030, 188]
+            ZoomFactor    1
+            SliderPosition [0, 0]
+            ShowBrowser   off
+            BrowserWidth  100
+            Component {
+              Type          Reference
+              SrcComponent  "Components/Control/Transformations/Polar->rect"
+              Name          "Polar->rect"
+              Show          on
+              Position      [305, 90]
+              Direction     up
+              Flipped       off
+              LabelPosition south
+              Frame         [-15, -15; 15, 15]
+              Terminal {
+                Type          Input
+                Position      [-15, 0]
+                Direction     left
+              }
+              Terminal {
+                Type          Output
+                Position      [19, 0]
+                Direction     right
+              }
+            }
+            Component {
+              Type          Reference
+              SrcComponent  "Components/Control/Transformations/Rect->polar"
+              Name          "Rect->polar"
+              Show          on
+              Position      [75, 90]
+              Direction     up
+              Flipped       off
+              LabelPosition south
+              Frame         [-15, -15; 15, 15]
+              Terminal {
+                Type          Input
+                Position      [-15, 0]
+                Direction     left
+              }
+              Terminal {
+                Type          Output
+                Position      [19, 0]
+                Direction     right
+              }
+            }
+            Component {
+              Type          SignalDemux
+              Name          "Demux"
+              Show          off
+              Position      [135, 90]
+              Direction     right
+              Flipped       on
+              LabelPosition south
+              Parameter {
+                Variable      "Width"
+                Value         "2"
+                Show          off
+              }
+            }
+            Component {
+              Type          Input
+              Name          "in"
+              Show          on
+              Position      [25, 90]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "1"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Output
+              Name          "out"
+              Show          on
+              Position      [365, 90]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "2"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          SignalMux
+              Name          "Mux"
+              Show          off
+              Position      [255, 90]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Width"
+                Value         "2"
+                Show          off
+              }
+            }
+            Component {
+              Type          Input
+              Name          "max"
+              Show          on
+              Position      [25, 40]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "3"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Abs
+              Name          "Abs"
+              Show          on
+              Position      [75, 40]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+            }
+            Component {
+              Type          MinMax
+              Name          "Min/Max"
+              Show          on
+              Position      [185, 55]
+              Direction     up
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Operation"
+                Value         "1"
+                Show          off
+              }
+              Parameter {
+                Variable      "Inputs"
+                Value         "2"
+                Show          off
+              }
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "in"
+              SrcTerminal   1
+              DstComponent  "Rect->polar"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Rect->polar"
+              SrcTerminal   2
+              DstComponent  "Demux"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Demux"
+              SrcTerminal   3
+              DstComponent  "Mux"
+              DstTerminal   3
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Mux"
+              SrcTerminal   1
+              DstComponent  "Polar->rect"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Polar->rect"
+              SrcTerminal   2
+              DstComponent  "out"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Min/Max"
+              SrcTerminal   1
+              Points        [220, 55; 220, 85]
+              DstComponent  "Mux"
+              DstTerminal   2
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "max"
+              SrcTerminal   1
+              DstComponent  "Abs"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Demux"
+              SrcTerminal   2
+              Points        [155, 85]
+              DstComponent  "Min/Max"
+              DstTerminal   3
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Abs"
+              SrcTerminal   2
+              Points        [155, 40]
+              DstComponent  "Min/Max"
+              DstTerminal   2
+            }
+          }
+        }
+        Component {
+          Type          Input
+          Name          "vmax"
+          Show          on
+          Position      [30, 20]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "7"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Zero-Order\nHold"
+          SrcTerminal   2
+          DstComponent  "Sum"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "idq*"
+          SrcTerminal   1
+          DstComponent  "Zero-Order\nHold"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Zero-Order\nHold1"
+          SrcTerminal   2
+          DstComponent  "SRF->RRF"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "ws"
+          SrcTerminal   1
+          DstComponent  "Zero-Order\nHold3"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "vff"
+          SrcTerminal   1
+          DstComponent  "Regulator"
+          DstTerminal   4
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sum1"
+          SrcTerminal   1
+          Points        [420, 235; 420, 135]
+          DstComponent  "RRF->SRF"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain"
+          SrcTerminal   2
+          Points        [330, 285]
+          DstComponent  "Sum1"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "RRF->SRF"
+          SrcTerminal   2
+          DstComponent  "Delay"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "vmax"
+          SrcTerminal   1
+          Points        [325, 20]
+          DstComponent  "LimiterDQ"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Regulator"
+          SrcTerminal   5
+          DstComponent  "LimiterDQ"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "LimiterDQ"
+          SrcTerminal   2
+          Points        [405, 125]
+          Branch {
+            DstComponent  "RRF->SRF"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [405, 210; 220, 210; 220, 155]
+            DstComponent  "Regulator"
+            DstTerminal   3
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Zero-Order\nHold3"
+          SrcTerminal   2
+          Points        [195, 285]
+          Branch {
+            DstComponent  "Gain"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [195, 145]
+            DstComponent  "Regulator"
+            DstTerminal   2
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "SRF->RRF"
+          SrcTerminal   2
+          Points        [195, 125]
+          DstComponent  "Sum"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "iab"
+          SrcTerminal   1
+          DstComponent  "Zero-Order\nHold1"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Delay"
+          SrcTerminal   2
+          DstComponent  "vab*"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "theta"
+          SrcTerminal   1
+          DstComponent  "Zero-Order\nHold2"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sum"
+          SrcTerminal   1
+          Points        [220, 70; 220, 135]
+          DstComponent  "Regulator"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Zero-Order\nHold2"
+          SrcTerminal   2
+          Points        [115, 235]
+          Branch {
+            Points        [115, 130]
+            DstComponent  "SRF->RRF"
+            DstTerminal   3
+          }
+          Branch {
+            DstComponent  "Sum1"
+            DstTerminal   2
+          }
+        }
+        Annotation {
+          Name          "Assumes output is delayed by 1/2 sampling period"
+          Position      [475, 70]
+        } 
+        Annotation {
+          Name          "Compensates for calculation delay \nand average delay"
+" of RRF->SRF"
+          Position      [270, 345]
+        } 
+      }
+    }
+    Component {
+      Type          Constant
+      Name          "FFdq"
+      Show          on
+      Position      [390, 405]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-20, -10; 20, 10]
+      Parameter {
+        Variable      "Value"
+        Value         "[0 0]"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From7"
+      Show          off
+      Position      [280, 385]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "vdc"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Gain
+      Name          "Scaling1"
+      Show          off
+      Position      [320, 385]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "K"
+        Value         "1/sqrt(3)"
+        Show          on
+      }
+      Parameter {
+        Variable      "Multiplication"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "11"
+        Show          off
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "2-Level\nIGBT\nConv."
+      SrcTerminal   1
+      DstComponent  "3ph Meter"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "2-Level\nIGBT\nConv."
+      SrcTerminal   2
+      DstComponent  "3ph Meter"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "2-Level\nIGBT\nConv."
+      SrcTerminal   3
+      DstComponent  "3ph Meter"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "3ph Meter"
+      SrcTerminal   4
+      DstComponent  "PMSM"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "3ph Meter"
+      SrcTerminal   5
+      DstComponent  "PMSM"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "3ph Meter"
+      SrcTerminal   6
+      DstComponent  "PMSM"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Rotational
+      SrcComponent  "Shaft Stiffness"
+      SrcTerminal   1
+      Points        [410, 145; 410, 125]
+      Branch {
+        Points        [385, 125]
+        Branch {
+          Points        [335, 125]
+          Branch {
+            DstComponent  "PMSM"
+            DstTerminal   4
+          }
+          Branch {
+            DstComponent  "Motor\nAngle"
+            DstTerminal   1
+          }
+        }
+        Branch {
+          DstComponent  "Motor\nSpeed"
+          DstTerminal   1
+        }
+      }
+      Branch {
+        Points        [410, 105]
+        DstComponent  "Shaft Damping"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Translational
+      SrcComponent  "Ball screw"
+      SrcTerminal   2
+      DstComponent  "Slide &\nPart"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Rotational
+      SrcComponent  "Ball screw"
+      SrcTerminal   1
+      DstComponent  "Gear\nBacklash"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Rotational
+      SrcComponent  "Gear\nBacklash"
+      SrcTerminal   1
+      DstComponent  "Coupling &\nScrew Interia"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Rotational
+      SrcComponent  "Coupling &\nScrew Interia"
+      SrcTerminal   1
+      Points        [480, 125]
+      Branch {
+        Points        [480, 145]
+        DstComponent  "Shaft Stiffness"
+        DstTerminal   2
+      }
+      Branch {
+        Points        [480, 105]
+        DstComponent  "Shaft Damping"
+        DstTerminal   2
+      }
+    }
+    Connection {
+      Type          Translational
+      SrcComponent  "Hard Stop"
+      SrcTerminal   2
+      DstComponent  "Translational\nFrame"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Iq*"
+      SrcTerminal   2
+      DstComponent  "Mux1"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Id*"
+      SrcTerminal   1
+      Points        [255, 250; 255, 275]
+      DstComponent  "Mux1"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Position"
+      SrcTerminal   1
+      Points        [780, 120; 780, 135]
+      DstComponent  "Mux2"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Limit"
+      SrcTerminal   1
+      Points        [780, 160; 780, 145]
+      DstComponent  "Mux2"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Speed"
+      SrcTerminal   1
+      DstComponent  "Scaling"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Translational
+      SrcComponent  "Slide &\nPart"
+      SrcTerminal   2
+      Points        [635, 230]
+      Branch {
+        DstComponent  "Hard Stop"
+        DstTerminal   1
+      }
+      Branch {
+        Points        [665, 230]
+        DstComponent  "Part\nPosition"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Part\nPosition"
+      SrcTerminal   2
+      DstComponent  "Goto"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Motor\nAngle"
+      SrcTerminal   2
+      DstComponent  "Goto1"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Vm4"
+      SrcTerminal   3
+      DstComponent  "Goto3"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "3ph Meter"
+      SrcTerminal   8
+      DstComponent  "Goto4"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From"
+      SrcTerminal   1
+      DstComponent  "2-Level\nIGBT\nConv."
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "State-Space\nController"
+      SrcTerminal   1
+      DstComponent  "Iq*"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Pos*"
+      SrcTerminal   1
+      DstComponent  "State-Space\nController"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From1"
+      SrcTerminal   1
+      DstComponent  "3ph->SRF1"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From2"
+      SrcTerminal   1
+      DstComponent  "thm->the"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From3"
+      SrcTerminal   1
+      DstComponent  "wm->we"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From4"
+      SrcTerminal   1
+      DstComponent  "Space Vector\nModulator"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From5"
+      SrcTerminal   1
+      DstComponent  "State-Space\nController"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From6"
+      SrcTerminal   1
+      DstComponent  "State-Space\nController"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Space Vector\nModulator"
+      SrcTerminal   1
+      DstComponent  "Goto5"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Torque"
+      SrcTerminal   1
+      Points        [830, 40; 830, 70]
+      DstComponent  "Scope"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Scaling"
+      SrcTerminal   2
+      DstComponent  "Scope"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Mux2"
+      SrcTerminal   1
+      Points        [830, 140; 830, 90]
+      DstComponent  "Scope"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Motor\nSpeed"
+      SrcTerminal   2
+      DstComponent  "Sensor\nDelay"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Sensor\nDelay"
+      SrcTerminal   2
+      DstComponent  "Goto2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Mux1"
+      SrcTerminal   1
+      Points        [370, 280; 370, 330]
+      DstComponent  "Digital \nSynchronous Frame \nRegulator"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Digital \nSynchronous Frame \nRegulator"
+      SrcTerminal   6
+      DstComponent  "Space Vector\nModulator"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "3ph->SRF1"
+      SrcTerminal   2
+      Points        [365, 315; 365, 340]
+      DstComponent  "Digital \nSynchronous Frame \nRegulator"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "thm->the"
+      SrcTerminal   2
+      DstComponent  "Digital \nSynchronous Frame \nRegulator"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "wm->we"
+      SrcTerminal   2
+      Points        [360, 440; 360, 380]
+      DstComponent  "Digital \nSynchronous Frame \nRegulator"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "FFdq"
+      SrcTerminal   1
+      Points        [420, 405]
+      DstComponent  "Digital \nSynchronous Frame \nRegulator"
+      DstTerminal   5
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From7"
+      SrcTerminal   1
+      DstComponent  "Scaling1"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Scaling1"
+      SrcTerminal   2
+      Points        [350, 385; 350, 360]
+      DstComponent  "Digital \nSynchronous Frame \nRegulator"
+      DstTerminal   7
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "2-Level\nIGBT\nConv."
+      SrcTerminal   6
+      Points        [180, 155; 95, 155]
+      Branch {
+        DstComponent  "Vm4"
+        DstTerminal   2
+      }
+      Branch {
+        Points        [55, 155]
+        DstComponent  "V_dc"
+        DstTerminal   2
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "2-Level\nIGBT\nConv."
+      SrcTerminal   5
+      Points        [180, 35; 95, 35]
+      Branch {
+        DstComponent  "Vm4"
+        DstTerminal   1
+      }
+      Branch {
+        Points        [55, 35]
+        DstComponent  "V_dc"
+        DstTerminal   1
+      }
+    }
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Servo drive with optimu"
+"m braking algorithm</p></body></html>"
+      Position      [495, 25]
+    } 
+  }
+}
+DemoSignature "RZBwDpwTRnpptXFlotOx+0bpTa2/G+sH36K0RZ2Vc8o="

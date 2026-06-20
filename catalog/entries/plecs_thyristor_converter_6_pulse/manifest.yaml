@@ -1,0 +1,22 @@
+schema_version: 1
+id: "plecs_thyristor_converter_6_pulse"
+title: "thyristor converter 6 pulse"
+simulator: "plecs"
+source:
+  family: "plecs"
+  path: "library/plecs/thyristor_converter_6_pulse/thyristor_converter_6_pulse.plecs"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "plecs"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/thyristor_converter_6_pulse.plecs"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one PLECS model directory with companion files. Simulation has not been re-run from the catalog entry."

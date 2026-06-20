@@ -1,0 +1,194 @@
+* C3L long settling transient for flying-capacitor envelope check.
+* Eight NMOS devices, two local flying capacitors, and two coupled output
+* inductors. This deck is modified from the standalone NMOS Xfly6S deck.
+
+.param VIN=3.6
+.param VOUT_TARGET=0.65
+.param FSW_XFLY=100Meg
+.param FSW={FSW_XFLY/2}
+.param TS={1/FSW}
+.param TDEAD=50p
+.param VDRV=5
+.param VHIGH={VIN/2}
+.param IOUT_NOM=4
+.param LDCR=20m
+.param LOAD_FRAC=0.4
+.param IOUT_LOAD={IOUT_NOM*LOAD_FRAC}
+.param RLOAD={VOUT_TARGET/IOUT_LOAD}
+.param DUTY=0.40
+.param PHASE_DUTY={DUTY/2}
+.param TON={PHASE_DUTY*TS}
+.param VOUT_EST={DUTY*VHIGH/(1+LDCR/(2*RLOAD))}
+.param IOUT_EST={VOUT_EST/RLOAD}
+
+.param LOUT=3n
+.param KCOUP=0.70
+.param CFLY=100n
+.param ESRFLY=0.5m
+.param COUT=100n
+.param ESROUT=0.5m
+.param CIN=1u
+.param ESRIN=1m
+.param COFF=4e-11
+.param CGATE=2e-11
+.param RGATE=1
+.param RLEAK=1G
+.param WSW=1000u
+.param LSW=1u
+
+.option reltol=1e-4 abstol=1e-8 vntol=1e-6 method=gear maxord=2
+.model NMOS_SW NMOS(Level=1 VTO=1 KP=1000 LAMBDA=0 RD=0.02 RS=0.02 CGSO=0 CGDO=0 CBD=0 CBS=0)
+
+Vvin vin 0 DC {VIN}
+Rcin_esr vin cin_int {ESRIN}
+Ccin cin_int 0 {CIN} IC={VIN}
+Rload vout 0 {RLOAD}
+
+* C3L left stack: Vin - A - l_top - C - l_sw - Cbar - l_bot - Abar - ground.
+* MOS syntax: Mname drain gate source bulk model.
+* Every NMOS body is tied to its local source.
+M_A_L    vin   gate_a_l    l_top l_top NMOS_SW W={WSW} L={LSW}
+M_C_L    l_top gate_c_l    l_sw  l_sw  NMOS_SW W={WSW} L={LSW}
+M_CBAR_L l_sw  gate_cbar_l l_bot l_bot NMOS_SW W={WSW} L={LSW}
+M_ABAR_L l_bot gate_abar_l 0     0     NMOS_SW W={WSW} L={LSW}
+
+* C3L right stack: Vin - B - r_top - D - r_sw - Dbar - r_bot - Bbar - ground.
+M_B_R    vin   gate_b_r    r_top r_top NMOS_SW W={WSW} L={LSW}
+M_D_R    r_top gate_d_r    r_sw  r_sw  NMOS_SW W={WSW} L={LSW}
+M_DBAR_R r_sw  gate_dbar_r r_bot r_bot NMOS_SW W={WSW} L={LSW}
+M_BBAR_R r_bot gate_bbar_r 0     0     NMOS_SW W={WSW} L={LSW}
+
+* Local gate-source drives for all-NMOS implementation.
+Bdrv_a_l    gate_a_l_drv    l_top v={v(g_a)}
+Bdrv_c_l    gate_c_l_drv    l_sw  v={v(g_c)}
+Bdrv_cbar_l gate_cbar_l_drv l_bot v={v(g_cbar)}
+Bdrv_abar_l gate_abar_l_drv 0     v={v(g_abar)}
+Bdrv_b_r    gate_b_r_drv    r_top v={v(g_b)}
+Bdrv_d_r    gate_d_r_drv    r_sw  v={v(g_d)}
+Bdrv_dbar_r gate_dbar_r_drv r_bot v={v(g_dbar)}
+Bdrv_bbar_r gate_bbar_r_drv 0     v={v(g_bbar)}
+
+* Explicit gate driver resistance and gate-source capacitances.
+Rgate_01 gate_a_l_drv gate_a_l {RGATE}
+Cgate_01 gate_a_l l_top {CGATE}
+Rgate_02 gate_c_l_drv gate_c_l {RGATE}
+Cgate_02 gate_c_l l_sw {CGATE}
+Rgate_03 gate_cbar_l_drv gate_cbar_l {RGATE}
+Cgate_03 gate_cbar_l l_bot {CGATE}
+Rgate_04 gate_abar_l_drv gate_abar_l {RGATE}
+Cgate_04 gate_abar_l 0 {CGATE}
+Rgate_05 gate_b_r_drv gate_b_r {RGATE}
+Cgate_05 gate_b_r r_top {CGATE}
+Rgate_06 gate_d_r_drv gate_d_r {RGATE}
+Cgate_06 gate_d_r r_sw {CGATE}
+Rgate_07 gate_dbar_r_drv gate_dbar_r {RGATE}
+Cgate_07 gate_dbar_r r_bot {CGATE}
+Rgate_08 gate_bbar_r_drv gate_bbar_r {RGATE}
+Cgate_08 gate_bbar_r 0 {CGATE}
+
+* Explicit switch off-capacitances.
+Coff_a_l    vin   l_top {COFF}
+Coff_c_l    l_top l_sw  {COFF}
+Coff_cbar_l l_sw  l_bot {COFF}
+Coff_abar_l l_bot 0     {COFF}
+Coff_b_r    vin   r_top {COFF}
+Coff_d_r    r_top r_sw  {COFF}
+Coff_dbar_r r_sw  r_bot {COFF}
+Coff_bbar_r r_bot 0     {COFF}
+
+* Local flying capacitors. Each starts uncharged.
+Rcfly_l l_top cfly_l_p {ESRFLY}
+Cfly_l cfly_l_p l_bot {CFLY}
+Rcfly_r r_top cfly_r_p {ESRFLY}
+Cfly_r cfly_r_p r_bot {CFLY}
+
+* Coupled output inductors.
+* SPICE dots the first node of each L element.
+* L1 dot is at l1_in/l_sw, L2 dot is at vout; K=+0.7 therefore models
+* opposite physical dots for interleaved ripple cancellation.
+Rl1 l_sw l1_in {LDCR}
+L1 l1_in vout {LOUT} IC=0
+Rl2 r_sw l2_in {LDCR}
+Vl2sense l2_in l2_sense 0
+L2 vout l2_sense {LOUT} IC=0
+Kout L1 L2 {KCOUP}
+
+Rco_esr vout co_int {ESROUT}
+Cout co_int 0 {COUT} IC=0
+
+* Leakage references for NMOS stack floating nodes.
+Rleak_ltop l_top 0 {RLEAK}
+Rleak_lsw l_sw 0 {RLEAK}
+Rleak_lbot l_bot 0 {RLEAK}
+Rleak_rtop r_top 0 {RLEAK}
+Rleak_rsw r_sw 0 {RLEAK}
+Rleak_rbot r_bot 0 {RLEAK}
+Rleak_cfly_l cfly_l_p 0 {RLEAK}
+Rleak_cfly_r cfly_r_p 0 {RLEAK}
+Rleak_co co_int 0 {RLEAK}
+Rleak_cin cin_int 0 {RLEAK}
+
+* C3L timing. A, B, C, and D are 90-degree shifted phase clocks.
+* Each phase uses DUTY/2 pulse width so A+C and B+D together preserve
+* the requested effective C3L duty ratio. Barred devices are complements
+* of their unbarred phase with non-overlap.
+Bphase_a t_a 0 v={time-TS*floor(time/TS)}
+Bphase_b t_b 0 v={(time-TS/4)-TS*floor((time-TS/4)/TS)}
+Bphase_c t_c 0 v={(time-TS/2)-TS*floor((time-TS/2)/TS)}
+Bphase_d t_d 0 v={(time-3*TS/4)-TS*floor((time-3*TS/4)/TS)}
+
+Bg_a    g_a    0 v={VDRV*((v(t_a)>=TDEAD)*(v(t_a)<(TON-TDEAD)))}
+Bg_b    g_b    0 v={VDRV*((v(t_b)>=TDEAD)*(v(t_b)<(TON-TDEAD)))}
+Bg_c    g_c    0 v={VDRV*((v(t_c)>=TDEAD)*(v(t_c)<(TON-TDEAD)))}
+Bg_d    g_d    0 v={VDRV*((v(t_d)>=TDEAD)*(v(t_d)<(TON-TDEAD)))}
+Bg_abar g_abar 0 v={VDRV*(v(t_a)>=(TON+TDEAD))}
+Bg_bbar g_bbar 0 v={VDRV*(v(t_b)>=(TON+TDEAD))}
+Bg_cbar g_cbar 0 v={VDRV*(v(t_c)>=(TON+TDEAD))}
+Bg_dbar g_dbar 0 v={VDRV*(v(t_d)>=(TON+TDEAD))}
+
+* Startup initial conditions. Flying capacitors are intentionally uncharged;
+* output and inductor currents start from zero for NMOS convergence.
+.ic V(cin_int)={VIN}
+
+
+.save v(vin) v(cin_int) v(vout) v(co_int) v(l_sw) v(l1_in) v(r_sw) v(l2_in) v(l_top) v(l_bot) v(r_top) v(r_bot) v(cfly_l_p) v(cfly_r_p) v(gate_a_l) v(gate_c_l) v(gate_cbar_l) v(gate_abar_l) v(gate_b_r) v(gate_d_r) v(gate_dbar_r) v(gate_bbar_r)
+.save i(Vvin) i(L1) i(Vl2sense)
+
+.tran 20p 20u 0 20p uic
+
+.control
+set filetype=ascii
+run
+let pin = -v(vin)*i(vvin)
+let pout = v(vout)*v(vout)/0.40625
+let loss_inductor = ((v(l_sw) - v(l1_in))*(v(l_sw) - v(l1_in))/0.02) + ((v(r_sw) - v(l2_in))*(v(r_sw) - v(l2_in))/0.02)
+let loss_fly_esr = ((v(l_top) - v(cfly_l_p))*(v(l_top) - v(cfly_l_p))/0.0005) + ((v(r_top) - v(cfly_r_p))*(v(r_top) - v(cfly_r_p))/0.0005)
+let loss_input_esr = ((v(vin) - v(cin_int))*(v(vin) - v(cin_int))/0.001)
+let loss_output_esr = ((v(vout) - v(co_int))*(v(vout) - v(co_int))/0.0005)
+let loss_leakage = (v(l_top)*v(l_top)/1000000000) + (v(l_sw)*v(l_sw)/1000000000) + (v(l_bot)*v(l_bot)/1000000000) + (v(r_top)*v(r_top)/1000000000) + (v(r_sw)*v(r_sw)/1000000000) + (v(r_bot)*v(r_bot)/1000000000) + (v(cfly_l_p)*v(cfly_l_p)/1000000000) + (v(cfly_r_p)*v(cfly_r_p)/1000000000) + (v(co_int)*v(co_int)/1000000000) + (v(cin_int)*v(cin_int)/1000000000)
+let loss_switch_conduction = (((v(gate_a_l) - v(l_top))/5)*(v(vin) - v(l_top))*(v(vin) - v(l_top))/0.04) + (((v(gate_c_l) - v(l_sw))/5)*(v(l_top) - v(l_sw))*(v(l_top) - v(l_sw))/0.04) + (((v(gate_cbar_l) - v(l_bot))/5)*(v(l_sw) - v(l_bot))*(v(l_sw) - v(l_bot))/0.04) + (((v(gate_abar_l) - 0)/5)*(v(l_bot) - 0)*(v(l_bot) - 0)/0.04) + (((v(gate_b_r) - v(r_top))/5)*(v(vin) - v(r_top))*(v(vin) - v(r_top))/0.04) + (((v(gate_d_r) - v(r_sw))/5)*(v(r_top) - v(r_sw))*(v(r_top) - v(r_sw))/0.04) + (((v(gate_dbar_r) - v(r_bot))/5)*(v(r_sw) - v(r_bot))*(v(r_sw) - v(r_bot))/0.04) + (((v(gate_bbar_r) - 0)/5)*(v(r_bot) - 0)*(v(r_bot) - 0)/0.04)
+let loss_passive = loss_inductor + loss_fly_esr + loss_input_esr + loss_output_esr + loss_leakage
+let loss_explicit = loss_passive + loss_switch_conduction
+let loss_total = pin - pout
+let loss_switching = loss_total - loss_explicit
+meas tran pin_avg AVG pin FROM=19.8u TO=20u
+meas tran pout_avg AVG pout FROM=19.8u TO=20u
+meas tran vout_avg AVG v(vout) FROM=19.8u TO=20u
+meas tran vout_min MIN v(vout) FROM=19.8u TO=20u
+meas tran vout_max MAX v(vout) FROM=19.8u TO=20u
+meas tran il1_avg AVG i(L1) FROM=19.8u TO=20u
+meas tran il2_avg AVG i(Vl2sense) FROM=19.8u TO=20u
+meas tran loss_total_avg AVG loss_total FROM=19.8u TO=20u
+meas tran loss_inductor_avg AVG loss_inductor FROM=19.8u TO=20u
+meas tran loss_fly_esr_avg AVG loss_fly_esr FROM=19.8u TO=20u
+meas tran loss_input_esr_avg AVG loss_input_esr FROM=19.8u TO=20u
+meas tran loss_output_esr_avg AVG loss_output_esr FROM=19.8u TO=20u
+meas tran loss_leakage_avg AVG loss_leakage FROM=19.8u TO=20u
+meas tran loss_passive_avg AVG loss_passive FROM=19.8u TO=20u
+meas tran loss_switch_conduction_avg AVG loss_switch_conduction FROM=19.8u TO=20u
+meas tran loss_switching_avg AVG loss_switching FROM=19.8u TO=20u
+meas tran loss_explicit_avg AVG loss_explicit FROM=19.8u TO=20u
+quit
+.endc
+
+.end

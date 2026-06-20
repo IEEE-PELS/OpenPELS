@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ltspice_buck_boost_vm"
+title: "BUCK-BOOST_VM"
+simulator: "ltspice"
+source:
+  family: "ltspice"
+  path: "library/ltspice/example/02_DC_DC_Converters/02_Boost_BuckBoost/BUCK_BOOST_VM/BUCK-BOOST_VM.asc"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ltspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/BUCK-BOOST_VM.asc"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from library/ltspice/example with model-local files and referenced PowerSim dependencies."

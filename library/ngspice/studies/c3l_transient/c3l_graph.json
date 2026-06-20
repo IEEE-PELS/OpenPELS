@@ -1,0 +1,48 @@
+{
+  "source": {
+    "image": "/Users/minjiec/Desktop/Screenshot 2026-06-17 at 5.29.50 PM.png",
+    "topology": "C3L simplified transistor-level cell"
+  },
+  "operating_point": {
+    "Vin": "3.6 V",
+    "Vout_target": "0.65 V",
+    "Iout_target": "4 A",
+    "duty_ratio": "40%",
+    "switching_frequency": "50 MHz, half of the 100 MHz Xfly6S deck",
+    "load": "0.1625 ohm",
+    "self_inductance": "3 nH per phase",
+    "flying_capacitance": "100 nF",
+    "output_capacitance": "100 nF",
+    "inductor_dcr": "20 mOhm per phase",
+    "coupling": "K=0.7, opposite physical dots for ripple cancellation",
+    "switches": "all devices modeled as NMOS"
+  },
+  "left_leg": {
+    "stack": [
+      {"id": "A", "terminals": ["vin", "l_top"], "gate": "g_a"},
+      {"id": "C", "terminals": ["l_top", "l_sw"], "gate": "g_c"},
+      {"id": "Cbar", "terminals": ["l_sw", "l_bot"], "gate": "g_cbar"},
+      {"id": "Abar", "terminals": ["l_bot", "0"], "gate": "g_abar"}
+    ],
+    "flying_cap": {"terminals": ["l_top", "l_bot"], "initial_voltage": "0 V"},
+    "output_switch_node": "l_sw"
+  },
+  "right_leg": {
+    "stack": [
+      {"id": "B", "terminals": ["vin", "r_top"], "gate": "g_b"},
+      {"id": "D", "terminals": ["r_top", "r_sw"], "gate": "g_d"},
+      {"id": "Dbar", "terminals": ["r_sw", "r_bot"], "gate": "g_dbar"},
+      {"id": "Bbar", "terminals": ["r_bot", "0"], "gate": "g_bbar"}
+    ],
+    "flying_cap": {"terminals": ["r_top", "r_bot"], "initial_voltage": "0 V"},
+    "output_switch_node": "r_sw"
+  },
+  "timing": {
+    "phase_order": ["A", "B", "C", "D"],
+    "phase_spacing": "90 electrical degrees, equal to TS/4 at the C3L switching frequency",
+    "unbarred_pulse_width": "DUTY/2 of the C3L switching period",
+    "effective_duty": "A+C and B+D together preserve the requested 40% effective duty ratio.",
+    "barred_devices": "Abar, Bbar, Cbar, and Dbar are complementary to A, B, C, and D respectively, with 50 ps non-overlap dead time.",
+    "phase_interleaving": "A starts at 0 degrees, B at 90 degrees, C at 180 degrees, and D at 270 degrees."
+  }
+}

@@ -1,0 +1,204 @@
+* ngspice deck generated from /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/02_DC_DC_Converters/01_BuckFamily/BUCK_3LV/BUCK_3LV.asc
+* LTspice-only FRA probes, proprietary library includes, and selected digital state machines are translated or omitted.
+.param pi={3.141592653589793}
+.param ng_lser={1u}
+.options rshunt=1e12 cshunt=1e-10 method=gear maxord=2 reltol=5e-3 abstol=1e-9 vntol=1e-4 trtol=10 itl4=200
+* /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/02_DC_DC_Converters/01_BuckFamily/BUCK_3LV/BUCK_3LV.asc
+V1 in 0 10
+L1 sw1 N012 10u
+RC1_rser out NRSER_C1 1m
+C1 NRSER_C1 0 22u
+XX2 N006 G1 sw2 igd
+XX3 N007 G4 0 igd
+XX1 d1 N007 N006 deadtime params: dt={10n}
+R1 out 0 1
+XX4 out IL N012 imon params: rsns={10u}
+XX6 N002 clk vco
+XX7 clk s posedge params: TD={10n}
+XX8 N002 const params: K={2Meg}
+XX9 vc N003 r cmp params: hys={0}
+XX11 r s pwm NC_01 srff params: prio={0}
+XX12 pwm slope slope params: Se={((5-1)/10u)*0.1}
+XX13 out N001 vc type2 params: avol={100k} g={6} fz1={5k} fp1={200k} vh={5} vl={0}
+XX14 N001 const params: K={1}
+XX5 IL slope N003 sum
+XX10 sw2 G2 sw1 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={10m}
+XX15 sw1 G3 sw3 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={10m}
+XX16 in G1 sw2 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={10m}
+XX17 sw3 G4 0 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={10m}
+Cfly sw2 sw3 10u
+XX18 N008 G2 sw1 igd
+XX19 N009 G3 sw3 igd
+XX20 d2 N009 N008 deadtime params: dt={10n}
+BA1_ng NDRV_BA1_ng 0 V=u(V(pwm)-0.5)*u(V(N005)-0.5)
+RBA1_ng_out NDRV_BA1_ng d1 10
+BA2_ng NDRV_BA2_ng 0 V=u(V(pwm)-0.5)*u(V(N004)-0.5)
+RBA2_ng_out NDRV_BA2_ng d2 10
+XX21 in N010 gain params: G={0.5}
+I1 out 0 PULSE(0 1 100u 1u 1u 200u)
+XX22 N011 N010 id params: von={1n} ron={10m} esl={1p} rsnb={1k} csnb={10p}
+R2 sw1 N011 0.1
+XX23 clk N004 N005 N004 dff
+.tran 1u 1m
+.save V(d1) V(d2) V(sw1) I(L1) V(out) V(sw2,sw3) I(Cfly)
+
+* PowerSim subcircuit definitions
+
+.subckt cmp inn inp out
+* ngspice replacement for LTspice comparator helper; hysteresis is approximated
+BCMP out 0 V=u(V(inp)-V(inn)-1n)
+.param hys=0
+.ends cmp
+
+.subckt const K
+V1 K 0 {K}
+.param K={1}
+.ends const
+
+.subckt deadtime in l h
+* ngspice replacement for complementary deadtime driver; timing deadtime is ignored for power-match verification
+BDEAD_h h 0 V=u(V(in)-0.5)
+BDEAD_l l 0 V=u(0.5-V(in))
+.param dt=10n
+.ends deadtime
+
+.subckt dff CLK D Q xQ
+* ngspice replacement for positive-edge D flip-flop helper
+CDFF qint 0 1p IC=0
+RDFF_leak qint 0 1e12
+BDFF_clk nclk 0 V=u(V(clk)-0.5)
+RDFF_delay nclk nclkd 1k
+CDFF_delay nclkd 0 {td/(0.693147*1k)} IC=0
+BDFF_sample qint 0 I=u(V(clk)-0.5)*u(0.5-V(nclkd))*(u(V(D)-0.5)-V(qint))/1k
+BDFF_q Q 0 V=u(V(qint)-0.5)
+BDFF_xq xQ 0 V=1-u(V(qint)-0.5)
+.param td=10n
+.ends dff
+
+.subckt gain in out
+B1 out 0 V={G}*V(in)
+.param G={1}
+.ends gain
+
+.subckt imon n out p
+B1 out 0 V=I(R1)
+R1 p n {rsns}
+.param rsns={10u}
+.ends imon
+
+.subckt posedge in out
+* ngspice replacement for LTspice delayed positive-edge detector
+BIN NIN 0 V=u(V(in)-0.5)
+RPOSEDGE_delay NIN NDELAY 1k
+CPOSEDGE_delay NDELAY 0 {(td)/(0.693147*1k)} IC=0
+BPOSEDGE out 0 V=u(V(in)-0.5)*u(0.5-V(NDELAY))
+.param td={10n}
+.ends posedge
+
+.subckt slope in out
+I1 0 a {ibias}
+C3 a 0 {cacc}
+B1 out 0 V=((V(in)>0.5) ? (se*(V(a)-V(b))) : (0))
+R1 o 0 1k
+B2 b 0 V=V(o)
+B3 N001 0 V=((V(in)>0.5) ? (1) : (0))
+R2 N001 0 1k
+.param se={1}
+.param cacc={1u}
+.param ibias={1u}
+.ic V(a)=0
+* ngspice translated complementary LTspice .machine block 3
+BMACH3_o_out NDRV_BMACH3_o_out 0 V=((((((V(in)>.5) ? (1) : (0)))==1)) ? (V(b)) : (V(a)))
+RBMACH3_o_out_out NDRV_BMACH3_o_out o 10
+.ends slope
+
+.subckt srff R S Q xQ
+* ngspice replacement for set-reset latch helper
+CSRFF qint 0 1p IC=0
+RSRFF_leak qint 0 1e12
+BSRFF qint 0 I=((u(V(S)-0.5)*u(0.5-V(R)) + V(qint)*u(0.5-V(S))*u(0.5-V(R))) - V(qint))/1k
+BSRFF_q Q 0 V=u(V(qint)-0.5)
+BSRFF_xq xQ 0 V=1-u(V(qint)-0.5)
+.param prio=0
+.ends srff
+
+.subckt sum in1 in2 out
+B1 OUT 0 V=V(IN1)+V(IN2)
+.ends sum
+
+.subckt type2 fb ref ve
+R1 N003 N002 {R1}
+C1 ve N003 {C1}
+C2 ve N002 {C2}
+* ngspice replacement: avoid ideal feedback-copy B-source branch
+RFB_COPY N001 fb 1
+R2 N002 N001 {R2}
+BXU1_ng NDRV_BXU1_ng 0 V=(((({avol})*(V(ref)-V(N002)))>V(+V)) ? V(+V) : (((({avol})*(V(ref)-V(N002)))<V(-V)) ? V(-V) : (({avol})*(V(ref)-V(N002)))))
+RBXU1_ng_out NDRV_BXU1_ng ve 10
+V2 +V 0 {vh}
+V3 -V 0 {vl}
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/opamp.sub"
+.param g={1}
+.param fz1={1k}
+.param fp1={20k}
+.param vh={5}
+.param vl={0}
+.param avol={100k}
+.param R1={(R2*g)}
+.param C1={1/(2*pi*R1*fz1)}
+.param C2={1/(2*pi*R1*fp1)}
+.param R2={100k}
+.ic V(ve)=0
+.ends type2
+
+.subckt vco freq clk
+* ngspice replacement for LTspice VCO clock helper
+BVCO clk 0 V=u((time*V(freq)-floor(time*V(freq)))-0.5)
+.ends vco
+
+.subckt id AN CA
+R1 CA N002 {rsnb}
+C1 N002 AN {csnb}
+* ngspice omitted: L1 CA N001 {esl}
+D1 AN CA myD
+CDIODE_SMOOTH AN CA 100p
+.MODEL SW_iD SW (VT={von} RON={ron} ROFF=1G)
+.param von={1n}
+.param ron={10m}
+.param esl =1f
+.param rsnb={1k}
+.param csnb={10p}
+.model myD D(IS=1e-12 RS={ron} N=1 CJO=1p TT=1n BV=100 IBV=1m)
+.ends id
+
+.subckt igd in g s
+B1 g s V=((V(IN)>0.5) ? (1) : (0))
+.ends igd
+
+.subckt inmos D G S
+S1 S N001 G S SW_iNMOS
+R1 D N003 {rsnb}
+C1 N003 S {csnb}
+L1 D N001 {esl}
+* ngspice omitted: D1 S N002 myD
+* ngspice omitted: L2 D N002 {esl}
+.MODEL SW_iNMOS SW (VT=0.5 RON={ron} ROFF=100Meg)
+.model myD D(IS=1e-12 RS=100m N=1 CJO=1p TT=1n BV=100 IBV=1m)
+.param ron={10m}
+.param esl={1p}
+.param rsnb={1k}
+.param csnb={10p}
+.ends inmos
+
+.model D D
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* ngspice omitted: .backanno
+
+.control
+set filetype=ascii
+run
+write BUCK_3LV_ngspice.raw
+quit
+.endc
+.end

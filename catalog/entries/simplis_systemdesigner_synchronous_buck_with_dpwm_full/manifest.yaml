@@ -1,0 +1,22 @@
+schema_version: 1
+id: "simplis_systemdesigner_synchronous_buck_with_dpwm_full"
+title: "SystemDesigner Synchronous Buck with DPWM - full"
+simulator: "simplis"
+source:
+  family: "simplis"
+  path: "library/simplis/SystemDesigner Synchronous Buck with DPWM - full.sxsch"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "simplis"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/SystemDesigner Synchronous Buck with DPWM - full.sxsch"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied top-level SIMPLIS schematic, referenced child components, and matching SIMPLIS_Data artifacts. Lock files are intentionally excluded."

@@ -1,0 +1,22 @@
+schema_version: 1
+id: "plecs_buck_converter_with_cascaded_controls"
+title: "buck converter with cascaded controls"
+simulator: "plecs"
+source:
+  family: "plecs"
+  path: "library/plecs/buck_converter_with_cascaded_controls/buck_converter_with_cascaded_controls.plecs"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "plecs"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/buck_converter_with_cascaded_controls.plecs"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one PLECS model directory with companion files. Simulation has not been re-run from the catalog entry."

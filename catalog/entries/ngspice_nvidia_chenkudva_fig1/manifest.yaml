@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ngspice_nvidia_chenkudva_fig1"
+title: "nvidia_chenkudva_fig1"
+simulator: "ngspice"
+source:
+  family: "ngspice"
+  path: "library/ngspice/studies/nvidia_chenkudva_fig1/nvidia_chenkudva_fig1_xbfly8s.cir"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ngspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/nvidia_chenkudva_fig1_xbfly8s.cir"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one ngspice model directory. Schematic image is copied from the referenced LTspice, PLECS, or SIMPLIS source model when available. The .cir file is self-contained unless noted in the original README."

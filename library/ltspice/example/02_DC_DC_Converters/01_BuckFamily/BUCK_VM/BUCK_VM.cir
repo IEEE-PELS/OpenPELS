@@ -1,0 +1,136 @@
+* ngspice deck generated from /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/02_DC_DC_Converters/01_BuckFamily/BUCK_VM/BUCK_VM.asc
+* Hybrid mode: real power-stage translation with targeted behavioral control/timing replacements.
+.param pi={3.141592653589793}
+.param ng_lser={1u}
+.options rshunt=1e12 cshunt=1e-10 method=gear maxord=2 reltol=5e-3 abstol=1e-9 vntol=1e-4 trtol=10 itl4=200
+* /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/02_DC_DC_Converters/01_BuckFamily/BUCK_VM/BUCK_VM.asc
+RL1_rser sw NRSER_L1 10m
+L1 NRSER_L1 out 10u
+RC1_rser out NRSER_C1 1m
+C1 NRSER_C1 0 22u
+XX2 N003 N005 sw igd
+XX3 N004 N006 0 igd
+XX1 pwm N004 N003 deadtime params: dt={10n}
+R1 out 0 1
+XX4 duty pwm pwm params: freq={2Meg} phase={0}
+XX6 N001 const params: K={1}
+RFRA_1 out N002 1u
+* ngspice omitted: &1plant out 0 duty 0
+* ngspice omitted: &1comp duty 0 N002 N001
+V1 in 0 5
+XX7 in N005 sw inmos params: esl={1p} rsnb={1k} csnb={10p} ron={10m}
+XX8 sw N006 0 inmos params: esl={1p} rsnb={1k} csnb={10p} ron={10m}
+XX5 N002 N001 duty type3 params: vh={5} vl={0} avol={100k} g={0.3} fz1={3k} fz2={5k} fp1={200k} fp2={210k}
+.tran 10n 1m 0.99m 10n
+* .save V(out) V(sw) I(L1) V(duty)
+.ic V(out)=1
+* ngspice omitted: .ic I(L1)=0
+.options method=gear
+* .options solver="norm" requires LTspice 24.1+
+.save V(out) V(sw) I(L1) V(duty)
+
+* PowerSim subcircuit definitions
+
+.subckt const K
+V1 K 0 {K}
+.param K={1}
+.ends const
+
+.subckt deadtime in l h
+* ngspice hybrid replacement for complementary deadtime driver; timing deadtime is ignored for power-match verification
+BDEAD_h h 0 V=u(V(in)-0.5)
+BDEAD_l l 0 V=u(0.5-V(in))
+.param dt=10n
+.ends deadtime
+
+.subckt pwm duty pwm
+* ngspice hybrid replacement for LTspice PWM helper
+BPWM pwm 0 V=u(V(duty)-((time*freq+phase/360)-floor(time*freq+phase/360))-1n)
+.param freq=100k
+.param phase=0
+.ends pwm
+
+.subckt type3 fb ref ve
+R1 N004 N003 {R1}
+C1 ve N004 {C1}
+C2 ve N003 {C2}
+* ngspice replacement: avoid ideal feedback-copy B-source branch
+RFB_COPY N001 fb 1
+R2 N003 N001 {R2}
+R3 N002 N001 {R3}
+C3 N003 N002 {C3}
+BXU1_ng NDRV_BXU1_ng 0 V=(((({avol})*(V(ref)-V(N003)))>V(+V)) ? V(+V) : (((({avol})*(V(ref)-V(N003)))<V(-V)) ? V(-V) : (({avol})*(V(ref)-V(N003)))))
+RBXU1_ng_out NDRV_BXU1_ng ve 10
+V1 +V 0 {vh}
+V2 -V 0 {vl}
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/opamp.sub"
+.param g={1}
+.param fz1={1k}
+.param fz2={5k}
+.param fp1={30k}
+.param fp2={100k}
+.param vh={5}
+.param vl={0}
+.param avol={100k}
+.param C1={(C3/g)}
+.param C3={1/(2*pi*R2*fz1)}
+.param R1={1/(2*pi*C1*fz2)}
+.param R3={1/(2*pi*C3*fp1)}
+.param C2={1/(2*pi*R1*fp2)}
+.param R2={100k}
+.ends type3
+
+.subckt igd in g s
+B1 g s V=((V(IN)>0.5) ? (1) : (0))
+.ends igd
+
+.subckt inmos D G S
+S1 S N001 G S SW_iNMOS
+R1 D N003 {rsnb}
+C1 N003 S {csnb}
+L1 D N001 {esl}
+* ngspice hybrid profile replacement: softened iNMOS body diode
+RBD D NBD 5
+D1 S NBD myD
+CBD S D 50p
+* ngspice omitted: L2 D N002 {esl}
+.MODEL SW_iNMOS SW (VT=0.5 RON={ron} ROFF=100Meg)
+.model myD D(IS=1e-12 RS=100m N=1 CJO=1p TT=1n BV=100 IBV=1m)
+.param ron={10m}
+.param esl={1p}
+.param rsnb={1k}
+.param csnb={10p}
+.ends inmos
+
+.model D D
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* ngspice omitted: .backanno
+
+* Hybrid diagnostics:
+* Unsupported/commented LTspice constructs:
+* - &1plant out 0 duty 0
+* - &1comp duty 0 N002 N001
+* - .ic I(L1)=0
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/opamp.sub"
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* - .backanno
+* Hybrid substitutions:
+* - deadtime: behavioral subcircuit replacement
+* - pwm: behavioral subcircuit replacement
+* - type3: feedback-copy B-source replaced by finite resistor
+* Power-stage alterations:
+* - L1: LTspice Rser expanded into an explicit series resistor
+* - C1: LTspice Rser expanded into an explicit series resistor
+* - iNMOS: body diode softened with finite series resistance and capacitance
+* - iNMOS: LTspice-only parasitic L2 branch omitted
+* - myD: LTspice diode model parameters normalized for ngspice
+
+.control
+set filetype=ascii
+run
+write BUCK_VM_ngspice.raw
+quit
+.endc
+.end

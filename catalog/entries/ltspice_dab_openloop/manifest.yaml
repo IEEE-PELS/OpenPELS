@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ltspice_dab_openloop"
+title: "DAB_Openloop"
+simulator: "ltspice"
+source:
+  family: "ltspice"
+  path: "library/ltspice/example/03_ResonantAndIsolatedConverters/02_BidirectionalIsolated/DAB_Openloop/DAB_Openloop.asc"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ltspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/DAB_Openloop.asc"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from library/ltspice/example with model-local files and referenced PowerSim dependencies."

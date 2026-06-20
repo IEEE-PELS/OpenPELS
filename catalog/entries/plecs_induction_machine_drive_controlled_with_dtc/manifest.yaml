@@ -1,0 +1,22 @@
+schema_version: 1
+id: "plecs_induction_machine_drive_controlled_with_dtc"
+title: "induction machine drive controlled with dtc"
+simulator: "plecs"
+source:
+  family: "plecs"
+  path: "library/plecs/induction_machine_drive_controlled_with_dtc/induction_machine_drive_controlled_with_dtc.plecs"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "plecs"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/induction_machine_drive_controlled_with_dtc.plecs"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one PLECS model directory with companion files. Simulation has not been re-run from the catalog entry."

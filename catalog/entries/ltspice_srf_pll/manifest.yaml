@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ltspice_srf_pll"
+title: "SRF_PLL"
+simulator: "ltspice"
+source:
+  family: "ltspice"
+  path: "library/ltspice/example/01_ControlAndCompensation/03_ControlBuildingBlocks/SRF_PLL/SRF_PLL.asc"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ltspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/SRF_PLL.asc"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from library/ltspice/example with model-local files and referenced PowerSim dependencies."

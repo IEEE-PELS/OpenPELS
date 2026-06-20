@@ -1,0 +1,2805 @@
+simplis VERSION 9.40, RELEASE Rel-26.40 -- .tc FILE                    
+1778398368                 8 IEEE754 LITTLE-ENDIAN                     
+                                                                                                                                 
+                                                                       
+
+?@@--START ENCRYPTION: "DECK INFO FOR SIMPLIS"
+?@@7SxM6UG2zejHppQbYpMfEuUciuflkCXXY+NkNm8fGlUz4KU7I/rQe+2MghgI0hTdBHun?##
+?@@Dq+r7oDd+wXWHrI2R9JohWq1rtLxSZk4TwK6OVxNVjBceJKBOBtVL2Ny+AZxLJzsZb99?##
+?@@rxeng7pujHdBEDlaDdC+u68Npn8FE345qflyzIpIFspXIFM2hL6B3KbQwaK+zE/jmETZ?##
+?@@wKoKZGHndIzR+vtYgbSK6hd0NueOpkJ/mD2i/8ScSL5eqL3Fh2aR11O8mOSktHh+yQ0U?##
+?@@HTDiHylGfHjsFOUkWmRkaa4t2seAmCoD5guJ2xVSb8cm3CeuqQbb63raQBx2RTnQUdQh?##
+?@@wrswFBncobASVOvZ9iXBuEgWJKq69+svwCkMZyCFtRUvk8WzJXPlNe9ReUXxmRH/M3jP?##
+?@@NxDTGdobRY8M+Df+7YdMV77O9KpiIfT0lPNHCzNgGyRh5pdBqV90bGwz7+BNjgUX2fO7?##
+?@@VAn8HFisWNCF56qjR44pKIA9Ujkn8AGBLsYqwrH+4a9oNhx3HzI037WuH3LkZT+Qbpei?##
+?@@gYxYpJATonyQn04BQQFkcfn8APfseW5qiB1J87kl8Ndm87IptgbrIyLFMkGnavKWKQ4l?##
+?@@3qtHv43Iperqi3j/ATAxnRyyOGTw9Jgv38EIv8+owvda3UCHFVv5LVAHFyBDc/iICkFc?##
+?@@dzaZMaF1KOLZg7lVNeg6HNWg6dT4LHqQsU2BN1BROVVMuMKwlEH/kfMDHGITvNUFh9DD?##
+?@@TMRkWaPN0tP5En/lki8nYZLv7zOj03yQgNlftvJnql9LStmY/ksnl5pgBGAeIpid9OLi?##
+?@@FetKXGsgxu7XIYBVIbttK2mgfGawQiluvYxThf6LiBTkL5pp6GOd/SxnVQyF5JGIZo49?##
+?@@rg+zLSwTFgGjd1nO0LLT/XpckNMhiShid+M0M89Mnq/jaxmhLnRlRsD8JfpvJjWT/dbQ?##
+?@@rxfGhTTFVaV5ZuFN1rkp7gIrXcW3oQ7KOpOd+QjhU8N2zE0fFgTfuWU+qMG7Ex3lFFnC?##
+?@@BFkFfquanSShnAHWR1bZpxNRsrEKP4wapgF4M+kvIEV1RVRh1CZg0uzPGuPTbOYIEKYx?##
+?@@IVIvgbO9TWNB0vP1Ob4y64DKhcCnpobvs7Wu4yYGP3GIylyOOm1r/EwLlzlocf2u1WwG?##
+?@@0kRimpQCq0OsNixa2GYqBm+N5OJokphaiqxNbPYnhLUhPV3eva4G4I2i6aiKZ+KhEV8S?##
+?@@001187djhjyJqGZWpTEvOCLH4b7e+l3VsiNXXeMYXLieH0eMwDIlRQkmJ/JQ8foHzdOQ?##
+?@@lC/CM9P4s+ganIfECMBTClaAw0RNnxSookHKLj4YMpDVOyfHoEQJpVUsyAwVBScXWcBF?##
+?@@FetKXJBHXLiLc9sYXybv/qDm6qmF7pQ6KYWWN2XdpRfiSvASgZn7AbI+pcDl3o/kbODq?##
+?@@quxmy8Z3ZAGtv7G086c0/aJnJCAVAe+K6uNd0CIe4mxLeRRaIgXxvz5wz7pRdduLgRjc?##
+?@@L8s6VqEhKeZI0J8YhFbInzqirBQQy+syezQi1PykOMVByx/641lFQbAE5fKllO/CLmAh?##
+?@@oJanWJ3cbjHpsS6BogmnYX16xGKOcZ3q2UXJIQ3TwbfGqRTFoGMctp5xbpf+obz5u7gH?##
+?@@6QoZixal4UDc2spkNoylIILf9jNXGB/uo2fOaLdXG6zvGJBJowkYHfWvcAWaNQmSTTlt?##
+?@@GhapFr5/Zkt9uukj+F89D19dufUcXEZDEXyx2XwzJvwNlDHSnZwMSiIovN4/m+sJASgm?##
+?@@/8e9I0Q+whjzaxZTVLOfRVhw//a/IUAQc3AIgKSbBx+G29Yy4MDRmrkIdVP+kgGGyHVO?##
+?@@HCfPxwosoED9BT/5NAFjDX3AV/h/WItMQI4CchkaPyS5e9aSznyH95VpW0zZ4O1LCYb2?##
+?@@tUs4lwXa3YZlZv+1GntHOjSmY6OG95TgeqHcL0UdXSNKX/8K2Y29GAeXNQEFwF5RL6FD?##
+?@@kh6cg0D2rmGeR8uhmkd4s0PMRW2suViXz/9H4bwKk7veivefaOx0TBHoFkzv8Ktl3Zhp?##
+?@@B3M+h1iJnm85IsiSwWHquwxeye6/FeNfuvCRMQwqspIxf0BDRAOXn/N3tJa1L8JlgYYs?##
+?@@8Eaf9XXzVePmafAwKhmUnm3W7Ao/Jpv5jjfbWIGpTu/ZC1uhoxirbQ9sG9EM3a/KF7Wm?##
+?@@5ejNKfv/Ly5+NTGTySj97N1m+o95rJhWo3dV9N1NMEGX8gMe7ReWNMdj+TRFQUIxxH7l?##
+?@@0kRimrpVfGXjy7SqMw8Gd0r9x3db7N3aWHV4gpLyu5AKmigvDOQM755igeFTDhMEJNII?##
+?@@x+aQzvPG9KJL/u2cfSWL3JIKi76L0Bld8c0WvEwIQS9oIwTWfhIvZ0It/HGXbetJVBns?##
+?@@WCtJfeD80+aBmAy/pKmzh4WYTQPF+A+t7fkuPxS07J4Nl2MAEID07t6vnVCaoYj6Zt/V?##
+?@@QWaSjcjkHBt7HU3/CoNTTa5hFcOPy3QW3+EH20c6M0L5JwlvKpJRCaGUyKTKx1s6+AiZ?##
+?@@KqDbnPZTbTpg3IdHIkJoQt8Lg8Un38L1ytyGmehUtkdZbiwXxJflO9gQwPs5JPCwvyRU?##
+?@@E9ojrIrjfxD2kVaRVykLzK6SAr2GsiK35AnbNC1aapb04EBrIyLHTjgON3rDRiZeAzdP?##
+?@@fGH46uTIoiHOAVfOdEQ1a5uE3NBJlcL7MD5/ey8Z5KR270Tx5jnrUTE1VvAJ//2B9gwT?##
+?@@eUe/4YYLKPP8Eq386q+lK7xYKfHbsf9MUFBEup6AVpEgcuBLLGSnb5V1E2jDvMVV84B2?##
+?@@oqjOCGiTCeMIUZrd4uRIcTIezIMrW6abUde83zhpFiy0zdN09EA7zwSre7/KCfVJrZsm?##
+?@@R5kEn812zaDGYGyKdh3WLtyXaSN6/BBg+CM4FmYZ2FRzm2OsAF5l5jJRUQJ/pNsNUp8v?##
+?@@3JohDui3TXFRBAoHUYtKqFaiZx/6mFznMtl9QbMoBzx/4tu/rDau/13VbdEvPVyRmzSD?##
+?@@ZZtB+nMoKdoi4ezT7QkvRT5ONjq/qJAlDhyBVP4H6GSG1lednEAwPlSa3+7FAUUidceJ?##
+?@@LsIn/vVk6/Qb1Jx8MA2FzWDR+xtQboufjeDpQTBPn2fJHIgdyl1eg8FLiAmKaRvfkbjT?##
+?@@F/xwDRcExGD8Oe4UAm7JsQeqrAIyBkj6nurEKOY7huvbEACU6rUrQPTVTL/hYwKtJebh?##
+?@@6AEGMhzWMtfGvv3zsMWw9k7Fc8wjWoWavRYVz9rDY+ol/kljCv0cVFRa0nqD5zAO6bEp?##
+?@@9XH+r3VsnHo2lwopBMzr9UjIhE2T8JPIXWJjeR759W9zYSXMdQlDSJTFMGJPWQd8RZkm?##
+?@@tlRL8D2Cc0PheqBDCltZWkL/Clzf6jJr/qxzbC6fplRVSNyKlhHDtLjxnLBlrJQUyXA/?##
+?@@i+IWGGIJCRjLQTQP8LTKhm4ZUePhjDUNxQGv+rOkDwp+vI8z/rXUu1wh3qdzZUrICrY4?##
+?@@/K2EGpAzE891OPjbdItLsmVp1zjciByZyo91yW3mCEH7Yfp5NIoxWIMtvVLlt+ONB+Wi?##
+?@@fWkLQ/okol8kA22Am+TgD8BPvSzOz6cGE6gnyc10kMxt0Tpj2N/17csim+gLFPD+x/M4?##
+?@@2on7XbAVdDc/RJiFKR8FmF95SLSCqJOGJqoRHXpaU8RqWcAfbkTebVHrT7nEdtXab0ln?##
+?@@M+2Gt2yJnN9XAx24xRQruM0OmVsf32j/zqzTgDGomx5DwAy6CpUfrDxMRmwd++jJfqLc?##
+?@@lC/CM1DdWHzbrpt9oyQQFCJaM5hr9L2Wz69GYN+cyLIKiD3zOyNDCiglqV7avFhPSpWJ?##
+?@@mVoi7eZ6RoSkp99+5axEwjFyb23+9s4e/NnlABGl6jEBJ22hBHq2uHC0ziZAwDtSJ9WY?##
+?@@Xl+7j1CmJc8i9oceVZhWuPWYWnfHPp7/Q1dRNz46anw+tICJBCmj9gYRTfr/4AcySWnx?##
+?@@W0WChla9sV/HMeSQyZDVQW2D0mHE4D44fobOoomD3XrF0AMQqzXHaZHn3QDAtkpQGJYt?##
+?@@jOoqcFcj5G2t17siEboyenkRSYiU+HgToDDNt5fieLG7/e8cgY6cUNn7QTJC4X+QTDjk?##
+?@@3aM0Zj6bTCoMaSpannWsnU91Cy6eOS8iXDDGyU2/HJi24sUk5a+La4vcRAOihsvZA6Ps?##
+?@@Xl+7j28P3SQfrvWiAE2A0tw4R+xKcQiEHTjg8f6Esq2t6Nfx7erhCGgKIWmu/BXGuT+k?##
+?@@P1Rs3O+QnvI4YvX33gXsAMm9RpuvIsNk1v0wAPx0OTu+NrLJY9CBiiMPFe4evfYYEXWS?##
+?@@PDsy0x9+ymuGu/8yMLD3fynOWdPT3x0HQ3XihjmJRqC/28pKynxZEbtzrwhf+Z3RyZGP?##
+?@@xdVqHYuOAAHQBUuJxSozLOCFJ6971in93g/POIHvbOvcqlpy9q05URw204t3MH3TSKhy?##
+?@@EtEQUwsnazaruMqLQim/2TfeQNbFlp5fC41/ioBRcRq0N/6k5Twxv1wyYBlLQERcCC55?##
+?@@o7DhYZtoPNpd5Q1S25e5tjI25m81RDDdgK9LiiWuMmMubYfgYH49BgULzJbKmUe0L+MB?##
+?@@8Eaf9UCED7LVwb1+CFTbAUsK/3O4pZ+WhC1QMngexUf0EdGLGVbI1YwJxCfulVIvShMI?##
+?@@kRWJKrMZ38JZNUqg6EBPzfh1sZ40UFD4LpJjpI7cnf9JwaV/Io4NNx9DccmPM8nwL/Jr?##
+?@@1meu/D4IMKsIcDDESImnjOHveEvrOBanlRyk9LOsWQ7oecwC4DjKKKVir6draqJQvjlA?##
+?@@a8+0DOR9bm28A6VrTiB1xQOrl/N4iFPawWdH8oI2mui4fNuD41wPSUUkslqjJ5JnV/kC?##
+?@@gINETLfW4jNDsR2MpNPrx6zb+KPd13zUuY/BqguX5e70EQ6M6xy0GYyAfudf+ChR00aK?##
+?@@mVoi7YQTcz+Tt15UpTpxTTQFsY0Ex0goZ0oP5VsLr3RiMpLrbOBILInMsvcRttKp+zb+?##
+?@@+pxeaTBg0++AsSUo6rcBmy2u67/JGn+ZvTqLBPbvGomiSmv8Nllkk0lF31xN1T8+qTq0?##
+?@@o7DhYSuS02r7t4z77fPRRn+GDe6OaztXKaua3C+sSYrnHnqcKIvULNlQclXsCPT9kv8i?##
+?@@FOM3BFW0/Zy8T0VhAFEs7sYLTK9QfRaTHKyBuRQeACrKlrDWYRNdS6Pa83JbGXDlFDXL?##
+?@@YXn1mHag2pbhMa/zHP+FJCF6EBSS0y3gQnn1b/0NkiYem8L2mvF8J5a2FsoKEoN0c5g1?##
+?@@hre3XmGqNtN0TC42OIoVnT03PCt54KSW8HLP0MLud48POxXiyBLE0lA8aD1WJ87pWGfd?##
+?@@b/EAbjVpvuMgmiyC1D4rOAqmpDZ/LPEwUKW8Y8nELrNCnc0Gm7eWQLM1A7UZ7GeROfy9?##
+?@@LLEBTaLqqxk1jy2lQHL+/Vx4eY3l/VdPhiAqnwPJT9lu2WG9S87rRZbScRPgq9/MDSOW?##
+?@@7Sxl7Ir+dq6FMRWOofpw/m8ma/tTIdqWza4fVIe7EPNbNLN0Gjz91y1dXTIORqRChAJS?##
+?@@bujtFQA/iOK5oNZJ94dGhqZyGuMgCe0u1PwoFyS4Pny+hbY83Mxe5eUQWZZsrnJSfEI5?##
+?@@H0EJ0E00QoSvPmYCvSyiO1my3KAHD402z9v5WgKQDf7qFSI3murt356UYXO5zMM032KO?##
+?@@nHRb9hSbXRteY/XBuN8dcRZ+s7QdvtiEwV17/xEZLfp/CFwvs3aBfZQmoworEdVteYTv?##
+?@@nX1uT1lIFul6X8p+OnsIy5RiaabaNtSJrUS0RvPW/eVM/DtOlo+6mM/0ogPDNSPO0Re9?##
+?@@/r+qyg50+UtCu3kPMiF/QYQJFLMJkU0rqSet4crZiinGvwBXjbnW/rJXCisX+OsGPoex?##
+?@@u3+rqgegTkcz3dEFQwh4GLVGKdqUPZ0zFGvJj5+d7C3hgqyeEZW1vlOMd8qAXgLGncRa?##
+?@@XE6V3x4HaFjwHblc0BKOCAERZ5pPItIR5V9pTNWRgUzDC53HF0/s4Cz1a1BrqL9TzULK?##
+?@@8U+yTrUAyZrpP2slXf9iLj47NCjyHn/W+ibLQe0MqCoO3nhB6yqGbO+fj3DYkEA+WOk7?##
+?@@Dq/E8smMeeHr9rTE4DOy2hn8H/M1ckJRrde04F+X2y/UjjnrRBEJfNiMWLbsmQttWnYl?##
+?@@00118y2BNW+/M42GCtVUgGcaxcirQCOGY5KUNTVEka8Vizlu9dU9UqVHdTvII6RzdY4l?##
+?@@IEocKLynHcxiNbI6KGaeGRUuBbr/PA98wNljEFaV3B27lliRSqfrg9IraW4FY71Xj5sH?##
+?@@IVIvgbjvuK1v5ewjKlMBREhcgZFrAPgRqEUL14f51lGzoisOQPeoi4/QQJOUaODhPDwG?##
+?@@xt19dlg9rJP/mOYzJha/6j2w68R1dv2xQ2Fs9Anu4QWFr5QDs0rp7VpDOJc7qVWjbfBP?##
+?@@T96dYh/qQsS93KL2P/Gj0MrjlP6jazGtQ1YpqPwnleUvtCfAqBUH+omzLCA8fjq7Dmig?##
+?@@uGVyobMGu97H5rx0zwvwTfep3WtUBsVdB+G+xeedP0N9jlGpkYOskuQIHC2qJxZXSluW?##
+?@@wbIdvABM0V3UGyVGXAAFjkSbnNSxV6oAapyjMF0lrSUk7tQUa9YuyNrIS0AdfsD3tHt+?##
+?@@Co14kOgE6LV4bbp+OJ/KHdXv2v58j5vnjln79eXKbxJriZQhS/Hgg7FxVMLPz50vZ8Ta?##
+?@@l0n8PACc1ZwbUEkYD6QQu0mPiaRwg+W3vIVIEy1um4CecTBKW0lvsNdgRXKRKx5KALkb?##
+?@@7CRSlEIbF4Q4DsmSBbWl/LxhKrsurCw3ugLa00Tb1tQFK45oSLss7y77qGayE7GYtJSO?##
+?@@Tc13sdEu6K1iNrFACmaqZpSVs0+XCrkQzpFA8VZzrcZRfGFFFn1eGtbimIFypbdRkFmb?##
+?@@5vDggs01MCYNYvoVxg9DQrGhTJB21D4MzppHR++BfHMqs75eTVbsH5mL1aDQ/AjSmaSi?##
+?@@Q3e4PZoG6BtoCbq0Lf5M7p4JqOF214A3QojrEdSVVPYJLlS+aqewuQNLSTFi9j66AccT?##
+?@@CHtR4FFW9gUdQlrLtYIl5fkVn3BasUEKwi6KeC86PDBEynOd9elGWrE5ccGvoRe72ysV?##
+?@@ab2NWzkNsStxwNN8brXacBW+EX7s9wyWFBHZgHI2l5GW63HVkOrW24Fn+hcSOaRTYwKp?##
+?@@tlRL8LftkRFe9VYWtnd37xlkz2Lr3j35YvwcgXnG2P8CxU6IVxnHBziTfh1HyhIPujIU?##
+?@@m2tInjoOMmWRdozfiicBXQyHktw8tI4vPhBwBYgCyVN6hC6GhdMKsGarto53r2e7lQDr?##
+?@@rP6MfFfkCNAgW4KEefzhX2Nz8LYBLhVyxCPUU3FAswY85Wi6rByqmul7jcomRLRi3msu?##
+?@@pcEHEr/fJbtuA11EBvX8Gp9R4doqqLNCcCfBGOmJE7aE5UnqxP9UifajyA2gjh/aob2H?##
+?@@kh6cgwry0X49TX60HvOYCxdJQrhdZGw2Sp+BkyvvK0NHqCSqMqNBlYKzYKHVPoUTF3DB?##
+?@@cxNMzxFR1TOzi/Xcanh3gUhvbQDg0uf3wFGW10wWiLmnivMAxcKj46QxdpW8hZUxlFLt?##
+?@@nHRb9vu3nmHlO93IDaApd/PO9sg3eO4x4fkNB/s8jddFFaQbZHdnfv+01s3v5c+N8KEi?##
+?@@sSnsNmkvAUZTOABrl45L03mdNyx8M0JZnxDUoX8RCEIg4wb7TNnZQZipikjazzWGq03W?##
+?@@gpRr/RrZvgt8tqv1Hf6U+T17meFPl+ThAuXBuUto2BP0YG3fys3ZoGhjiq0gDMEFSSl5?##
+?@@X2fO6NSC9AznhEuq0joz+/6cUxmvxPqIo+lIjbcQsRN5KEba50/qiXdnUJHJLAUvdOpH?##
+?@@vIe+AoNqRpdKlFZKFSSp3kK6kK6etdZO8h/QAj/OkoEk/TokP2Y8R1qwk98psoNTHULE?##
+?@@AT/MdR3iHqkfODSpSx5gBdBmFLxB46jUSnQhzopnZODZR+Pz+bSAqQqe2MqEjEmDAiAs?##
+?@@FvRdtZcDxavTxLAjE7ZiPG7ePMIe8nDmSykiZvhAYNACVmlRbGsxPHil6YOP9iguKfU+?##
+?@@25IOtfX09KfoiLIDjOoare6J9vM3ESrgUPuEa0WEzh2jfiEJRcUmmq4Ia2dKoUY7bp1N?##
+?@@GAWDZa8DXObDUenJJAvBcBiWHNI/N/VVEK2SixfyrpMyyO21xu5y5s+IJdKMcwB6az/L?##
+?@@IVIvgVAy2vPU+P6qJtlFtZC5qtKPj89YB7KtpVVYGR5QbYzKp6I/AM2aBDhmycuIbnhy?##
+?@@NgfAwX+i1QDMS0DwWXf9BWB+Mr1ZLQCMHIqHNhWOLPvf4ORa57ZxhOZocYaDkxBl3D3w?##
+?@@i+IWGCWyO3E0LsPXL8vZRnKcbHcNFa/UBmKL7eKQvkGDvHetM13wQU9XajGQIfQkI2Pr?##
+?@@DJ6eQZEeyO5t63OdM7cXWlt/GlB9+FQqtmXdFV4BsDPYd+mkLdE7EYSDmYtdhqj5ri3v?##
+?@@kRWJKoneGfBC9v4ouVqMfWbjdIll+zUtRLGf/4ancfOrUF4UXqDUfzc+62bYTAUAcm+5?##
+?@@gpRr/dnqGbk76Tn51vU4cDIR9MpTXhJ3D/AulgXCwV8Ii8K/hr7yNUZgGyQQQITIB/1m?##
+?@@/8e9I2LcIbNOIrY2V7qUuBH+eXXxfU+T657z5vKfGFGJHGNsP5HVV9qhKof03sTp4KjQ?##
+?@@FOM3BL9jwwmFflV/LBhCLI8lX41tRCSjuRYdWfnSj/dJRvkxBpkPuIDHiBBm7rAW0voY?##
+?@@wbIdvBOTojGhRRDW3VdDBjPC3d6h6tKTj8Iv3r0grG2FHKPyT/X5NwZsTP7OEdN+M7xF?##
+?@@vpjks0FdAJBJyRFqI8aweyDVvJyhIvu7uU8166Obs3b2oOHqZdh13ixr77p9yWhJ1PMH?##
+?@@g51+VSH/Exi/oux6g0rFBJnfrgNRMpbCZfg8LdtdptGnI/1o1lYDUtRZAZVf3CCx73Fs?##
+?@@cPoTxrWtjO7j3FvsP1zdjnRVuGO4fkQTTjCk0vDS6HTa8TNFHfsHMAkfq3xttmUrqPK5?##
+?@@DaaxmVxXRsRtkRgfHmVLoZR3+xcYgV9ep8ueixHUb56EFSo8xx1mbY9SuDRzrLNe7/jx?##
+?@@asagtEX3J1kRF9wN9GB+pNhe8LUt1I/OD9A1J6a0Vsd9TIuQSPc4+neKiKx1Zdj/0MF+?##
+?@@t1xeSCziAvEc17aT5mMOVSsenZw3DF7M1/1s1HEN3X5+fJn4yXieJ4C18l+FQcw4dQJL?##
+?@@FOM3BO0/Ks0WbE1gB2P6dTSgC11b0q1YrMq9Xuj/QZOlQNqkcsd7tzpbY8ExOvBb/ZKA?##
+?@@KZfHRGTvdFIylfXTEm4R6eVayeEnkI14v7adFiTh9AqIfL3bSbgoyugevlz1WOVUI08x?##
+?@@WjxvLhSGHHArnA+IfFEaLioiP0ZPTwKM44Gq+fh6KTCEmw9SYSrK2l5p2kwE4HRXwsOZ?##
+?@@+6VxwQTrwVm3epe0hjJBt9hCIOOpmLpVTzXx2wSnZVxTh2XwCrl/xlARXWhHvJxaVV7v?##
+?@@TMRkWQzcPh4atWK7B5wdhj2Ekc3tsB6z95OCRDUEyGcsFrvp0V85RqXTyNOrih3tNl35?##
+?@@gYxYpAQERnRe7Zej/QlEcHXO52IPr2OVrPDlki2JvTQnlAdUsseFBJ+A+ipewnm1X4YB?##
+?@@hre3XrhaplFXNaTOsM5t2BMJmP14yuyJxo3h0LUiuhkbeOeamsy1nscmNB0P0WPI2aTj?##
+?@@M+2Gt9/HbPiteb4FVSJYXNQP58L9oBNu1ICE78+ni9FEmyrPlOgDEzCz04CAv/Lr8tj2?##
+?@@8Eaf9bJxXdy9gOaQuNuNcN8ZM3g8WZGreAv/FSRBTN677cnMh5TlVwfTP4Uiauy6UaZI?##
+?@@QWaSjZIddHTdjqBOSIj8U1PDBip4os9EcZEqZqCc00mSWtHcstWZbAo504EtH39HPCk+?##
+?@@asagtH4gLh1MNj6J3tlf2oCQGypqPL3M18pDzZMqDtiGEc1FApuRqzm2+NE9DF/1UzSV?##
+?@@zyspkckaWBIP9UGO0A8n7iZcbDqZ1oy2QiNhWa1v9GDfvxjpk0tT0gOxp2MrkCetXWh5?##
+?@@jOoqcAiDx6/gtil6W8zizeS4+Z+C9CEoj1l1Nh2lP+fU/YShIBcG4Sguzoc/OBFtS6QJ?##
+?@@tUs4l3Xprji13NVb7mSg4bFUIxqHhJMq8rZHAtx+i9NeOrhf15FGapUmslZiXqfkCJZY?##
+?@@RpDxRlLJxyjchn96D8V1SgB5RAVl02Ah6y51Ix+Q/YxDCdfnE6XS/GZv32D5FTVz1Jrz?##
+?@@jwRjeQTeyz6DUol4V6iS06tJiyUmFCCAG2X1F5lBiFQmu+p/Tl4PzAG9QDrOzPtiU4XQ?##
+?@@PDsy067Cq42FRimd5Utf2PvBJl/j0mtdg/ppQM9p44O8n8FtQpV87knMfUTIHifGiPXw?##
+?@@GQ6WvrAEVv+QMrJ6UocNLhPd5gSAWVBP7jx3iVZOgt4HytAsr1JpnLAdlmVupd/+jPM4?##
+?@@cgs5d5r8DcWs2ivsYTCGP/JrRG8HhGOSJk/v4R7X3VJfRHX40T6xlz1gS8xURMdG+BkV?##
+?@@w8NEbfXujEW+3SRDAz4BIm59fIrXwZtSHHxA7kJLvSV3EoVNZSa2e76Yjw8WAGY4Buap?##
+?@@cPoTxp9uTnmv+IkvOxtMR34uXYP7bfNQbwgohzRQp+v23AqgSqnIhI89SLLEU/MOoBmp?##
+?@@+ZRLEe3NwBKkLuh71mgU0I8UqFHneGv6wjL66bKcaqH7z9hOw00MLidw2nBehk2DC8Hg?##
+?@@Dq/E8oUAbxPCgeerXlsJP0P14O+4RUXMmOM7WP4RLfQVUGk56PKzxTeAjRqj66ZJk3ra?##
+?@@cxNMzybzgXcQaMMj8OTjHgKyyBAK552ozcF0hxv2v8SajPO5r16zewJPfEmet5znOhP6?##
+?@@TMRkWW/JweJTrO0R3vmtDUMJfVSsjpU2ePfP6CgaoEOxO0IDv09PEVzVVoMswknTDufA?##
+?@@Daaxmb/uQ7KQiMYEs6F5K4hg1PX+bE7oMmBAUKYHXWYvNDbD2vhBRPj8gPKR1bzbz4+s?##
+?@@gpRr/ZbzxA91JeMWnNt4e6TN4OoDPgYc7x0PC0YHnTQWlCjioP6fL+tUufFNCm+fIZuT?##
+?@@L8s6VtcnlFuR7WOUdcI5HIEz8lE3Q1AMmBHPk03GqRyWqp9gxUhi107tBDYXyq5d19+x?##
+?@@vIe+AgK+z9/AHckxLfTXWSuH0qweoiZG2Q4maPFC1eCi0AJ6OKGwXBxqCu54YbFT1vgU?##
+?@@KZfHRJT+87g0FQtBjFtRZEJ9Sz9SH7aGKSnM9WrgJBwP9QN5zTmUWCUsrnqm2SreveRH?##
+?@@LsIn/h0qssgakoFAFPi5Ecp37oof8QtSIEYK3VpBuxzSQfDmikAZnqxcDTf4rhZcGxIq?##
+?@@p9MtwpxhpeHR5hyjUfNiX+QBcO4MpAPJnwMM6F3gOc+qhc3azaEkKhSG75MgmbdHP4TM?##
+?@@LLEBTYaf3C8Untt1DrhFsQ51seyvyqmg/Opm7GPe63wgdAhdgyuPCBydoRupG0Ob35ib?##
+?@@DaaxmYJuYt7xnecQJl0Ljz7KHdi1NDmfSlvMdc0e/RKTXlCkKZ4sGOkCcK4etrC4lJ79?##
+?@@9noRB5lvwAVDGzS7rlUQh7ubCW3qeWHq3mgzahrao/2cpYGYOTDILOEoXhnkxAq2P4za?##
+?@@F/xwDZwJrkuhwAgEzyxfr6iWJVmJNgdeFdOa5W7tOOBYEs9yIDqvlrL/ppNkJgnAZ9Cq?##
+?@@kA120gohkuC3rciaMmvP0MbUVDr4X4Q/0ac2FsTOYbbofmwheXdueZ+9AFLi5X4QBAH/?##
+?@@CYRlODwnlDmEBJu7yPSaefT4FiFPIwl6iMnIuBl6Jdjj8QfLH+1Ash+N4KJMuhJGawav?##
+?@@5vDggqlemCJxKeoqpV0XW1TIjRAKBDFmicf9qALHk6haN1rtFdwxIg7oW4SWL06Dgocq?##
+?@@37RaF5sEltwpWKqIfnOTSeuCnUmhjxq9pbVardS08CbYEsLIl9sKsVQdyiT90TFIHgDE?##
+?@@bNfHZArttrwg38b+BUiBaEK7eQ4zW5JhEDZTQeGVoDxTVNprtSfy7vTH854DRrFA1qzy?##
+?@@JXV74k6nUn7toY2EMUAaSwPlghqDGcJaCrM6r8BB3OdiKK0+957b+9SaWPXkEpSclYlr?##
+?@@vpjks7QnXgoqTFjUra+YalildgyiUeZp09+6V7V9oSxVgawMJ3BvZITo1MtyXo7Tz4Xg?##
+?@@f3sx87zYSmhTuSwL1Rp/H0RQdHkwPfr7nB7lOfJGRtR+oDn1yMxKhLs64kEXQtWoAnOH?##
+?@@YHDiQByfbDYvYzo+p1NPHUHMa6pWIiQ7jH1kXTzjCj0fC20wUmQp6fn/P1X2wdLricmN?##
+?@@VREQdBsCD4suVQkORsL/zYfjhCx6Z6AsoemJnCqchbZfOIjMsAB4bfMztuSeDlic3Ffp?##
+?@@MuVzX0lIN8TRZPwetQEa0VsFXAA8rRWMr6SVHJ43De2ZH/EbmZjqql6+XSM3uzYBtWTq?##
+?@@kyev25QZT6V8mJUNqEIrf5NfiITwGHhWScRVzBYuEmLyyPgAGo79PIZwQI+n6lMT2BqF?##
+?@@MNNNrqfE1RKv437G6iorKMG3E2HtYcT1GIjTIUimN2qlOng1tCYF4mwiRNcgUoPiQyMS?##
+?@@5ejNKQLIDSlu3UNSEZFLE9DUctquSQevmd2ytRCjAaunm6m/9xSnN6zdaobybDw4CAhQ?##
+?@@SrM+qLTTBnMN3zVuzFzNMnogcAv9ucJ8Dcc5w6+rnABUxl8KKEVO07fJPPX59ey3/qha?##
+?@@S7tRAPNKEu3tbnRCbYY6DZ8uemANwlWcSTyNDG0JSDmbEhhbDlCZ1hM7ACAKd2SWiTAV?##
+?@@XE6V32s1lfR5w7nqJwdtwwTVThBo5AbQ8rbycVhj/lj45uHfIpDpTmaAkwrREtj4y8Jj?##
+?@@rQag1Enylv2IQGbv4DDmlN2AnJ2zl2upu/kPSySbzREocrVIqFk6+rhNOUel9w1XmjdI?##
+?@@lkDo5Pjhm/uqUTJDyAjT2KoRmUXmv4DAvwl+F7FKPf9I8nM9bf+4KeIa8iEyaJCHsJpU?##
+?@@h7/KtnMBeiTPkaXAPeVujIoLXdx9gSPli93d4UT4XDD5+Aj4GNHm8fX6vd26PFu6G/L1?##
+?@@HCfPxz33JYG6og3lmTDFeVQlusBQ2xG+YFeP8LfXuyVC0b00eb2G5Uab0NlS0466aS/i?##
+?@@cQImHkme7kaEtyhw+6tUp7TT7roI+h+gPNWpbtYd0EERQezu6lJcQ6/BaSqAQ4n2HwEV?##
+?@@YoEI8Xtm6p4ZZQLdvJ4FyLAsHk0OsvZA3EoTY4IDfKfceLrFPT4LM3e8AI+6wKjJsW6l?##
+?@@I2RVMW/Dli8WRRsIwpy6VexCZraF966aH9ugA1O07DoiWQVnpl6PCtoU90CTt+RB19oy?##
+?@@aLV6A0H7oHoJTZRmFHOheCVTJ64XAB2xEbfSCArDjLP4NXfkp0e/ktROihLsRvoPDWBz?##
+?@@eUe/4WTY265wvNno6YzU3ZznoPMoj13IV0cZZM/pzFNUBBu2fvGEmmSbOWpDllljijNi?##
+?@@6hMs42+rAbq+A4qgC2x0ouuDL4hwr3XLAShjOwR/2XphBzZg5QFx29rmvGZd5f0E/7Yh?##
+?@@25IOtV2tE1qiEdRDRP6Sb5M9mzRjssxWE9TapYyvjBXWgHOTs5Ud1wEmWoLkinNSxrTu?##
+?@@kA120uJ+PcdR/qY8nwV28+tfiSwyLenauSVfy3zGLjO78sLiA6RXWua+JeRoPGSId8Vh?##
+?@@0TxPQphd4/r5nxJw3Tj2lq8TyqiRfsw1r0d7ztoCF3rcIkSYMnXZZvWcYBq0S9LIVQ4G?##
+?@@8lfFpjz9dnP+jAkcwp9789v+950BDHa+1fal/Od7AwlEF3KxN1ZwoF8woXnogjnYvyg0?##
+?@@zyspkdU2hS51HdXTgES2ohpzLJEOEjpkgYnwV4uui09V04Tk7I+tWEQp/h4WQWzllmw4?##
+?@@ZJIuomjyLI5xkY4Kxyc3Uw1P5n9ImoWIEm/hFpVPcASOXf4YoVSkatT98duR41tlbBBN?##
+?@@1V6bo75owK+fo4KcRYOLuokNgTqfrvTb62RDWqRudaZnSbjrpSEwPxLP6vPMY+Dn1E9m?##
+?@@Xl+7j0758yOG9O0Zxifk8bj+f2wND3D8FTxSBHkoPXwyAhG1TzE9kqxamuj7ww5i0SoR?##
+?@@A1DyJlbsl1H7Yp/I0BS6vrRF0hR3sKkXfmReAxikm+KRpL0L2WWobed+LFUz+apxZ2co?##
+?@@rP6MfHaqYWSdJNNAPJgQgJKXkczPSN1fQTqu6DxkRwaMQ7yIyjPhcU0D54/2uiG8+3M9?##
+?@@nX1uT4Z8zJx6EzfG2Pr37218delPKsBN2U+kwQnwPsKHqVS4GdLrP1wB6NyrFCgGZqKF?##
+?@@noWBp/lEo1gZa0v0mST1btngvo7ePWtMSllkjSbZ22+Rj/XScdHtIOhWrWxJpbhGtadv?##
+?@@OzIfepMTS+D1u6nQ8MzXa2HGZhyALxg5gpr7zRh9NJ+N+Ux8wLTM9JbGuXTpfvD4ulgF?##
+?@@fGH46uoGcGu6AqWJ3iNsN2JYWy2W1dJvR27LoX0nHIoeVn7YBt/Si3seLBe57WIC740X?##
+?@@MdxgBw4t8530+2R4u0rBhnX/T8dxdhsJbOiEsEKCzdzQC6ZBcLz3fM3jCALyzGrZBiAc?##
+?@@quxmy5KmlDhNZsL0dmsJvAxrWQeYA3qFaFHKedi/ILsr85eyO+e/HS/aRpv48I4d/OEQ?##
+?@@94IkYD3mk9Nn9DCAdfR/jXrelOoVdPTu5XBj15AYHaJ+1kn+XgQ4CYjZvlrgsFsdUSKk?##
+?@@SKIX92KwHcLBNHh5MteKM4YVv1PbHMYM5zyziA+r0PaUN4SpxUE2hcG7ioxQwgnZK86o?##
+?@@vZDRWntQ1AYL3Q8DR+YY/rUowaOqlnPxfsYDp6Tbrcgt3tUTf5pSe2pmF+BUcMBAUE69?##
+?@@/r+qykm+x4pYW9a87Jh0BtoMoXQnQG6sTWM4QOYPbq+4aDSOTTGEgz0/PAa813dAENBf?##
+?@@C5WL6WlhG/D9Lw6jQjL+sWVUc0lXb/9xAlM0/B+C/SkF7THcIBDPgy+BJmop+Km3ATm1?##
+?@@nHRb9mx7PUoJreMIWyM5HmBUsE7GCViM0Q4ngJ5alTLMx4fhqGg9m073G8ALR961T3qi?##
+?@@8U+yTo1c7JUVfdvIJT5Rl7OXFFoa4RtUZkB3+wSdvHqiDpfp0oRm81UEFZPsDq4wD5Jc?##
+?@@PkxYg1iWV/U83dCJvIe7XeP15wTCYYI9qzW9O9ehwP7LR7DJo/8tjnQeTXoXsO5fU2xy?##
+?@@b/EAblOpn7kqIfZoFX3zLzHlfBqJsZKeM/VQecy3eMXb5JTeHqxD0WJq/Dboh1V98vG2?##
+?@@+Is3uMCXRTHgjh223M8BaPwXqGUq1PRfe8E4kame9YQSDB1bED79OUCpCnai8En9easw?##
+?@@pcEHErri0w/lvAWU03SzIlpeee+dQ+6t6juN9yZoDZsXVxIHK0j6vd941QP/TrpV/ICK?##
+?@@+pxeaQx9lb8/dgStPrXaOq5M0lx0EnHy6N+cZtlCD7X4Eki90hV0be1zyaRioPuA884j?##
+?@@OzIfeoL/cTjqQXokKdockW6XmsGHfhiZW2NmEIsT9V6VLOOgSLjkLiXOprLqLnYJWjwd?##
+?@@zBHviJbFtJUSeYPTCLT1D6YmR+4YLePwGYTI8dBSalJmfvSYOpLCTAuA4LVN3l8pL6sD?##
+?@@ZZtB+g3fAcm6VjkG2VW/n0OTa4Wzmw6Vib160NhqN+5DrzwEwTdG6YG22VRfyHXCxGJl?##
+?@@fnIem+lb/BYg5IE9XK2NUCBFkp2DVK5naU/Ehs/wCnh0aTWUte2lh0KSJMsi280bN9eU?##
+?@@E9ojrNmzAK5yiZC42aYju3yHBP+nOtrlayP8jd58w3414eJVhlelh+vW0/UutntYz32S?##
+?@@EMDqopoUIlJLzcxNVtXvV8emIXZWlMyyGFy+SFbnbeE2qn1cGkZbFjvhe02pCieUHpRK?##
+?@@6QoZiyFTInokWIH7zrPmwV2L4zlVsKaO5JH1+VEfH04oGBz8oVI03nd/xVnOt0hOOKhC?##
+?@@BmorL8XOeJAxwlehIw+gBGOHtEhJLWj8R28hy/YbVl20EEqK0Ct/sBHcotjFrJXF7yTY?##
+?@@6xs/O/r6LHxGOwtLQKFqV1etwXCuEyt4GgE9M+xV4apSZnQSXG/fXSfq+JHt2gnq9KPI?##
+?@@QF1/NEyJQ8T5VjjGSTVH76+QpfL09TsUODPO4O3Arj9VORM5mkmyCKsYpZn/+9lYnnDO?##
+?@@ab2NW7XPbN9+0kcdbshObyOzDuFcFFDO5WXXboRN4b/Mj+0/fXqVQZiS8kmUEP8k0jv8?##
+?@@unaYUdbXeCE9Ui9few2p18pkBC7prqx09tsK+Wp6Fl5UY97BunkYDph5ezvWkWBtb3UX?##
+?@@D7jXSjsfrbl8Thwpg7iVRmpN/F2ZYTmExZm7VVBz4tFme2IA3r6Es3LfswjbY7iCijh6?##
+?@@ADe5HbFvuujaKaTMNkButxlU5Bmyr5z3cWCPX0tmjjNw6+08BFx4G9QN524sfhNXy0IZ?##
+?@@3aM0Zi4OYHQXlFcZCOIKIZuiLQiWJg5/oJqpkHKEQqbTrRWFo+yYicYUt/uWzUAkPvPi?##
+?@@tlRL8Jv6rg8yS0MaGZO1WB8hLMmJtZAetLCWpdYGzEDHsW4Q5bL4HOeg/2pMNTeQsbRf?##
+?@@VyM2JVLneOus+zgdwG4tmSCB3FHvKUwDFVI0XVVyaZvOYPvSbazxbZ9VhYcks6mpAkFc?##
+?@@RH/LlkiK/Q4a+rl02q2RhzsgCcju2tSgK0yKIQP4dSqv6cc8OaFBKbz8OnpPIQqBu6Yb?##
+?@@XVaoN7uifnrBF8V9nt350P76tYlgPJP3GuddQY+qOEVTAwEyYI8I2f87qktKTh26Cj38?##
+?@@MuVzX7gBoIABjJD73+75y4Tp7K2UAGRLXlOmLj4/F8tK2H9h5l3rqZVosHpnAYY6iA9K?##
+?@@6xs/Ozp2HLvGAYnEZvILebohJw0lBlCd3H+DE2htaCjpfC0mPkC1W9RSh40CwGnrLy0+?##
+?@@kA120gm4jgSQR49LI1zEpfnCKtu46IWhLk4Wh4D5genlYSvYfNY8lzipSabj1sWkQHKA?##
+?@@VREQdC980/QzQJlxXrZw1X9P6yDVWrG9sKBJ3AQhSlOK7+XjxtqmUH6bogD5G8z3GlHJ?##
+?@@wrswFDnoM+9tqikrxjLOXVa5ca5liZzLIIiOh5uf+H10X98FsL+NTeq+y0TvMI4+XeBg?##
+?@@rxfGheyOSn/HgXKGO86R5qU1+B79ym8a99I6LA4ZVVqeYTZhqJgppyynAFJy9f+LyRVE?##
+?@@hKaRrRlUREjij0vvfO/Fi4e/JnRWy4jYSkXcHmN8o9Dn+3Cr/CMo+PlswbIVQ/7L50bZ?##
+?@@KZfHRPt/foPagF5mO/OkuPdLwjogetkB5wFc24mnZRJfk1tR0Nk3kPbY7/boMyv2yTS7?##
+?@@4s6TIL16m437WtcL9fP8KC1LajrBs6wMmHF3VWCELU9YrO8CtRyoUHSZqwUFpSYVbgHO?##
+?@@rxfGhSWdAQ/S4L7ne5th2Gox/rhwPJEdbdn72oiKNHpTCbB5Uz9AFxRJJ52ImgrJ5LyK?##
+?@@SKIX9+Ox3b3P/e0FJzLEsNX9GdONsTnk6uLN05c9bJttyxGdWsgBBdj+q6jwhQ7jWAB3?##
+?@@7Sxl7Oz4Xptiy1FXHpmNRBHG/IfnrlUl+uQJjnB0clQ0t+I+8DeLgBvNYJDQEfV9lLrA?##
+?@@NgfAwTgHfc9I6hPmbBdUzPu6qhyephKbdUYJ3D6oSWcn9zr/I088+P0hNxcYOyFYmSWg?##
+?@@q/V5JB+6+ZzFGO4ie+v8siLU3fXFyijddWAJO7umn+ulomEVxOOQXRWf/JGQsZYqzyao?##
+?@@XE6V3/t0K6rA/wvkpiCmK4Zl2lkHD3Tqnk7Ummv/qsdFcUt4nMUdxlCRiBqzNoC1nWbw?##
+?@@3aM0ZlZhVRUDhiCi25AuJWCgU9bfkzUon/w0metIwk/FLsIF6e0TYuPu2VFBSWM98Nbw?##
+?@@TtWKCditFOj3BYO02JlsxlzmPX8ILBS6cWBJ/3qjst8qzRAiNuZuqusaRqlSJRh1txNK?##
+?@@82DY/i1OHWziBEiGl4LF4lXeKSNQgu42i2oO4H1/IT8HSJOtQCTfLz3Dyx3Oe/8IzGen?##
+?@@MNNNrpBJ8f7XlYEaGgG2cIj40VlyXtbb8S7UH50TxtCR2cPhSgsEq2kKbDI6uff9mono?##
+?@@vZDRWt/ssw8ogWrA91VKsGmAEt9M2xH+7KUwMel+fnIrQCwMJ39OMNtzzntO5GCHDte+?##
+?@@di2G2EkxQBiNzkIBBIOwiPIdvfXpWYFRhv6QlMD647JlQ1HICWUOQdmTYMDsLRSjeysK?##
+?@@82DD/i42S/GQlwAL9NmlIJcEjaOjPWBYJbGgPXcB0JQGqRhlZAi3m/yV54+b41lhKPSB?##
+?@@--END ENCRYPTION: "DECK INFO FOR SIMPLIS", 269 lines
+
+
+INDEX OF STATES: 22
+     0  X$Q1.X1_BASE.QQ1
+      2 X$U1.QQ1
+      4 !R$R13
+      6 X$D1.X_BASE.!R_D_POWER
+      8 X$U2.!RD2
+     10 X$U2.!RDC
+     12 X$U2.!RDR
+     14 X$D2.X_BASE.!R_D_POWER
+     16 X$D3.X_BASE.!R_D_POWER
+     18 X$D4.X_BASE.!R_D_POWER
+    20  X$Q1.X1_BASE.!R_DBODY
+     22 X$Q2.X_NPN.!RBC
+     24 X$Q2.X_NPN.!RBE
+     26 X$U1.!R_D_OPTO
+     28 X$U2.!RD1
+     30 X$D2.X_BASE.X$CJ.!CNON_LINEAR
+     32 X$Q1.X1_BASE.X$CDG.!CNON_LINEAR
+     34 X$Q1.X1_BASE.X$CDS.!CNON_LINEAR
+     36 !L$L4
+     38 X1.!D_CYCLE
+    40  X$I1.I1
+     42 X$V1.V1
+
+
+INDEX OF STATE VARIABLES:
+     0  V(C3)
+      1 V(C4)
+      2 V(X$U2.CP1)
+      3 V(X$U2.CP2)
+      4 V(C5)
+      5 V(C6)
+      6 V(C8)
+      7 V(X$C1.CAP)
+      8 V(X$C2.CAP)
+      9 V(X$C7.CAP)
+    10  V(X$Q1.X1_BASE.X$CGS.C_SINGLE_SEGMENT)
+     11 V(X$U1.C_POLE_1)
+     12 I(X$L1.L_IND)
+     13 I(X$Lleak.L_IND)
+     14 V(X$D2.X_BASE.X$CJ.!CNON_LINEAR)
+     15 V(X$Q1.X1_BASE.X$CDG.!CNON_LINEAR)
+     16 V(X$Q1.X1_BASE.X$CDS.!CNON_LINEAR)
+     17 I(!L$L4)
+     18 V(V3)
+     19 V(V4)
+    20  I(X$I1.I1)
+     21 V(X$V1.V1)
+
+
+INDEX OF SWITCH VARIABLES AS ASSOCIATED WITH DEVICES:
+    -6  CHANGE IN VERILOG-HDL OUTPUT(S)
+    -5  EVENTS FOR DEVICES MODELED BY DLL
+    -4  EVENTS FOR ADV. DIGITAL DEVICES
+    -3  DELAYED EVENTS FOR LOGIC GATES
+    -2  NONLINEAR BLOCK TOLERANCES
+    -1  TIMER
+     0  X$Q1.X1_BASE.QQ1
+      3 X$U1.QQ1
+      6 !R$R13
+      8 X$D1.X_BASE.!R_D_POWER
+     10 X$U2.!RD2
+     12 X$U2.!RDC
+     14 X$U2.!RDR
+     16 X$D2.X_BASE.!R_D_POWER
+     18 X$D3.X_BASE.!R_D_POWER
+     20 X$D4.X_BASE.!R_D_POWER
+    22  X$Q1.X1_BASE.!R_DBODY
+     24 X$Q2.X_NPN.!RBC
+     26 X$Q2.X_NPN.!RBE
+     28 X$U1.!R_D_OPTO
+     30 X$U2.!RD1
+     32 X$D2.X_BASE.X$CJ.!CNON_LINEAR
+     34 X$Q1.X1_BASE.X$CDG.!CNON_LINEAR
+     36 X$Q1.X1_BASE.X$CDS.!CNON_LINEAR
+     38 !L$L4
+     40 X1.!D_CYCLE
+
+
+************************************************************************
+
+STATE
+ %0o0180CW0I01808W0I01804W0I02804W0I01808W
+ %1201804W0o0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180CW0Y01808W0I01804W0I02804W0I01808W
+ %1201804W0o0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180CW0o01808W0I01804W0I02804W0I01808W
+ %1201804W0o0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I01808W
+ %1201804W0o0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I01808W
+ %1202804W0o0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I01808W
+ %1202808W0o0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I01808W
+ %1203808W0o0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I01808W
+ %120380CW0o0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I01808W
+ %120380GW0o0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I01808W
+ %120480GW0o0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I01808W
+ %0o0480GW0o0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0I0180CW0o01808W0I01804W0I02804W0I01808W
+ %0o0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I01804W0I02804W0I01808W
+ %0o0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I01804W0I02804W0I01808W
+ %0Y0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I01804W0I02804W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I02804W0I02804W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I03804W0I02804W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I03804W0I02808W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I03808W0I02808W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I0380CW0I02808W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I0380CW0I02804W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180CW0o01808W0I0380CW0I02804W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180GW0o01808W0I0380CW0I02804W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180GW1201808W0I0380CW0I02804W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180GW1201808W0I0380CW0I02808W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180GW0o01808W0I0380CW0I02808W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180GW0o01808W0I0380CW0Y02808W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180GW0o01808W0I0380CW0o02808W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0180KW0o01808W0I0380CW0o02808W0I01808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0180KW0o01808W0I03808W0o02808W0I01808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180KW0o01808W0I03804W0o02808W0I01808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180KW0o01808W0I03804W0o02808W0Y01808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180KW0o01808W0I02804W0o02808W0Y01808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0180KW0o01808W0I02804W0o02804W0Y01808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I02804W0o02804W0Y01808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I02804W0Y02804W0Y01808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I02804W0I02804W0Y01808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y01808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y01808W
+ %0Y0480GW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y01808W
+ %0o0480GW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y01808W
+ %0o0380GW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y01808W
+ %0o0380CW1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y01808W
+ %120380CW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y01808W
+ %1203808W1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y01808W
+ %1202808W1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y01808W
+ %1202804W1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y01808W
+ %1201804W1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %0o0180KW0o01808W0I01804W0I02804W0Y01808W
+ %1201804W1I0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180KW0Y01808W0I01804W0I02804W0Y01808W
+ %1201804W1I0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180KW0I01808W0I01804W0I02804W0Y01808W
+ %1201804W1I0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180KW0I01808W0I01804W0I02804W0I01808W
+ %1201804W1I0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180GW0I01808W0I01804W0I02804W0I01808W
+ %1201804W120280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I03804W0I02804W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I03804W0I02808W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I03808W0I02808W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I0380CW0I02808W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I02808W
+ %0o0480GW0o0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0I0180CW0o01808W0I01804W0I02804W0I02808W
+ %0o0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I01804W0I02804W0I02808W
+ %0o0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I01804W0I02804W0I02808W
+ %0Y0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I01804W0I02804W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I02804W0I02804W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0o0480CW0I01808W0I01804W0I02804W0I01808W
+ %1201804W0o0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0480CW0I01808W0I01804W0I02804W0I02808W
+ %1201804W0o02804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0480CW0Y01808W0I01804W0I02804W0I02808W
+ %1201804W0o02804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0480CW0o01808W0I01804W0I02804W0I02808W
+ %1201804W0o02804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I02808W
+ %1201804W0o02804W08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I02808W
+ %1202804W0o02804W08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I02808W
+ %1202808W0o02804W08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I02808W
+ %1203808W0o02804W08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I02808W
+ %120380CW0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I02808W
+ %120380GW0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I02808W
+ %120480GW0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I02808W
+ %0o0480GW0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0I0480CW0o01808W0I01804W0I02804W0I02808W
+ %0o0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I01804W0I02804W0I02808W
+ %0o0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I01804W0I02804W0I02808W
+ %0Y0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I01804W0I02804W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I02804W0I02804W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I03804W0I02804W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I03804W0I02808W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I03808W0I02808W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I0380CW0I02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I0380CW0I02804W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW0o01808W0I0380CW0I02804W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I0380CW0I02804W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I0380CW0I02804W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I0380CW0I02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I0380CW0I02808W0I02808W
+ %0I0480GW120180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I0380CW0Y02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I0380CW0o02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I0380CW0o02808W0I02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I03808W0o02808W0I02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I03804W0o02808W0I02808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I03804W0o02808W0Y02808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I02804W0o02808W0Y02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I02804W0o02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I02804W0o02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I02804W0Y02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I02804W0I02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y02808W
+ %0Y0480GW1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y02808W
+ %0o0480GW1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y02808W
+ %0o0380GW1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y02808W
+ %0o0380CW1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y02808W
+ %120380CW1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y02808W
+ %1203808W1I02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y02808W
+ %1202808W1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y02808W
+ %1202804W1I02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y02808W
+ %1201804W1I02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480KW0o01808W0I01804W0I02804W0Y02808W
+ %1201804W1I02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480KW0Y01808W0I01804W0I02804W0Y02808W
+ %1201804W1I02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480KW0I01808W0I01804W0I02804W0Y02808W
+ %1201804W1I02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480KW0I01808W0I01804W0I02804W0I02808W
+ %1201804W1I02804W08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %0o0480GW0I01808W0I01804W0I02804W0I02808W
+ %1201804W1202804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I03808W0I02804W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I02804W0o02808W0I02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I0380CW0I02804W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180CW0o01808W0I0380CW0I02804W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180GW0o01808W0I0380CW0I02804W0I02808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180GW1201808W0I0380CW0I02804W0I02808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180GW1201808W0I0380CW0I02808W0I02808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180GW1201808W0I0380CW0Y02808W0I02808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180GW1201808W0I0380CW0o02808W0I02808W
+ %0I0480GW120180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0180GW0o01808W0I0380CW0o02808W0I02808W
+ %0I0480GW120180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0180GW0o01808W0I03808W0o02808W0I02808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180KW0o01808W0I03808W0o02808W0I02808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180KW0o01808W0I03804W0o02808W0I02808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0180KW0o01808W0I02804W0o02808W0I02808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0180KW0o01808W0I02804W0o02808W0Y02808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0180KW0o01808W0I02804W0o02804W0Y02808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I02804W0o02804W0Y02808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I02804W0Y02804W0Y02808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I02804W0I02804W0Y02808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y02808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y02808W
+ %0Y0480GW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y02808W
+ %0o0480GW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y02808W
+ %0o0380GW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y02808W
+ %0o0380CW1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y02808W
+ %120380CW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y02808W
+ %1203808W1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y02808W
+ %1202808W1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y02808W
+ %1202804W1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180KW0o01808W0I01804W0I02804W0Y02808W
+ %1201804W1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %0o0180KW0o01808W0I01804W0I02804W0Y02808W
+ %1201804W1I0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180KW0Y01808W0I01804W0I02804W0Y02808W
+ %1201804W1I0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180KW0I01808W0I01804W0I02804W0Y02808W
+ %1201804W1I0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180KW0I01808W0I01804W0I02804W0I02808W
+ %1201804W1I0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180GW0I01808W0I01804W0I02804W0I02808W
+ %1201804W120280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180CW0I01808W0I01804W0I02804W0I02808W
+ %1201804W0o0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180CW0Y01808W0I01804W0I02804W0I02808W
+ %1201804W0o0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0180CW0o01808W0I01804W0I02804W0I02808W
+ %1201804W0o0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I02808W
+ %1201804W0o0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I02808W
+ %1202804W0o0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I02808W
+ %1202808W0o0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I02808W
+ %1203808W0o0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I02808W
+ %120380CW0o0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I02808W
+ %120380GW0o0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120180CW0o01808W0I01804W0I02804W0I02808W
+ %120480GW0o0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0I0180CW1201808W0I03808W0I02804W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I0380CW0I02808W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I0380CW0I02804W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480CW0o01808W0I0380CW0I02804W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I0380CW0I02804W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I0380CW0I02804W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I0380CW0I02808W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I0380CW0Y02808W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I0380CW0o02808W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I0380CW0o02808W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I03808W0o02808W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I03804W0o02808W0I01808W
+ %0I0480GW120180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I03804W0o02808W0I01808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I02804W0o02808W0I01808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I01804W0o02808W0I01808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -42
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I01804W0o02808W0Y01808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -42
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I02804W0o02808W0Y01808W
+ %0I0480GW1I0180CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I02804W0o02804W0Y01808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I02804W0o02804W0Y01808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I02804W0Y02804W0Y01808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I02804W0I02804W0Y01808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y01808W
+ %0I0480GW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y01808W
+ %0Y0480GW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y01808W
+ %0o0480GW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y01808W
+ %0o0380GW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y01808W
+ %0o0380CW1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y01808W
+ %120380CW1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y01808W
+ %1203808W1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y01808W
+ %1202808W1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y01808W
+ %1202804W1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0I02804W0Y01808W
+ %1201804W1I0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480KW0o01808W0I01804W0I02804W0Y01808W
+ %1201804W1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %0o0480KW0Y01808W0I01804W0I02804W0Y01808W
+ %1201804W1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %0o0480KW0I01808W0I01804W0I02804W0Y01808W
+ %1201804W1I0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %0o0480KW0I01808W0I01804W0I02804W0I01808W
+ %1201804W1I0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0480GW0I01808W0I01804W0I02804W0I01808W
+ %1201804W120280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0480CW0Y01808W0I01804W0I02804W0I01808W
+ %1201804W0o0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0480CW0o01808W0I01804W0I02804W0I01808W
+ %1201804W0o0280CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I01808W
+ %1201804W0o0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I01808W
+ %1202804W0o0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I01808W
+ %1202808W0o0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I01808W
+ %1203808W0o0280CW08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I01808W
+ %120380CW0o0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I01808W
+ %120380GW0o0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I01808W
+ %120480GW0o0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480CW0o01808W0I01804W0I02804W0I01808W
+ %0o0480GW0o0280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0I0480CW0o01808W0I01804W0I02804W0I01808W
+ %0o0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I01804W0I02804W0I01808W
+ %0o0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I01804W0I02804W0I01808W
+ %0Y0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I01804W0I02808W0I01808W
+ %0Y0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I01804W0I02808W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -35
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I01804W0I02804W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I02804W0I02804W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I03804W0I02804W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I03808W0I02804W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I03808W0I02808W0I01808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I0380CW0Y02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I0380CW0Y02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I0380CW0o02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I03808W0o02808W0I02808W
+ %0I0480GW120180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I03804W0o02808W0I02808W
+ %0I0480GW120180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I02804W0o02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I01804W0o02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -43
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I01804W0o02808W0I02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -43
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I01804W0o02808W0Y02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -43
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I01804W0o02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -42
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0o02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -42
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0Y02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -41
+************************************************************************
+
+STATE
+ %0o0480GW0o01808W0I01804W0I02804W0Y02808W
+ %1201804W120280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480GW0Y01808W0I01804W0I02804W0Y02808W
+ %1201804W120280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480GW0I01808W0I01804W0I02804W0Y02808W
+ %1201804W120280CW08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0I0480CW0o01808W0I01804W0I02804W0I02808W
+ %0Y0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW0o01808W0I01804W0I02808W0I02808W
+ %0Y0480GW0o0180CW08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW0o01808W0I01804W0I02808W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -35
+************************************************************************
+
+STATE
+ %0I0480CW0o01808W0I02804W0I02808W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480CW0o01808W0I03804W0I02808W0I02808W
+ %0I0480GW0o0180CW08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I03804W0I02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I03808W0I02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I0380CW0I02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I0380CW0I02804W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I0380CW0Y02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I0380CW0o02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I03808W0o02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I03804W0o02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I02804W0o02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I02804W0o02808W0Y02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I02804W0o02804W0Y02808W
+ %0I0480GW0o02804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I02804W0o02804W0Y02808W
+ %0I0480GW0o02804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I02804W0Y02804W0Y02808W
+ %0I0480GW0o02804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I02804W0I02804W0Y02808W
+ %0I0480GW0o02804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0Y02808W
+ %0I0480GW0o02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0Y02808W
+ %0Y0480GW0o02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0Y02808W
+ %0o0480GW0o02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0Y02808W
+ %120480GW0o02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0Y02808W
+ %120380GW0o02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0Y02808W
+ %120380CW0o02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0Y02808W
+ %1203808W0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0Y02808W
+ %1202808W0o02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0Y02808W
+ %1202804W0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0Y02808W
+ %1201804W0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480CW0o01804W0I01804W0I02804W0Y02808W
+ %1201804W0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480CW0Y01804W0I01804W0I02804W0Y02808W
+ %1201804W0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480CW0I01804W0I01804W0I02804W0Y02808W
+ %1201804W0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480CW0I01804W0I01804W0I02804W0I02808W
+ %1201804W0o02804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0480CW0Y01804W0I01804W0I02804W0I02808W
+ %1201804W0o02804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0480CW0o01804W0I01804W0I02804W0I02808W
+ %1201804W0o02804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0I02808W
+ %1201804W0o02804W08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0I02808W
+ %1202804W0o02804W08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0I02808W
+ %1202808W0o02804W08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0I02808W
+ %1203808W0o02804W08W
+
+I_TC: -37
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0I02808W
+ %120380CW0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0I02808W
+ %120380GW0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0I02808W
+ %120480GW0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0I02804W0I02808W
+ %0o0480GW0o02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I01804W0I02804W0I02808W
+ %0o0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I01804W0I02804W0I02808W
+ %0Y0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I01804W0I02808W0I02808W
+ %0Y0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I01804W0I02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -35
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I02804W0I02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I01804W0I02808W0I02808W
+ %0o0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I01804W0o02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -43
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I01804W0o02808W0I02808W
+ %0Y0480GW0o01804W08W
+
+I_TC: -43
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I01804W0o02808W0Y02808W
+ %0Y0480GW0o01804W08W
+
+I_TC: -43
+************************************************************************
+
+STATE
+ %0I0480CW0o01804W0I01804W0o02804W0Y02808W
+ %0Y0480GW0o02804W08W
+
+I_TC: -42
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0o02804W0Y02808W
+ %0Y0480GW0o02804W08W
+
+I_TC: -42
+************************************************************************
+
+STATE
+ %120480CW0o01804W0I01804W0Y02804W0Y02808W
+ %0Y0480GW0o02804W08W
+
+I_TC: -41
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I0380CW0I02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I0380CW0I02804W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01804W0I0380CW0I02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01804W0I0380CW0I02804W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01804W0I0380CW0Y02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01804W0I0380CW0o02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480KW0o01804W0I0380CW0o02808W0I02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480KW0o01804W0I03808W0o02808W0I02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480KW0o01804W0I03804W0o02808W0I02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480KW0o01804W0I02804W0o02808W0I02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480KW0o01804W0I02804W0o02808W0Y02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480KW0o01804W0I02804W0o02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I02804W0o02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I02804W0Y02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I02804W0I02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I01804W0I02804W0Y02808W
+ %0I0480GW1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I01804W0I02804W0Y02808W
+ %0Y0480GW1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I01804W0I02804W0Y02808W
+ %0o0480GW1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I01804W0I02804W0Y02808W
+ %0o0380GW1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I01804W0I02804W0Y02808W
+ %0o0380CW1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I01804W0I02804W0Y02808W
+ %120380CW1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I01804W0I02804W0Y02808W
+ %1203808W1I02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I01804W0I02804W0Y02808W
+ %1202808W1I02804W08W
+
+I_TC: -39
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I01804W0I02804W0Y02808W
+ %1202804W1I02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %120480KW0o01804W0I01804W0I02804W0Y02808W
+ %1201804W1I02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480KW0o01804W0I01804W0I02804W0Y02808W
+ %1201804W1I02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480GW0o01804W0I01804W0I02804W0Y02808W
+ %1201804W1202804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I01804W0I02808W0I02808W
+ %0Y0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I01804W0I02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -35
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I02804W0I02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I02808W0I02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I03808W0I02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480KW0o01804W0I02808W0o02808W0I02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I01804W0I02804W0I02808W
+ %0o0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I01804W0I02804W0I02808W
+ %0Y0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480GW1201804W0I0380CW0I02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0o0480GW0Y01804W0I01804W0I02804W0Y02808W
+ %1201804W1202804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480GW0I01804W0I01804W0I02804W0Y02808W
+ %1201804W1202804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0I0480GW1201804W0I0380CW0I02804W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I02808W0o02808W0I02808W
+ %0I0480GW1I01804W08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0o0480KW0I01804W0I01804W0I02804W0Y02808W
+ %1201804W1I02804W08W
+
+I_TC: -38
+************************************************************************
+
+STATE
+ %0o0480GW0I01804W0I01804W0I02804W0I02808W
+ %1201804W1202804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I01804W0I02804W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I02804W0I02804W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I02808W0I02804W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480CW1201804W0I03808W0I02804W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I0280CW0o02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480GW0o01808W0I02808W0o02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I02808W0I02804W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I0280CW0I02804W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480CW1201808W0I0380CW0o02808W0I02808W
+ %0I0480GW0o01804W08W
+
+I_TC: -46
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I0280CW0o02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I02808W0o02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -45
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I02804W0o02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -44
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I01804W0o02808W0I02808W
+ %0I0480GW1201804W08W
+
+I_TC: -43
+************************************************************************
+
+STATE
+ %0I0480GW1201808W0I01804W0o02808W0I02808W
+ %0Y0480GW1201804W08W
+
+I_TC: -43
+************************************************************************
+
+STATE
+ %0I0480KW1201808W0I01804W0o02808W0I02808W
+ %0Y0480GW1I01804W08W
+
+I_TC: -43
+************************************************************************
+
+STATE
+ %0I0480KW1201808W0I01804W0o02804W0I02808W
+ %0Y0480GW1I01804W08W
+
+I_TC: -42
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I01804W0o02804W0I02808W
+ %0Y0480GW1I01804W08W
+
+I_TC: -42
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I01804W0o02804W0Y02808W
+ %0Y0480GW1I02804W08W
+
+I_TC: -42
+************************************************************************
+
+STATE
+ %0I0480KW0o01808W0I01804W0o02808W0Y02808W
+ %0Y0480GW1I01804W08W
+
+I_TC: -43
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0o02804W0Y02808W
+ %0Y0480GW1I02804W08W
+
+I_TC: -42
+************************************************************************
+
+STATE
+ %120480KW0o01808W0I01804W0Y02804W0Y02808W
+ %0Y0480GW1I02804W08W
+
+I_TC: -41
+************************************************************************
+
+STATE
+ %0o0480CW0Y01808W0I01804W0I02804W0I02808W
+ %0o01804W0o02804W08W
+
+I_TC: -36
+************************************************************************
+
+STATE
+ %0o0480CW0Y01808W0I01804W0I02804W0I02808W
+ %0Y01804W0o02804W08W
+
+I_TC: -36

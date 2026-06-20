@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SemiconductorLibrary xmlns="http://www.plexim.com/xml/semiconductors/" version="1.0">
+    <Package class="Diode" vendor="ABB" partnumber="5SND 800M170100 Diode">
+        <SemiconductorData type="Diode">
+            <TurnOnLoss>
+                <CurrentAxis> 0</CurrentAxis>
+                <VoltageAxis> 0</VoltageAxis>
+                <TemperatureAxis> 25</TemperatureAxis>
+                <Energy scale="1">
+                    <Temperature>
+                        <Voltage> 0</Voltage>
+                    </Temperature>
+                </Energy>
+            </TurnOnLoss>
+            <TurnOffLoss>
+                <CurrentAxis> 0 400 800 1200 1600</CurrentAxis>
+                <VoltageAxis> -1500 -900 0</VoltageAxis>
+                <TemperatureAxis> 25 125</TemperatureAxis>
+                <Energy scale="1">
+                    <Temperature>
+                        <Voltage> 0 0.1644 0.25 0.304 0.3248</Voltage>
+                        <Voltage> 0 0.0988 0.15 0.1824 0.195</Voltage>
+                        <Voltage> 0 0 0 0 0</Voltage>
+                    </Temperature>
+                    <Temperature>
+                        <Voltage> 0 0.2894 0.4394 0.5344 0.5709</Voltage>
+                        <Voltage> 0 0.1737 0.2637 0.3206 0.3425</Voltage>
+                        <Voltage> 0 0 0 0 0</Voltage>
+                    </Temperature>
+                </Energy>
+            </TurnOffLoss>
+            <ConductionLoss>
+                <CurrentAxis> 0 25 50 75 100 125 150 200 400 700 1000 1300 1600</CurrentAxis>
+                <TemperatureAxis> 25 125</TemperatureAxis>
+                <VoltageDrop scale="1">
+                    <Temperature> 0 0.3276 0.6551 0.9827 1.097 1.139 1.178 1.236 1.403 1.594 1.767 1.936 2.126</Temperature>
+                    <Temperature> 0 0.2556 0.5113 0.7669 0.8669 0.9261 0.9726 1.056 1.317 1.611 1.862 2.099 2.335</Temperature>
+                </VoltageDrop>
+            </ConductionLoss>
+        </SemiconductorData>
+        <ThermalModel>
+            <Branch type="Foster">
+                <RTauElement R="0.0253" Tau="0.21"/>
+                <RTauElement R="0.0058" Tau="0.0296"/>
+                <RTauElement R="0.0026" Tau="0.007"/>
+                <RTauElement R="0.0025" Tau="0.0015"/>
+            </Branch>
+        </ThermalModel>
+        <Comment>
+            <Line></Line>
+        </Comment>
+    </Package>
+</SemiconductorLibrary>

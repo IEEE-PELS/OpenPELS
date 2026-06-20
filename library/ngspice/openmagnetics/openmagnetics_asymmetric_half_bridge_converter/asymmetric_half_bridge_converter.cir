@@ -1,0 +1,60 @@
+* Asymmetric Half Bridge (AHB) — Imbertson-Mohan / TI SLUP223 / ON-Semi AN-4153
+* Vin=4.000000e+02 V, Vo=1.200000e+01 V, Io=1.666667e+01 A, fsw=1.000000e+02 kHz, D=4.000000e-01, n=3.333333e+01, rect=1
+* Lm=5.000000e+02 uH, Llk=1.000000e+00 uH, Lo=1.248000e+01 uH, Cb=4.583333e-01 uF, Co=5.208333e+01 uF
+* IC: V_Cb=2.400000e+02 V, i_Lm=-8.600000e-01 A, i_Lo=1.666667e+01 A, V_Co=1.200000e+01 V
+
+.model SW1 SW VT=2.500000e+00 VH=8.000000e-01 RON=1.000000e-03 ROFF=1.000000e+06
+.model DIDEAL D(IS=1.000000e-12 RS=1.000000e-03 BV=1000 IBV=1e-12)
+
+Vdc vin_dc 0 4.000000e+02
+
+Vpwm_Q1 g1 0 PULSE(0 5.000000e+00 0 1.000000e-08 1.000000e-08 3.950000e-06 1.000000e-05)
+Vpwm_Q2 g2 0 PULSE(0 5.000000e+00 4.050000e-06 1.000000e-08 1.000000e-08 5.950000e-06 1.000000e-05)
+
+Vq1_sense vin_dc q1_drain 0
+S1 q1_drain sw g1 0 SW1
+D1 sw vin_dc DIDEAL
+Rsnub_Q1 vin_dc sw 1.000000e+03
+Csnub_Q1 vin_dc sw 1.000000e-09
+S2 sw 0 g2 0 SW1
+D2 0 sw DIDEAL
+Rsnub_Q2 sw 0 1.000000e+03
+Csnub_Q2 sw 0 1.000000e-09
+
+Vcb_sense vin_dc cb_lo 0
+C_b cb_lo pri_top 4.583333e-07 IC=2.400000e+02
+R_cb_esr pri_top pri_top_esr 1m
+L_lk pri_top_esr pri_lk 1.000000e-06
+Evab vab 0 sw pri_top 1
+Vpri_sense pri_lk pri_dot 0
+L_pri pri_dot sw 5.000000e-04 IC=-8.600000e-01
+
+L_sec_a sec_a sec_ct 4.500000e-07
+L_sec_b sec_ct sec_b 4.500000e-07
+K1 L_pri L_sec_a 9.990000e-01
+K2 L_pri L_sec_b 9.990000e-01
+K3 L_sec_a L_sec_b 9.990000e-01
+Vsec_a_sense sec_a sec_a_d 0
+Vsec_b_sense sec_b sec_b_d 0
+D_ra sec_a_d out_rect DIDEAL
+D_rb sec_b_d out_rect DIDEAL
+Vct_sense out_gnd sec_ct 0
+L_o out_rect out_node 1.248000e-05 IC=1.666667e+01
+R_lo_dcr out_node out_node_after_dcr 1m
+R_co_esr out_node_after_dcr co_top 1m
+C_o co_top out_gnd 5.208333e-05 IC=1.200000e+01
+R_load co_top out_gnd 7.200000e-01
+Vout_sense out_gnd 0 0
+
+Evpri_w vpri_w 0 sw pri_dot 1
+Evsec_a_w vsec_a_w 0 sec_a sec_ct 1
+Evsec_b_w vsec_b_w 0 sec_ct sec_b 1
+.tran 5.000000e-08 2.500000e-04 2.000000e-04 uic
+
+.save v(vab) v(sw) v(pri_top) v(out_node) v(vin_dc) v(vpri_w) v(vsec_a_w) v(vsec_b_w) i(Vpri_sense) i(Vcb_sense) i(Vsec_a_sense) i(Vsec_b_sense) i(Vout_sense) i(Vdc) i(Vq1_sense)
+
+.options RELTOL=1.000000e-02 ABSTOL=1.000000e-07 VNTOL=1.000000e-04 ITL1=500 ITL4=500
+.options METHOD=GEAR TRTOL=7.000000e+00
+.nodeset v(co_top)=1.200000e+01 v(pri_top)=1.600000e+02 v(out_rect)=1.270000e+01 v(sec_a_d)=1.270000e+01 v(sec_b_d)=1.270000e+01
+
+.end

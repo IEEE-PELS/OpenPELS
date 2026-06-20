@@ -1,0 +1,122 @@
+* C:\Users\minjiec\Documents\GitHub\OpenPELS\simplis\Self Oscillating Converter - full.sxsch
+*#SIMETRIX
+.node_map Sense 45
+.node_map OUT 43
+.node_map Vin 44
+.node_map Control 46
+.node_map Ie 47
+.AC DEC 20 10 100k
+.PRINT
++ ALL
+.OPTIONS
++ PSP_NPT=4001
++ POP_ITRMAX=20
++ POP_OUTPUT_CYCLES=3
++ SNAPSHOT_INTVL=0
++ NEW_ANALYSIS
++ MIN_AVG_TOPOLOGY_DUR=1a
++ AVG_TOPOLOGY_DUR_MEASUREMENT_WINDOW=128
+.POP
++ TRIG_GATE={TRIG_GATE}
++ TRIG_COND=0_TO_1
++ MAX_PERIOD=1m
++ CONVERGENCE=10f
++ CYCLES_BEFORE_LAUNCH=3
++ TD_RUN_AFTER_POP_FAILS=-1
+.TRAN 500u 0
+
+.var RLoad=2.5
+.var C6_val=100n
+.var C5_val=22n
+
+X$C1 18 0 MULTI_LEVEL_CAP_QTY vars: LEVEL=2 C=1m RLK=1Meg ESR=40m ESL=5n ESL_SHUNT=31.4159 USEIC=1 IC=5 USE_QTY=0 QTY=1 C_TOL=0 RLK_TOL=0 ESR_TOL=0 ESL_TOL=0 ESL_SHUNT_TOL=0 C_DIST='None' RLK_DIST='None' ESR_DIST='None' ESL_DIST='None' ESL_SHUNT_DIST='None'
+X$C2 0 30 MULTI_LEVEL_CAP_QTY vars: LEVEL=2 C=47u RLK=1Meg ESR=950m ESL=100n ESL_SHUNT=31.4159 USEIC=1 IC=-12.75 USE_QTY=0 QTY=1 C_TOL=0 RLK_TOL=0 ESR_TOL=0 ESL_TOL=0 ESL_SHUNT_TOL=0 C_DIST='None' RLK_DIST='None' ESR_DIST='None' ESL_DIST='None' ESL_SHUNT_DIST='None'
+C3 32 34 2.2n
+C4 44 20 0.01u
+C5 42 46 {C5_val*gauss(0.05)} IC=-1.7
+C6 40 46 {C6_val*gauss(0.05)} IC=-1.7
+X$C7 19 0 MULTI_LEVEL_CAP_QTY vars: LEVEL=2 C=470u RLK=1Meg ESR=290m ESL=2.8n ESL_SHUNT=31.4159 USEIC=1 IC=5 USE_QTY=0 QTY=1 C_TOL=0 RLK_TOL=0 ESR_TOL=0 ESL_TOL=0 ESL_SHUNT_TOL=0 C_DIST='None' RLK_DIST='None' ESR_DIST='None' ESL_DIST='None' ESL_SHUNT_DIST='None'
+C8 39 0 10n
+X$D1 0 32 ZENER_DIODE_V3 vars: VD0=-17.4864 ID0=-5m VD1=-17.2664 ID1=-866.032u VD2=-17.1484 ID2=-171.484n VD3=504.241m ID3=5.04241n VD4=635.891m ID4=1.56142m VD5=694.619m ID5=5m LIMIT_MAX_ROFF=1 TEMP=50 IZ_TEST=5m UPDATED_TO_REV=1 NUMSEG=5 MAX_ROFF=100Meg IC=3 USER_DIODE_FWD_RES=17.0792 USER_DIODE_ZENER_RESISTANCE=53.2213 DEVICE='1N4746A/PS' LABEL='USER_LABEL' USER_DIODE_FWD_VOLTAGE=609.223m CONFIG=0 USER_DIODE_ZENER_VOLTAGE=17.2203 USER_DIODE_OFF_RESISTANCE=100Meg USE_EXTRACTED=1 REF='D1'
+X$D2 17 18 DIODE_SPICE_V3 vars: VCJ0=0 VCJ1=1.11433 VCJ2=5.30914 VCJ3=10 QCJ0=0 VCJ4=25 QCJ1=13.6732p TEMP=50 QCJ2=46.5393p QCJ3=73.5119p QCJ4=136.732p USER_DIODE_FWD_RES=51.9834m LEVEL=1 DEVICE='mur840' VD_PEAK=25 LABEL='USER_LABEL' USER_DIODE_FWD_VOLTAGE=834.279m ID_PEAK=5 CONFIG=0 CJ_NSEG=4 NUMSEG=3 USER_DIODE_CJ=5.46927p MAX_ROFF=100Meg IC=0 ID0=-367.7149098533045n ID1=11.14906944359266n ID2=885.9036182540327m ID3=5.000000000000114 VD0=-25.00000000000057 VD1=757.9968302101686m USER_DIODE_OFF_RESISTANCE=67.9875Meg VD2=880.3308801977742m  LIMIT_MAX_ROFF=1 VD3=1.094195555999587 USE_EXTRACTED=1 REF='D2'
+X$D3 0 24 DIODE_SPICE_V3 vars: LIMIT_MAX_ROFF=1 TEMP=50 USER_DIODE_FWD_RES=799.901m LEVEL=0 USER_IC_A=1 USER_IC_B=1 USER_IC_C=1 USER_IC_D=1 USER_IC=1 DEVICE='d1n4002' VD_PEAK=50 LABEL='USER_LABEL' USER_DIODE_FWD_VOLTAGE=654.285m ID_PEAK=100m CONFIG=0 NUMSEG=3 IC_A=1 USER_DIODE_CJ=444.028f IC_B=1 IC_C=1 IC_D=1 MAX_ROFF=100Meg IC=1 ID0=-500.0000000000113n ID1=5.710183548686827n ID2=32.05002676607299m ID3=100.0000000000023m VD0=-50.00000000000113 VD1=571.0183548686828m USER_DIODE_OFF_RESISTANCE=100Meg VD2=679.9214439318774m VD3=734.2747026172743m USE_EXTRACTED=1 REF='D3'
+X$D4 27 20 DIODE_SPICE_V3 vars: LIMIT_MAX_ROFF=1 TEMP=50 USER_DIODE_FWD_RES=799.901m LEVEL=0 USER_IC_A=1 USER_IC_B=1 USER_IC_C=1 USER_IC_D=1 USER_IC=1 DEVICE='d1n4002' VD_PEAK=50 LABEL='USER_LABEL' USER_DIODE_FWD_VOLTAGE=654.285m ID_PEAK=100m CONFIG=0 NUMSEG=3 IC_A=1 USER_DIODE_CJ=444.028f IC_B=1 IC_C=1 IC_D=1 MAX_ROFF=100Meg IC=1 ID0=-500.0000000000113n ID1=5.710183548686827n ID2=32.05002676607299m ID3=100.0000000000023m VD0=-50.00000000000113 VD1=571.0183548686828m USER_DIODE_OFF_RESISTANCE=100Meg VD2=679.9214439318774m VD3=734.2747026172743m USE_EXTRACTED=1 REF='D4'
+F1 0 26 !L$L4 1
+H1 47 0 VH1$TP_CCVS 1  
+VH1$TP_CCVS 41 39 0
+X$I1 43 0 STEP_SOURCE_I vars: _V1=0 _V2=1 _FREQ=10k _DELAY=100u _DRATIOx100=50 _T_RISE=0 _T_FALL=500n _DAMP_COEF=0 _PWIDTH=49.5u _OFF_UNTIL_DELAY=0 _IDLE_IN_POP=0 _USEPHASE=0 _PHASE=0
+V$IPROBE1 19 43 0.0
+.PRINT I(V$IPROBE1)
+.GRAPH IPROBE1#P axisType="axis" persistence=1 graphName="Output" curveLabel="ILOAD" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="eb0c10b2-731b-4fcc-a208-e531b0dc382e" disabled=false 
+V$IPROBE2 22 25 0.0
+.PRINT I(V$IPROBE2)
+.GRAPH IPROBE2#P axisType="auto" persistence=0 graphName="Input" curveLabel="Inductor Current" analysis="tran|pop" xLog="auto" yLog="lin" colour=255  nowarn=true GUID="68c80139-3926-48c5-b4a6-a9e55204111d" disabled=false 
+V$IPROBE3 27 33 0.0
+.PRINT I(V$IPROBE3)
+.GRAPH IPROBE3#P axisType="auto" persistence=2 graphName="Switching" curveLabel="IQ1 Drain" analysis="tran|pop" xLog="auto" yLog="lin"  nowarn=true GUID="7ffd6346-c050-48f8-a64f-e37a85865479" disabled=false 
+V$IPROBE4 16 17 0.0
+.PRINT I(V$IPROBE4)
+.GRAPH IPROBE4#P axisType="grid" axisName="current" persistence=1 graphName="secondary Diode" curveLabel="Forward Current" analysis="pop" xLog="auto" yLog="lin"  nowarn=true GUID="716ca355-191f-48e9-87c5-bb2632952723" disabled=false 
+X$L1 18 19 MULTI_LEVEL_LOSSY_IND_QTY vars: L=14u L_TOL=0 L_DIST='None' ESR=10m ESR_TOL=0 ESR_DIST='None' R_SHUNT=1Meg USEIC=0 IC=2 USE_QTY=0 QTY=1 LEVEL=1
+!L$L4 44 22 L4$TP_SSPWLL  
+.MODEL L4$TP_SSPWLL PWLL NSEG=5 X0=-1 Y0=-1.705m X1=-0.45 Y1=-1.65m X2=-0.40 Y2=-1.6m X3=0.40 Y3=1.6m X4=0.45 Y4=1.65m X5=1 Y5=1.705m 
+X$Lleak 31 27 MULTI_LEVEL_LOSSY_IND_QTY vars: L=91u L_TOL=0 L_DIST='None' ESR=100m ESR_TOL=0 ESR_DIST='None' R_SHUNT=50k USEIC=1 IC=0 USE_QTY=0 QTY=1 LEVEL=1
+.PRINT V(#OUT)
+.GRAPH :#OUT axisType="auto" persistence=1 graphName="Output" curveLabel="Vout" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="137e10ff-801e-40af-a51a-8035e4e039be" disabled=false PROBEREF=Probe1  
+.PRINT I(X$I1#P)
+.GRAPH I1#P axisType="grid" persistence=-1 graphName="Input" curveLabel="Load Step" analysis="tran|pop" xLog="auto" yLog="lin" colour=32768  nowarn=true GUID="ee767069-0b3f-42a0-b773-1c66e6fa4ec0" disabled=false 
+E_VERT$Probe11 48 0 26 0 1.0
+V_HORIZ$Probe11 25 23 0.0
+.PRINT I(V_HORIZ$Probe11)
+.PRINT V(48)
+.GRAPH "XY(:48,:V_HORIZ$Probe11#P)" axisType="auto" persistence=-1 graphName="BH" curveLabel="PWL Inductor" analysis="tran" xLog="auto" yLog="lin" xLabel="Magnetizing Current" xUnit="A" yLabel="Flux Linkage" yUnit="Weber"  nowarn=true GUID="f22f08a5-12ba-4906-94f9-c53a0acf6421" disabled=false 
+.PRINT V(#OUT)
+.PRINT V(#Sense)
+.GRAPH "db(:#OUT/:#Sense)" GUID="b43c8965-f2fe-460f-81e1-58becea3c990" Curvelabel="Gain" nowarn=true yunit="dB" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=20 persistence=-1 colourname=Probe19_bode_color  graphname="bode"  axisname=bodemag order=1    userid=Probe19$GAIN. MeasureSpec="Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0!Gain\sMargin\s(dB\sPlot)|0|0|0|0"
+.post_process probe_measure Probe19$GAIN. Gain\sCrossover\sFrequency\s(dB\sPlot)|0|0|0|0!Gain\sMargin\s(dB\sPlot)|0|0|0|0
+.GRAPH "ph(:#OUT/:#Sense)" Curvelabel="Phase" nowarn=true yunit="degrees" complete=True analysis="ac" ylog=lin xlog=auto  ydelta=45 persistence=-1 colourname=Probe19_bode_color  graphname="bode" axistype=grid axisname=bodephase order=0    userid=Probe19$PHASE. MeasureSpec="Phase\sMargin\s(Phase\sPlot)|0|0|0|0"
+.post_process probe_measure Probe19$PHASE. Phase\sMargin\s(Phase\sPlot)|0|0|0|0
+.PRINT V(33)
+.GRAPH :33 axisType="grid" persistence=2 graphName="Switching" curveLabel="VQ1 Drain" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="736f719c-46c6-4942-9332-86d0821de994" disabled=false PROBEREF=Probe2  
+.PRINT V(39)
+.GRAPH :39 axisType="auto" persistence=1 graphName="Drive" curveLabel="VQ2 Base" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="5dacdd36-acf4-43c4-b147-fe04ce51e519" disabled=false PROBEREF=Probe3  
+.PRINT V(32)
+.GRAPH :32 axisType="auto" persistence=1 graphName="Drive" curveLabel="VQ2 Col" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="fcef73fb-68e3-4f4f-95b5-1e0ef1702881" disabled=false PROBEREF=Probe4  
+.PRINT V(24)
+.GRAPH :24 axisType="auto" persistence=1 graphName="Drive" curveLabel="Vres" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="33b843c8-afe6-4e3b-ba5f-62c6f5f33efc" disabled=false PROBEREF=Probe5  
+.PRINT V(#Control)
+.GRAPH :#Control axisType="auto" persistence=1 graphName="Feedback" curveLabel="TL431 A" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="5ade8c3e-ced1-436f-a2ea-8f8f32b82353" disabled=false PROBEREF=Probe6  
+E$Probe7$TP_DIFFPRB 49 0 17 18 1 
+.PRINT V(49)
+.graph :49 axisType="auto" persistence=-1 graphName="secondary Diode" curveLabel="Forward Voltage" analysis="pop" xLog="auto" yLog="lin" yUnit="V"  nowarn=true GUID="5b2be1e1-e82e-4f3f-8d3d-945ff09538f5" disabled=false 
+.PRINT V(38)
+.GRAPH :38 axisType="auto" persistence=1 graphName="Feedback" curveLabel="Opto" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="dec94c3f-b5ec-4e23-abff-96605a68a89a" disabled=false PROBEREF=Probe8  
+.PRINT V(20)
+.GRAPH :20 axisType="auto" persistence=-1 curveLabel="VClamp" analysis="tran|pop" xLog="auto" yLog="auto"  nowarn=true GUID="1b6480cb-19be-406f-b00c-df5c8cb59949" disabled=false PROBEREF=Probe9  
+X$Q1 33 32 37 PWR_NMOS_SPICE_V3 vars: CDS_NSEG=4 IBD0=-1 LIMIT_MAX_ROFF=1 IBD1=0 IBD2=0 KP1=333.333m IBD3=141.442m KP2=1 IBD4=500m ROFF=100Meg USER_VT0=3.3713 USER_HYSTWD=2u TEMP=25 VCGS0=0 VCGS1=1 USER_DIODE_FWD_RES=107.338m LEVEL=2 QCDS0=0 QCDS1=147.315p QCDS2=565.271p QCDS3=909.21p QCDS4=1.47315n RDSon=3.15778 QCDG0=0 QCDG1=562.294p QCDG2=3.43166n QCDG3=4.6147n QCDG4=5.62294n USER_COSS=15.7691p DEVICE='STD2NA60' RG=4.799 BD_NSEG=4 VD_PEAK=450 LABEL='USER_LABEL' QCGS0=0 QCGS1=347.999p CGS_NSEG=1 HYSTWD=2u USER_CGS=347.999p USER_DIODE_FWD_VOLTAGE=447.696m ID_PEAK=500m VGSON=15 USER_ROFF=100Meg USER_RG=4.799 CDG_NSEG=4 MAX_ROFF=100Meg USER_RDSON=3.15778 VGS2=4.3713 VCDS0=0 VT0=3.3713 VCDS1=7.76357 VCDS2=70.8923 VCDS3=180 VCDS4=450 VCDG0=0 VCDG1=1.05526 ID2=736.255m VCDG2=15.7703 VD0=-10.001k VCDG3=180 VD1=-10k VCDG4=450 VD2=399.626m VD3=462.878m USE_EXTRACTED=1 VD4=501.365m REF='Q1'
+X$Q2 32 39 0 NPN_SPICE_V3 vars: USE_EXTRACTED=1 DEVICE='Q2N2222' LABEL='USER_LABEL' LEVEL=2 ICE_PEAK=50m ON_AT_T0=0 USER_ICE_PEAK=50m USER_BR=5 USER_BF=400 USER_RC=300m USER_RE=400m USER_IS=248f USER_RB=0 RB=0 RC=300m RE=400m NF=1 BF=400 BR=5 IS=248f REF='Q2'
+R1 44 32 2Meg
+R10 38 41 620 
+R11 37 39 39 
+R12 44 20 22k
+!R$R13 26 0 R13$TP_SSPWLR IC=1 
+.MODEL R13$TP_SSPWLR VPWLR NSEG=5 X0=-1.655m Y0=-0.50 X1=-1.65m Y1=-0.45 X2=-1.6m Y2=-0.40 X3=1.6m Y3=0.40 X4=1.65m Y4=0.45 X5=1.655m Y5=0.50 
+R2 37 0 1.5 
+R3 43 0 {RLoad}
+R4 0 30 150 
+R5 24 34 4.7k
+R6 45 40 4.75k
+R7 40 0 4.75k
+R8 40 42 33k
+R9 35 45 20 
+RW1 23 31 3.87 
+RW2 16 21 19.5m
+RW3 28 30 607m
+!T$TX2 N_WIND=3 44 23 N1=1 0 21 N2=58.1m 24 28 N3=134m
+
+X$U1 35 46 30 38 SIMPLIS_PARAM_OPTO vars: CTR=2 VCE_CAP=0 VF=750m VCE_SAT=400m DIODE_RES=10m VCE_RES=1.5 F_POLE1=40k USE_2POLE=0 F_POLE2=40k
+X$U2 0 46 40 TL431 vars: 
+X$V1 29 0 STEP_SOURCE vars: _V1=310 _V2=310 _FREQ=10k _DELAY=0 _DRATIOx100=50 _T_RISE=10u _T_FALL=500n _DAMP_COEF=0 _PWIDTH=49.5u _OFF_UNTIL_DELAY=0 _IDLE_IN_POP=0 _USEPHASE=0 _PHASE=0
+V3 43 45 AC 1 0
+V4 44 29 AC 0 0
+X1 32 36 PERIODIC_OP vars: VREF=2.5 VOL=0 VOH=5 HYSTWD=2m DIVIDE_BY_2=0 IC=0 DELAY=0 TRIG_COND='0_TO_1'

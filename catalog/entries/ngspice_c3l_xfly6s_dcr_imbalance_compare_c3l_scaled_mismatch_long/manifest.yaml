@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ngspice_c3l_xfly6s_dcr_imbalance_compare_c3l_scaled_mismatch_long"
+title: "c3l_xfly6s_dcr_imbalance_compare: c3l_scaled_mismatch_long"
+simulator: "ngspice"
+source:
+  family: "ngspice"
+  path: "library/ngspice/studies/c3l_xfly6s_dcr_imbalance_compare/c3l_scaled_mismatch_long.cir"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ngspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/c3l_scaled_mismatch_long.cir"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one ngspice model directory. Schematic image is copied from the referenced LTspice, PLECS, or SIMPLIS source model when available. The .cir file is self-contained unless noted in the original README."

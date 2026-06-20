@@ -1,0 +1,134 @@
+* Xfly6S scaled DCR-mismatch long settling: Rl1=20m, Rl2=25m.
+* Six NMOS devices, two cross-linked flying capacitors, and two coupled
+* output inductors.
+
+.param VIN=3.6
+.param VOUT_TARGET=0.65
+.param FSW=100Meg
+.param TS={1/FSW}
+.param TDEAD=50p
+.param VDRV=5
+.param VHIGH={VIN/2}
+.param IOUT_NOM=4
+.param LDCR=20m
+.param LDCR1=20m
+.param LDCR2=25m
+.param RLOAD={VOUT_TARGET/IOUT_NOM}
+.param DUTY=0.40
+.param VOUT_EST={DUTY*VHIGH/(1+LDCR/(2*RLOAD))}
+.param IOUT_EST={VOUT_EST/RLOAD}
+
+.param LOUT=3n
+.param KCOUP=0.70
+.param CFLY=100n
+.param ESRFLY=0.5m
+.param COUT=100n
+.param ESROUT=0.5m
+.param CIN=1u
+.param ESRIN=1m
+.param COFF=20p
+.param RLEAK=1G
+.param WSW=1000u
+.param LSW=1u
+
+.option reltol=1e-4 abstol=1e-8 vntol=1e-6 method=gear maxord=2
+.model NMOS_SW NMOS(Level=1 VTO=1 KP=1 LAMBDA=0.001 RD=1m RS=1m CGSO=0 CGDO=0 CBD=0 CBS=0)
+
+Vvin vin 0 DC {VIN}
+Rcin_esr vin cin_int {ESRIN}
+Ccin cin_int 0 {CIN} IC={VIN}
+Rload vout 0 {RLOAD}
+
+* Xfly6S left stack: Vin - A - l_top - B - l_sw - Bbar - ground.
+* MOS syntax: Mname drain gate source bulk model.
+* Every NMOS body is tied to its local source.
+M_A_L    vin   gate_a_l    l_top l_top NMOS_SW W={WSW} L={LSW}
+M_B_L    l_top gate_b_l    l_sw  l_sw  NMOS_SW W={WSW} L={LSW}
+M_BBAR_L l_sw  gate_bbar_l 0     0     NMOS_SW W={WSW} L={LSW}
+
+* Xfly6S right stack: Vin - B - r_top - A - r_sw - Abar - ground.
+M_B_R    vin   gate_b_r    r_top r_top NMOS_SW W={WSW} L={LSW}
+M_A_R    r_top gate_a_r    r_sw  r_sw  NMOS_SW W={WSW} L={LSW}
+M_ABAR_R r_sw  gate_abar_r 0     0     NMOS_SW W={WSW} L={LSW}
+
+* Local gate-source drives for all-NMOS implementation.
+Bdrv_a_l    gate_a_l    l_top v={v(g_a)}
+Bdrv_b_l    gate_b_l    l_sw  v={v(g_b)}
+Bdrv_bbar_l gate_bbar_l 0     v={v(g_bbar)}
+Bdrv_b_r    gate_b_r    r_top v={v(g_b)}
+Bdrv_a_r    gate_a_r    r_sw  v={v(g_a)}
+Bdrv_abar_r gate_abar_r 0     v={v(g_abar)}
+
+* Explicit switch off-capacitances.
+Coff_a_l    vin   l_top {COFF}
+Coff_b_l    l_top l_sw  {COFF}
+Coff_bbar_l l_sw  0     {COFF}
+Coff_b_r    vin   r_top {COFF}
+Coff_a_r    r_top r_sw  {COFF}
+Coff_abar_r r_sw  0     {COFF}
+
+* Cross-linked flying capacitors.
+* Cfly1 connects the right upper switch node to the left switch node.
+* Cfly2 connects the left upper switch node to the right switch node.
+Rcfly1 r_top cfly1_p {ESRFLY}
+Cfly1 cfly1_p l_sw {CFLY}
+Rcfly2 l_top cfly2_p {ESRFLY}
+Cfly2 cfly2_p r_sw {CFLY}
+
+* Coupled output inductors.
+* SPICE dots the first node of each L element.
+* L1 dot is at l1_in/l_sw, L2 dot is at vout; K=+0.7 therefore models
+* opposite physical dots for interleaved ripple cancellation.
+Rl1 l_sw l1_in {LDCR1}
+L1 l1_in vout {LOUT} IC=0
+Rl2 r_sw l2_in {LDCR2}
+Vl2sense l2_in l2_sense 0
+L2 vout l2_sense {LOUT} IC=0
+Kout L1 L2 {KCOUP}
+
+Rco_esr vout co_int {ESROUT}
+Cout co_int 0 {COUT} IC=0
+
+* Leakage references for ideal-switch floating nodes.
+Rleak_ltop l_top 0 {RLEAK}
+Rleak_lsw l_sw 0 {RLEAK}
+Rleak_rtop r_top 0 {RLEAK}
+Rleak_rsw r_sw 0 {RLEAK}
+Rleak_cfly1 cfly1_p 0 {RLEAK}
+Rleak_cfly2 cfly2_p 0 {RLEAK}
+Rleak_co co_int 0 {RLEAK}
+Rleak_cin cin_int 0 {RLEAK}
+
+* A/B timing. A and B are 180-degree interleaved. The lower switches are
+* complementary freewheel devices with a 2 ns non-overlap after the active
+* A/B interval.
+Bphase_a t_a 0 v={time-TS*floor(time/TS)}
+Bphase_b t_b 0 v={(time-TS/2)-TS*floor((time-TS/2)/TS)}
+Bg_a    g_a    0 v={VDRV*((v(t_a)>=TDEAD)*(v(t_a)<(DUTY*TS-TDEAD)))}
+Bg_b    g_b    0 v={VDRV*((v(t_b)>=TDEAD)*(v(t_b)<(DUTY*TS-TDEAD)))}
+Bg_abar g_abar 0 v={VDRV*(v(t_a)>=(DUTY*TS+TDEAD))}
+Bg_bbar g_bbar 0 v={VDRV*(v(t_b)>=(DUTY*TS+TDEAD))}
+
+* Startup initial conditions. Flying capacitors are intentionally uncharged;
+* output and inductor currents start from zero for NMOS convergence.
+.ic V(cin_int)={VIN}
+
+.save v(g_a) v(g_b) v(g_abar) v(g_bbar)
+.save v(vout) v(l_sw) v(r_sw) v(l_top) v(r_top)
+.save v(cfly1_p) v(cfly2_p) i(L1) i(Vl2sense) i(L2)
+
+.tran 50p 20u 0 50p uic
+
+.control
+set filetype=ascii
+run
+wrdata output/c3l_xfly6s_dcr_imbalance_compare/xfly6s_scaled_mismatch_long_timeseries.csv time v(vout) v(cfly1_p) v(l_sw) v(cfly2_p) v(r_sw) i(L1) i(Vl2sense)
+meas tran vout_avg AVG v(vout) FROM=19.8u TO=20u
+meas tran vout_min MIN v(vout) FROM=19.8u TO=20u
+meas tran vout_max MAX v(vout) FROM=19.8u TO=20u
+meas tran il1_avg AVG i(L1) FROM=19.8u TO=20u
+meas tran il2_avg AVG i(Vl2sense) FROM=19.8u TO=20u
+quit
+.endc
+
+.end

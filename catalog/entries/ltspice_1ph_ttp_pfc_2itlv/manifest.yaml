@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ltspice_1ph_ttp_pfc_2itlv"
+title: "1Ph-TTP-PFC_2ITLV"
+simulator: "ltspice"
+source:
+  family: "ltspice"
+  path: "library/ltspice/example/04_PowerFactorCorrection/01_SinglePhaseTotemPole/1Ph-TTP-PFC_2ITLV/1Ph-TTP-PFC_2ITLV.asc"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ltspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/1Ph-TTP-PFC_2ITLV.asc"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from library/ltspice/example with model-local files and referenced PowerSim dependencies."

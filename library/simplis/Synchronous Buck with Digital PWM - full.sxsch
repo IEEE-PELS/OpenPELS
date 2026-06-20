@@ -1,0 +1,1112 @@
+SIMetrixFile type=schematic format=1.0 revision=8
+.Component
+.Schematic
+.SymbolLibrary
+.Symbol
+Attributes format=1.0 revision=8 name="dc_source" description="DC Voltage Source" catalog="Sources" track=1
+Segment x1=0 y1=0 x2=0 y2=168 
+Segment x1=-120 y1=168 x2=120 y2=168 
+Segment x1=-48 y1=216 x2=48 y2=216 
+Segment x1=-120 y1=264 x2=120 y2=264 
+Segment x1=-48 y1=312 x2=48 y2=312 
+Segment x1=0 y1=312 x2=0 y2=480 
+Pin name="N" order=2 x=0 y=480 visible=0
+Pin name="P" order=1 x=0 y=0 visible=0
+Property name="MODEL" value="V" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="SIMULATOR" value="DUAL" autopos=0 x=-240 y=780 align=LeftBase protected=1 visible=0 font=Default order=-1
+Property name="VALUESCRIPT" value="edit_dcsource" autopos=0 x=-240 y=660 align=LeftBase protected=1 visible=0 font=Default order=-1
+Property name="VALUE" value="5" autopos=1 normal=Right rotated=Top font=Default order=1
+Property name="REF" value="V?" autopos=1 normal=Right rotated=Bottom font=Default order=2
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="gnd" description="Ground" catalog="Connections;Terminals" track=1
+Segment x1=0 y1=0 x2=0 y2=120 
+Segment x1=-120 y1=120 x2=120 y2=120 
+Segment x1=-72 y1=156 x2=72 y2=156 
+Segment x1=-24 y1=192 x2=24 y2=192 
+Pin name="GND" order=1 x=0 y=0 visible=0
+Property name="netname" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="0" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="HIP6601B_ELEMENTS" description="HIP6601B_ELEMENTS" catalog="Vendor;PSU Drivers"
+Segment x1=360 y1=-360 x2=360 y2=-240 
+Segment x1=720 y1=-360 x2=720 y2=-240 
+Segment x1=120 y1=-240 x2=960 y2=-240 
+Segment x1=120 y1=-240 x2=120 y2=960 
+Segment x1=960 y1=-240 x2=960 y2=960 
+Segment x1=0 y1=0 x2=120 y2=0 
+Segment x1=1080 y1=0 x2=960 y2=0 
+Segment x1=1080 y1=240 x2=960 y2=240 
+Segment x1=0 y1=600 x2=120 y2=600 
+Segment x1=1080 y1=600 x2=960 y2=600 
+Segment x1=1080 y1=840 x2=960 y2=840 
+Segment x1=120 y1=960 x2=960 y2=960 
+Pin name="BOOT" order=1 x=720 y=-360 visible=1 xlabel=0 ylabel=144 align=CentreTop rotated=0
+Pin name="GND" order=5 x=1080 y=840 visible=1 xlabel=-180 ylabel=0 align=RightBase rotated=0
+Pin name="LGATE" order=4 x=1080 y=600 visible=1 xlabel=-180 ylabel=0 align=RightBase rotated=0
+Pin name="PHASE" order=3 x=1080 y=240 visible=1 xlabel=-180 ylabel=0 align=RightBase rotated=0
+Pin name="PVCC" order=8 x=0 y=0 visible=1 xlabel=180 ylabel=0 align=LeftBase rotated=0
+Pin name="PWM" order=6 x=0 y=600 visible=1 xlabel=180 ylabel=0 align=LeftBase rotated=0
+Pin name="UGATE" order=2 x=1080 y=0 visible=1 xlabel=-180 ylabel=0 align=RightBase rotated=0
+Pin name="VCC" order=7 x=360 y=-360 visible=1 xlabel=0 ylabel=138 align=CentreTop rotated=0
+Property name="LABEL" value="HIP6601B" autopos=0 x=492 y=312 align=CentreTop linear=1 font=Default order=-1
+Property name="Model" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="SIMPLIS_TEMPLATE" value="<ref> <nodelist> %VALUE%" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default order=-1
+Property name="SIMULATOR" value="Simplis" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+Property name="REF" value="U?" autopos=1 normal=Top rotated=Left font=Default order=1
+Property name="VALUE" value="HIP6601B_ELEMENTS" autopos=1 normal=Bottom rotated=Bottom visible=0 linear=1 font=Default order=2
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="InlineCurrentProbe" description="Inline Current Probe" catalog="Connections;Probes" track=1
+Segment x1=0 y1=0 x2=48 y2=48 
+Segment x1=192 y1=48 x2=240 y2=0 
+Segment x1=120 y1=24 x2=168 y2=48 
+Segment x1=48 y1=48 x2=192 y2=48 
+Segment x1=168 y1=48 x2=120 y2=72 
+Pin name="N" order=2 x=240 y=0 visible=0
+Pin name="P" order=1 x=0 y=0 visible=0
+Property name="CLASS" value="PROBE" autopos=0 x=0 y=840 align=LeftBase protected=1 visible=0 font=Default order=-1
+Property name="LABEL" value="" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="PARAMS_MENU" value="Edit/Add Measurement..." autopos=0 x=0 y=660 align=LeftTop protected=1 visible=0 font=Default order=-1
+Property name="PARAMSSCRIPT" value="edit_probe_measure" autopos=0 x=0 y=720 align=LeftTop protected=1 visible=0 font=Default order=-1
+Property name="PROBE_DISABLED" value="false" autopos=0 x=0 y=864 align=LeftTop visible=0 font=Default order=-1
+Property name="ProbeType" value="I" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+Property name="REF" value="IPROBE?" autopos=1 normal=Top rotated=Right visible=0 font=Default order=-1
+Property name="SIMPLIS_TEMPLATE" value="V<sep>%REF% <NODELIST> 0.0;.PRINT I(V<sep>%REF%);.GRAPH %REF%#P %VALUE% <ifd:PROBE_DISABLED:disabled=%PROBE_DISABLED%> <ifd:MEASURE_SPEC:userid=%REF%.<block> MeasureSpec=\"%MEASURE_SPEC%\";.post_process probe_measure %REF%.<block> %MEASURE_SPEC%>" autopos=0 x=0 y=240 align=LeftBase protected=1 visible=0 font=Default order=-1
+Property name="SIMULATOR" value="DUAL" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+Property name="TEMPLATE" value="V<sep>%REF% <NODELIST> 0.0 ;.GRAPH %REF%#p %VALUE% <ifd:PROBE_DISABLED:disabled=%PROBE_DISABLED%> <ifd:MEASURE_SPEC:userid=%REF%.<block> MeasureSpec=\"%MEASURE_SPEC%\";.post_process probe_measure %REF%.<block> %MEASURE_SPEC%>" autopos=0 x=0 y=360 align=LeftBase protected=1 visible=0 font=Default order=-1
+Property name="VALUE" value="" autopos=0 x=0 y=600 align=LeftBase visible=0 font=Default order=-1
+Property name="VALUESCRIPT" value="edit_probe" autopos=0 x=0 y=480 align=LeftBase protected=1 visible=0 font=Default order=-1
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="nmos_sub" description="NMOS 3 terminal" catalog="Semiconductors;MOSFETs (Discrete)" track=1
+FilledPoly x="131,120,120,131,131" y="-35,-35,35,35,-35"
+FilledPoly x="120,131,131,131,131,131,131,131,120,120" y="155,155,120,120,120,119,119,84,84,155"
+FilledPoly x="179,179,133,179,179" y="120,96,120,143,120"
+FilledPoly x="120,131,131,120,120" y="275,275,204,204,275"
+Segment x1=120 y1=-36 x2=132 y2=-36 
+Segment x1=120 y1=36 x2=120 y2=-36 
+Segment x1=132 y1=-36 x2=132 y2=36 
+Segment x1=72 y1=0 x2=72 y2=240 
+Segment x1=132 y1=0 x2=240 y2=0 
+Segment x1=132 y1=36 x2=120 y2=36 
+Segment x1=132 y1=84 x2=120 y2=84 
+Segment x1=120 y1=84 x2=120 y2=156 
+Segment x1=132 y1=84 x2=132 y2=156 
+Segment x1=132 y1=120 x2=180 y2=96 
+Segment x1=180 y1=96 x2=180 y2=144 
+Segment x1=180 y1=144 x2=132 y2=120 
+Segment x1=240 y1=120 x2=180 y2=120 
+Segment x1=240 y1=240 x2=240 y2=120 
+Segment x1=120 y1=156 x2=132 y2=156 
+Segment x1=132 y1=204 x2=120 y2=204 
+Segment x1=120 y1=204 x2=120 y2=276 
+Segment x1=132 y1=204 x2=132 y2=276 
+Segment x1=0 y1=240 x2=72 y2=240 
+Segment x1=132 y1=240 x2=240 y2=240 
+Segment x1=120 y1=276 x2=132 y2=276 
+Pin name="D" order=1 x=240 y=0 visible=0
+Pin name="G" order=2 x=0 y=240 visible=0
+Pin name="S" order=3 x=240 y=240 visible=0
+Property name="MODEL" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="REF" value="Q?" autopos=1 normal=Bottom rotated=Right font=Default order=-1
+Property name="VALUE" value="IRF530" autopos=1 normal=Top rotated=Right font=Default order=-1
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="probev_new" description="Probe Voltage" catalog="Connections;Probes" track=1
+Segment x1=60 y1=-60 x2=60 y2=-120 
+Segment x1=0 y1=0 x2=60 y2=-60 
+Segment x1=60 y1=-60 x2=120 y2=-60 
+Pin name="NODE" order=1 x=0 y=0 visible=0
+Property name="CLASS" value="PROBE" autopos=0 x=-240 y=480 align=LeftBase protected=1 visible=0 font=Default order=-1
+Property name="Label" value="" autopos=1 normal=Right rotated=Right font=Default order=-1
+Property name="PARAMS_MENU" value="Edit/Add Measurement..." autopos=0 x=-240 y=780 align=LeftTop protected=1 visible=0 font=Default order=-1
+Property name="PARAMSSCRIPT" value="edit_probe_measure" autopos=0 x=-240 y=840 align=LeftTop protected=1 visible=0 font=Default order=-1
+Property name="PROBE_DISABLED" value="false" autopos=0 x=-240 y=1020 align=LeftTop visible=0 font=Default order=-1
+Property name="PROBETYPE" value="V" autopos=0 x=-240 y=600 align=LeftBase protected=1 visible=0 font=Default order=-1
+Property name="REF" value="Probe?" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="SIMPLIS_TEMPLATE" value=".PRINT V(<probe[1]>);.GRAPH :<probe[1]> %VALUE% <ifd:PROBE_DISABLED:disabled=%PROBE_DISABLED%> <ifd:MEASURE_SPEC:userid=%REF%.<block> MeasureSpec=\"%MEASURE_SPEC%\";.post_process probe_measure %REF%.<block> %MEASURE_SPEC%>" autopos=0 x=-240 y=240 align=LeftBase protected=1 visible=0 font=Default order=-1
+Property name="SIMULATOR" value="DUAL" autopos=0 x=-240 y=720 align=LeftBase protected=1 visible=0 font=Default order=-1
+Property name="TEMPLATE" value=".GRAPH <node[1]> %VALUE% <ifd:PROBE_DISABLED:disabled=%PROBE_DISABLED%> <ifd:MEASURE_SPEC:userid=%REF%.<block> MeasureSpec=\"%MEASURE_SPEC%\" ;.post_process probe_measure %REF%.<block> %MEASURE_SPEC%>" autopos=0 x=-240 y=120 align=LeftBase protected=1 visible=0 font=Default order=-1
+Property name="VALUE" value="" autopos=1 normal=Right rotated=Right font=Default order=-1
+Property name="VALUESCRIPT" value="edit_probe" autopos=0 x=-240 y=360 align=LeftBase protected=1 visible=0 font=Default order=-1
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="term" description="Terminal" catalog="Connections;Terminals" track=1
+Segment x1=120 y1=-60 x2=240 y2=-60 
+Segment x1=120 y1=-60 x2=120 y2=60 
+Segment x1=240 y1=-60 x2=240 y2=60 
+Segment x1=0 y1=0 x2=120 y2=0 
+Segment x1=120 y1=60 x2=240 y2=60 
+Pin name="A" order=1 x=0 y=0 visible=0
+Property name="netname" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="VOUT" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="websim_cap" description="WebSim Capacitor" catalog="WebSim Components;Websim RLCs" track=1
+Segment x1=0 y1=90 x2=0 y2=0 
+Segment x1=60 y1=90 x2=-60 y2=90 
+Segment x1=60 y1=150 x2=-60 y2=150 
+Segment x1=0 y1=240 x2=0 y2=150 
+Pin name="N" order=2 x=0 y=240 visible=0
+Pin name="P" order=1 x=0 y=0 visible=0
+Property name="FIXED_VAL" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="IC" value="0" autopos=1 normal=Right rotated=Top visible=0 font=Default displayName=1 order=-1
+Property name="INIT_SCRIPT" value="ic_parameterised_subckt 'VALUE'" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="MODEL" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NO_BOM" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="NO_SIM" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="PARAM_MODEL_NAME" value="WEBSIM_CAP" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="QUANTITY" value="1x" autopos=1 normal=Right rotated=Top visible=0 font=Default order=-1
+Property name="SIMPLIS_TEMPLATE" value="<if:{%NO_SIM%==0}:<<ref> <nodelist> %PARAM_MODEL_NAME% vars: %VALUE% ACTION='SIM'>>" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="SIMULATOR" value="DUAL" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+Property name="TEMPLATE" value="<if:{%NO_SIM%==0}:<<ref> <nodelist> %PARAM_MODEL_NAME% pinnames: P N vars: %VALUE% ACTION='SIM'>>" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="USE_IC" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="USE_QUANTITY" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="VALUE" value="CC=1u USE_IC=0 IC=0 FIXED_VAL=0 NO_BOM=0 NO_SIM=0 USE_QUANTITY=0 QUANTITY=1x" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="VALUESCRIPT" value="websim_edit_param_subckt 'websim_cap' 'websim_cap' 'VALUE'" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="WEBSIM" value="true" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="REF" value="C?" autopos=1 normal=Right rotated=Bottom font=Default order=1
+Property name="CC" value="1u" autopos=1 normal=Right rotated=Top font=Default order=2
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="websim_ecap1" description="WebSim Electrolytic Capacitor with ESR" catalog="WebSim Components;Websim RLCs" track=1
+Arc l=-86 t=144 r=86 b=314 x1=60 y1=168 x2=-60 y2=168 
+Segment x1=0 y1=96 x2=0 y2=0 
+Segment x1=84 y1=18 x2=84 y2=66 
+Segment x1=60 y1=42 x2=108 y2=42 
+Segment x1=60 y1=96 x2=-60 y2=96 
+Segment x1=0 y1=240 x2=0 y2=144 
+Pin name="N" order=2 x=0 y=240 visible=0
+Pin name="P" order=1 x=0 y=0 visible=0
+Property name="FIXED_VAL" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="IC" value="0" autopos=1 normal=Right rotated=Top visible=0 font=Default displayName=1 order=-1
+Property name="INIT_SCRIPT" value="ic_parameterised_subckt 'VALUE'" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="MODEL" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NO_BOM" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="NO_SIM" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="PARAM_MODEL_NAME" value="WEBSIM_ECAP1" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="QUANTITY" value="1x" autopos=1 normal=Right rotated=Top visible=0 font=Default order=-1
+Property name="SIMPLIS_TEMPLATE" value="<if:{%NO_SIM%==0}:<<ref> <nodelist> %PARAM_MODEL_NAME% vars: %VALUE% ACTION='SIM'>>" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="SIMULATOR" value="DUAL" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+Property name="TEMPLATE" value="<if:{%NO_SIM%==0}:<<ref> <nodelist> %PARAM_MODEL_NAME% pinnames: P N vars: %VALUE% ACTION='SIM'>>" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="USE_IC" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="USE_QUANTITY" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="VALUE" value="CC=1u ESR=1m USE_IC=0 IC=0 FIXED_VAL=0 NO_BOM=0 NO_SIM=0 QUANTITY=1x USE_QUANTITY=0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="VALUESCRIPT" value="websim_edit_param_subckt 'websim_ecap1' 'websim_cap' 'VALUE'" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="WEBSIM" value="true" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="ESR" value="1m" autopos=1 normal=Right rotated=Top font=Default displayName=1 order=1
+Property name="CC" value="1u" autopos=1 normal=Right rotated=Top font=Default order=2
+Property name="REF" value="C?" autopos=1 normal=Right rotated=Bottom font=Default order=3
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="websim_fixDC" description="WebSim Fix DC Source" catalog="WebSim Components;Websim Sources" track=1
+Segment x1=-168 y1=-60 x2=-108 y2=0 
+Segment x1=-168 y1=-54 x2=-114 y2=0 
+Segment x1=-120 y1=0 x2=-168 y2=-48 
+Segment x1=-120 y1=-1 x2=-120 y2=0 
+Segment x1=-120 y1=0 x2=-168 y2=48 
+Segment x1=-168 y1=54 x2=-114 y2=0 
+Segment x1=-168 y1=60 x2=-108 y2=0 
+Segment x1=0 y1=0 x2=-120 y2=0 
+Pin name="P" order=1 x=0 y=0 visible=0
+Property name="FIXED_VAL" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="MODEL" value="V" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="NO_BOM" value="1" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="NO_SIM" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="PARAM_MODEL_NAME" value="WEBSIM_FIXDC" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="REF" value="V?" autopos=1 normal=Right rotated=Top visible=0 font=Default order=-1
+Property name="SIMULATOR" value="DUAL" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+Property name="TEMPLATE" value="<if:{%NO_SIM%==0}:<<ref> <nodelist> 0 %voltage%>>" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="VALUE" value="voltage=5 FIXED_VAL=0 NO_BOM=1 NO_SIM=0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="VALUESCRIPT" value="websim_edit_param_subckt 'websim_fixDC' 'websim_cap' 'VALUE'" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="WEBSIM" value="true" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="voltage" value="5" autopos=1 normal=Top rotated=Top font=Default order=1
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="websim_ind1" description="WebSim Inductor with DCR" catalog="WebSim Components;Websim RLCs" track=1
+Arc l=-72 t=26 r=-42 b=55 x1=-57 y1=55 x2=-57 y2=55 
+Arc l=-45 t=60 r=45 b=150 x1=0 y1=150 x2=0 y2=60 
+Arc l=-45 t=150 r=45 b=240 x1=0 y1=240 x2=0 y2=150 
+Arc l=-45 t=240 r=45 b=330 x1=0 y1=330 x2=0 y2=240 
+Arc l=-45 t=330 r=45 b=420 x1=0 y1=420 x2=0 y2=330 
+Segment x1=0 y1=60 x2=0 y2=0 
+Segment x1=0 y1=480 x2=0 y2=420 
+Pin name="N" order=2 x=0 y=480 visible=0
+Pin name="P" order=1 x=0 y=0 visible=0
+Property name="FIXED_VAL" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="IC" value="0" autopos=1 normal=Right rotated=Top visible=0 font=Default displayName=1 order=-1
+Property name="INIT_SCRIPT" value="ic_parameterised_subckt 'VALUE'" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="MODEL" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NO_BOM" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="NO_SIM" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="PARAM_MODEL_NAME" value="WEBSIM_IND1" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="SIMPLIS_TEMPLATE" value="<if:{%NO_SIM%==0}:<<ref> <nodelist> %PARAM_MODEL_NAME% vars: %VALUE% ACTION='SIM'>>" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="SIMULATOR" value="DUAL" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+Property name="TEMPLATE" value="<if:{%NO_SIM%==0}:<<ref> <nodelist> %PARAM_MODEL_NAME% pinnames: P N vars: %VALUE% ACTION='SIM'>>" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="USE_IC" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="VALUE" value="LI=1u DCR=1m USE_IC=0 IC=0 FIXED_VAL=0 NO_BOM=0 NO_SIM=0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="VALUESCRIPT" value="websim_edit_param_subckt 'websim_ind1' 'websim_cap' 'VALUE'" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="WEBSIM" value="true" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="DCR" value="1m" autopos=1 normal=Right rotated=Top font=Default displayName=1 order=1
+Property name="LI" value="1u" autopos=1 normal=Right rotated=Top font=Default order=2
+Property name="REF" value="L?" autopos=1 normal=Right rotated=Bottom font=Default order=3
+.EndSymbol
+.Symbol
+Attributes format=1.0 revision=8 name="websim_load1" description="WebSim Load" catalog="WebSim Components" track=1
+Segment x1=0 y1=120 x2=0 y2=0 
+Segment x1=54 y1=48 x2=54 y2=96 
+Segment x1=30 y1=72 x2=78 y2=72 
+Segment x1=-84 y1=120 x2=84 y2=120 
+Segment x1=-84 y1=360 x2=-84 y2=120 
+Segment x1=84 y1=120 x2=84 y2=360 
+Segment x1=0 y1=168 x2=0 y2=324 
+Segment x1=0 y1=324 x2=-24 y2=288 
+Segment x1=0 y1=324 x2=24 y2=288 
+Segment x1=84 y1=360 x2=-84 y2=360 
+Segment x1=0 y1=360 x2=0 y2=480 
+Pin name="N" order=2 x=0 y=480 visible=0
+Pin name="P" order=1 x=0 y=0 visible=0
+Property name="FIXED_VAL" value="0" autopos=1 normal=Right rotated=Left visible=0 font=Default displayName=1 order=-1
+Property name="INIT_SCRIPT" value="ic_parameterised_subckt 'VALUE'" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="MODEL" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NO_BOM" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="NO_SIM" value="0" autopos=1 normal=Right rotated=Left visible=0 font=Default displayName=1 order=-1
+Property name="PARAM_MODEL_NAME" value="WEBSIM_LOAD1" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="SIMULATOR" value="SIMPLIS" autopos=1 normal=Left rotated=Left protected=1 visible=0 font=Default order=-1
+Property name="TEMPLATE" value="<if:{%NO_SIM%==0}:<<ref> <nodelist> %PARAM_MODEL_NAME% vars: %VALUE% ACTION='SIM'>>" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="VALUE" value="ISTART=0 IFINAL=5 DELAY=10u RISE=10u RSRC=1Meg FIXED_VAL=0 NO_BOM=0 NO_SIM=0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="VALUESCRIPT" value="websim_edit_param_subckt 'websim_load1' 'websim_cap' 'VALUE'" autopos=1 normal=Bottom rotated=Bottom protected=1 visible=0 font=Default displayName=1 order=-1
+Property name="WEBSIM" value="true" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="IFINAL" value="5" autopos=1 normal=Right rotated=Left font=Default displayName=1 order=1
+Property name="ISTART" value="0" autopos=1 normal=Right rotated=Left font=Default displayName=1 order=2
+Property name="RISE" value="10u" autopos=1 normal=Right rotated=Left font=Default displayName=1 order=3
+Property name="DELAY" value="10u" autopos=1 normal=Right rotated=Left font=Default displayName=1 order=4
+Property name="RSRC" value="1Meg" autopos=1 normal=Right rotated=Left font=Default displayName=1 order=5
+Property name="REF" value="LOAD?" autopos=1 normal=Right rotated=Bottom font=Default order=6
+.EndSymbol
+.EndSymbolLibrary
+.Instance
+Attributes type=symbol name="gnd" selected=0 protected=0 x=5760 y=5760 orient=N0 
+Property name="netname" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="term" selected=0 protected=0 x=7800 y=3000 orient=N270 
+Property name="netname" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="PVCC" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="term" selected=0 protected=0 x=8400 y=2400 orient=N270 
+Property name="netname" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="VCC" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="gnd" selected=0 protected=0 x=9240 y=3840 orient=N0 
+Property name="netname" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="gnd" selected=0 protected=0 x=10320 y=4080 orient=N0 
+Property name="netname" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="term" selected=0 protected=0 x=11160 y=1200 orient=N270 
+Property name="netname" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="Vin" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="gnd" selected=0 protected=0 x=11160 y=2160 orient=N0 
+Property name="netname" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="gnd" selected=0 protected=0 x=13680 y=5160 orient=N0 
+Property name="netname" value="autopos=1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="gnd" selected=0 protected=0 x=14880 y=5160 orient=N0 
+Property name="netname" value="autopos=1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="websim_cap" selected=0 protected=0 x=9240 y=2520 orient=N0 
+Property name="CB1_cap_websim_value" value="cap,Capacitance,text,330n,F,0.1u,10u," autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="CC" value="330.0n" autopos=1 normal=Right rotated=Top font=Default order=-1
+Property name="DESCRIPTION" value="Capacitor" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="FIXED_VAL" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="IC" value="1.223991572806049e+001" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="MODEL" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NO_BOM" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="NO_SIM" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="QUANTITY" value="1x" autopos=1 normal=Right rotated=Bottom visible=0 font=Default order=-1
+Property name="REF" value="CB1" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="text_pos" value="E" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="USE_IC" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="USE_QUANTITY" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="VALUE" value="CC=330.0n IC=1.223991572806049e+001 USE_IC=0 NO_SIM=0 USE_QUANTITY=0 QUANTITY=1x" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="WEBSIM" value="true" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="websim_ecap1" selected=0 protected=0 x=13680 y=4320 orient=M0 
+Property name="CC" value="680u" autopos=1 normal=Right rotated=Top font=Default order=-1
+Property name="ESR" value="6.3m" autopos=1 normal=Right rotated=Bottom font=Default displayName=1 order=-1
+Property name="FIXED_VAL" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="IC" value="1.208" autopos=1 normal=Right rotated=Bottom font=Default displayName=1 order=-1
+Property name="MODEL" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NO_BOM" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="NO_SIM" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="QUANTITY" value="4x" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Property name="REF" value="CBOUT" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="USE_IC" value="1" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="USE_QUANTITY" value="1" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="VALUE" value="CC=680u ESR=6.3m IC=1.208 USE_IC=1 NO_SIM=0 USE_QUANTITY=1 QUANTITY=4x" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="WEBSIM" value="true" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="websim_cap" selected=0 protected=0 x=14160 y=4320 orient=N0 
+Property name="CC" value="100n" autopos=1 normal=Right rotated=Top font=Default order=-1
+Property name="FIXED_VAL" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="IC" value="1.207547695455804e+000" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="MODEL" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NO_BOM" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="NO_SIM" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="QUANTITY" value="1x" autopos=1 normal=Right rotated=Bottom visible=0 font=Default order=-1
+Property name="REF" value="CHFOUT" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="USE_IC" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="USE_QUANTITY" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="VALUE" value="CC=100n IC=1.207547695455804e+000 USE_IC=0 FIXED_VAL=0 NO_BOM=0 NO_SIM=0 USE_QUANTITY=0 QUANTITY=1x" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="WEBSIM" value="true" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="InlineCurrentProbe" selected=0 protected=0 x=10320 y=3360 orient=M270 
+Property name="LABEL" value="IDQ2" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="PROBE_DISABLED" value="false" autopos=0 x=0 y=864 align=LeftTop visible=0 font=Default order=-1
+Property name="REF" value="IPROBE1" autopos=0 x=0 y=720 align=LeftBase visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="axisType=\"auto\" persistence=0 graphName=\"SWITCHING\" curveLabel=\"IDQ2\" analysis=\"tran|pop\" xLog=\"auto\" yLog=\"lin\"  nowarn=true" autopos=0 x=0 y=600 align=LeftBase visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="InlineCurrentProbe" selected=0 protected=0 x=14280 y=3240 orient=N0 
+Property name="LABEL" value="ILOAD" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="PROBE_DISABLED" value="false" autopos=0 x=0 y=864 align=LeftTop visible=0 font=Default order=-1
+Property name="REF" value="IPROBE2" autopos=1 normal=Top rotated=Right visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="axisType=\"grid\" axisName=\"ILOAD\" persistence=2 graphName=\"OUTPUT\" curveLabel=\"ILOAD\" analysis=\"tran|pop\" xLog=\"auto\" yLog=\"lin\"  nowarn=true" autopos=0 x=0 y=600 align=LeftBase visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="InlineCurrentProbe" selected=0 protected=0 x=11880 y=3240 orient=N0 
+Property name="LABEL" value="ILOUT" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="PROBE_DISABLED" value="false" autopos=0 x=0 y=864 align=LeftTop visible=0 font=Default order=-1
+Property name="REF" value="IPROBE3" autopos=1 normal=Top rotated=Right visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="axisType=\"grid\" axisName=\"ILOAD\" persistence=2 graphName=\"OUTPUT\" curveLabel=\"ILOUT\" analysis=\"tran|pop\" xLog=\"auto\" yLog=\"lin\"  nowarn=true" autopos=0 x=0 y=600 align=LeftBase visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="InlineCurrentProbe" selected=0 protected=0 x=10320 y=2400 orient=M270 
+Property name="LABEL" value="IDQ1" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="PROBE_DISABLED" value="false" autopos=0 x=0 y=864 align=LeftTop visible=0 font=Default order=-1
+Property name="REF" value="IPROBE4" autopos=0 x=0 y=720 align=LeftBase visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="axisType=\"auto\" persistence=0 graphName=\"SWITCHING\" curveLabel=\"IDQ1\" analysis=\"tran|pop\" xLog=\"auto\" yLog=\"lin\"  nowarn=true" autopos=0 x=0 y=600 align=LeftBase visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="InlineCurrentProbe" selected=0 protected=0 x=13680 y=3480 orient=N90 
+Property name="LABEL" value="ICOUT" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="PROBE_DISABLED" value="false" autopos=0 x=0 y=864 align=LeftTop visible=0 font=Default order=-1
+Property name="REF" value="IPROBE5" autopos=1 normal=Top rotated=Right visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="axisType=\"grid\" axisName=\"ILOAD\" persistence=2 graphName=\"OUTPUT\" curveLabel=\"ICOUT\" analysis=\"tran|pop\" xLog=\"auto\" yLog=\"lin\"  nowarn=true" autopos=0 x=0 y=600 align=LeftBase visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="websim_load1" selected=0 protected=0 x=14880 y=3720 orient=N0 
+Property name="DELAY" value="200u" autopos=1 normal=Right rotated=Top font=Default displayName=1 order=-1
+Property name="FIXED_VAL" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="IFINAL" value="10" autopos=1 normal=Right rotated=Top font=Default displayName=1 order=-1
+Property name="ISTART" value="0" autopos=1 normal=Right rotated=Top font=Default displayName=1 order=-1
+Property name="MODEL" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NO_BOM" value="1" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="NO_SIM" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="REF" value="LOAD" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Property name="RISE" value="10u" autopos=1 normal=Right rotated=Top font=Default displayName=1 order=-1
+Property name="RSRC" value="119m" autopos=1 normal=Right rotated=Top font=Default displayName=1 order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="ISTART=0 IFINAL=10 DELAY=200u RISE=10u RSRC=119m NO_SIM=0 IC_RR1=1" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="WEBSIM" value="true" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="websim_ind1" selected=0 protected=0 x=11160 y=3240 orient=N270 
+Property name="DCR" value="560u" autopos=1 normal=Right rotated=Bottom font=Default displayName=1 order=-1
+Property name="FIXED_VAL" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="IC" value="7.7" autopos=1 normal=Right rotated=Bottom font=Default displayName=1 order=-1
+Property name="LI" value="390n" autopos=1 normal=Right rotated=Top font=Default order=-1
+Property name="MODEL" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NO_BOM" value="0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="NO_SIM" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="REF" value="LOUT" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="USE_IC" value="1" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="VALUE" value="LI=390n DCR=560u IC=7.7 USE_IC=1 NO_SIM=0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="WEBSIM" value="true" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="probev_new" selected=0 protected=0 x=9000 y=2520 orient=N0 
+Property name="Label" value="VBOOT1" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="PROBE_DISABLED" value="false" autopos=0 x=-240 y=1020 align=LeftTop visible=0 font=Default order=-1
+Property name="REF" value="Probe1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="axisType=\"auto\" persistence=0 graphName=\"GATE DRIVE\" curveLabel=\"VBOOT1\" analysis=\"tran|pop\" xLog=\"auto\" yLog=\"auto\"  nowarn=true" autopos=1 normal=Right rotated=Right visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="probev_new" selected=0 protected=0 x=9720 y=3000 orient=N0 
+Property name="Label" value="VGQ1" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="PROBE_DISABLED" value="false" autopos=0 x=-240 y=1020 align=LeftTop visible=0 font=Default order=-1
+Property name="REF" value="Probe11" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="axisType=\"auto\" persistence=0 graphName=\"GATE DRIVE\" curveLabel=\"VGQ1\" analysis=\"tran|pop\" xLog=\"auto\" yLog=\"auto\"  nowarn=true" autopos=1 normal=Right rotated=Right visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="probev_new" selected=0 protected=0 x=9720 y=3600 orient=N0 
+Property name="Label" value="VGQ2" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="PROBE_DISABLED" value="false" autopos=0 x=-240 y=1020 align=LeftTop visible=0 font=Default order=-1
+Property name="REF" value="Probe12" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="axisType=\"auto\" persistence=0 graphName=\"GATE DRIVE\" curveLabel=\"VGQ2\" analysis=\"tran|pop\" xLog=\"auto\" yLog=\"auto\"  nowarn=true" autopos=1 normal=Right rotated=Right visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="probev_new" selected=0 protected=0 x=10800 y=3600 orient=N0 
+Property name="Label" value="vPHASE" autopos=1 normal=Right rotated=Right font=Default order=-1
+Property name="PROBE_DISABLED" value="false" autopos=0 x=-240 y=1020 align=LeftTop visible=0 font=Default order=-1
+Property name="REF" value="Probe2" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="axisType=\"auto\" persistence=-1 curveLabel=\"vPHASE\" analysis=\"tran|pop\" xLog=\"auto\" yLog=\"auto\"  nowarn=true" autopos=1 normal=Right rotated=Right visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="probev_new" selected=0 protected=0 x=15360 y=3240 orient=N0 
+Property name="Label" value="VOUT" autopos=1 normal=Right rotated=Right font=Default order=-1
+Property name="PROBE_DISABLED" value="false" autopos=0 x=-240 y=1020 align=LeftTop visible=0 font=Default order=-1
+Property name="REF" value="Probe7" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="axisType=\"auto\" persistence=2 graphName=\"OUTPUT\" curveLabel=\"VOUT\" analysis=\"tran|pop\" xLog=\"auto\" yLog=\"auto\"  nowarn=true" autopos=1 normal=Right rotated=Right visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="nmos_sub" selected=0 protected=0 x=10080 y=2760 orient=N0 
+Property name="EDVT_TEMPLATE" value="%REF% | <nodepinlist> | REF=%REF% MODEL_NAME=%PARAM_MODEL_NAME% %PARAM_VALUES%" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="INIT_COND" value="<if:%USEIC%:<.INIT <ref:X>.X1.QQ1 = CLOSE;.INIT <ref:X>.X1.!R_DBODY = 1;.INIT V(<ref:X>.X1.CGS) = 1.209167917020756e+001>>" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="INIT_SCRIPT" value="ic_generic" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="INIT_SPEC" value="X;Q1;X1.CGS=1.209167917020756e+001;X1.!R_DBODY=1;X1.QQ1=CLOSE" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="MODEL" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="PARAM_MODEL_NAME" value="PWR_NMOS_SPICE_V2" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="PARAM_VALUES" value="IDMAX=500m VDMAX=10 LEVEL=0 TEMP=25 RDSon=3.53615m VT0=1.97812 Gain=10.6245 XDm0=-9 YDm0=-12.6047u XDm1=5.71638m YDm1=2.5u XDm2=238.371m YDm2=37.4065m XDm3=273.975m YDm3=124.688m XDm4=294.593m YDm4=250m XDm5=315.211m YDm5=500m BDNSEG=3 CGS=4.07053n QCDSX0=0 QCDSY0=0 QCDSX1=500.926m QCDSY1=1.27618n QCDSX2=1.99331 QCDSY2=4.16442n QCDSX3=3.49887 QCDSY3=6.53274n QCDSX4=8.74716 QCDSY4=12.7618n QCDGX0=0 QCDGY0=0 QCDGX1=516.064m QCDGY1=345.59p QCDGX2=2.19594 QCDGY2=1.11744n QCDGX3=3.49887 QCDGY3=1.64315n QCDGX4=8.74716 QCDGY4=3.4559n" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="PARAMSSCRIPT" value="edit_simplis_device_params" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="REF" value="Q1" autopos=1 normal=Bottom rotated=Right font=Default order=-1
+Property name="SIMPLIS_TEMPLATE" value="<ref:X> <nodelist:nox> %PARAM_MODEL_NAME% vars: %PARAM_VALUES%;<t:INIT_COND>" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="SIMULATOR" value="DUAL" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="USEIC" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="FDS6299S_3T" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="VALUESCRIPT" value="simplis_edit_mod" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="nmos_sub" selected=0 protected=0 x=10080 y=3720 orient=N0 
+Property name="EDVT_TEMPLATE" value="%REF% | <nodepinlist> | REF=%REF% MODEL_NAME=%PARAM_MODEL_NAME% %PARAM_VALUES%" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="INIT_COND" value="<if:%USEIC%:<.INIT <ref:X>.X1.QQ1 = OPEN;.INIT <ref:X>.X1.!R_DBODY = 1;.INIT V(<ref:X>.X1.CGS) = 1.920001286945164e-006>>" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="INIT_SCRIPT" value="ic_generic" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="INIT_SPEC" value="X;Q2;X1.CGS=1.920001286945164e-006;X1.!R_DBODY=1;X1.QQ1=OPEN" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="MODEL" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="PARAM_MODEL_NAME" value="PWR_NMOS_SPICE_V2" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="PARAM_VALUES" value="IDMAX=500m VDMAX=10 LEVEL=0 TEMP=25 RDSon=3.53615m VT0=1.97812 Gain=10.6245 XDm0=-9 YDm0=-12.6047u XDm1=5.71638m YDm1=2.5u XDm2=238.371m YDm2=37.4065m XDm3=273.975m YDm3=124.688m XDm4=294.593m YDm4=250m XDm5=315.211m YDm5=500m BDNSEG=3 CGS=4.07053n QCDSX0=0 QCDSY0=0 QCDSX1=500.926m QCDSY1=1.27618n QCDSX2=1.99331 QCDSY2=4.16442n QCDSX3=3.49887 QCDSY3=6.53274n QCDSX4=8.74716 QCDSY4=12.7618n QCDGX0=0 QCDGY0=0 QCDGX1=516.064m QCDGY1=345.59p QCDGX2=2.19594 QCDGY2=1.11744n QCDGX3=3.49887 QCDGY3=1.64315n QCDGX4=8.74716 QCDGY4=3.4559n" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="PARAMSSCRIPT" value="edit_simplis_device_params" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="REF" value="Q2" autopos=1 normal=Bottom rotated=Right font=Default order=-1
+Property name="SIMPLIS_TEMPLATE" value="<ref:X> <nodelist:nox> %PARAM_MODEL_NAME% vars: %PARAM_VALUES%;<t:INIT_COND>" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="SIMULATOR" value="DUAL" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="USEIC" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="FDS6299S_3T" autopos=1 normal=Top rotated=Right font=Default order=-1
+Property name="VALUESCRIPT" value="simplis_edit_mod" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=component path="Modeling Blocks/DPWM3_E.sxcmp" selected=0 protected=0 x=5760 y=3600 orient=N0 
+Property name="BIN_SIZE" value="2m" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="LABELS" value="Output Voltage Setpoint (V) :Real:0|5,A2D LSB Bin Size (V):Real:500u|10m" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="Model" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="PARAMETERS" value="VOUT_NOM=1.21 BIN_SIZE=2m" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="SIMPLIS_TEMPLATE" value="<ref> <nodelist> <value> vars: VOUT_NOM=%VOUT_NOM% BIN_SIZE=%BIN_SIZE%" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUESCRIPT" value="edit_parameterised_multi_prop_device" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VOUT_NOM" value="1.21" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="REF" value="U1" autopos=1 normal=Top rotated=Right font=Default order=1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="HIP6601B_ELEMENTS" selected=1 protected=0 x=8040 y=3000 orient=N0 
+Property name="LABEL" value="HIP6601B" autopos=0 x=492 y=312 align=CentreTop linear=1 font=Default order=-1
+Property name="Model" value="X" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="ref" value="U2" autopos=1 normal=Top rotated=Left font=Default order=-1
+Property name="SIMPLIS_TEMPLATE" value="<ref> <nodelist> %VALUE%" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="HIP6601B_ELEMENTS" autopos=1 normal=Bottom rotated=Bottom visible=0 linear=1 font=Default order=2
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="websim_fixDC" selected=0 protected=0 x=7440 y=2520 orient=N0 
+Property name="DESCRIPTION" value="Voltage Source" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="FIXED_VAL" value="1" autopos=0 x=-276 y=-348 align=LeftTop font=Default displayName=1 order=-1
+Property name="NO_BOM" value="1" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="NO_SIM" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="REF" value="V1" autopos=1 normal=Right rotated=Top visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="text_pos" value="W" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="voltage=12 FIXED_VAL=1 NO_BOM=1 NO_SIM=0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="voltage" value="12" autopos=0 x=-83 y=-60 align=CentreBase font=Default order=-1
+Property name="WEBSIM" value="false" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="websim_fixDC" selected=0 protected=0 x=7440 y=3000 orient=N0 
+Property name="DESCRIPTION" value="Voltage Source" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="FIXED_VAL" value="0" autopos=0 x=-276 y=-348 align=LeftTop visible=0 font=Default displayName=1 order=-1
+Property name="NO_BOM" value="1" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="NO_SIM" value="0" autopos=1 normal=Right rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="REF" value="V2" autopos=1 normal=Right rotated=Top visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="text_pos" value="W" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="V2_voltage_websim_value" value="voltage,Voltage,text,12,V,4.5,13.2," autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="voltage=12.0 NO_SIM=0" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Property name="voltage" value="12.0" autopos=0 x=-83 y=-60 align=CentreBase font=Default order=-1
+Property name="WEBSIM" value="true" autopos=1 normal=Bottom rotated=Bottom visible=0 font=Default displayName=1 order=-1
+Netnames
+.EndInstance
+.Instance
+Attributes type=symbol name="dc_source" selected=0 protected=0 x=11160 y=1440 orient=N0 
+Property name="MODEL" value="V" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="REF" value="VIN" autopos=1 normal=Right rotated=Bottom font=Default order=-1
+Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VALUE" value="5" autopos=1 normal=Right rotated=Top font=Default order=-1
+Netnames
+.EndInstance
+Wire x1=5760 y1=5400 x2=5760 y2=5760 net="0" branch="-:U1#GND"
+.Wire
+Attributes x1=5760 y1=5400 x2=5760 y2=5760 
+Property name="BranchFormula" value="-:U1#GND" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=6240 y1=1200 x2=6240 y2=1920 net="#Vin" branch=""
+.Wire
+Attributes x1=6240 y1=1200 x2=6240 y2=1920 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#Vin" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=6240 y1=1200 x2=10320 y2=1200 net="#Vin" branch=""
+.Wire
+Attributes x1=6240 y1=1200 x2=10320 y2=1200 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#Vin" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=6600 y1=3600 x2=8040 y2=3600 net="17" branch="-:U1#PWM1"
+.Wire
+Attributes x1=6600 y1=3600 x2=8040 y2=3600 
+Property name="BranchFormula" value="-:U1#PWM1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="17" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=6600 y1=4440 x2=12480 y2=4440 net="15" branch="-:U1#VOUT"
+.Wire
+Attributes x1=6600 y1=4440 x2=12480 y2=4440 
+Property name="BranchFormula" value="-:U1#VOUT" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="15" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=7440 y1=2520 x2=8400 y2=2520 net="#VCC" branch="-:V1#P"
+.Wire
+Attributes x1=7440 y1=2520 x2=8400 y2=2520 
+Property name="BranchFormula" value="-:V1#P" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#VCC" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=7440 y1=3000 x2=7800 y2=3000 net="#PVCC" branch="-:V2#P"
+.Wire
+Attributes x1=7440 y1=3000 x2=7800 y2=3000 
+Property name="BranchFormula" value="-:V2#P" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#PVCC" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=7800 y1=3000 x2=8040 y2=3000 net="#PVCC" branch="+:U2#PVCC"
+.Wire
+Attributes x1=7800 y1=3000 x2=8040 y2=3000 
+Property name="BranchFormula" value="+:U2#PVCC" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#PVCC" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=8400 y1=2400 x2=8400 y2=2520 net="#VCC" branch="+:V1#P+:U2#VCC"
+.Wire
+Attributes x1=8400 y1=2400 x2=8400 y2=2520 
+Property name="BranchFormula" value="+:V1#P+:U2#VCC" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#VCC" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=8400 y1=2520 x2=8400 y2=2640 net="#VCC" branch="+:U2#VCC"
+.Wire
+Attributes x1=8400 y1=2520 x2=8400 y2=2640 
+Property name="BranchFormula" value="+:U2#VCC" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#VCC" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=8760 y1=2520 x2=8760 y2=2640 net="10" branch="+:U2#BOOT"
+.Wire
+Attributes x1=8760 y1=2520 x2=8760 y2=2640 
+Property name="BranchFormula" value="+:U2#BOOT" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="10" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=8760 y1=2520 x2=9000 y2=2520 net="10" branch="+:CB1#P"
+.Wire
+Attributes x1=8760 y1=2520 x2=9000 y2=2520 
+Property name="BranchFormula" value="+:CB1#P" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="10" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=9000 y1=2520 x2=9240 y2=2520 net="10" branch="+:CB1#P"
+.Wire
+Attributes x1=9000 y1=2520 x2=9240 y2=2520 
+Property name="BranchFormula" value="+:CB1#P" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="10" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=9120 y1=3000 x2=9720 y2=3000 net="13" branch="-:U2#UGATE"
+.Wire
+Attributes x1=9120 y1=3000 x2=9720 y2=3000 
+Property name="BranchFormula" value="-:U2#UGATE" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="13" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=9120 y1=3240 x2=9240 y2=3240 net="12" branch="-:U2#PHASE"
+.Wire
+Attributes x1=9120 y1=3240 x2=9240 y2=3240 
+Property name="BranchFormula" value="-:U2#PHASE" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="12" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=9120 y1=3600 x2=9720 y2=3600 net="18" branch="-:U2#LGATE"
+.Wire
+Attributes x1=9120 y1=3600 x2=9720 y2=3600 
+Property name="BranchFormula" value="-:U2#LGATE" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="18" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=9120 y1=3840 x2=9240 y2=3840 net="0" branch="-:U2#GND"
+.Wire
+Attributes x1=9120 y1=3840 x2=9240 y2=3840 
+Property name="BranchFormula" value="-:U2#GND" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=9240 y1=2760 x2=9240 y2=3240 net="12" branch="-:CB1#N"
+.Wire
+Attributes x1=9240 y1=2760 x2=9240 y2=3240 
+Property name="BranchFormula" value="-:CB1#N" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="12" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=9240 y1=3240 x2=10320 y2=3240 net="12" branch="-:U2#PHASE-:CB1#N"
+.Wire
+Attributes x1=9240 y1=3240 x2=10320 y2=3240 
+Property name="BranchFormula" value="-:U2#PHASE-:CB1#N" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="12" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=9720 y1=3000 x2=10080 y2=3000 net="13" branch="+:Q1#G"
+.Wire
+Attributes x1=9720 y1=3000 x2=10080 y2=3000 
+Property name="BranchFormula" value="+:Q1#G" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="13" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=9720 y1=3600 x2=9720 y2=3960 net="18" branch="+:Q2#G"
+.Wire
+Attributes x1=9720 y1=3600 x2=9720 y2=3960 
+Property name="BranchFormula" value="+:Q2#G" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="18" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=9720 y1=3960 x2=10080 y2=3960 net="18" branch="+:Q2#G"
+.Wire
+Attributes x1=9720 y1=3960 x2=10080 y2=3960 
+Property name="BranchFormula" value="+:Q2#G" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="18" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=10320 y1=1200 x2=10320 y2=2400 net="#Vin" branch=""
+.Wire
+Attributes x1=10320 y1=1200 x2=10320 y2=2400 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#Vin" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=10320 y1=1200 x2=11160 y2=1200 net="#Vin" branch="+:VIN#P"
+.Wire
+Attributes x1=10320 y1=1200 x2=11160 y2=1200 
+Property name="BranchFormula" value="+:VIN#P" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#Vin" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=10320 y1=2640 x2=10320 y2=2760 net="11" branch="+:Q1#D"
+.Wire
+Attributes x1=10320 y1=2640 x2=10320 y2=2760 
+Property name="BranchFormula" value="+:Q1#D" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="11" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=10320 y1=3000 x2=10320 y2=3240 net="12" branch="-:Q1#S"
+.Wire
+Attributes x1=10320 y1=3000 x2=10320 y2=3240 
+Property name="BranchFormula" value="-:Q1#S" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="12" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=10320 y1=3240 x2=10320 y2=3360 net="12" branch=""
+.Wire
+Attributes x1=10320 y1=3240 x2=10320 y2=3360 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="12" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=10320 y1=3240 x2=10680 y2=3240 net="12" branch=""
+.Wire
+Attributes x1=10320 y1=3240 x2=10680 y2=3240 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="12" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=10320 y1=3600 x2=10320 y2=3720 net="19" branch="+:Q2#D"
+.Wire
+Attributes x1=10320 y1=3600 x2=10320 y2=3720 
+Property name="BranchFormula" value="+:Q2#D" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="19" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=10320 y1=3960 x2=10320 y2=4080 net="0" branch="-:Q2#S"
+.Wire
+Attributes x1=10320 y1=3960 x2=10320 y2=4080 
+Property name="BranchFormula" value="-:Q2#S" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=10680 y1=3240 x2=10680 y2=3600 net="12" branch=""
+.Wire
+Attributes x1=10680 y1=3240 x2=10680 y2=3600 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="12" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=10680 y1=3240 x2=11160 y2=3240 net="12" branch="+:LOUT#P"
+.Wire
+Attributes x1=10680 y1=3240 x2=11160 y2=3240 
+Property name="BranchFormula" value="+:LOUT#P" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="12" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=10680 y1=3600 x2=10800 y2=3600 net="12" branch=""
+.Wire
+Attributes x1=10680 y1=3600 x2=10800 y2=3600 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="12" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=11160 y1=1200 x2=11160 y2=1440 net="#Vin" branch="+:VIN#P"
+.Wire
+Attributes x1=11160 y1=1200 x2=11160 y2=1440 
+Property name="BranchFormula" value="+:VIN#P" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="#Vin" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=11160 y1=1920 x2=11160 y2=2160 net="0" branch="-:VIN#N"
+.Wire
+Attributes x1=11160 y1=1920 x2=11160 y2=2160 
+Property name="BranchFormula" value="-:VIN#N" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=11640 y1=3240 x2=11880 y2=3240 net="14" branch="-:LOUT#N"
+.Wire
+Attributes x1=11640 y1=3240 x2=11880 y2=3240 
+Property name="BranchFormula" value="-:LOUT#N" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="14" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=12120 y1=3240 x2=12480 y2=3240 net="15" branch=""
+.Wire
+Attributes x1=12120 y1=3240 x2=12480 y2=3240 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="15" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=12480 y1=3240 x2=12480 y2=4440 net="15" branch="+:U1#VOUT"
+.Wire
+Attributes x1=12480 y1=3240 x2=12480 y2=4440 
+Property name="BranchFormula" value="+:U1#VOUT" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="15" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=12480 y1=3240 x2=13680 y2=3240 net="15" branch=""
+.Wire
+Attributes x1=12480 y1=3240 x2=13680 y2=3240 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="15" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=13680 y1=3240 x2=13680 y2=3480 net="15" branch=""
+.Wire
+Attributes x1=13680 y1=3240 x2=13680 y2=3480 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="15" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=13680 y1=3240 x2=14280 y2=3240 net="15" branch=""
+.Wire
+Attributes x1=13680 y1=3240 x2=14280 y2=3240 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="15" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=13680 y1=3720 x2=13680 y2=3960 net="20" branch="+:CHFOUT#P+:CBOUT#P"
+.Wire
+Attributes x1=13680 y1=3720 x2=13680 y2=3960 
+Property name="BranchFormula" value="+:CHFOUT#P+:CBOUT#P" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="20" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=13680 y1=3960 x2=13680 y2=4320 net="20" branch="+:CBOUT#P"
+.Wire
+Attributes x1=13680 y1=3960 x2=13680 y2=4320 
+Property name="BranchFormula" value="+:CBOUT#P" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="20" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=13680 y1=3960 x2=14160 y2=3960 net="20" branch="+:CHFOUT#P"
+.Wire
+Attributes x1=13680 y1=3960 x2=14160 y2=3960 
+Property name="BranchFormula" value="+:CHFOUT#P" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="20" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=13680 y1=4560 x2=13680 y2=5040 net="0" branch="-:CBOUT#N"
+.Wire
+Attributes x1=13680 y1=4560 x2=13680 y2=5040 
+Property name="BranchFormula" value="-:CBOUT#N" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=13680 y1=5040 x2=13680 y2=5160 net="0" branch="-:CHFOUT#N-:CBOUT#N"
+.Wire
+Attributes x1=13680 y1=5040 x2=13680 y2=5160 
+Property name="BranchFormula" value="-:CHFOUT#N-:CBOUT#N" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=13680 y1=5040 x2=14160 y2=5040 net="0" branch="+:CHFOUT#N"
+.Wire
+Attributes x1=13680 y1=5040 x2=14160 y2=5040 
+Property name="BranchFormula" value="+:CHFOUT#N" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=14160 y1=3960 x2=14160 y2=4320 net="20" branch="+:CHFOUT#P"
+.Wire
+Attributes x1=14160 y1=3960 x2=14160 y2=4320 
+Property name="BranchFormula" value="+:CHFOUT#P" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="20" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=14160 y1=4560 x2=14160 y2=5040 net="0" branch="-:CHFOUT#N"
+.Wire
+Attributes x1=14160 y1=4560 x2=14160 y2=5040 
+Property name="BranchFormula" value="-:CHFOUT#N" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=14520 y1=3240 x2=14880 y2=3240 net="16" branch=""
+.Wire
+Attributes x1=14520 y1=3240 x2=14880 y2=3240 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="16" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=14880 y1=3240 x2=14880 y2=3720 net="16" branch="+:LOAD#P"
+.Wire
+Attributes x1=14880 y1=3240 x2=14880 y2=3720 
+Property name="BranchFormula" value="+:LOAD#P" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="16" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=14880 y1=3240 x2=15360 y2=3240 net="16" branch=""
+.Wire
+Attributes x1=14880 y1=3240 x2=15360 y2=3240 
+Property name="BranchFormula" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="16" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+Wire x1=14880 y1=4200 x2=14880 y2=5160 net="0" branch="-:LOAD#N"
+.Wire
+Attributes x1=14880 y1=4200 x2=14880 y2=5160 
+Property name="BranchFormula" value="-:LOAD#N" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="NetName" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndWire
+.TextAnnotation
+Attributes orient=N0 x=6120 y=2040  
+TextInfo text="Vin" font="arial" size="10" italics="false" bold="false" 
+Property name="StyleNormal" value="LegacyFontFreeText" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="LegacyFontFreeTextSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndTextAnnotation
+--SXVERSION1.5
+.Instance
+Attributes type=symbol name="Free_text" selected=0 protected=0 x=6120 y=2040 orient=N0
+Property name="value" value="Vin" autopos=0 x=0 y=156 align=LeftBase linear=1 selectable=1 font=FreeText
+Netnames
+.EndInstance
+--EndSXVERSION1.5
+.TextAnnotation
+Attributes orient=N0 x=6648 y=5880  
+TextInfo text="Double Click on DPWM3_E \nto set output voltage and A2D bin size\n\nDPWM3_D used a bin size of 5/512\nDPWM_E can use bin sizes of 500uV to 10mV\n" font="arial" size="18" italics="false" bold="false" 
+Property name="StyleNormal" value="LegacyFontCaption" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="StyleSelected" value="LegacyFontCaptionSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+.EndTextAnnotation
+--SXVERSION1.5
+.Instance
+Attributes type=symbol name="Free_text" selected=0 protected=0 x=6648 y=5880 orient=N0
+Property name="value" value="Double Click on DPWM3_E \nto set output voltage and A2D bin size\n\nDPWM3_D used a bin size of 5/512\nDPWM_E can use bin sizes of 500uV to 10mV\n" autopos=0 x=0 y=156 align=LeftBase linear=1 selectable=1 font=FreeText
+Netnames
+.EndInstance
+--EndSXVERSION1.5
+Text value=".SIMULATOR SIMPLIS\n*.AC DEC 25 1k 1Meg\n.PRINT\n+ ALL\n.OPTIONS\n+ PSP_NPT=10001\n+ NEW_ANALYSIS\n*.POP TRIG_COND=0_TO_1 MAX_PERIOD=20u CONVERGENCE=10f CYCLES_BEFORE_LAUNCH=10\n.TRAN 1m 0\n\n*** using this value emulates our current circuit...\n*.globalvar BIN_SIZE = { 5/512 }\n\n*** a much tighter version:\n*.globalvar BIN_SIZE = { 1m }\n\n*** now sets our output voltage\n*.globalvar VOUT_NOM = { 1.21 }\n\n.SIMULATOR DEFAULT\n\n\n.SUBCKT HIP6601B_ELEMENTS  29 27 26 25 23 28 24 30\n*\n.NODE_MAP BOOT 29\n.NODE_MAP UGATE 27\n.NODE_MAP PHASE 26\n.NODE_MAP LGATE 25\n.NODE_MAP GND 23\n.NODE_MAP PWM 28\n.NODE_MAP VCC 24\n.NODE_MAP PVCC 30\n*\n?@@--START ENCRYPTION: \"STI/STL ELEMENTS HIP6601B_Elements\"\n?@@fnIFmL8wxUCO5MbxtKxaI/je1L5qtf1lrX/s+UQ08shvaFA383YmLdTVsATeFp7b9z1k?##\n?@@I2Q8LafnK4sSK5aVRwOA0D/5+1v3lahNVfn03efp1A3ANSYTm8x8n5mV2yb26A05YOf5?##\n?@@QF1gMvKZ5PXSRyZSDXdK/mzPN6hAd+PO78r6j19d7j2SqP4yVDrXjo0a746UENjgiwWX?##\n?@@4cWAyMIOsohUdhiJyA373261sW+QWnC0bLQZ0cCyCvfKyRcp/ZEV2FVvmYMwLOVMcmSP?##\n?@@asagtDuHYc/NY/Rb0EY5N4LZu1uHhWwd8DbSHm1XErZQVoJg6JB063n//7oXMJTps02a?##\n?@@ywjcMKjOaLlCIv4mwy/llgcZ/RMOi4xz6iVmTFCNovPbXQY6f5qYx4XiSUnFwA6kxZto?##\n?@@qNtAG6DaMPKgOUKvnFGGz0kPMWgQVcwEpIZfe2P1TEPSmUcCk9WMFks443EloQro1u00?##\n?@@Nf6taExki3mEHwcp//Woa6xMx2cKElFY4uU5utmJjfVreBDLGKIm00Gtwh7m9WgDur6m?##\n?@@Xl+7j/n7SqnXwQxWpfaoskOBX94LTd19Fp/5PSScsUUU7NNniCVfR1B647bg/BM64gM8?##\n?@@M+2Gt7yTiyI77zXY6icUFasJAmNCuWVGLTKiN2wKnY70kPP9PN7WDlYrMQJfqfSCMHru?##\n?@@SKIX9wOCxoAI00kHIl322ZWfSJZBZEW1yOdShX5ZBWiUdQCNK84UsmvwcEkIWuj4ztRO?##\n?@@WTRc1apRhEXIchidnKM4TuTrdZ2YWJ1mJT+GO/z37TgsWkbsMStB/Rn9bKiJsifBR04s?##\n?@@Dq/E8vH5vyCVXo7W3nDak23iwIGmGpUCoEVaOxdWmkxvAkB94xnQY6Lx+UH13tSp/tRy?##\n?@@ywjcMMOZ3wW7t/jAc0i6Xxo/ei5Mcw/5BS9ge4PHuD/xfvPeFr0VbDvtwJgHSNrImva0?##\n?@@SKIX9+MfNvS0Bpj/ZpW2vx8/b/qub+ljRg1KU1HM4sIwl4jAh2rtt247RztAyoeWn8lT?##\n?@@/baXcoI2/9QtSBNQO50tcbvJHRCvSYrs6zUsvFHXP0ICA08CZbYR+N6hKjgqLxjlZnrb?##\n?@@5vDggg8+3EFJ5bprr5mYAa1FRzBXzwlgyFWP2jeBmE/UkxFQZQ3kzyikpGGFubWVWFXf?##\n?@@7z6MnViv635Vdpc/A37bqLuf8mdPvpRMf5nvAqFSSruhBcgjBWRjKuqtEBsUNMtCFgE2?##\n?@@KI+063AfotK64fq/dJrKNl7T4ZcGfXLFm8rbmakDbCJBJV+/at0YO58Tyt9ReQju6mmg?##\n?@@wbIdvCCETb8Ub8mTIRDtcKY1U9xBNu8YcSovMJ2azudekePSP4eFgfmm4peS2uKr96DK?##\n?@@di2G2MB6ElDAdhhtiDYKEW+ZjTFDtWCJXkpQukKTqTxxLofTSHloeXozfjW0XSNenohz?##\n?@@UwDpw3fiUb53Nw+xcJvHkWpCAtWyXQh5j6+EvxkSw0ZqMEu5sexIr3JbpkHBqsu23fdp?##\n?@@vIe+AuThu+7LE7Z5nStExhCBE79A5tcPuijCNfyvsz2GBNgoy598qBbqGyQJr+dl452j?##\n?@@oZ+6sO59es2wogNnJh5IiyYu5qxdszEs+QR9HpcLg2SuWkmdfDeebjjIkbxTE7rfZCqV?##\n?@@psoaaktXWtx7LL8E9AOToaHZGoePADPpShMrhs5D0jtO6la57YoujHHjz6CSF+a3rR/m?##\n?@@/8e9I2lchfe0nlqWtu5vGNbBh6MO3uRz0FCDBTHF42lclwdGE1khZO9K0ub/DVqgzh23?##\n?@@mFIPlZGv6avhuYk1I+ZaKrzcTohYf5sLb3xUBcCT8PGt5Aem5rN1iV4f4jO9FyWJDj9Y?##\n?@@5ejNKSOimiJsbltyKpV+wSp2KkIr2c5t60UcIqwGECtzM2cR8vugEWdRY+QSirBLuqn3?##\n?@@FvRdtXQRAYxevGvB7zHKPA4T28Ac0c8nmaB/zsoqtybBdV4E7j33oNV+V3U/4B3GMO5Z?##\n?@@g51+VdYEGoTZvvBvKL++nQoiag64/dwIB1IUw6vnWzH8sSXdi6sKYQWxZcH1+HdCTe5q?##\n?@@nHRb9nwwkDXo4Qf9Bd1IfE7ArQZst16FVd/8y2fAPP98n3ms1sslMqpEaTnCtRD5olEQ?##\n?@@YXn1mERWeiKR/YMyXvyTa4ONZkZb0+i/2PG7oyC86ISAWlIb6sCp/7yBigPwNJwlG41Z?##\n?@@Jn2OO6cCMzHBWd64Kip1zw6irbe2L/+LxVptwq0DMRMMDxXUK5/0fIGWEWSQmyeHVS1Z?##\n?@@K6ju9MBxsDfgGck3NsCO4VR/mTx38WCjVg5+azl/lJX9ayAJ0hG0VCuK4xG8yzo9V9I7?##\n?@@CHtR4K7xaipu1t/3D6vlMJT2BHRHZeJh5KWnwTxM3mLRkz+w1G/KFaK5Uyjf9o77SdOe?##\n?@@qeRTc6bn023+0n/Svg+NxD0r7QmVAaHogoL90e/yPHysaKzNN8qIVruvrJy3+kF7B7se?##\n?@@unaYUUP0ytR1KPyOzdiCvJmVj7F/H0kcGPV7o4w8LexEsZMLeHcWJh5vpqeuGFhq2Iov?##\n?@@M+2Gt9RXRvj6TFepUx4glGvETJWN9aluuxeZnYygtbsyGNBwltlQXx0QaOvUM1bwKbAr?##\n?@@0DM86f6aSCaIqqrWymnnh0B7yGS+oALyM4y9vAHbjhW1cks/khLlOvx9gMLs/LD9FV0p?##\n?@@1V6bo1DJUTRoP4dHUrm3muQErs2rcEOiQe61dHuNbuP0QO6WDUZ0WZhub7nOR7quulvU?##\n?@@Co14kCVpKqTZnA2mldHTLtlp7j1rCQNNJSVWrGei+3fp8KPYtCvP0bN7LoxqU/hhEtk8?##\n?@@X2fO6Bde3UpgjTYLLUw6g0232h3gRU4OIcl6L6Cc6CYifHTnx0XCxs1XElJDwoO6rs4M?##\n?@@3JohDpBGfPDwhp+mFnr7Mnwj/pqPdUjKBkm0uNFzwmXrSgo40JuJVGiasUrDiiFYxZnr?##\n?@@7Sxl7LL9Y1yxG4Tplq+g0IY1F/wBPA0kU+KZBvyaKtDvtsO5P4Yq59lbd9J7+jEhBs5p?##\n?@@RpDxRjJUbIXNWaG28jwcprCz1hCb2IT9xH98tjvzoQsz4VXCGvmkveVsYCp/7q6EHi4o?##\n?@@kyev29hPOBYIcJbjuhKwj3wd+E3vqgUsOf+0OlTGEbnyt53o9J0NLGHmJH2dfEbBzCTM?##\n?@@aLV6AyT20eHtqmi3kIU3+o81GfOxfmfeUdsyz9w0xOLr3m7Oh7tq0gQsH+yux2UhozOH?##\n?@@5ejNKd/pWzGn9BRYOyHFnXE7NG/NeBSyaYQM/JUt7LqcunYIwdRAaWO3DPccLE+N7+3f?##\n?@@6hMs471HnVYF/iK+XSsse5Soavlb6Hzoi/pWyuJHfvgglEXGe2ahh+eCfQ7Cs4Y1yKle?##\n?@@o7DhYWz0SSHqvkH1UwVLIeLgVVIKsRszUQF6UONVJtg7uu7kyAzm3HaA6sAEZn6A+C7u?##\n?@@ADe5HWA1+hRMBhcO6HRw1Bzw2w7OJ4YFUiotVDqaqXMK4In5HFZZjlzp6TQgK26GcRHf?##\n?@@QWaSjROnQVL4jiVZG/l1d0HqTYc5Ot9ZUsNCfaDx1MmwYCfQspw/XR3nLikrLpLU6YgJ?##\n?@@/r+qyplBfr27AsWsZSn1KM7Frd1eR3YjNYneI193/88ZHBBcxi7BksFJEp5EcJ1dpeTm?##\n?@@I2RVMR8ZjOd0wRCASgnKFGFTlcZh7HRb0EZtPeJ1N+d6ghaCXC0zxImSbJ4+Kxtpi4td?##\n?@@wKoKZMRww2FMVpmYvqTuybI3NG7M1yJDIItHamtSCBUbsPAhaGdp5RU9Ow/lqyaqkZHo?##\n?@@oZ+6sP1+Y6NfrtY/BKaZCIqKl67JgZYGP032++NhUJYagkX9GT9qgR5j2ooJbemJww+Y?##\n?@@rg+zLef4CXtemL7EIHsczjME4KnqqihczRMLvQ+OpvLtOJNVgLBDzg8MoQhZxs/aIs5y?##\n?@@K6ju9El0YhEHuF/kj6pGNCe3SaBUEfxUD3LECNi1HHMn9sXV6PioQQFeAthGeGh7zt6c?##\n?@@GAWDZRWbBTHUf/hGmrhl9OQFB25wXNBbzoro6BlhRy5rSTh1/unIZH5csXbvq/TucO4H?##\n?@@kRWJKjleVpkM3MX6vLxaUbsCq5y/eHzo5H8nokio42s7484lZWD9n386B4t9vaS65grR?##\n?@@quxmyzhrV0HS5c/ByATcmtrUX/nzjCN8gHQLg8fCuXut6JG4CueByHOwp9oegLdgPvg2?##\n?@@w8NEbVdH6buQqFCQ4hAdGattGiF9PyS6VM6aiywB6YipUEuP4SLrbjYmtqUFuLSxwGm1?##\n?@@yO6jJguRUSU5bxIpCJ+AU0RYlEI7BGxhNhy+AX/NbURYte8AWBXGIVTblbq92rgQQWjG?##\n?@@ZZtB+jLRWwbveotaaS27M+Jg5QBIM6N89mi/UuIUSxWmzeqiSN7dakZv9KsppwJm116o?##\n?@@LsIn/iPvSuWfAo9IG6N3o0pYyXTjbRit0yjTuihx1AYlevWFuwpfYVNDnh4+86Xp2Qlo?##\n?@@37RaF7n8Eb+fcFYus0ZrXzb9DGPRFLqMF+dmQfx8l9BtrQ4Z67N42dxqpyC1QDcBW4Gj?##\n?@@IEocKFp9qQCeQLME4zvcz16+jUGF9KLSDXUIqYW9BFsbnKr4E9+m1H7qpeqgBqH0bjwI?##\n?@@uW2F+Q4LhF3uu2vBkbJ1BVDe8ViaHlG/nzxdsj2Qp35egfhVf6944dpuLvgsGcOqw0Kb?##\n?@@mmM1RR1u7h6heNcabpG4WNdyho+tENNTu1vhQEe/V6KgF7KvKV+WRciAfpBtOh41ReCV?##\n?@@Z6xnq3Wx2XVW+D1nLzmjh/RzEHjk5tRiO+dD+2cznuFSDAiHTjowRENAcDE9V1fUL4oF?##\n?@@8Eaf9fJDc11J5YSRzpnNWBnYbtl1xTAOtzBCThdT+Iypz5UuXJruyL6jV/mcLz9PgCpY?##\n?@@ha6kBsSiLvjA3uNA73s0B3nc2Pq5RsUcWBwrXMGriTXg9PMe9tfkkopiTjK45tQm5U84?##\n?@@NgfAwWNmwepn89XtyPIFOTojmwmECNOW3gt3PS+/iJV+qoZ5IiJnGpoy5tc+HdP3KJL7?##\n?@@l0n8PBwdAvf2G6F59ReJnB3nVpDbfdHzsJmMRFsbef1atMdzQZrPAaUINW5N52/a5S9v?##\n?@@ADe5HccF0ngPND/SE+hwnDGu6VlTyX2q2tzraARHXz3rAYw70cmF5xKw1zFC3ypmB6Ml?##\n?@@fWkLQ1PE6H1rLeFGf31t9rfDlUeA3Oz9rG/HLv9mJOs8gKj/NVnCfUhPs1UNbYrNxRa7?##\n?@@cgs5dzDNZzoH6SRlJPpAdDNOY+vA9Wyxe1ziCroVCvw66HHnrpqWYjLol/2xPGVQBTak?##\n?@@M+2GtxYuCGeyUXVZUp95sK8wgub3QzpXEJjqPhFljmyCpcISpLBiW2gI+Z/EaUShy9Ba?##\n?@@nHRb9mAmID1QjToYp8DIihG48jd6dI8iGdJJqS2vcSatMp9XnRgULYL4ARJQCGG2Mke4?##\n?@@DaaxmaKHPZ/prvNgPVeXFgLXceKK+ZtsSsOWWuH9r+lLY+tDhgjbu1Ukdy1FJ0PLmF9z?##\n?@@RpDxRs4nf9QZ1U5En9NZVSeNEQ4jQKu4iOw6VMSvbFaPlXO4RPRIe9ohzKMHocwvITdr?##\n?@@H0EJ0M/zj6xS1gZkhF870lHz1PR2IZ8J9cdcckiNj9RxjiHr6MRisXQa1Wb/lvuXix2w?##\n?@@yO6jJlPbkt2C+q5L1qVN2KNRGOf4fQiyvpcRQMwG6xB3eX8/24u/DAMOCNHEiJGcBELX?##\n?@@/baXclYcsVEN9Zqw4Z89BScF+Uq3GWMS3SvimOfRHGmlNwJDEyic0za+Kx88mqdNDpcW?##\n?@@ygDJ1yH6xCkwqN54QO2xLWliibItEfTy+2qxRLERf1Yv+ISN5zw+NXmo/ivdWqD0TJEs?##\n?@@L8s6Vt9+oRnu5EarMkHYJU5ekdWhLcEdrpn4ZAcRUWlk8q3vgy1LZ9plnJJXZYFZcjuG?##\n?@@gINETPLez2vxSWSo1PjZym3KGw1ikVGH6ixgofPEYhGwZ3mifGksWco9QLy9zgwA6kNn?##\n?@@YXn1mPkjo6XDE9cccG8j8MZ427WjPhWlvOXhpIHGc5+liWNP00fcMebTqE1NLkjQhWeH?##\n?@@BmorL8Nst8AOTll2rXWxGAn3lof/KGqfExM7BVM1DY2JpsL2WrTmA/G99hD/wL4K6ssQ?##\n?@@94IkYJkjyLeKfYZoJxcei/LUORkAls9FxMpbX9y5Qm3/B7mhHSZ22rh96eAUq1gtaBaY?##\n?@@DJ6eQWCSiOTGbAkq0id4yTbVTDtz+KWcKC9SwfKadNnuUj04YT7D6z4bMxXwWX1uaf8S?##\n?@@Ecn9+zHE20qm++Z3V5eAdl8+rX8RUCgFl2XIia0CC7zMDqMwhjWJVDPEhpOak0Z98cT7?##\n?@@Jn2OO8N1c9oNGM9cpkSDM30+rXpeqxCMmqhB0KvA+mitrRsax6TRgd/PKEz4/y0H96ER?##\n?@@82DY/lyMce5HVdDBo19ml658nSSs8S/Nw24zOR69svnQibo0HXLhw4QuRIXNbxsgh5HH?##\n?@@3JohDr6yyXDc+jxF8ye9shHXhouRqbrqc3wRAGnCO5Z/INrehaOz6YDXpO1SlRz2Zjcw?##\n?@@Nf6taA19QncHYo/Ly4Ah/cCxeSt/m77XOIo9uFR39UblfmIqproYmy7NTFIg7pmEBaMg?##\n?@@2on7XQKMpXeUKo8pKdH1Ed7oBbY4aT74LiXORkkTcVwZ1DtVSTRZDmP1yVTlnzlsP5SE?##\n?@@x+aQzsd3yfbduQZzS7mfaY0SiT5re1OWZi0l01IlK5RkqoYjxhiq3EGsOuoUN1lSQn5v?##\n?@@6AEGMifbhnk4zZwzgZJeEPyWu132HR24qIukwLbZAbkhonWTkFnjx4UrFTeWWEJxkeQm?##\n?@@6QoZizG5nJ3J32F7QN0Nz1vsaljJd6qddqYYswV7oWrX54r+wUh1IeS0tHRDTjYQLdpf?##\n?@@Xl+7j/uXlxcSRvV0/lPjFL3TvY+mLZA/z0rNMAuJQd6gn3uv9l0eB8rDwRf6n1CNCQiu?##\n?@@Z6xnq6ZC6fSGFK74uMCEYDSZK1NDztJ6IUp91m9QI6tSIj0Mrii5prGIGqDZH+FdBKr1?##\n?@@SKIX9xry8aQyPoiSjmWYJUVKAtQUHK5qmuEtVk+v11AJZ9G8+NuQQKlZoSYDJtT6jzmh?##\n?@@ZZtB+lHO32ixww9oAW9KQbsXzULYfHyH32XFz/RS2LDvusAU7Q+LzacD8/JseFoL7J91?##\n?@@di2G2PieVW3Akm9htLCwFwYoU/WDjsly6sas7esuH6ISiXyNrwMVs0I60ORgBjELuSjb?##\n?@@VyM2JSuPsSwmFl7yulbXsxyjE5tAONtxYDh8oF4zWbGPuRlWBcG4r0Y1uEzOqmnIFH7K?##\n?@@oJanWIorEn1/crcbwkFqEgXOH4JcF9NgNMTtSI5WQEYlbCMlBcajO3G3KB365xszfXPr?##\n?@@oZ+6sNzbPDWSQw4vASSVA57fVzftI4w2ohSmNEKLcPcwbsOU8Zn1i+q/YBdJubgOJ56a?##\n?@@oqjOCMdW8V8osjEdp1OnIIiD6nhdCzoF+MUL/97X6nQGIzQbqO02+3A/U5vu3N4+1zfS?##\n?@@m2tInolYphYKd+vGUm0N3UY/u/EWOSOTIL0JafVFvnX665MXzo5kejRdU2Sl0/OIL/im?##\n?@@SKIX976KDhxvBg++H2ke++WRrdFhPfgo/2e6Shyp7TvBNTrGMec7pDPieJP75SfqNY9r?##\n?@@Ue/DEjy/aaGfUExrVQXQvvhix2hR7FGhYYhA6LxH1zBd6YyuwIaUpHcG8xtNHHZdBCs0?##\n?@@GhapFvLJM24sHOkDzt7kxhNeQ6dPt+OXo/LKPBxcu4G36KkWMWKSajx2gky7O/P1ccj9?##\n?@@94IkYLIdpf1nuuCjeWnx2ML3Qu6xWikhBepN2CFHIcNHo1MQrEy+rh3xCAvfRE9JEvEW?##\n?@@xMxXxYPFjtr4X7qzXqkuumjogWaBsgafPWpSu758HMRXx18LzRAOW7TVC6AKCcwFQAGN?##\n?@@4cWAyD4Z8xGu48Vd1EUQQx6uiJ2c+JzGt3y54sKBziOZd+m1u/HIldpiJLAKEc0o0RZR?##\n?@@cgs5d1x2RlKU2dey1+hWeQkrUGgcM2TG/G1R0xkkh/lFLF0yWUQFUPg+YA3SJjgVRPna?##\n?@@h7/KtuMGzRgxlU5nWjhz7aIPp6Q8ur8nIszkqrIzxglkuK4aD/rCfm4WP6+cOmr/H7m0?##\n?@@GAWDZbrq5nARJpkdt0yvJhnyvn5Rjrs9cHPdy+cPKZ5HquedXOKluIKjtvM/XzBrKm6q?##\n?@@fWkLQyLLLML+QGmC9QUGF7WCzzqciNj27f7C5B524V0yy6rR+iqlGRu2fXrjC/L/4ySG?##\n?@@Xl+7jy/tLAudvqJWhF/Jyc5PDkHhWXWL04NT43QLIjP6A4cKovuACVinklT2/zsS2Glt?##\n?@@g51+VW2wrbCGuPQ2ybaw+3m7fTboilUYBwQxTULkI0/B1YvACqdp5OVx/PGy0jR7vmp8?##\n?@@QF1/NAk26248WKeoEmEcx0d01xPFhogSyKMt5TL5zv+07GcLTvwjJaYP7KtIDAtg7qVG?##\n?@@cQImHuzOEz0gVA+EyzpvLF4FpDsYjM6Qlj5/TDN/RiRPcNf89Z2uJQpauPd5m4+YpbDE?##\n?@@rg+zLdmQJdh3hRqIpGu5CYmIgnCCZ3+w2HZ+3DCHsmph2PX07XKNLQxGDzGw3u13ATGz?##\n?@@49aneOXgYZ109pTkoDjXUWy801skoya9wT0cgGqJj7gYxZOsC0IB+DVkTI+DXG5XwWwz?##\n?@@hKaRrcGM+ri8crZSIKlJDU1MlyjYfYZ0h8AAmyJaKgoiNX0bRO5OMiFhonavj9OwXdoq?##\n?@@XVaoN/Yj1nG5qhfB1aacaz52X3QdH2FNE0uh8xx4qhIJXjMC2sWd+t9xUKOtlYvIxJZe?##\n?@@jvxQIfDtBKN36jw/JqirA0VjJzOwvJC/QNv4R5LHkHbXhaoPuUUTjP1sIgcR2R375rz0?##\n?@@v6H3C8yH828PEzlHpRe0mnm9W+QylttRfGCxxF7W8YsUWKR6r8PxCKHvRjBWrsmBIgh/?##\n?@@VAn8HKzLooBcnA3PWaKb3v05ver/hmEwvaOh8BGHx4sFosKT8o1Ojf6QOTcmXEoSZ07x?##\n?@@oZ+6sJl6Mk+ITyGwQamNVgAZ5dyYKQXntQTbdyB8WAh+8A3juceA5ZTHL0khi+KhTd5u?##\n?@@5vDggtBSM+VzuBV10T1RVxq8dARRgUxfdQ6bWXoVA3EbZJE1peI1JSqI4De8SJDQP0fI?##\n?@@u3+rqnuzJ1s1oHLunSJKqJ5XDG/fuQbC7oJbKWdk8b979oyw5TnwYt5vfmyitB6Sh/q5?##\n?@@qNtAG0unlo+/BV/hidZs9mN+07Ayk/nqtdp+QkK/kosZkyqhPtpoaY65EDEzdvLJkdKU?##\n?@@ha6kBt1EoHPmDQjwczQD4oPbvZOOD7cenP46nyRS7pqPYRyTsTKfs4dURI+fdUh0W6q4?##\n?@@unaYUejB4A/mmoKbd3A2bL5HTa4ntvvyV8CGLEIPPdEGMRE0wn9kSyGE8wi0cP6IoAjt?##\n?@@Z6xnq9VdT2Eyw1KcZWW1eXbDyQ9lC1tUB3MNxhlYGPHUkU7bKc7TyFTA6DkItNlF8J7i?##\n?@@/K2EGgDFAk5p/GhrNXUNX1PHtjEIoFi7LTx8MemsxA8dmPA0h1vOx4TkJ30RlF+n+0e5?##\n?@@FetKXNcidNAhI6PlR+qiXlZG9u06Qt8VARi2IpNEOhmW4pic+lv5Ubsq/2KzQeHz+rLz?##\n?@@BmorLzuGhPWYWqVgwp1hfljENL2Fc9dpMIIB2WJUg/uIWFdy2jXhuQTfGhV8kQG17zqh?##\n?@@cxNMz3To2CPYa9Pz04w5QDFl01dVu4kiR2XyXBC9CAIrV8ZY1X1pSSNTpvAIkVk+BJ8U?##\n?@@kA120hnxgCSmfc3wDdI19hjQyUwEzExZx4yY4kb8tnBYrni4RvO21XTnB23165jeZMdt?##\n?@@rQag1AePvvIvLTEBwW125l1pol5k0Ddr7cbmjY0Sb+A6yOOnlQLrqrvRxf+pJZnnNE1h?##\n?@@EtEQU0m9OfQ0VIcjxSUTJaM3f84oTOzVBazk1/ZF4L4HitGQNNGNu8XNMTuw6BaBMJ8p?##\n?@@Gx+8b14YyzgrsgWm8HQ7uQBbSyxcBPW7crv9FgJtgA5doMYecjJY87dBg5ckeeCatc6M?##\n?@@vIe+AtUkjdeGbOKD0Irq2X/N/wZuApJNul/70Fk+47D5CZd1Y+/b3QyIBZUyDU+X4AjH?##\n?@@AT/MdX2rm+hhd5CP0l7Yt2Jny8xRNfqA9zvJXnT/vK5StYupgL2vt90ayEdFHcAOpYbN?##\n?@@sjH/jna+fGAWDrdu0ROa0SKDWrZEJspDKSbCCVG6ricC2w+u9yH5gOB8+sjvrQhfbY7/?##\n?@@v6H3C32WQXTJ8dqxbqOhDGIxz2AqXOjLreX5Vuw/iDtY930ncoUomkL3TsDYMVcvWcL8?##\n?@@BFkFfoyxpy18na1CLKW2ulwmViV96hnAcVDsB/nleeJn5974B64FqTUVi9DA+nvLlB9c?##\n?@@fWkLQ5Jb+/SmozkeLq9Z1B3oN5xixDp/eEO5Ku0g+N03FqgsQeIm79LAChw+UnHXBZZ5?##\n?@@FvRdtebXnHpS15cTgHWLleW3uZCOuMnIfR3AJMG3RzMaX7ES0+emJWwH0eqlLXHorIox?##\n?@@Q3e4PWXWsyqZ2WGhL08AFHtDsdw6U1As/D3KPYgHnvj4jQ06YEg6J5Tv++wDLHRJJSU3?##\n?@@CHtR4MQaCVtU2sK6RkAoUgOGMLcd61u/g0VyPAVgrzPItYmzieGNhw8ecNvk79h986ti?##\n?@@sSnsNpKMH4+aXSmRJhhw7XdPPYyB8nbar/vJm59Dds3rkotRsB42wPGzTdV1to1EwRrV?##\n?@@Hjn1eCl1q1ryzqkHz7Kv0kz+xXaTh0LNm37ynpBqLsBJ/JNdoA9BbN9ZaTrQavxgY7H1?##\n?@@F/xwDf+C8pwsQHgtKHPZ0Z8R4n0mNNrSHbE0fEzJh45L73jio6qyJE37DT9Pcxg51AsG?##\n?@@8Eaf9XfbxUSvlMob6Zih2j4cbM7BZr00L2d46BtgFnzuwba1pwsqvgQPSYiWNplkJ9OZ?##\n?@@ha6kBmZbsZYlLJOF3Qt60xHkoXE7amfN0PnOzB0V1wMOQgXULqAXQalJfgERevLJoT6O?##\n?@@0kRimtNx6GLFE+scVdYXAreBB7LwdE+MYRExAsYc+HvyHMxbyhSGFGtVslnA1PYNGtI8?##\n?@@+6VxwUKRxxYtO+VW/XbE17I1mCqMKnIomR4UU5cHeSYhzwuBrZTmFBg3EIZqjxoMEf8m?##\n?@@2HjVrCsuuTJhoxkX0FiSVUSZEodLa7xe6PIb3V6DuRQllgCZDelFBVrA96EBkM+7q5a3?##\n?@@mVoi7SenJec4mS8JMMrtW/rbK/gquklzdlrUbCEE/m+pKNdJKNLFgogW1qQ7SJyBiAnz?##\n?@@+pxeaZhniQBXUzO+dzHHxFpwmtGNUEcOagWq3rpU5cUpcBt1R4yM3SHBVGPw/WS2N6PN?##\n?@@o7DhYbwV5X2P5v1mAJiih24X3zqdYI/PvKbmemFnykZ+m91v2fpVa22jj2J/1yON4ctB?##\n?@@+Is3uD86+Y0gFMV/mktiOOv+kA+lE7qEVtY96DwdFFn5pZkdopz/NHHaArrCM947ZwCL?##\n?@@Tc13sXaIW8yffqcyqGXUhgckYYpjJ06wJusvDidyqHNvrpRu6NA+CjS+rClJkJBO1Bmm?##\n?@@RpDxRgLPOpoV17/nBnpEQgclzEP0+UOHFSJODuh3XwNqgRWTZEvvSZd195drQsZd3YK6?##\n?@@szoS50hSkpjOR8wzrkmdArQg4XDkYl0njH64Lmrej6a42ADZrc75W8rE8pnNCIa3YyL1?##\n?@@5N+60Rlp1trnKMxjGoBH9OUCnr27WFsfpszoshta4ysxfw0bjKk3Cpl/ZurLBh2/IURg?##\n?@@6QoZi0EVcp4OF2i2m6FRG2GEXTGNG3OD1wORhtDkzbya2PYs3gB4o9FJELMv/Rbx7rIY?##\n?@@8lfFpnWZzHI46grTzSgi0gWNoBWIlBuxSNLJ4+5+xFX6Ramj83kXp32V4HZslJIQ//Kw?##\n?@@u3+rqjKDvj98oktE+UPl4H3NwiXgzkHSoxfsKOzkjK6zUWWSz1moJzR+ozqGlipRJmb4?##\n?@@tEIlP4odxEDw9BFBy6NibXJzzj/+kYhwf+Il+PszEraSbrrCOBFFbuAy18ThQYSxxmwl?##\n?@@eUei4ZPRVqEnaYxGz4b8P7DqdOKZoDNRvaRMcJFMsJPpFkW/PUBmvR13MXaOMuVCWgMu?##\n?@@--END ENCRYPTION: \"STI/STL ELEMENTS HIP6601B_Elements\", 178 lines\n*\n.ENDS HIP6601B_ELEMENTS\n"
+LicenseInfo version="9.40" product="SIMetrix/SIMPLIS"
+SimulatorMode value="Simplis"
+View x=4568 y=-195 zoomlevel=32 zoom=9 snapgrid=120 offsetX=-4568 offsetY=198
+Property name="NetName" value="" type=value
+Property name="UserVersion" value="244" type=value
+.EndSchematic
+.EndComponent

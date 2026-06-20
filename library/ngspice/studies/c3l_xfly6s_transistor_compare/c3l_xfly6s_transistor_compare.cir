@@ -1,0 +1,214 @@
+* Transistor-level ideal-switch comparison: C3L vs Xfly6S
+* Source image: Screenshot 2026-06-17 at 5.29.50 PM.png
+*
+* C3L is modeled as two 4-switch flying-capacitor legs.
+* Xfly6S is modeled as two 3-switch cross-flying-capacitor legs.
+* Switches are ideal voltage-controlled SW elements with explicit Coff.
+* C3L switching frequency is half of Xfly6S.
+
+.param VIN=12
+.param VHALF={VIN/2}
+.param DUTY=0.30
+.param FSW_X=500k
+.param FSW_C={FSW_X/2}
+.param TS_X={1/FSW_X}
+.param TS_C={1/FSW_C}
+.param TDEAD=2n
+.param TEDGE=2n
+.param VDRV=5
+.param IOUT_NOM=10
+.param RLOAD={DUTY*VHALF/IOUT_NOM}
+.param LDCR=20m
+.param VOUT_EST={DUTY*VHALF/(1+LDCR/(2*RLOAD))}
+.param IOUT_EST={VOUT_EST/RLOAD}
+
+.param LOUT=1u
+.param KCOUP=0.70
+.param COUT=1000u
+.param ESROUT=0.5m
+.param CIN=100u
+.param ESRIN=1m
+.param CFLY=100u
+.param ESRFLY=0.5m
+.param COFF=20p
+.param RLEAK=1G
+
+.option reltol=1e-4 abstol=1e-8 vntol=1e-6 method=gear maxord=2
+.model SWIDEAL SW(Ron=1m Roff=1e9 Vt=2.5 Vh=0.2)
+.func sstep(x,a) {0.5*(1+tanh((x-a)/TEDGE))}
+.func swin(x,a,b) {sstep(x,a)-sstep(x,b)}
+
+* ============================================================================
+* Xfly6S transistor-level cell, switching at 500 kHz.
+* Left leg:  Vin - A - x_l_top - B - x_l_sw - Bbar - 0
+* Right leg: Vin - B - x_r_top - A - x_r_sw - Abar - 0
+* Cross capacitors: x_r_top to x_l_sw, x_l_top to x_r_sw.
+* ============================================================================
+
+Vxvin x_vin 0 DC {VIN}
+Rxcin x_vin x_cin_int {ESRIN}
+Cxcin x_cin_int 0 {CIN} IC={VIN}
+
+Sx_A    x_vin   x_l_top x_g_a    0 SWIDEAL
+Sx_B    x_l_top x_l_sw  x_g_b    0 SWIDEAL
+Sx_Bbar x_l_sw  0       x_g_bbar 0 SWIDEAL
+
+Sx_Btop x_vin   x_r_top x_g_b    0 SWIDEAL
+Sx_Amid x_r_top x_r_sw  x_g_a    0 SWIDEAL
+Sx_Abar x_r_sw  0       x_g_abar 0 SWIDEAL
+
+Cxoff_A    x_vin   x_l_top {COFF}
+Cxoff_B    x_l_top x_l_sw  {COFF}
+Cxoff_Bbar x_l_sw  0       {COFF}
+Cxoff_Btop x_vin   x_r_top {COFF}
+Cxoff_Amid x_r_top x_r_sw  {COFF}
+Cxoff_Abar x_r_sw  0       {COFF}
+
+Rxfly1 x_r_top x_cfly1_p {ESRFLY}
+Cxfly1 x_cfly1_p x_l_sw {CFLY} IC={VHALF}
+Rxfly2 x_l_top x_cfly2_p {ESRFLY}
+Cxfly2 x_cfly2_p x_r_sw {CFLY} IC={VHALF}
+
+Bxt_a x_ta 0 v={time-TS_X*floor(time/TS_X)}
+Bxt_b x_tb 0 v={(time-TS_X/2)-TS_X*floor((time-TS_X/2)/TS_X)}
+Bxga    x_g_a    0 v={VDRV*swin(v(x_ta),TDEAD,DUTY*TS_X-TDEAD)}
+Bxgb    x_g_b    0 v={VDRV*swin(v(x_tb),TDEAD,DUTY*TS_X-TDEAD)}
+Bxgabar x_g_abar 0 v={VDRV*sstep(v(x_ta),DUTY*TS_X+TDEAD)}
+Bxgbbar x_g_bbar 0 v={VDRV*sstep(v(x_tb),DUTY*TS_X+TDEAD)}
+
+* ============================================================================
+* C3L transistor-level cell, switching at 250 kHz.
+* Left leg:  Vin - A - c_l_top - C - c_l_sw - Cbar - c_l_bot - Abar - 0
+* Right leg: Vin - B - c_r_top - D - c_r_sw - Dbar - c_r_bot - Bbar - 0
+*
+* For Vout < Vin/2, each on-window uses two balanced Vin/2 sub-states:
+*   M1: top outer + lower middle     (A+Cbar or B+Dbar)
+*   M2: upper middle + bottom outer  (C+Abar or D+Bbar)
+* Zero state: lower middle + bottom outer (Cbar+Abar or Dbar+Bbar).
+* ============================================================================
+
+Vcvin c_vin 0 DC {VIN}
+Rccin c_vin c_cin_int {ESRIN}
+Cccin c_cin_int 0 {CIN} IC={VIN}
+
+Sc_A    c_vin   c_l_top c_g_a    0 SWIDEAL
+Sc_C    c_l_top c_l_sw  c_g_c    0 SWIDEAL
+Sc_Cbar c_l_sw  c_l_bot c_g_cbar 0 SWIDEAL
+Sc_Abar c_l_bot 0       c_g_abar 0 SWIDEAL
+
+Sc_B    c_vin   c_r_top c_g_b    0 SWIDEAL
+Sc_D    c_r_top c_r_sw  c_g_d    0 SWIDEAL
+Sc_Dbar c_r_sw  c_r_bot c_g_dbar 0 SWIDEAL
+Sc_Bbar c_r_bot 0       c_g_bbar 0 SWIDEAL
+
+Ccoff_A    c_vin   c_l_top {COFF}
+Ccoff_C    c_l_top c_l_sw  {COFF}
+Ccoff_Cbar c_l_sw  c_l_bot {COFF}
+Ccoff_Abar c_l_bot 0       {COFF}
+Ccoff_B    c_vin   c_r_top {COFF}
+Ccoff_D    c_r_top c_r_sw  {COFF}
+Ccoff_Dbar c_r_sw  c_r_bot {COFF}
+Ccoff_Bbar c_r_bot 0       {COFF}
+
+Rc_fly_l c_l_top c_l_fly_p {ESRFLY}
+Cc_fly_l c_l_fly_p c_l_bot {CFLY} IC={VHALF}
+Rc_fly_r c_r_top c_r_fly_p {ESRFLY}
+Cc_fly_r c_r_fly_p c_r_bot {CFLY} IC={VHALF}
+
+Bct_l c_tl 0 v={time-TS_C*floor(time/TS_C)}
+Bct_r c_tr 0 v={(time-TS_C/2)-TS_C*floor((time-TS_C/2)/TS_C)}
+
+* Left C3L phase sub-state gates.
+Bcga    c_g_a    0 v={VDRV*swin(v(c_tl),TDEAD,DUTY*TS_C/2-TDEAD)}
+Bcgc    c_g_c    0 v={VDRV*swin(v(c_tl),DUTY*TS_C/2+TDEAD,DUTY*TS_C-TDEAD)}
+Bcgcbar c_g_cbar 0 v={VDRV*(1-swin(v(c_tl),DUTY*TS_C/2-TDEAD,DUTY*TS_C+TDEAD))}
+Bcgabar c_g_abar 0 v={VDRV*sstep(v(c_tl),DUTY*TS_C/2+TDEAD)}
+
+* Right C3L phase sub-state gates.
+Bcgb    c_g_b    0 v={VDRV*swin(v(c_tr),TDEAD,DUTY*TS_C/2-TDEAD)}
+Bcgd    c_g_d    0 v={VDRV*swin(v(c_tr),DUTY*TS_C/2+TDEAD,DUTY*TS_C-TDEAD)}
+Bcg_dbar c_g_dbar 0 v={VDRV*(1-swin(v(c_tr),DUTY*TS_C/2-TDEAD,DUTY*TS_C+TDEAD))}
+Bcgbbar c_g_bbar 0 v={VDRV*sstep(v(c_tr),DUTY*TS_C/2+TDEAD)}
+
+* ============================================================================
+* Identical coupled output filters and loads.
+* SPICE dots the first node of each inductor. The second phase inductor is
+* reversed in both cells so K=+0.7 corresponds to opposite physical dots.
+* ============================================================================
+
+Rx_l1 x_l_sw x_l1_in {LDCR}
+Lx_l1 x_l1_in x_vout {LOUT} IC={IOUT_EST/2}
+Rx_l2 x_r_sw x_l2_in {LDCR}
+Vx_l2sense x_l2_in x_l2_sense 0
+Lx_l2 x_vout x_l2_sense {LOUT} IC={-IOUT_EST/2}
+Kx Lx_l1 Lx_l2 {KCOUP}
+Rx_co x_vout x_co_int {ESROUT}
+Cx_out x_co_int 0 {COUT} IC={VOUT_EST}
+Rx_load x_vout 0 {RLOAD}
+
+Rc_l1 c_l_sw c_l1_in {LDCR}
+Lc_l1 c_l1_in c_vout {LOUT} IC={IOUT_EST/2}
+Rc_l2 c_r_sw c_l2_in {LDCR}
+Vc_l2sense c_l2_in c_l2_sense 0
+Lc_l2 c_vout c_l2_sense {LOUT} IC={-IOUT_EST/2}
+Kc Lc_l1 Lc_l2 {KCOUP}
+Rc_co c_vout c_co_int {ESROUT}
+Cc_out c_co_int 0 {COUT} IC={VOUT_EST}
+Rc_load c_vout 0 {RLOAD}
+
+* Leakage references for floating nodes.
+Rleak_x_ltop x_l_top 0 {RLEAK}
+Rleak_x_lsw x_l_sw 0 {RLEAK}
+Rleak_x_rtop x_r_top 0 {RLEAK}
+Rleak_x_rsw x_r_sw 0 {RLEAK}
+Rleak_x_cfly1 x_cfly1_p 0 {RLEAK}
+Rleak_x_cfly2 x_cfly2_p 0 {RLEAK}
+Rleak_x_co x_co_int 0 {RLEAK}
+Rleak_c_ltop c_l_top 0 {RLEAK}
+Rleak_c_lsw c_l_sw 0 {RLEAK}
+Rleak_c_lbot c_l_bot 0 {RLEAK}
+Rleak_c_rtop c_r_top 0 {RLEAK}
+Rleak_c_rsw c_r_sw 0 {RLEAK}
+Rleak_c_rbot c_r_bot 0 {RLEAK}
+Rleak_c_lfly c_l_fly_p 0 {RLEAK}
+Rleak_c_rfly c_r_fly_p 0 {RLEAK}
+Rleak_c_co c_co_int 0 {RLEAK}
+
+* Initial conditions near the first Xfly6S A state and first C3L left M1 state.
+.ic V(x_vout)={VOUT_EST} V(x_co_int)={VOUT_EST}
+.ic V(x_l_top)={VIN} V(x_l_sw)=0 V(x_r_top)={VHALF} V(x_r_sw)={VHALF}
+.ic V(x_cfly1_p)={VHALF} V(x_cfly2_p)={VIN}
+.ic V(c_vout)={VOUT_EST} V(c_co_int)={VOUT_EST}
+.ic V(c_l_top)={VIN} V(c_l_bot)={VHALF} V(c_l_sw)={VHALF}
+.ic V(c_r_top)={VHALF} V(c_r_bot)=0 V(c_r_sw)=0
+.ic V(c_l_fly_p)={VIN} V(c_r_fly_p)={VHALF}
+
+.save v(x_g_a) v(x_g_b) v(x_g_abar) v(x_g_bbar)
+.save v(c_g_a) v(c_g_c) v(c_g_cbar) v(c_g_abar)
+.save v(c_g_b) v(c_g_d) v(c_g_dbar) v(c_g_bbar)
+.save v(x_vout) v(c_vout) v(x_l_sw) v(x_r_sw) v(c_l_sw) v(c_r_sw)
+.save v(x_l_top) v(x_r_top) v(c_l_top) v(c_l_bot) v(c_r_top) v(c_r_bot)
+.save v(x_cfly1_p) v(x_cfly2_p) v(c_l_fly_p) v(c_r_fly_p)
+.save i(Lx_l1) i(Vx_l2sense) i(Lx_l2) i(Lc_l1) i(Vc_l2sense) i(Lc_l2)
+
+.tran 5n 2m 1.8m 5n uic
+
+.control
+set filetype=ascii
+run
+write output/c3l_xfly6s_transistor_compare/c3l_xfly6s_transistor_compare.raw
+wrdata output/c3l_xfly6s_transistor_compare/c3l_xfly6s_transistor_compare_timeseries.csv time v(x_vout) v(c_vout) v(x_l_sw) v(x_r_sw) v(c_l_sw) v(c_r_sw) i(Lx_l1) i(Vx_l2sense) i(Lc_l1) i(Vc_l2sense)
+meas tran x_vout_avg AVG v(x_vout) FROM=1.8m TO=2m
+meas tran x_vout_min MIN v(x_vout) FROM=1.8m TO=2m
+meas tran x_vout_max MAX v(x_vout) FROM=1.8m TO=2m
+meas tran c_vout_avg AVG v(c_vout) FROM=1.8m TO=2m
+meas tran c_vout_min MIN v(c_vout) FROM=1.8m TO=2m
+meas tran c_vout_max MAX v(c_vout) FROM=1.8m TO=2m
+meas tran x_il1_avg AVG i(Lx_l1) FROM=1.8m TO=2m
+meas tran x_il2_avg AVG i(Vx_l2sense) FROM=1.8m TO=2m
+meas tran c_il1_avg AVG i(Lc_l1) FROM=1.8m TO=2m
+meas tran c_il2_avg AVG i(Vc_l2sense) FROM=1.8m TO=2m
+quit
+.endc
+
+.end

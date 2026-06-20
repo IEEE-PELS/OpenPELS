@@ -1,0 +1,22 @@
+schema_version: 1
+id: "plecs_low_pass_filter_circuits"
+title: "low pass filter circuits"
+simulator: "plecs"
+source:
+  family: "plecs"
+  path: "library/plecs/low_pass_filter_circuits/low_pass_filter_circuits.plecs"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "plecs"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/low_pass_filter_circuits.plecs"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one PLECS model directory with companion files. Simulation has not been re-run from the catalog entry."

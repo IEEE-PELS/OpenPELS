@@ -1,0 +1,22 @@
+schema_version: 1
+id: "ngspice_plecs_thyristor_converter_2_pulse"
+title: "plecs_thyristor_converter_2_pulse"
+simulator: "ngspice"
+source:
+  family: "ngspice"
+  path: "library/ngspice/converted/plecs/plecs_thyristor_converter_2_pulse/plecs_thyristor_converter_2_pulse.cir"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ngspice"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/plecs_thyristor_converter_2_pulse.cir"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one ngspice model directory. Schematic image is copied from the referenced LTspice, PLECS, or SIMPLIS source model when available. The .cir file is self-contained unless noted in the original README."

@@ -1,0 +1,210 @@
+* ngspice deck generated from /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/03_ResonantAndIsolatedConverters/00_IsolatedBasics/FLYBACK/FLYBACK.asc
+* Hybrid mode: real power-stage translation with targeted behavioral control/timing replacements.
+.param pi={3.141592653589793}
+.param ng_lser={1u}
+.options rshunt=1e12 cshunt=1e-10 method=gear maxord=2 reltol=5e-3 abstol=1e-9 vntol=1e-4 trtol=10 itl4=200
+* /Users/minjiec/Documents/GitHub/PowerSim/ltspice/example/03_ResonantAndIsolatedConverters/00_IsolatedBasics/FLYBACK/FLYBACK.asc
+V1 in 0 24
+RL1_rser in NRSER_L1 10m
+L1 NRSER_L1 N006 10u
+XX4 sw ifet N006 imon params: rsns={10u}
+XX7 N003 s posedge params: TD={10n}
+XX9 vc N002 r cmp params: hys={0}
+XX11 r s pwm NC_02 srff params: prio={0}
+XX12 pwm slope slope params: Se={(24/10u)*0.1}
+XX13 vout N001 vc type2 params: avol={100k} g={4} fz1={1k} fp1={100k} vh={5} vl={0}
+XX10 N001 const params: K={5}
+XX5 ifet slope N002 sum
+XX1 pwm N005 0 gd params: vdd={10} vss={0} ron={1} roff={0.1}
+M1 sw N005 0 0 IPI075N15N3
+R1 in N004 1k
+RL2_rser N008 NRSER_L2 10m
+L2 NRSER_L2 N007 10u
+XX2 N007 out id params: von={1n} ron={10m} esl={1p} rsnb={1k} csnb={10p}
+RC1_rser out NRSER_C1 1m
+C1 NRSER_C1 N009 22u
+R2 out N009 10
+XX3 N009 vout out vmon
+RC2_rser in NRSER_C2 1m
+C2 NRSER_C2 N004 10u
+XX14 N008 il2 N009 imon params: rsns={10u}
+XX8 il2 zd zcd params: hys={0}
+BA1_ng_bar NDRV_BA1_ng_bar 0 V=(1-(u(V(zd)-0.5)))
+RBA1_ng_bar_out NDRV_BA1_ng_bar N003 10
+C3 N009 0 10p
+XX6 N006 N004 id params: von={1n} ron={10m} esl={1p} rsnb={1k} csnb={10p}
+.tran 1u 1m 0.98m uic
+K L1 L2 0.99
+.ic V(out)=5
+.save V(sw) V(vout) I(L1) I(L2)
+
+* PowerSim subcircuit definitions
+
+.subckt cmp inn inp out
+* ngspice hybrid replacement for LTspice comparator helper; hysteresis is approximated
+BCMP out 0 V=u(V(inp)-V(inn)-1n)
+.param hys=0
+.ends cmp
+
+.subckt const K
+V1 K 0 {K}
+.param K={1}
+.ends const
+
+.subckt gd in g s
+B1 N001 s V=((V(IN)>0.5) ? ({vdd}) : ({vss}))
+R1 N003 N001 {ron}
+R2 N002 N001 {roff}
+D1 N003 g gd_iD
+D2 g N002 gd_iD
+.param vdd={15}
+.param vss={0}
+.param ron={1}
+.param roff={1}
+.model gd_iD D(IS=1e-12 RS=1p N=1 CJO=1p TT=1n BV=100 IBV=1m)
+.ends gd
+
+.subckt imon n out p
+B1 out 0 V=I(R1)
+R1 p n {rsns}
+.param rsns={10u}
+.ends imon
+
+.subckt posedge in out
+* ngspice hybrid replacement for LTspice delayed positive-edge detector
+BIN NIN 0 V=u(V(in)-0.5)
+RPOSEDGE_delay NIN NDELAY 1k
+CPOSEDGE_delay NDELAY 0 {(td)/(0.693147*1k)} IC=0
+BPOSEDGE out 0 V=u(V(in)-0.5)*u(0.5-V(NDELAY))
+.param td={10n}
+.ends posedge
+
+.subckt slope in out
+I1 0 a {ibias}
+C3 a 0 {cacc}
+B1 out 0 V=((V(in)>0.5) ? (se*(V(a)-V(b))) : (0))
+R1 o 0 1k
+B2 b 0 V=V(o)
+B3 N001 0 V=((V(in)>0.5) ? (1) : (0))
+R2 N001 0 1k
+.param se={1}
+.param cacc={1u}
+.param ibias={1u}
+.ic V(a)=0
+* ngspice translated complementary LTspice .machine block 2
+BMACH2_o_out NDRV_BMACH2_o_out 0 V=((((((V(in)>.5) ? (1) : (0)))==1)) ? (V(b)) : (V(a)))
+RBMACH2_o_out_out NDRV_BMACH2_o_out o 10
+.ends slope
+
+.subckt srff R S Q xQ
+* ngspice hybrid replacement for set-reset latch helper
+CSRFF qint 0 1p IC=0
+RSRFF_leak qint 0 1e12
+BSRFF qint 0 I=((u(V(S)-0.5)*u(0.5-V(R)) + V(qint)*u(0.5-V(S))*u(0.5-V(R))) - V(qint))/1k
+BSRFF_q Q 0 V=u(V(qint)-0.5)
+BSRFF_xq xQ 0 V=1-u(V(qint)-0.5)
+.param prio=0
+.ends srff
+
+.subckt sum in1 in2 out
+B1 OUT 0 V=V(IN1)+V(IN2)
+.ends sum
+
+.subckt type2 fb ref ve
+R1 N003 N002 {R1}
+C1 ve N003 {C1}
+C2 ve N002 {C2}
+* ngspice replacement: avoid ideal feedback-copy B-source branch
+RFB_COPY N001 fb 1
+R2 N002 N001 {R2}
+BXU1_ng NDRV_BXU1_ng 0 V=(((({avol})*(V(ref)-V(N002)))>V(+V)) ? V(+V) : (((({avol})*(V(ref)-V(N002)))<V(-V)) ? V(-V) : (({avol})*(V(ref)-V(N002)))))
+RBXU1_ng_out NDRV_BXU1_ng ve 10
+V2 +V 0 {vh}
+V3 -V 0 {vl}
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/opamp.sub"
+.param g={1}
+.param fz1={1k}
+.param fp1={20k}
+.param vh={5}
+.param vl={0}
+.param avol={100k}
+.param R1={(R2*g)}
+.param C1={1/(2*pi*R1*fz1)}
+.param C2={1/(2*pi*R1*fp1)}
+.param R2={100k}
+.ic V(ve)=0
+.ends type2
+
+.subckt vmon n out p
+* ngspice hybrid replacement for voltage monitor as a finite-gain transconductance output
+BVMON 0 out I=(V(p)-V(n)-V(out))/10
+RVMON_leak out 0 1e12
+I1 p n 0
+.ends vmon
+
+.subckt zcd in zcd
+R1 a 0 1k
+BA1_ng NDRV_BA1_ng 0 V=u(V(a)-0.5)
+RBA1_ng_out NDRV_BA1_ng zcd 10
+* ngspice translated LTspice .machine block 4
+CSTATE_M4 NSTATE_M4 0 1p IC=0
+RSTATE_M4_leak NSTATE_M4 0 1e12
+BMACH4_state NDRV_STATE_M4 0 V=((((abs(V(NSTATE_M4)-(0))<0.5)) && (V(in)>{hys})) ? (1) : (((((abs(V(NSTATE_M4)-(1))<0.5)) && (V(in)<-{hys})) ? (0) : (((V(NSTATE_M4)<0.5) ? (0) : (1))))))
+RSTATE_M4_drive NDRV_STATE_M4 NSTATE_M4 1k
+BMACH4_a_out NDRV_BMACH4_a_out 0 V=(((V(NSTATE_M4)<0.5) ? (0) : (1)))
+RBMACH4_a_out_out NDRV_BMACH4_a_out a 10
+.param hys={0}
+.ends zcd
+
+.subckt id AN CA
+R1 CA N002 {rsnb}
+C1 N002 AN {csnb}
+* ngspice omitted: L1 CA N001 {esl}
+D1 AN CA myD
+CDIODE_SMOOTH AN CA 100p
+.MODEL SW_iD SW (VT={von} RON={ron} ROFF=1G)
+.param von={1n}
+.param ron={10m}
+.param esl =1f
+.param rsnb={1k}
+.param csnb={10p}
+.model myD D(IS=1e-12 RS={ron} N=1 CJO=1p TT=1n BV=100 IBV=1m)
+.ends id
+
+* Fallback models for devices not found in this LTspice install
+.model IPI075N15N3 NMOS(VTO=3 KP=100 RD=10m RS=10m)
+
+.model D D
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* ngspice omitted: .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* ngspice omitted: .backanno
+
+* Hybrid diagnostics:
+* Unsupported/commented LTspice constructs:
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/opamp.sub"
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/cmp/standard.dio"
+* - .lib "/Users/minjiec/Library/Application Support/LTspice/lib/sub/UniversalOpAmp2.lib"
+* - .backanno
+* Hybrid substitutions:
+* - cmp: behavioral subcircuit replacement
+* - posedge: behavioral subcircuit replacement
+* - srff: behavioral subcircuit replacement
+* - type2: feedback-copy B-source replaced by finite resistor
+* - vmon: behavioral subcircuit replacement
+* Power-stage alterations:
+* - L1: LTspice Rser expanded into an explicit series resistor
+* - L2: LTspice Rser expanded into an explicit series resistor
+* - C1: LTspice Rser expanded into an explicit series resistor
+* - C2: LTspice Rser expanded into an explicit series resistor
+* - gd_iD: LTspice diode model parameters normalized for ngspice
+* - iD: LTspice-only parasitic L1 branch omitted
+* - iD: diode branch softened with direct myD path and smoothing capacitance
+* - myD: LTspice diode model parameters normalized for ngspice
+
+.control
+set filetype=ascii
+run
+write FLYBACK_ngspice.raw
+quit
+.endc
+.end

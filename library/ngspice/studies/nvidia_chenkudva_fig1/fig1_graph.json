@@ -1,0 +1,145 @@
+{
+  "source": {
+    "file": "Nvidia-ChenKudva.pdf",
+    "page": 4,
+    "figure": "Figure 1",
+    "caption": "Left: A XBFLY standard switching cell with eight active switches (XBFLY-8S); Right: An example configuration of the circuit including specific device implementation and corresponding self-bootstrapping and level-shifting gate driver strategy.",
+    "modeled_panel": "left power-cell topology",
+    "implementation_panel_notes": "right panel adds PMOS/NMOS implementation, level shifters, bootstrapping, and midpoint clamping; these are recorded as implementation metadata and not included in the power-stage simulation"
+  },
+  "assumptions": {
+    "operating_case": "Topology validation because the PDF does not specify numeric Vin/Vout/Iout/fsw for Figure 1.",
+    "Vin": "12 V",
+    "nominal_conversion": "4:1, based on page 10 text describing a benchmark for 4:1 dc-dc voltage conversion and Figure 1 midpoint clamping at 1/2 Vin",
+    "duty_ratio": "30%",
+    "Vout": "approximately Duty*Vin/2 = 1.8 V",
+    "Iout": "10 A",
+    "fsw": "500 kHz",
+    "A_B_timing": "A and B are 180-degree interleaved phases with 30% duty and 2 ns non-overlap. Bottom devices are treated as complements for freewheel outside each active window.",
+    "series_middle_devices": "S1b and S2b are self-driven/clamping devices in the right-panel embodiment. In the ideal power-stage simulation they close with their same-stack series partners S1c and S2c to represent the effective power path."
+  },
+  "electrical_nets": {
+    "0": "ground / input return",
+    "vin": "input rail",
+    "vout": "output rail",
+    "l_top": "left stack node between S1a and S1b; top terminal of cross-linked CFLY2",
+    "l_mid": "left internal stacked-switch node between S1b and S1c",
+    "l_sw": "left inductor switch node between S1c and S1d; bottom terminal of CFLY1",
+    "r_top": "right stack node between S2a and S2b; top terminal of cross-linked CFLY1",
+    "r_mid": "right internal stacked-switch node between S2b and S2c",
+    "r_sw": "right inductor switch node between S2c and S2d; bottom terminal of CFLY2"
+  },
+  "components": [
+    {
+      "id": "S1a",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "vin", "n": "l_top", "gate": "g_a", "gate_ref": "0"},
+      "source_label": "A"
+    },
+    {
+      "id": "S1b",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "l_top", "n": "l_mid", "gate": "g_b", "gate_ref": "0"},
+      "source_label": "self-driven in implementation; effective B conduction path in simulation"
+    },
+    {
+      "id": "S1c",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "l_mid", "n": "l_sw", "gate": "g_b", "gate_ref": "0"},
+      "source_label": "B"
+    },
+    {
+      "id": "S1d",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "l_sw", "n": "0", "gate": "g_bbar", "gate_ref": "0"},
+      "source_label": "Bbar"
+    },
+    {
+      "id": "S2a",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "vin", "n": "r_top", "gate": "g_b", "gate_ref": "0"},
+      "source_label": "B"
+    },
+    {
+      "id": "S2b",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "r_top", "n": "r_mid", "gate": "g_a", "gate_ref": "0"},
+      "source_label": "self-driven in implementation; effective A conduction path in simulation"
+    },
+    {
+      "id": "S2c",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "r_mid", "n": "r_sw", "gate": "g_a", "gate_ref": "0"},
+      "source_label": "A"
+    },
+    {
+      "id": "S2d",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "r_sw", "n": "0", "gate": "g_abar", "gate_ref": "0"},
+      "source_label": "Abar"
+    },
+    {
+      "id": "CFLY1",
+      "type": "cross_linked_flying_capacitor",
+      "terminals": {"p": "r_top", "n": "l_sw"},
+      "steady_state_voltage": "Vin/2"
+    },
+    {
+      "id": "CFLY2",
+      "type": "cross_linked_flying_capacitor",
+      "terminals": {"p": "l_top", "n": "r_sw"},
+      "steady_state_voltage": "Vin/2"
+    },
+    {
+      "id": "LX1",
+      "type": "coupled_output_inductor",
+      "terminals": {"p": "l_sw", "n": "vout"},
+      "steady_state_current": "Iout/2",
+      "dot": "l_sw"
+    },
+    {
+      "id": "LX2",
+      "type": "coupled_output_inductor",
+      "terminals": {"p": "r_sw", "n": "vout"},
+      "steady_state_current": "Iout/2",
+      "dot": "vout, opposite the LX1 switch-node dot; modeled with K=+0.7 for ripple cancellation"
+    },
+    {
+      "id": "Co",
+      "type": "output_filter_capacitor",
+      "terminals": {"p": "vout", "n": "0"}
+    },
+    {
+      "id": "Cin",
+      "type": "input_filter_capacitor",
+      "terminals": {"p": "vin", "n": "0"}
+    },
+    {
+      "id": "Rload",
+      "type": "load",
+      "terminals": {"p": "vout", "n": "0"}
+    }
+  ],
+  "state_schedule": [
+    {
+      "state": "A",
+      "interval": "first 30% duty window excluding 2 ns edge dead times",
+      "switches_on": ["S1a", "S2b", "S2c", "S1d"],
+      "ideal_switch_nodes": {"l_sw": "0", "r_sw": "Vin/2"},
+      "role": "right inductor is energized from CFLY2 while left inductor freewheels"
+    },
+    {
+      "state": "deadtime",
+      "interval": "2 ns around each A/B transition and the remaining off-time outside the active windows",
+      "switches_on": ["S1d", "S2d"],
+      "role": "both inductor switch nodes are clamped low for non-overlap"
+    },
+    {
+      "state": "B",
+      "interval": "30% duty window shifted by TS/2, excluding 2 ns edge dead times",
+      "switches_on": ["S2a", "S1b", "S1c", "S2d"],
+      "ideal_switch_nodes": {"l_sw": "Vin/2", "r_sw": "0"},
+      "role": "left inductor is energized from CFLY1 while right inductor freewheels"
+    }
+  ]
+}

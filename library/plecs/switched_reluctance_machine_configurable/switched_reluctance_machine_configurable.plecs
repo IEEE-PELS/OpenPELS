@@ -1,0 +1,3045 @@
+Plecs {
+  Name          "switched_reluctance_machine_configurable"
+  Version       "4.7"
+  CircuitModel  "ContStateSpace"
+  StartTime     "0.0"
+  TimeSpan      "stopTime"
+  Timeout       ""
+  Solver        "dopri"
+  MaxStep       "1e-3"
+  InitStep      "-1"
+  FixedStep     "1e-3"
+  Refine        "1"
+  ZCStepSize    "1e-9"
+  RelTol        "1e-4"
+  AbsTol        "-1"
+  TurnOnThreshold "0"
+  SyncFixedStepTasks "2"
+  UseSingleCommonBaseRate "2"
+  LossVariableLimitExceededMsg "3"
+  NegativeSwitchLossMsg "3"
+  DivisionByZeroMsg "2"
+  StiffnessDetectionMsg "2"
+  MaxConsecutiveZCs "1000"
+  AlgebraicLoopWithStateMachineMsg "2"
+  AssertionAction "1"
+  InitializationCommands "% Choose which SRM type is used in the simulation:\n"
+"% 1 = SRM 6/4, 2 = SRM 8/6, 3 = SRM 10/8 (stator/rotor poles)\nsrmType = 3;\n"
+"\n% Machine parameters\nR = 0.05;\t\t\t\t% stator resistance\nLu = 0.67e-3;\t"
+"\t\t% unaligned inductance\nLa = 23.62e-3;\t\t\t% initial aligned inductance"
+"\nLsat = 0.15e-3;\t\t% saturated aligned inductance\nPsisat = 439.6e-3;\t% al"
+"igned saturation flux linkage\nJ = 0.02;\t\t\t\t% inertia\nF = 0.02;\t\t\t\t%"
+" friction coefficient\nwm0 = 0;\t\t\t\t\t% initial rotor speed\nthm0 = 0;\t\t"
+"\t\t% initial rotor angle\nif (srmType == 1)\n   i0 = [0 0 0];\t\t% initial s"
+"tator currents [ia0 ib0 ic0 ...]\nelseif (srmType == 2)\n   i0 = [0 0 0 0];\n"
+"elseif (srmType == 3)\n   i0 = [0 0 0 0 0];\nend\n\n% Controller parameters\n"
+"if (srmType == 1)    \t% SRM 6/4\n   phase = 3;\t\t\t\t\t% number of phases\n"
+"\tangleWidth = 29;\t\t\t% angle width (degrees)\n   stopTime = 0.4;\t\t\t% si"
+"mulation stop time (s)\nelseif (srmType == 2) \t% SRM 8/6\n   phase = 4;\t\t"
+"\t\n\tangleWidth = 14;\t\t\t\n   stopTime = 0.2;\nelseif (srmType == 3) \t% S"
+"RM 10/8\n   phase = 5;\n\tangleWidth = 8.5;\t\t\t\n   stopTime = 0.1;\nend\n"
+"\nfreewheel = 1;\t\t\t\t   % freewheeling (1 = false, 2 = true)\nthon = 180/("
+"2*(phase-1));  % turn on angle (degree) [45, 30, 22.5]\nthoff = thon + angleW"
+"idth;\t% turn off angle (degree) [74, 44, 31]\ndelta = 50;\t\t\t\t\t\t% curre"
+"nt hysteresis band (+/-)"
+  InitialState  "1"
+  SystemState   ""
+  TaskingMode   "1"
+  TaskConfigurations ""
+  CodeGenParameterInlining "2"
+  CodeGenFloatingPointFormat "2"
+  CodeGenAbsTimeUsageMsg "3"
+  CodeGenBaseName ""
+  CodeGenOutputDir ""
+  CodeGenExtraOpts ""
+  CodeGenTarget "Generic"
+  CodeGenTargetSettings ""
+  ExtendedMatrixPrecision "1"
+  MatrixSignificanceCheck "2"
+  EnableStateSpaceSplitting "2"
+  DisplayStateSpaceSplitting "1"
+  DiscretizationMethod "2"
+  ExternalModeSettings ""
+  AlgebraicLoopMethod "1"
+  AlgebraicLoopTolerance "1e-6"
+  ScriptsDialogGeometry ""
+  ScriptsDialogSplitterPos "0"
+  Schematic {
+    Location      [0, 53; 670, 361]
+    ZoomFactor    1
+    SliderPosition [0, 0]
+    ShowBrowser   off
+    BrowserWidth  100
+    Component {
+      Type          Scope
+      Name          "Scope"
+      Show          on
+      Position      [605, 85]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Location      [671, 53; 1199, 638]
+      State         "AAAA/wAAAAD9AAAAAgAAAAEAAAB4AAACNfwCAAAAA/sAAAAQAFoAbwBvA"
+"G0AQQByAGUAYQAAAAAA/////wAAAKwA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
+"///wAAAGYA////+wAAAAwAVAByAGEAYwBlAHMAAAAAHAAAAjUAAABmAP///wAAAAMAAAKvAAABEvw"
+"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQAAAAAAAAAAq8AAAA+AP///wAAAhAAAAItAAAA"
+"BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
+"AAAAA=="
+      SavedViews    "AAAAAgAAAAA="
+      HeaderState   "AAAA/wAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAL/gMAAAAJAAAAC"
+"QAAAGQAAAAIAAAAZAAAAAMAAABkAAAAAgAAAGQAAAABAAAAZAAAAAcAAABkAAAABgAAAGQAAAAFAA"
+"AAZAAAAAQAAABkAAABjQAAAAsBAAABAAAAAAAAAAAAAAAAZP////8AAACBAAAAAAAAAAsAAAF6AAA"
+"AAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAA"
+"AAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAA"
+"AATAAAAAQAAAAAAAAPoAAAAABM="
+      PlotPalettes  "AAAAAQAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA"
+"AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+"AAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      Axes          "4"
+      TimeRange     "0.1"
+      ScrollingMode "1"
+      SingleTimeAxis "1"
+      Open          "1"
+      Ts            "-1"
+      SampleLimit   "0"
+      XAxisLabel    "Time / s"
+      ShowLegend    "1"
+      Axis {
+        Name          "Iabc(d,e)"
+        AutoScale     1
+        MinValue      0
+        MaxValue      1
+        Signals       {}
+        SignalTypes   [ ]
+        AxisLabel     "Current / A"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Axis {
+        Name          "Flux Psi"
+        AutoScale     1
+        MinValue      0
+        MaxValue      1
+        Signals       {}
+        SignalTypes   [ ]
+        AxisLabel     "Flux / Vs"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Axis {
+        Name          base64 "U3BlZWQgz4k="
+        AutoScale     0
+        MinValue      0
+        MaxValue      350
+        Signals       {}
+        SignalTypes   [ ]
+        AxisLabel     "Speed / (rad/s)"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Axis {
+        Name          "Torque"
+        AutoScale     1
+        MinValue      0
+        MaxValue      200
+        Signals       {}
+        SignalTypes   [ ]
+        AxisLabel     "Torque / Nm"
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Fourier {
+        SingleXAxis       on
+        AxisLabel         "Frequency"
+        Scaling           0
+        PhaseDisplay      0
+        ShowFourierLegend off
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+      }
+    }
+    Component {
+      Type          Constant
+      Name          "Udc"
+      Show          on
+      Position      [125, 190]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-15, -10; 15, 10]
+      Parameter {
+        Variable      "Value"
+        Value         "231"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+    }
+    Component {
+      Type          Constant
+      Name          "Tm"
+      Show          on
+      Position      [425, 245]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-15, -10; 15, 10]
+      Parameter {
+        Variable      "Value"
+        Value         "80"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+    }
+    Component {
+      Type          Constant
+      Name          "lref"
+      Show          on
+      Position      [30, 115]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-15, -10; 15, 10]
+      Parameter {
+        Variable      "Value"
+        Value         "220"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "Probe"
+      Show          on
+      Position      [515, 90]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "6/4 SRM"
+        Path          "Configurable\\nSRM/SRM 6\\/4"
+        Signals       {"Stator flux linkage", "Rotational speed", "Electrical "
+"torque"}
+      }
+      Probe {
+        Component     "8/6 SRM"
+        Path          "Configurable\\nSRM/SRM 8\\/6"
+        Signals       {"Electrical torque", "Stator flux linkage", "Rotational"
+" speed"}
+      }
+      Probe {
+        Component     "Switched Reluctance\nMachine (10/8)"
+        Path          "Configurable\\nSRM/SRM 10\\/8"
+        Signals       {"Stator flux linkage", "Rotational speed", "Electrical "
+"torque"}
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux"
+      Show          off
+      Position      [565, 90]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "Width"
+        Value         "[phase 1 1]"
+        Show          off
+      }
+    }
+    Component {
+      Type          VoltageSource
+      Name          "Vdc"
+      Show          off
+      Position      [175, 190]
+      Direction     down
+      Flipped       on
+      LabelPosition east
+      Parameter {
+        Variable      "DiscretizationBehavior"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "StateSpaceInlining"
+        Value         "2"
+        Show          off
+      }
+    }
+    Component {
+      Type          Ammeter
+      Name          "Am1"
+      Show          off
+      Position      [375, 180]
+      Direction     left
+      Flipped       off
+      LabelPosition south
+    }
+    Component {
+      Type          AngleSensor
+      Name          "Angle\nSensor"
+      Show          on
+      Position      [595, 250]
+      Direction     right
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "SecondFlange"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "theta0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          ControlledTorque
+      Name          "Torque"
+      Show          on
+      Position      [480, 245]
+      Direction     left
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "SecondFlange"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "StateSpaceInlining"
+        Value         "2"
+        Show          off
+      }
+    }
+    Component {
+      Type          RotationalReference
+      Name          "Rotational\nFrame"
+      Show          off
+      Position      [480, 270]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+    }
+    Component {
+      Type          Subsystem
+      Name          "Current controller"
+      Show          on
+      Position      [120, 115]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-35, -30; 35, 30]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskIconFrame on
+      MaskIconOpaque off
+      MaskIconRotates on
+      MaskInit      "switch(type)\n"
+"    case 1\n"
+"        shift = pi/3*[0:2];\n"
+"        modulus = pi/2;\n"
+"        phase = 3;\n"
+"    case 2\n"
+"        shift = pi/4*[0:3];\n"
+"        modulus = pi/3;\n"
+"        phase = 4;\n"
+"    case 3\n"
+"        shift = pi/5*[0:4];\n"
+"        modulus = pi/4;\n"
+"        phase = 5;\n"
+"    otherwise\n"
+"        error(['Unknown machine type ' type])\n"
+"end"
+      Parameter {
+        Variable      "type"
+        Prompt        "Machine type"
+        Type          FixedText
+        PossibleValues {"6/4 SRM", "8/6 SRM", "10/8 SRM"}
+        Value         "srmType"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "thon"
+        Prompt        "Turn on angle (deg.)"
+        Type          FreeText
+        Value         "thon"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "thoff"
+        Prompt        "Turn off angle (deg.)"
+        Type          FreeText
+        Value         "thoff"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "delta"
+        Prompt        "Current hysteresis band (+/-)"
+        Type          FreeText
+        Value         "delta"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "freewheel"
+        Prompt        "Freewheeling"
+        Type          Bool
+        Value         "freewheel"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Terminal {
+        Type          Output
+        Position      [39, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-35, -20]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-35, 0]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-35, 20]
+        Direction     left
+      }
+      Schematic {
+        Location      [290, 403; 876, 676]
+        ZoomFactor    1
+        SliderPosition [0, 0]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Output
+          Name          "pulses"
+          Show          on
+          Position      [550, 110]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "Iabc"
+          Show          on
+          Position      [60, 30]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "Iref"
+          Show          on
+          Position      [60, 65]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "3"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "theta"
+          Show          on
+          Position      [60, 100]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "4"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Product
+          Name          "Product"
+          Show          off
+          Position      [235, 80]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Sum
+          Name          "Sum"
+          Show          off
+          Position      [295, 75]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "-+"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Relay
+          Name          "Relay"
+          Show          off
+          Position      [345, 75]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "OnSwitchValue"
+            Value         "delta"
+            Show          off
+          }
+          Parameter {
+            Variable      "OffSwitchValue"
+            Value         "-delta"
+            Show          off
+          }
+          Parameter {
+            Variable      "OnOutputValue"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "OffOutputValue"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "InitialState"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "10"
+            Show          off
+          }
+        }
+        Component {
+          Type          Product
+          Name          "Product1"
+          Show          off
+          Position      [405, 80]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          SignalSwitch
+          Name          "Switch"
+          Show          on
+          Position      [465, 115]
+          Direction     left
+          Flipped       on
+          LabelPosition north
+          Parameter {
+            Variable      "Criteria"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Threshold"
+            Value         "1.5"
+            Show          off
+          }
+        }
+        Component {
+          Type          Constant
+          Name          "Constant"
+          Show          off
+          Position      [405, 145]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Frame         [-35, -10; 35, 10]
+          Parameter {
+            Variable      "Value"
+            Value         "freewheel"
+            Show          on
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "10"
+            Show          off
+          }
+        }
+        Component {
+          Type          Constant
+          Name          "theta_on_rad"
+          Show          on
+          Position      [60, 140]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Frame         [-40, -10; 40, 10]
+          Parameter {
+            Variable      "Value"
+            Value         "thon/180*pi"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "10"
+            Show          off
+          }
+        }
+        Component {
+          Type          Constant
+          Name          "theta_off_rad"
+          Show          on
+          Position      [60, 185]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Frame         [-40, -10; 40, 10]
+          Parameter {
+            Variable      "Value"
+            Value         "thoff/180*pi"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "10"
+            Show          off
+          }
+        }
+        Component {
+          Type          Subsystem
+          Name          "Window\nfunction"
+          Show          on
+          Position      [165, 110]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Frame         [-25, -20; 25, 20]
+          SampleTime    "-1"
+          CodeGenDiscretizationMethod "2"
+          CodeGenTarget "Generic"
+          MaskIconFrame on
+          MaskIconOpaque off
+          MaskIconRotates on
+          Terminal {
+            Type          Input
+            Position      [-25, -10]
+            Direction     left
+          }
+          Terminal {
+            Type          Input
+            Position      [-25, 10]
+            Direction     left
+          }
+          Terminal {
+            Type          Input
+            Position      [-25, 0]
+            Direction     left
+          }
+          Terminal {
+            Type          Output
+            Position      [29, 0]
+            Direction     right
+          }
+          Schematic {
+            Location      [455, 463; 966, 698]
+            ZoomFactor    1
+            SliderPosition [0, 0]
+            ShowBrowser   off
+            BrowserWidth  100
+            Component {
+              Type          Constant
+              Name          "Constant1"
+              Show          off
+              Position      [55, 115]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Frame         [-20, -10; 20, 10]
+              Parameter {
+                Variable      "Value"
+                Value         "shift"
+                Show          on
+              }
+              Parameter {
+                Variable      "DataType"
+                Value         "10"
+                Show          off
+              }
+            }
+            Component {
+              Type          Sum
+              Name          "Sum"
+              Show          off
+              Position      [120, 90]
+              Direction     up
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "IconShape"
+                Value         "1"
+                Show          off
+              }
+              Parameter {
+                Variable      "Inputs"
+                Value         "++"
+                Show          off
+              }
+              Parameter {
+                Variable      "DataType"
+                Value         "11"
+                Show          off
+              }
+            }
+            Component {
+              Type          Input
+              Name          "theta"
+              Show          on
+              Position      [55, 65]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "1"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Constant
+              Name          "Constant2"
+              Show          off
+              Position      [95, 155]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Frame         [-30, -10; 30, 10]
+              Parameter {
+                Variable      "Value"
+                Value         "modulus"
+                Show          on
+              }
+              Parameter {
+                Variable      "DataType"
+                Value         "10"
+                Show          off
+              }
+            }
+            Component {
+              Type          RelationalOperator
+              Name          "Relational\nOperator"
+              Show          off
+              Position      [240, 100]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Operator"
+                Value         "6"
+                Show          off
+              }
+            }
+            Component {
+              Type          RelationalOperator
+              Name          "Relational\nOperator1"
+              Show          off
+              Position      [350, 100]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Operator"
+                Value         "3"
+                Show          off
+              }
+            }
+            Component {
+              Type          LogicalOperator
+              Name          "Logical\nOperator"
+              Show          off
+              Position      [410, 105]
+              Direction     up
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Operator"
+                Value         "1"
+                Show          off
+              }
+              Parameter {
+                Variable      "Inputs"
+                Value         "2"
+                Show          off
+              }
+            }
+            Component {
+              Type          Input
+              Name          "thoff"
+              Show          on
+              Position      [290, 150]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "2"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Input
+              Name          "thon"
+              Show          on
+              Position      [175, 150]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "3"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Output
+              Name          "Out"
+              Show          on
+              Position      [460, 105]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "4"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Math
+              Name          "Math"
+              Show          off
+              Position      [180, 95]
+              Direction     up
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Operator"
+                Value         "6"
+                Show          off
+              }
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Constant1"
+              SrcTerminal   1
+              Points        [85, 115; 85, 95]
+              DstComponent  "Sum"
+              DstTerminal   3
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Sum"
+              SrcTerminal   1
+              DstComponent  "Math"
+              DstTerminal   2
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "thon"
+              SrcTerminal   1
+              Points        [205, 150; 205, 105]
+              DstComponent  "Relational\nOperator"
+              DstTerminal   2
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Relational\nOperator1"
+              SrcTerminal   3
+              DstComponent  "Logical\nOperator"
+              DstTerminal   2
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Relational\nOperator"
+              SrcTerminal   3
+              Points        [265, 100; 265, 175; 375, 175; 375, 110]
+              DstComponent  "Logical\nOperator"
+              DstTerminal   3
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "thoff"
+              SrcTerminal   1
+              Points        [315, 150; 315, 105]
+              DstComponent  "Relational\nOperator1"
+              DstTerminal   2
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Logical\nOperator"
+              SrcTerminal   1
+              DstComponent  "Out"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Constant2"
+              SrcTerminal   1
+              Points        [145, 155; 145, 100]
+              DstComponent  "Math"
+              DstTerminal   3
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "theta"
+              SrcTerminal   1
+              Points        [85, 65; 85, 85]
+              DstComponent  "Sum"
+              DstTerminal   2
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Math"
+              SrcTerminal   1
+              Points        [205, 95]
+              Branch {
+                DstComponent  "Relational\nOperator"
+                DstTerminal   1
+              }
+              Branch {
+                Points        [205, 75; 315, 75; 315, 95]
+                DstComponent  "Relational\nOperator1"
+                DstTerminal   1
+              }
+            }
+          }
+        }
+        Component {
+          Type          SignalMux
+          Name          "CMux1"
+          Show          off
+          Position      [510, 110]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Width"
+            Value         "[phase phase]"
+            Show          off
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Iref"
+          SrcTerminal   1
+          Points        [200, 65; 200, 75]
+          DstComponent  "Product"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Product"
+          SrcTerminal   1
+          DstComponent  "Sum"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Iabc"
+          SrcTerminal   1
+          Points        [260, 30; 260, 70]
+          DstComponent  "Sum"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sum"
+          SrcTerminal   1
+          DstComponent  "Relay"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Relay"
+          SrcTerminal   2
+          DstComponent  "Product1"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "theta"
+          SrcTerminal   1
+          DstComponent  "Window\nfunction"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "theta_on_rad"
+          SrcTerminal   1
+          Points        [110, 140; 110, 110]
+          DstComponent  "Window\nfunction"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "theta_off_rad"
+          SrcTerminal   1
+          Points        [120, 185; 120, 120]
+          DstComponent  "Window\nfunction"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "CMux1"
+          SrcTerminal   1
+          DstComponent  "pulses"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Window\nfunction"
+          SrcTerminal   4
+          Points        [200, 110]
+          Branch {
+            Points        [200, 85]
+            DstComponent  "Product"
+            DstTerminal   3
+          }
+          Branch {
+            Points        [370, 110]
+            Branch {
+              Points        [370, 120]
+              DstComponent  "Switch"
+              DstTerminal   2
+            }
+            Branch {
+              Points        [370, 85]
+              DstComponent  "Product1"
+              DstTerminal   3
+            }
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Constant"
+          SrcTerminal   1
+          DstComponent  "Switch"
+          DstTerminal   4
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Switch"
+          SrcTerminal   1
+          DstComponent  "CMux1"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Product1"
+          SrcTerminal   1
+          Points        [430, 80]
+          Branch {
+            Points        [490, 80; 490, 105]
+            DstComponent  "CMux1"
+            DstTerminal   2
+          }
+          Branch {
+            Points        [430, 110]
+            DstComponent  "Switch"
+            DstTerminal   3
+          }
+        }
+      }
+    }
+    Component {
+      Type          Subsystem
+      Name          "Asymmetric\nConverter"
+      Show          on
+      Position      [305, 190]
+      Direction     down
+      Flipped       on
+      LabelPosition west
+      Frame         [-50, -45; 50, 45]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskDisplay   "local function drawIGBT (x,y)\n"
+"  Icon:line({x, x, x-10}, {y-20, y-10, y-4})\n"
+"  Icon:line({x-10, x, x}, {y+4, y+10, y+20})\n"
+"  Icon:line({x-10, x-10}, {y+8, y-8})\n"
+"  Icon:line({x-14, x-14}, {y+8, y-8})\n"
+"  Icon:line({x-14, x-20}, {y, y})\n"
+"  Icon:line({x-5.65, x-1.667, x-3.864}, {y+8.634, y+9, y+5.658})\n"
+"end\n"
+"\n"
+"local function drawDiode (x,y)\n"
+"  Icon:line({x+10, x+10}, {y-14, y-6})\n"
+"  Icon:line({x+10, x+10}, {y+6, y+14})\n"
+"  Icon:line({x+3, x+17}, {y-6, y-6})\n"
+"  Icon:line({x+10, x+17, x+3, x+10}, {y-6, y+6, y+6, y-6})\n"
+"end\n"
+"\n"
+"local function drawConnector (x,y)\n"
+"  Icon:line({x, x+10}, {y-14, y-14})\n"
+"  Icon:line({x+10, x}, {y+14, y+14})\n"
+"end\n"
+"\n"
+"drawIGBT(25,-20)\n"
+"drawDiode(25,-20)\n"
+"drawConnector(25,-20)\n"
+"\n"
+"drawDiode(15,20)\n"
+"\n"
+"drawDiode(-35,-20)\n"
+"\n"
+"drawIGBT(-25,20)\n"
+"drawDiode(-25,20)\n"
+"drawConnector(-25,20)\n"
+"\n"
+"\n"
+"Icon:line({-25,-25,25}, {-35,-40,-40})\n"
+"Icon:line({-25,25,25}, {40,40,35})\n"
+"Icon:line({-25,-25,-10}, {-5,0,0})\n"
+"Icon:line({10,25,25}, {0,0,5})\n"
+"\n"
+"local function drawPhase (x,y)\n"
+"  Icon:line({x+5, x+4, x+3, x+2, x+1, x-1, x-2, x-3, x-4, x-5}, {y, y+1.5, y+"
+"2, y+2, y+1.5, y-1.5, y-2, y-2, y-1.5, y})\n"
+"end\n"
+"\n"
+"drawPhase(0,-10)\n"
+"drawPhase(0,-5)\n"
+"drawPhase(0,0)\n"
+"Icon:color(110, 110, 110)\n"
+"drawPhase(0,5)\n"
+"drawPhase(0,10)"
+      MaskDisplayLang "2"
+      MaskIconFrame on
+      MaskIconOpaque on
+      MaskIconRotates on
+      Parameter {
+        Variable      "type"
+        Prompt        "Machine type"
+        Type          FreeText
+        Value         "srmType"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "phase"
+        Prompt        "Number of phases"
+        Type          FreeText
+        Value         "phase"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Terminal {
+        Type          Port
+        Position      [-55, -10]
+        Direction     left
+      }
+      Terminal {
+        Type          Port
+        Position      [-55, 10]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-40, -45]
+        Direction     up
+      }
+      Terminal {
+        Type          Port
+        Position      [0, -50]
+        Direction     up
+      }
+      Terminal {
+        Type          Port
+        Position      [0, 50]
+        Direction     down
+      }
+      Schematic {
+        Location      [122, 630; 416, 951]
+        ZoomFactor    1
+        SliderPosition [0, 0]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Input
+          Name          "pulses"
+          Show          on
+          Position      [150, 45]
+          Direction     down
+          Flipped       off
+          LabelPosition west
+          Parameter {
+            Variable      "Index"
+            Value         "3"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "phase*2"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "a"
+          Show          on
+          Position      [95, 145]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "phase"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "b"
+          Show          on
+          Position      [95, 180]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "phase"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "+"
+          Show          on
+          Position      [230, 45]
+          Direction     up
+          Flipped       on
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "4"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "-"
+          Show          on
+          Position      [230, 285]
+          Direction     down
+          Flipped       on
+          LabelPosition west
+          Parameter {
+            Variable      "Index"
+            Value         "5"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          IgbtWithDiode
+          Name          "Q2"
+          Show          on
+          Position      [190, 120]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "s_init"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "thermal"
+            Value         ""
+            Show          off
+          }
+          Parameter {
+            Variable      "Rth"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          IgbtWithDiode
+          Name          "Q1"
+          Show          on
+          Position      [270, 210]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "s_init"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "thermal"
+            Value         ""
+            Show          off
+          }
+          Parameter {
+            Variable      "Rth"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Diode
+          Name          "D1"
+          Show          on
+          Position      [190, 210]
+          Direction     down
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "Vf"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "Ron"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "thermal"
+            Value         ""
+            Show          off
+          }
+          Parameter {
+            Variable      "Rth"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Diode
+          Name          "D2"
+          Show          on
+          Position      [270, 120]
+          Direction     down
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "Vf"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "Ron"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "thermal"
+            Value         ""
+            Show          off
+          }
+          Parameter {
+            Variable      "Rth"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          SignalDemux
+          Name          "GDemux"
+          Show          off
+          Position      [150, 95]
+          Direction     down
+          Flipped       on
+          LabelPosition west
+          Parameter {
+            Variable      "Width"
+            Value         "[phase phase]"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConfigurableSubsystem
+          Name          "Wire Mux +"
+          Show          on
+          Position      [230, 80]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-20, -10; 20, 10]
+          SampleTime    "-1"
+          CodeGenDiscretizationMethod "2"
+          CodeGenTarget "Generic"
+          MaskIconFrame on
+          MaskIconOpaque off
+          MaskIconRotates on
+          Terminal {
+            Type          Port
+            Position      [0, 15]
+            Direction     down
+          }
+          Terminal {
+            Type          Port
+            Position      [0, -15]
+            Direction     up
+          }
+          TerminalNames { "1", "2" }
+          Location      [960, 470; 1106, 590]
+          ZoomFactor    1
+          SliderPosition [0, 0]
+          ShowBrowser   off
+          BrowserWidth  100
+          Configurations {
+            Name          "SRM 6/4"
+            Schematic {
+              Component {
+                Type          WireMux
+                Name          "WMux"
+                Show          off
+                Position      [220, 100]
+                Direction     up
+                Flipped       on
+                LabelPosition east
+                Parameter {
+                  Variable      "Width"
+                  Value         "3"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Port
+                Name          "1"
+                Show          off
+                Position      [220, 130]
+                Direction     up
+                Flipped       off
+                LabelPosition east
+                Parameter {
+                  Variable      "Index"
+                  Value         "1"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Port
+                Name          "2"
+                Show          off
+                Position      [220, 70]
+                Direction     up
+                Flipped       on
+                LabelPosition east
+                Parameter {
+                  Variable      "Index"
+                  Value         "2"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Connection {
+                Type          Wire
+                SrcComponent  "WMux"
+                SrcTerminal   2
+                Points        [220, 95]
+                Branch {
+                  DstComponent  "WMux"
+                  DstTerminal   3
+                }
+                Branch {
+                  DstComponent  "WMux"
+                  DstTerminal   4
+                }
+                Branch {
+                  DstComponent  "2"
+                  DstTerminal   1
+                }
+              }
+              Connection {
+                Type          Wire
+                SrcComponent  "WMux"
+                SrcTerminal   1
+                DstComponent  "1"
+                DstTerminal   1
+              }
+            }
+            Name          "SRM 8/6"
+            Schematic {
+              Component {
+                Type          Port
+                Name          "1"
+                Show          off
+                Position      [220, 130]
+                Direction     up
+                Flipped       off
+                LabelPosition east
+                Parameter {
+                  Variable      "Index"
+                  Value         "1"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Port
+                Name          "2"
+                Show          off
+                Position      [220, 70]
+                Direction     up
+                Flipped       on
+                LabelPosition east
+                Parameter {
+                  Variable      "Index"
+                  Value         "2"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          WireMux
+                Name          "WMux"
+                Show          off
+                Position      [220, 100]
+                Direction     up
+                Flipped       on
+                LabelPosition east
+                Parameter {
+                  Variable      "Width"
+                  Value         "4"
+                  Show          off
+                }
+              }
+              Connection {
+                Type          Wire
+                SrcComponent  "WMux"
+                SrcTerminal   2
+                Points        [215, 95]
+                Branch {
+                  Points        [220, 95]
+                  Branch {
+                    DstComponent  "2"
+                    DstTerminal   1
+                  }
+                  Branch {
+                    Points        [225, 95]
+                    Branch {
+                      DstComponent  "WMux"
+                      DstTerminal   4
+                    }
+                    Branch {
+                      DstComponent  "WMux"
+                      DstTerminal   5
+                    }
+                  }
+                }
+                Branch {
+                  DstComponent  "WMux"
+                  DstTerminal   3
+                }
+              }
+              Connection {
+                Type          Wire
+                SrcComponent  "WMux"
+                SrcTerminal   1
+                DstComponent  "1"
+                DstTerminal   1
+              }
+            }
+            Name          "SRM 10/8"
+            Schematic {
+              Component {
+                Type          Port
+                Name          "1"
+                Show          off
+                Position      [220, 130]
+                Direction     up
+                Flipped       off
+                LabelPosition east
+                Parameter {
+                  Variable      "Index"
+                  Value         "1"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Port
+                Name          "2"
+                Show          off
+                Position      [220, 70]
+                Direction     up
+                Flipped       on
+                LabelPosition east
+                Parameter {
+                  Variable      "Index"
+                  Value         "2"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          WireMux
+                Name          "WMux"
+                Show          off
+                Position      [220, 100]
+                Direction     up
+                Flipped       on
+                LabelPosition east
+                Parameter {
+                  Variable      "Width"
+                  Value         "5"
+                  Show          off
+                }
+              }
+              Connection {
+                Type          Wire
+                SrcComponent  "WMux"
+                SrcTerminal   2
+                Points        [210, 95]
+                Branch {
+                  Points        [220, 95]
+                  Branch {
+                    DstComponent  "2"
+                    DstTerminal   1
+                  }
+                  Branch {
+                    Points        [220, 95]
+                    Branch {
+                      Points        [230, 95]
+                      Branch {
+                        DstComponent  "WMux"
+                        DstTerminal   5
+                      }
+                      Branch {
+                        DstComponent  "WMux"
+                        DstTerminal   6
+                      }
+                    }
+                    Branch {
+                      DstComponent  "WMux"
+                      DstTerminal   4
+                    }
+                  }
+                }
+                Branch {
+                  DstComponent  "WMux"
+                  DstTerminal   3
+                }
+              }
+              Connection {
+                Type          Wire
+                SrcComponent  "WMux"
+                SrcTerminal   1
+                DstComponent  "1"
+                DstTerminal   1
+              }
+            }
+          }
+          Parameter {
+            Variable      "Configuration"
+            Value         "type"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConfigurableSubsystem
+          Name          "Wire Mux -"
+          Show          on
+          Position      [230, 250]
+          Direction     up
+          Flipped       on
+          LabelPosition east
+          Frame         [-20, -10; 20, 10]
+          SampleTime    "-1"
+          CodeGenDiscretizationMethod "2"
+          CodeGenTarget "Generic"
+          MaskIconFrame on
+          MaskIconOpaque off
+          MaskIconRotates on
+          Terminal {
+            Type          Port
+            Position      [0, 15]
+            Direction     down
+          }
+          Terminal {
+            Type          Port
+            Position      [0, -15]
+            Direction     up
+          }
+          TerminalNames { "1", "2" }
+          Location      [960, 470; 1106, 590]
+          ZoomFactor    1
+          SliderPosition [0, 0]
+          ShowBrowser   off
+          BrowserWidth  100
+          Configurations {
+            Name          "SRM 6/4"
+            Schematic {
+              Component {
+                Type          WireMux
+                Name          "WMux"
+                Show          off
+                Position      [220, 100]
+                Direction     up
+                Flipped       off
+                LabelPosition east
+                Parameter {
+                  Variable      "Width"
+                  Value         "3"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Port
+                Name          "1"
+                Show          off
+                Position      [220, 70]
+                Direction     up
+                Flipped       on
+                LabelPosition east
+                Parameter {
+                  Variable      "Index"
+                  Value         "1"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Port
+                Name          "2"
+                Show          off
+                Position      [220, 130]
+                Direction     up
+                Flipped       off
+                LabelPosition east
+                Parameter {
+                  Variable      "Index"
+                  Value         "2"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Connection {
+                Type          Wire
+                SrcComponent  "WMux"
+                SrcTerminal   2
+                Points        [220, 105]
+                Branch {
+                  DstComponent  "WMux"
+                  DstTerminal   3
+                }
+                Branch {
+                  DstComponent  "WMux"
+                  DstTerminal   4
+                }
+                Branch {
+                  DstComponent  "2"
+                  DstTerminal   1
+                }
+              }
+              Connection {
+                Type          Wire
+                SrcComponent  "WMux"
+                SrcTerminal   1
+                DstComponent  "1"
+                DstTerminal   1
+              }
+            }
+            Name          "SRM 8/6"
+            Schematic {
+              Component {
+                Type          Port
+                Name          "1"
+                Show          off
+                Position      [220, 70]
+                Direction     up
+                Flipped       on
+                LabelPosition east
+                Parameter {
+                  Variable      "Index"
+                  Value         "1"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Port
+                Name          "2"
+                Show          off
+                Position      [220, 130]
+                Direction     up
+                Flipped       off
+                LabelPosition east
+                Parameter {
+                  Variable      "Index"
+                  Value         "2"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          WireMux
+                Name          "WMux"
+                Show          off
+                Position      [220, 100]
+                Direction     up
+                Flipped       off
+                LabelPosition east
+                Parameter {
+                  Variable      "Width"
+                  Value         "4"
+                  Show          off
+                }
+              }
+              Connection {
+                Type          Wire
+                SrcComponent  "WMux"
+                SrcTerminal   2
+                Points        [215, 105]
+                Branch {
+                  Points        [220, 105]
+                  Branch {
+                    DstComponent  "2"
+                    DstTerminal   1
+                  }
+                  Branch {
+                    Points        [225, 105]
+                    Branch {
+                      DstComponent  "WMux"
+                      DstTerminal   4
+                    }
+                    Branch {
+                      DstComponent  "WMux"
+                      DstTerminal   5
+                    }
+                  }
+                }
+                Branch {
+                  DstComponent  "WMux"
+                  DstTerminal   3
+                }
+              }
+              Connection {
+                Type          Wire
+                SrcComponent  "WMux"
+                SrcTerminal   1
+                DstComponent  "1"
+                DstTerminal   1
+              }
+            }
+            Name          "SRM 10/8"
+            Schematic {
+              Component {
+                Type          Port
+                Name          "1"
+                Show          off
+                Position      [220, 70]
+                Direction     up
+                Flipped       on
+                LabelPosition east
+                Parameter {
+                  Variable      "Index"
+                  Value         "1"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          Port
+                Name          "2"
+                Show          off
+                Position      [220, 130]
+                Direction     up
+                Flipped       off
+                LabelPosition east
+                Parameter {
+                  Variable      "Index"
+                  Value         "2"
+                  Show          on
+                }
+                Parameter {
+                  Variable      "Width"
+                  Value         "-1"
+                  Show          off
+                }
+              }
+              Component {
+                Type          WireMux
+                Name          "WMux"
+                Show          off
+                Position      [220, 100]
+                Direction     up
+                Flipped       off
+                LabelPosition east
+                Parameter {
+                  Variable      "Width"
+                  Value         "5"
+                  Show          off
+                }
+              }
+              Connection {
+                Type          Wire
+                SrcComponent  "WMux"
+                SrcTerminal   2
+                Points        [210, 105]
+                Branch {
+                  Points        [220, 105]
+                  Branch {
+                    DstComponent  "2"
+                    DstTerminal   1
+                  }
+                  Branch {
+                    Points        [220, 105]
+                    Branch {
+                      Points        [230, 105]
+                      Branch {
+                        DstComponent  "WMux"
+                        DstTerminal   5
+                      }
+                      Branch {
+                        DstComponent  "WMux"
+                        DstTerminal   6
+                      }
+                    }
+                    Branch {
+                      DstComponent  "WMux"
+                      DstTerminal   4
+                    }
+                  }
+                }
+                Branch {
+                  DstComponent  "WMux"
+                  DstTerminal   3
+                }
+              }
+              Connection {
+                Type          Wire
+                SrcComponent  "WMux"
+                SrcTerminal   1
+                DstComponent  "1"
+                DstTerminal   1
+              }
+            }
+          }
+          Parameter {
+            Variable      "Configuration"
+            Value         "type"
+            Show          off
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "D1"
+          SrcTerminal   2
+          Points        [190, 145]
+          Branch {
+            DstComponent  "a"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "Q2"
+            DstTerminal   2
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "D2"
+          SrcTerminal   1
+          Points        [270, 180]
+          Branch {
+            DstComponent  "b"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "Q1"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Wire Mux +"
+          SrcTerminal   1
+          Points        [230, 100]
+          Branch {
+            DstComponent  "Q2"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [270, 100]
+            DstComponent  "D2"
+            DstTerminal   2
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Wire Mux +"
+          SrcTerminal   2
+          DstComponent  "+"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Wire Mux -"
+          SrcTerminal   1
+          Points        [230, 230]
+          Branch {
+            Points        [190, 230]
+            DstComponent  "D1"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "Q1"
+            DstTerminal   2
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "pulses"
+          SrcTerminal   1
+          DstComponent  "GDemux"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "GDemux"
+          SrcTerminal   2
+          DstComponent  "Q2"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "GDemux"
+          SrcTerminal   3
+          Points        [145, 195; 235, 195]
+          DstComponent  "Q1"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "-"
+          SrcTerminal   1
+          DstComponent  "Wire Mux -"
+          DstTerminal   2
+        }
+      }
+    }
+    Component {
+      Type          ConfigurableSubsystem
+      Name          "Configurable\nSRM"
+      Show          on
+      Position      [425, 190]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Frame         [-25, -35; 25, 35]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskDisplay   "Icon:circle(0, 0, 18)\n"
+"Icon:circle(0, 0, 25)\n"
+"Icon:line({-25, -23}, {10, 10})\n"
+"Icon:line({-25, -23}, {-10, -10})\n"
+"Icon:line({-18, -25, -25, 25, 25, 18}, {18, 25, 35, 35, 25, 18})\n"
+"Icon:circle(-26.5, -13.5, .5)\n"
+"\n"
+"local function drawPhase (x,y)\n"
+"  Icon:line({x+5, x+4, x+3, x+2, x+1, x-1, x-2, x-3, x-4, x-5}, {y, y+1.5, y+"
+"2, y+2, y+1.5, y-1.5, y-2, y-2, y-1.5, y})\n"
+"end\n"
+"\n"
+"drawPhase(0,-10)\n"
+"drawPhase(0,-5)\n"
+"drawPhase(0,0)\n"
+"Icon:color(110, 110, 110)\n"
+"drawPhase(0,5)\n"
+"drawPhase(0,10)"
+      MaskDisplayLang "2"
+      MaskIconFrame off
+      MaskIconOpaque on
+      MaskIconRotates off
+      Parameter {
+        Variable      "R"
+        Prompt        "Stator resistance R"
+        Type          FreeText
+        Value         "R"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "Lu"
+        Prompt        "Unaligned inductance Lu"
+        Type          FreeText
+        Value         "Lu"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "La"
+        Prompt        "Initial aligned inductance La"
+        Type          FreeText
+        Value         "La"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "Lsat"
+        Prompt        "Saturated aligned inductance Lsat"
+        Type          FreeText
+        Value         "Lsat"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "Psisat"
+        Prompt        "Aligned saturation flux linkage Psisat"
+        Type          FreeText
+        Value         "Psisat"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "J"
+        Prompt        "Inertia J"
+        Type          FreeText
+        Value         "J"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "F"
+        Prompt        "Friction coefficient F"
+        Type          FreeText
+        Value         "F"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "wm0"
+        Prompt        "Initial rotor speed wm0"
+        Type          FreeText
+        Value         "wm0"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "thm0"
+        Prompt        "Initial rotor angle thm0"
+        Type          FreeText
+        Value         "thm0"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Parameter {
+        Variable      "i0"
+        Prompt        "Initial stator currents [ia0 ib0 ic0 id0 ie0]"
+        Type          FreeText
+        Value         "i0"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Terminal {
+        Type          Port
+        Position      [-30, -10]
+        Direction     left
+      }
+      Terminal {
+        Type          Port
+        Position      [-30, 10]
+        Direction     left
+      }
+      Terminal {
+        Type          Rotational
+        Position      [30, 30]
+        Direction     right
+      }
+      TerminalNames { "Port1", "Port2", "Rotational\nPort" }
+      Location      [806, 387; 1247, 585]
+      ZoomFactor    1
+      SliderPosition [0, 0]
+      ShowBrowser   off
+      BrowserWidth  100
+      Configurations {
+        Name          "SRM 6/4"
+        Schematic {
+          Component {
+            Type          Reference
+            SrcComponent  "Components/Electrical/Machines/Switched Reluctance"
+"\\nMachine (6\\/4)"
+            Name          "6/4 SRM"
+            Show          off
+            Position      [220, 100]
+            Direction     up
+            Flipped       off
+            LabelPosition east
+            Frame         [-25, -25; 25, 35]
+            Parameter {
+              Variable      "R"
+              Value         "R"
+              Show          off
+            }
+            Parameter {
+              Variable      "Lu"
+              Value         "Lu"
+              Show          off
+            }
+            Parameter {
+              Variable      "La"
+              Value         "La"
+              Show          off
+            }
+            Parameter {
+              Variable      "Lsat"
+              Value         "Lsat"
+              Show          off
+            }
+            Parameter {
+              Variable      "Psisat"
+              Value         "Psisat"
+              Show          off
+            }
+            Parameter {
+              Variable      "J"
+              Value         "J"
+              Show          off
+            }
+            Parameter {
+              Variable      "F"
+              Value         "F"
+              Show          off
+            }
+            Parameter {
+              Variable      "wm0"
+              Value         "wm0"
+              Show          off
+            }
+            Parameter {
+              Variable      "thm0"
+              Value         "thm0"
+              Show          off
+            }
+            Parameter {
+              Variable      "i0"
+              Value         "i0"
+              Show          off
+            }
+            Terminal {
+              Type          Port
+              Position      [-30, 10]
+              Direction     left
+            }
+            Terminal {
+              Type          Port
+              Position      [-30, -10]
+              Direction     left
+            }
+            Terminal {
+              Type          Rotational
+              Position      [30, 30]
+              Direction     right
+            }
+          }
+          Component {
+            Type          Port
+            Name          "Port1"
+            Show          on
+            Position      [160, 90]
+            Direction     left
+            Flipped       on
+            LabelPosition north
+            Parameter {
+              Variable      "Index"
+              Value         "1"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Port
+            Name          "Port2"
+            Show          on
+            Position      [160, 110]
+            Direction     right
+            Flipped       off
+            LabelPosition south
+            Parameter {
+              Variable      "Index"
+              Value         "2"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          RotationalPort
+            Name          "Rotational\nPort"
+            Show          on
+            Position      [285, 130]
+            Direction     right
+            Flipped       on
+            LabelPosition south
+            Parameter {
+              Variable      "Index"
+              Value         "3"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "Port1"
+            SrcTerminal   1
+            DstComponent  "6/4 SRM"
+            DstTerminal   2
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "Port2"
+            SrcTerminal   1
+            DstComponent  "6/4 SRM"
+            DstTerminal   1
+          }
+          Connection {
+            Type          Rotational
+            SrcComponent  "6/4 SRM"
+            SrcTerminal   3
+            DstComponent  "Rotational\nPort"
+            DstTerminal   1
+          }
+        }
+        Name          "SRM 8/6"
+        Schematic {
+          Component {
+            Type          Port
+            Name          "Port1"
+            Show          on
+            Position      [160, 90]
+            Direction     left
+            Flipped       on
+            LabelPosition north
+            Parameter {
+              Variable      "Index"
+              Value         "1"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Port
+            Name          "Port2"
+            Show          on
+            Position      [160, 110]
+            Direction     right
+            Flipped       off
+            LabelPosition south
+            Parameter {
+              Variable      "Index"
+              Value         "2"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          RotationalPort
+            Name          "Rotational\nPort"
+            Show          on
+            Position      [285, 130]
+            Direction     right
+            Flipped       on
+            LabelPosition south
+            Parameter {
+              Variable      "Index"
+              Value         "3"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Reference
+            SrcComponent  "Components/Electrical/Machines/Switched Reluctance"
+"\\nMachine (8\\/6)"
+            Name          "8/6 SRM"
+            Show          off
+            Position      [220, 100]
+            Direction     up
+            Flipped       off
+            LabelPosition east
+            Frame         [-25, -25; 25, 35]
+            Parameter {
+              Variable      "R"
+              Value         "R"
+              Show          off
+            }
+            Parameter {
+              Variable      "Lu"
+              Value         "Lu"
+              Show          off
+            }
+            Parameter {
+              Variable      "La"
+              Value         "La"
+              Show          off
+            }
+            Parameter {
+              Variable      "Lsat"
+              Value         "Lsat"
+              Show          off
+            }
+            Parameter {
+              Variable      "Psisat"
+              Value         "Psisat"
+              Show          off
+            }
+            Parameter {
+              Variable      "J"
+              Value         "J"
+              Show          off
+            }
+            Parameter {
+              Variable      "F"
+              Value         "F"
+              Show          off
+            }
+            Parameter {
+              Variable      "wm0"
+              Value         "wm0"
+              Show          off
+            }
+            Parameter {
+              Variable      "thm0"
+              Value         "thm0"
+              Show          off
+            }
+            Parameter {
+              Variable      "i0"
+              Value         "i0"
+              Show          off
+            }
+            Terminal {
+              Type          Port
+              Position      [-30, 10]
+              Direction     left
+            }
+            Terminal {
+              Type          Port
+              Position      [-30, -10]
+              Direction     left
+            }
+            Terminal {
+              Type          Rotational
+              Position      [30, 30]
+              Direction     right
+            }
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "Port1"
+            SrcTerminal   1
+            DstComponent  "8/6 SRM"
+            DstTerminal   2
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "Port2"
+            SrcTerminal   1
+            DstComponent  "8/6 SRM"
+            DstTerminal   1
+          }
+          Connection {
+            Type          Rotational
+            SrcComponent  "8/6 SRM"
+            SrcTerminal   3
+            DstComponent  "Rotational\nPort"
+            DstTerminal   1
+          }
+        }
+        Name          "SRM 10/8"
+        Schematic {
+          Component {
+            Type          Port
+            Name          "Port1"
+            Show          on
+            Position      [160, 90]
+            Direction     left
+            Flipped       on
+            LabelPosition north
+            Parameter {
+              Variable      "Index"
+              Value         "1"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Port
+            Name          "Port2"
+            Show          on
+            Position      [160, 110]
+            Direction     right
+            Flipped       off
+            LabelPosition south
+            Parameter {
+              Variable      "Index"
+              Value         "2"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          RotationalPort
+            Name          "Rotational\nPort"
+            Show          on
+            Position      [285, 130]
+            Direction     right
+            Flipped       on
+            LabelPosition south
+            Parameter {
+              Variable      "Index"
+              Value         "3"
+              Show          on
+            }
+            Parameter {
+              Variable      "Width"
+              Value         "-1"
+              Show          off
+            }
+          }
+          Component {
+            Type          Reference
+            SrcComponent  "Components/Electrical/Machines/Switched Reluctance"
+"\\nMachine (10\\/8)"
+            Name          "Switched Reluctance\nMachine (10/8)"
+            Show          off
+            Position      [220, 100]
+            Direction     up
+            Flipped       off
+            LabelPosition south
+            Frame         [-25, -25; 25, 35]
+            Parameter {
+              Variable      "R"
+              Value         "R"
+              Show          off
+            }
+            Parameter {
+              Variable      "Lu"
+              Value         "Lu"
+              Show          off
+            }
+            Parameter {
+              Variable      "La"
+              Value         "La"
+              Show          off
+            }
+            Parameter {
+              Variable      "Lsat"
+              Value         "Lsat"
+              Show          off
+            }
+            Parameter {
+              Variable      "Psisat"
+              Value         "Psisat"
+              Show          off
+            }
+            Parameter {
+              Variable      "J"
+              Value         "J"
+              Show          off
+            }
+            Parameter {
+              Variable      "F"
+              Value         "F"
+              Show          off
+            }
+            Parameter {
+              Variable      "wm0"
+              Value         "wm0"
+              Show          off
+            }
+            Parameter {
+              Variable      "thm0"
+              Value         "thm0"
+              Show          off
+            }
+            Parameter {
+              Variable      "i0"
+              Value         "i0"
+              Show          off
+            }
+            Terminal {
+              Type          Port
+              Position      [-30, 10]
+              Direction     left
+            }
+            Terminal {
+              Type          Port
+              Position      [-30, -10]
+              Direction     left
+            }
+            Terminal {
+              Type          Rotational
+              Position      [30, 30]
+              Direction     right
+            }
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "Port1"
+            SrcTerminal   1
+            DstComponent  "Switched Reluctance\nMachine (10/8)"
+            DstTerminal   2
+          }
+          Connection {
+            Type          Wire
+            SrcComponent  "Port2"
+            SrcTerminal   1
+            DstComponent  "Switched Reluctance\nMachine (10/8)"
+            DstTerminal   1
+          }
+          Connection {
+            Type          Rotational
+            SrcComponent  "Switched Reluctance\nMachine (10/8)"
+            SrcTerminal   3
+            DstComponent  "Rotational\nPort"
+            DstTerminal   1
+          }
+        }
+      }
+      Parameter {
+        Variable      "Configuration"
+        Value         "srmType"
+        Show          off
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "lref"
+      SrcTerminal   1
+      DstComponent  "Current controller"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Vdc"
+      SrcTerminal   1
+      Points        [175, 130; 305, 130]
+      DstComponent  "Asymmetric\nConverter"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Vdc"
+      SrcTerminal   2
+      Points        [175, 250; 305, 250]
+      DstComponent  "Asymmetric\nConverter"
+      DstTerminal   5
+    }
+    Connection {
+      Type          Rotational
+      SrcComponent  "Rotational\nFrame"
+      SrcTerminal   1
+      DstComponent  "Torque"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Rotational
+      SrcComponent  "Torque"
+      SrcTerminal   3
+      Points        [480, 220]
+      Branch {
+        DstComponent  "Configurable\nSRM"
+        DstTerminal   3
+      }
+      Branch {
+        Points        [595, 220]
+        DstComponent  "Angle\nSensor"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Udc"
+      SrcTerminal   1
+      DstComponent  "Vdc"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Tm"
+      SrcTerminal   1
+      DstComponent  "Torque"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Angle\nSensor"
+      SrcTerminal   2
+      Points        [620, 250; 620, 290; 60, 290; 60, 135]
+      DstComponent  "Current controller"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Asymmetric\nConverter"
+      SrcTerminal   2
+      DstComponent  "Configurable\nSRM"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Configurable\nSRM"
+      SrcTerminal   1
+      DstComponent  "Am1"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Asymmetric\nConverter"
+      SrcTerminal   1
+      DstComponent  "Am1"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Current controller"
+      SrcTerminal   1
+      Points        [345, 115]
+      DstComponent  "Asymmetric\nConverter"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Probe"
+      SrcTerminal   1
+      DstComponent  "Demux"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux"
+      SrcTerminal   2
+      DstComponent  "Scope"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux"
+      SrcTerminal   3
+      DstComponent  "Scope"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux"
+      SrcTerminal   4
+      DstComponent  "Scope"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Am1"
+      SrcTerminal   3
+      Points        [375, 70]
+      Branch {
+        Points        [60, 70; 60, 95]
+        DstComponent  "Current controller"
+        DstTerminal   2
+      }
+      Branch {
+        DstComponent  "Scope"
+        DstTerminal   1
+      }
+    }
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Current-controlled swit"
+"ched reluctance machine</p>\n<p align=\"center\">with a configurable number o"
+"f rotor and stator poles</p></body></html>"
+      Position      [345, 35]
+    } 
+  }
+}
+DemoSignature "/j/6YCTMNReTWvkGYMsVqwP52zp18zbjSJNj4OT2hwY="

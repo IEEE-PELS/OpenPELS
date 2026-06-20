@@ -1,0 +1,50 @@
+* SRC Series Resonant Converter v0.1 (Behavioural PULSE bridge, separate Lr)
+* Full-Bridge, full-bridge diode rectifier
+* Vin=400V  fsw=100kHz  outputs=1
+* Lr=412.82uH  Cr=6.13592nF  Lpri=4128.2uH
+*   output 0: Vout=48V Iout=10.4167A n=8.33
+
+Vdc_supply vdc_supply 0 400
+Rdc_supply_dummy vdc_supply 0 1Meg
+
+Vbridge bridge_a bridge_b PULSE(-400 400 0 5.000000e-08 5.000000e-08 4.950000e-06 1.000000e-05)
+Vpri_sense bridge_a cr_in 0
+Vbus_gnd  bridge_b 0 0
+
+* Resonant tank (separate Lr)
+Cr cr_in cr_lr  6.135923e-09
+Lr cr_lr pri_top 4.128196e-04
+
+Lpri pri_top pri_bot 4.128196e-03
+Lsec_o1 sec_pos_sec_o1 sec_neg_sec_o1 5.949361e-05
+K1 Lpri Lsec_o1 9.990000e-01
+
+Rpri_ret pri_bot bridge_b 0.001
+
+.model DRECT D(Is=1e-8 N=0.01 RS=0.01)
+* Output 1 (FB diode rectifier, Vout=4.800000e+01V Rload=4.608000e+00)
+Dh1_o1 sec_pos_o1 vout_pos_o1 DRECT
+Dh2_o1 sec_neg_o1 vout_pos_o1 DRECT
+Dl1_o1 vout_neg_o1 sec_pos_o1 DRECT
+Dl2_o1 vout_neg_o1 sec_neg_o1 DRECT
+Rsnh1_o1 sec_pos_o1 vout_pos_o1 100
+Csnh1_o1 sec_pos_o1 vout_pos_o1 100p
+Rsnh2_o1 sec_neg_o1 vout_pos_o1 100
+Csnh2_o1 sec_neg_o1 vout_pos_o1 100p
+Vsec_sense_o1 sec_pos_sec_o1 sec_pos_o1 0
+Vsec_ret_o1 sec_neg_o1 sec_neg_sec_o1 0
+Vgnd_o1 vout_neg_o1 0 0
+Resr_o1 vout_pos_o1 vout_cap_o1 0.05
+Cout_o1 vout_cap_o1 vout_neg_o1 4.700000e-05
+Rload_o1 vout_cap_o1 vout_neg_o1 4.608000e+00
+
+.ic v(vout_cap_o1)=4.800000e+01 v(cr_lr)=0
+
+.options RELTOL=1.000000e-02 ABSTOL=1.000000e-07 VNTOL=1.000000e-04 ITL1=500 ITL4=500
+.options METHOD=GEAR TRTOL=7.000000
+
+.tran 5.000000e-08 1.500000e-04 1.000000e-04 5.000000e-08 UIC
+
+.save v(vdc_supply) i(Vdc_supply) v(pri_top) v(pri_bot) i(Vpri_sense) v(bridge_a) v(bridge_b) v(sec_pos_o1) v(sec_neg_o1) v(vout_pos_o1) v(vout_cap_o1) i(Vsec_sense_o1)
+
+.end

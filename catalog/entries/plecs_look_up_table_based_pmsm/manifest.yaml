@@ -1,0 +1,22 @@
+schema_version: 1
+id: "plecs_look_up_table_based_pmsm"
+title: "look up table based pmsm"
+simulator: "plecs"
+source:
+  family: "plecs"
+  path: "library/plecs/look_up_table_based_pmsm/look_up_table_based_pmsm.plecs"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "plecs"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/look_up_table_based_pmsm.plecs"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one PLECS model directory with companion files. Simulation has not been re-run from the catalog entry."

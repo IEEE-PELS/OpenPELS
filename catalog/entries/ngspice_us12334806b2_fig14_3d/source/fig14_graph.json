@@ -1,0 +1,161 @@
+{
+  "source": {
+    "patent": "US12334806B2",
+    "title": "Hybrid power conversion system and control method",
+    "figures_used": ["FIG. 14", "FIG. 15", "FIG. 16", "FIG. 17", "FIG. 18"],
+    "topology": "Hybrid dual-phase step-down converter, 3/D conversion ratio"
+  },
+  "electrical_nets": {
+    "0": "ground",
+    "vin": "12 V input rail",
+    "vout": "1 V output rail",
+    "swa": "A-phase switching node, common node of Q1A and Q2A",
+    "swb": "B-phase switching node, common node of Q1B and Q2B",
+    "a_q4_q3": "A leg node between Q4A and Q3A",
+    "a_q3_q2": "A leg node between Q3A and Q2A",
+    "b_q4_q3": "B leg node between Q4B and Q3B",
+    "b_q3_q2": "B leg node between Q3B and Q2B"
+  },
+  "components": [
+    {
+      "id": "Q4A",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "vin", "n": "a_q4_q3", "gate": "g_q4a", "gate_ref": "0"}
+    },
+    {
+      "id": "Q3A",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "a_q4_q3", "n": "a_q3_q2", "gate": "g_q3a", "gate_ref": "0"}
+    },
+    {
+      "id": "Q2A",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "a_q3_q2", "n": "swa", "gate": "g_q2a", "gate_ref": "0"}
+    },
+    {
+      "id": "Q1A",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "swa", "n": "0", "gate": "g_q1a", "gate_ref": "0"}
+    },
+    {
+      "id": "Q4B",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "vin", "n": "b_q4_q3", "gate": "g_q4b", "gate_ref": "0"}
+    },
+    {
+      "id": "Q3B",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "b_q4_q3", "n": "b_q3_q2", "gate": "g_q3b", "gate_ref": "0"}
+    },
+    {
+      "id": "Q2B",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "b_q3_q2", "n": "swb", "gate": "g_q2b", "gate_ref": "0"}
+    },
+    {
+      "id": "Q1B",
+      "type": "ideal_voltage_controlled_switch",
+      "terminals": {"p": "swb", "n": "0", "gate": "g_q1b", "gate_ref": "0"}
+    },
+    {
+      "id": "C2A",
+      "type": "flying_capacitor",
+      "polarity": "positive at a_q4_q3",
+      "terminals": {"p": "a_q4_q3", "n": "swa"},
+      "steady_state_voltage": "2*Vin/3"
+    },
+    {
+      "id": "C1A",
+      "type": "flying_capacitor",
+      "polarity": "positive at a_q3_q2",
+      "terminals": {"p": "a_q3_q2", "n": "swb"},
+      "steady_state_voltage": "Vin/3"
+    },
+    {
+      "id": "C2B",
+      "type": "flying_capacitor",
+      "polarity": "positive at b_q4_q3",
+      "terminals": {"p": "b_q4_q3", "n": "swb"},
+      "steady_state_voltage": "2*Vin/3"
+    },
+    {
+      "id": "C1B",
+      "type": "flying_capacitor",
+      "polarity": "positive at b_q3_q2",
+      "terminals": {"p": "b_q3_q2", "n": "swa"},
+      "steady_state_voltage": "Vin/3"
+    },
+    {
+      "id": "LA",
+      "type": "output_inductor",
+      "terminals": {"p": "swa", "n": "vout"},
+      "steady_state_current": "Iout/2"
+    },
+    {
+      "id": "LB",
+      "type": "output_inductor",
+      "terminals": {"p": "swb", "n": "vout"},
+      "steady_state_current": "Iout/2"
+    },
+    {
+      "id": "Cin",
+      "type": "input_filter_capacitor",
+      "terminals": {"p": "vin", "n": "0"}
+    },
+    {
+      "id": "Co",
+      "type": "output_filter_capacitor",
+      "terminals": {"p": "vout", "n": "0"}
+    },
+    {
+      "id": "Rload",
+      "type": "load",
+      "terminals": {"p": "vout", "n": "0"},
+      "value": "0.1 ohm for 1 V / 10 A"
+    }
+  ],
+  "figure_17_18_state_schedule": [
+    {
+      "state": "T1A",
+      "switches_on": ["Q1A", "Q3A"],
+      "role": "A-side low switch and A-side middle switch connect the C1A/C2A path to SWB before T1"
+    },
+    {
+      "state": "T1",
+      "switches_on": ["Q1A", "Q2B", "Q3A", "Q4B"],
+      "role": "SWB high interval; LB receives energy from Vin/C2B, C1B, and C1A/C2A paths"
+    },
+    {
+      "state": "T1B",
+      "switches_on": ["Q1A", "Q1B"],
+      "role": "both inductors freewheel to ground"
+    },
+    {
+      "state": "T3A",
+      "switches_on": ["Q1B", "Q3B"],
+      "role": "B-side low switch and B-side middle switch connect the C1B/C2B path to SWA before T3"
+    },
+    {
+      "state": "T3",
+      "switches_on": ["Q1B", "Q2A", "Q3B", "Q4A"],
+      "role": "SWA high interval; LA receives energy from Vin/C2A, C1A, and C1B/C2B paths"
+    },
+    {
+      "state": "T3B",
+      "switches_on": ["Q1A", "Q1B"],
+      "role": "both inductors freewheel to ground"
+    }
+  ],
+  "timing_parameters": {
+    "fsw": "500 kHz",
+    "Ts": "2 us",
+    "target_conversion": "Vin/Vout = 12",
+    "D_window": "3*Vout/Vin = 0.25",
+    "T1A": "D_window*Ts/6",
+    "T1": "5*D_window*Ts/6",
+    "T1B": "0.5*(1-2*D_window)*Ts",
+    "T3A": "D_window*Ts/6",
+    "T3": "5*D_window*Ts/6",
+    "T3B": "0.5*(1-2*D_window)*Ts"
+  }
+}

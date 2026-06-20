@@ -1,0 +1,21 @@
+schema_version: 1
+id: "ltspice_buck_pcm_4ph"
+title: "BUCK_PCM_4ph"
+simulator: "ltspice"
+source:
+  family: "ltspice"
+  path: "library/ltspice/example/02_DC_DC_Converters/01_BuckFamily/BUCK_PCM_4ph/BUCK_PCM_4ph.asc"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "ltspice"
+files:
+  description: "description.md"
+  main_simulation_file: "source/BUCK_PCM_4ph.asc"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from library/ltspice/example with model-local files and referenced PowerSim dependencies."

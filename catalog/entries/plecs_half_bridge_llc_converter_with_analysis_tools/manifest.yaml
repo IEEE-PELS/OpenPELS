@@ -1,0 +1,22 @@
+schema_version: 1
+id: "plecs_half_bridge_llc_converter_with_analysis_tools"
+title: "half bridge llc converter with analysis tools"
+simulator: "plecs"
+source:
+  family: "plecs"
+  path: "library/plecs/half_bridge_llc_converter_with_analysis_tools/half_bridge_llc_converter_with_analysis_tools.plecs"
+classification:
+  topology: []
+  application: []
+  keywords: 
+    - "plecs"
+files:
+  description: "description.md"
+  schematic: "schematic.png"
+  main_simulation_file: "source/half_bridge_llc_converter_with_analysis_tools.plecs"
+  source_dir: "source"
+  run_script: "run/run.ps1"
+  results_dir: "results"
+results: []
+status: "needs_verification"
+notes: "Copied from one PLECS model directory with companion files. Simulation has not been re-run from the catalog entry."
