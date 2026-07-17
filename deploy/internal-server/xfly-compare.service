@@ -1,0 +1,16 @@
+[Unit]
+Description=OpenPELS Xfly6S/Xfly8S/C3L comparison app
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/webapps/openpels
+EnvironmentFile=-/etc/openpels/xfly-compare.env
+ExecStart=/usr/bin/docker compose --env-file /etc/openpels/xfly-compare.env -f deploy/internal-server/docker-compose.yml up -d --build
+ExecStop=/usr/bin/docker compose --env-file /etc/openpels/xfly-compare.env -f deploy/internal-server/docker-compose.yml down
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target

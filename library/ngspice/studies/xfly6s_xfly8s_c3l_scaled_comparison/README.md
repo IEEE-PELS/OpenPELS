@@ -12,7 +12,7 @@ This folder collects the NGSpice decks, plotting scripts, measurement notes, and
 | Vout target | 0.65 V |
 | Output current target | 4 A |
 | Load resistance | 0.1625 ohm |
-| Duty ratio | 0.40 |
+| Static deck duty ratio | 0.40; the GUI infers per-topology duty from the Vout target |
 | Xfly6S switching frequency | 100 MHz |
 | C3L / Xfly8S switching frequency | 50 MHz |
 | Flying capacitors | 100 nF |
@@ -64,6 +64,7 @@ Notes:
 |---|---|
 | `netlists/` | Standalone, long-settling, and mismatch NGSpice decks plus topology graph JSONs. |
 | `scripts/` | Plot and deck-generation scripts used for nominal, long-settling, and mismatch comparisons. |
+| `gui/` | Local browser UI for choosing input/output voltage and current targets, Cfly/L values, DCR mismatch, coupling coefficient, switch Ron/Coss, running NGSpice, and viewing inferred duty, waveforms, and operating-point efficiency. |
 | `plots/workflow/` | Workflow figure describing the comparison process from source topology evidence through nominal and mismatch outputs. |
 | `plots/nominal/` | Nominal current, flying-cap, startup, and long-settling figures. |
 | `plots/mismatch/` | Resistance-mismatch comparison figure. |
@@ -81,6 +82,7 @@ Notes:
 From the repository root:
 
 ```sh
+python3 launch_xfly_compare.py
 python3 library/ngspice/studies/xfly6s_xfly8s_c3l_scaled_comparison/scripts/plot_topology_comparison_workflow.py
 python3 library/ngspice/studies/xfly6s_xfly8s_c3l_scaled_comparison/scripts/plot_current_voltage_2x3.py
 python3 library/ngspice/studies/xfly6s_xfly8s_c3l_scaled_comparison/scripts/plot_scaled_mismatch_3x3.py

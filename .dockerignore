@@ -1,0 +1,17 @@
+# Keep the Cloud Run build context small. The Dockerfile only needs the
+# Xfly/C3L study folder, this requirements file, and the Dockerfile itself.
+**
+
+!Dockerfile
+!requirements-xfly-compare.txt
+!library/
+!library/ngspice/
+!library/ngspice/studies/
+!library/ngspice/studies/xfly6s_xfly8s_c3l_scaled_comparison/
+!library/ngspice/studies/xfly6s_xfly8s_c3l_scaled_comparison/**
+
+**/__pycache__/
+*.pyc
+.DS_Store
+output/
+tmp/

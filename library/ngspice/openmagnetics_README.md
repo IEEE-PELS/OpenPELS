@@ -7,6 +7,8 @@ The landing page did not expose static downloadable ngspice archives. These file
 Generated on: 2026-06-20
 Observed app bundle version: `2026-06-18-wasm-mkf-6fa24c02`
 
+Detailed interpretation notes are collected in [`openmagnetics/EXPLANATIONS.md`](openmagnetics/EXPLANATIONS.md), with a per-deck `EXPLANATION.md` beside each generated `.cir` file.
+
 ## Generated Decks
 
 | Wizard | Topology | Generator | Deck |

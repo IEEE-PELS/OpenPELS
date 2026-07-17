@@ -14,6 +14,8 @@ library/ltspice/results-reference-raw/
 library/ngspice/**/*.log
 library/ngspice/**/results/
 library/ngspice/results-ngspice-all-*/
+output/xfly_gui/
+tmp/
 library/plecs/**/results/
 library/simplis/**/*.log
 library/simplis/**/*.lck
